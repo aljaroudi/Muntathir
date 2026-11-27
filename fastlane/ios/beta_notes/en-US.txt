@@ -1,3 +1,3 @@
-Open Literature, read a poem, and tap underlined words to see the notes and people mentioned.
-Search Sermons, open a result, and move between passages.
-Highlight a sermon passage and check that it opens again from Saved.
+Open Literature and check that poems are grouped by author.
+Open a poem and look for its description, reciters, and the lines spoken in another person’s voice.
+Read an Arabic poem at different text sizes, check that lines are evenly justified, and tap underlined words.

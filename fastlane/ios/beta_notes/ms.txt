@@ -1,3 +1,3 @@
-Buka Sastera, baca sebuah puisi, dan ketik perkataan bergaris bawah untuk melihat nota dan tokoh yang disebut.
-Cari dalam Khutbah, buka satu hasil, dan beralih antara petikan.
-Serlahkan satu petikan khutbah dan pastikan ia boleh dibuka semula daripada Disimpan.
+Buka Sastera dan pastikan puisi dikumpulkan mengikut pengarang.
+Buka sebuah puisi dan semak huraian, pembaca serta rangkap yang diucapkan dengan suara watak lain.
+Baca puisi Arab dengan saiz teks berbeza, pastikan barisnya sekata, dan ketik perkataan bergaris bawah.

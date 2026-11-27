@@ -1,3 +1,3 @@
-Apri Letteratura, leggi una poesia e tocca le parole sottolineate per vedere le note e le persone citate.
-Cerca nei sermoni, apri un risultato e spostati tra i passi.
-Evidenzia un passo di un sermone e verifica che si riapra dagli elementi salvati.
+Apri Letteratura e controlla che le poesie siano raggruppate per autore.
+Apri una poesia e controlla la descrizione, i recitatori e i versi pronunciati con la voce di un’altra persona.
+Leggi una poesia in arabo con diverse dimensioni del testo, controlla che le righe siano giustificate e tocca le parole sottolineate.

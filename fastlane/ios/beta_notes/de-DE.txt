@@ -1,3 +1,3 @@
-Öffne „Literatur“, lies ein Gedicht und tippe auf unterstrichene Wörter, um Erläuterungen und erwähnte Personen zu sehen.
-Durchsuche die Predigten, öffne ein Ergebnis und wechsle zwischen den Abschnitten.
-Markiere eine Passage einer Predigt und prüfe, dass sie sich aus „Gespeichert“ wieder öffnen lässt.
+Öffne „Literatur“ und prüfe, ob die Gedichte nach Autor gruppiert sind.
+Öffne ein Gedicht und sieh dir Beschreibung, Rezitatoren und die Verse an, die aus der Sicht einer anderen Person gesprochen werden.
+Lies ein arabisches Gedicht in verschiedenen Schriftgrößen, prüfe den gleichmäßigen Blocksatz und tippe auf unterstrichene Wörter.

@@ -36,20 +36,20 @@ The editor is a Bun app in `tools/literature-editor/`: the server is `src/server
 
 The editor is keyboard-first. Type or paste the poem, select a phrase, and press **⌘Enter**. A note opens under the phrase. Write the note and press **⌘Enter** to save, or **Esc** to close it. Unsaved text stays as a dashed draft. With no selection, **⌘Enter** edits the note under the caret, or notes the word under it.
 
-| Key | Action |
-| --- | --- |
-| **⌥1** / **⌥2** / **⌥3** | Switch the open note between general, word meaning and person |
-| **⌘G** | Suggest a word meaning again |
-| **⌘]** / **⌘[** (or **F8** / **⇧F8**) | Next or previous note |
-| **⌘⇧Enter** | Move a note to another phrase |
-| **⌘⇧⌫** | Remove a note (**⌘Z** brings it back) |
-| **⌃1**…**⌃9** | Switch edition |
-| **⌘⇧L** | Set the speaker (لسان الحال) of the lines under the caret or selection |
-| **⌘.** | Description, authors, reciters, language and credits |
-| **⌘P** | Open a poem from `shared/literature/` |
-| **⌘S** / **⌘⇧S** | Save to its file / download a draft |
-| **⌘K** | Search all commands |
-| **⌘/** | List every shortcut |
+| Key                                   | Action                                                                 |
+| ------------------------------------- | ---------------------------------------------------------------------- |
+| **⌥1** / **⌥2** / **⌥3**              | Switch the open note between general, word meaning and person          |
+| **⌘G**                                | Suggest a word meaning again                                           |
+| **⌘]** / **⌘[** (or **F8** / **⇧F8**) | Next or previous note                                                  |
+| **⌘⇧Enter**                           | Move a note to another phrase                                          |
+| **⌘⇧⌫**                               | Remove a note (**⌘Z** brings it back)                                  |
+| **⌃1**…**⌃9**                         | Switch edition                                                         |
+| **⌘⇧L**                               | Set the speaker (لسان الحال) of the lines under the caret or selection |
+| **⌘.**                                | Description, authors, reciters, language and credits                   |
+| **⌘P**                                | Open a poem from `shared/literature/`                                  |
+| **⌘S** / **⌘⇧S**                      | Save to its file / download a draft                                    |
+| **⌘K**                                | Search all commands                                                    |
+| **⌘/**                                | List every shortcut                                                    |
 
 The right rail lists every note in reading order and follows the caret. The status bar shows the keys that apply right now. On Windows and Linux, use Ctrl for ⌘, and Alt+digit to switch editions.
 
