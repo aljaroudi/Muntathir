@@ -5,6 +5,15 @@
     "First poet",
     "Second poet"
   ],
+  "reciters": [
+    {
+      "name": "First reciter",
+      "url": "https://example.com/recording.mp3"
+    },
+    {
+      "name": "Second reciter"
+    }
+  ],
   "people": [
     {
       "id": "ali",
@@ -20,6 +29,7 @@
       "language": "ar",
       "source": "Test fixture",
       "translator": "",
+      "description": "قصيدة للاختبار.",
       "runs": [
         {
           "text": "نُورٌ\n\n"
@@ -63,22 +73,29 @@
       "translator": "Fixture translator",
       "runs": [
         {
-          "text": "Light\n\nLight for "
+          "text": "Light\n\n"
+        },
+        {
+          "text": "Light for ",
+          "speakerID": "ali"
         },
         {
           "text": "Ali",
           "noteIDs": [
             "ali"
-          ]
+          ],
+          "speakerID": "ali"
         },
         {
-          "text": " and "
+          "text": " and ",
+          "speakerID": "ali"
         },
         {
           "text": "the traveller",
           "noteIDs": [
             "traveller"
-          ]
+          ],
+          "speakerID": "ali"
         }
       ],
       "notes": {

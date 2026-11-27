@@ -109,39 +109,29 @@ struct SermonsView: View {
                     terms.isEmpty || !SearchMatch.ranges(in: $0.title, terms: terms).isEmpty
                 }.map(\.id))
                 let matches = contents.mapValues { collectionMatches($0, terms: terms) }
-                AdaptiveList(selection: selection) {
-                    AdaptiveLink(route: .sermonsSaved) { Label("Saved", systemImage: "bookmark") }
-                    if !terms.isEmpty, titles.isEmpty, contents.count == sermons.count,
-                       matches.values.allSatisfy(\.isEmpty)
-                    {
-                        Text("No results")
+                // One section per speaker, in the collection's order, leaving out speakers with nothing matching the search.
+                let speakers = sermons.map(\.speakerID).reduce(into: [String]()) {
+                    if !$0.contains($1) {
+                        $0.append($1)
                     }
-                    ForEach(sermons) { sermon in
-                        if titles.contains(sermon.id) {
-                            // Value-based so the reader lives in the stack's path; a view-based push gets
-                            // re-pushed when the speaker link appends a figure profile to the path.
-                            AdaptiveLink(route: sermon.route) {
-                                VStack(alignment: .leading) {
-                                    Text(verbatim: sermon.title)
-                                    if let speaker = figures?.byID[sermon.speakerID] {
-                                        Text(verbatim: speaker.title(locale)).foregroundStyle(.secondary)
-                                    }
-                                }
-                            }
-                            .accessibilityIdentifier("sermon-\(sermon.id)")
+                }
+                .filter { id in sermons.contains { $0.speakerID == id && (titles.contains($0.id) || matches[$0.id]?.isEmpty == false) } }
+                AdaptiveList(selection: selection) {
+                    Section {
+                        AdaptiveLink(route: .sermonsSaved) { Label("Saved", systemImage: "bookmark") }
+                        if !terms.isEmpty, titles.isEmpty, contents.count == sermons.count,
+                           matches.values.allSatisfy(\.isEmpty)
+                        {
+                            Text("No results")
                         }
-                        if let content = contents[sermon.id] {
-                            ForEach(matches[sermon.id] ?? []) { match in
-                                AdaptiveLink(route: .sermonPassage(id: sermon.id, title: sermon.title, speakerID: sermon.speakerID,
-                                                                   segment: match.segment, edition: match.block == "arabic" ? nil : match.block, query: query))
-                                {
-                                    VStack(alignment: .leading) {
-                                        let edition = content.editions.first { $0.id == match.block }
-                                        Text(verbatim: sermon.title + " · " + (edition.map { sermonLanguage($0.language) + " · " + $0.label } ?? "العربية"))
-                                        SearchMatchText(SearchMatch.preview(HadithText.highlighted(match.text, terms: terms), compact: true))
-                                    }
-                                }
+                    }
+                    ForEach(speakers, id: \.self) { speakerID in
+                        Section {
+                            ForEach(sermons.filter { $0.speakerID == speakerID }) { sermon in
+                                row(sermon, titleMatches: titles.contains(sermon.id), matches: matches[sermon.id] ?? [], terms: terms)
                             }
+                        } header: {
+                            Text(verbatim: figures?.byID[speakerID]?.title(locale) ?? "")
                         }
                     }
                 }
@@ -164,6 +154,29 @@ struct SermonsView: View {
         .task {
             do { sermons = try await Sermon.load() } catch { failed = true }
             figures = try? await FigureStore.shared.load().get()
+        }
+    }
+
+    /// A sermon's title, when it matches, followed by its matching passages.
+    @ViewBuilder private func row(_ sermon: Sermon, titleMatches: Bool, matches: [SermonMatch], terms: [String]) -> some View {
+        if titleMatches {
+            // Value-based so the reader lives in the stack's path; a view-based push gets
+            // re-pushed when the speaker link appends a figure profile to the path.
+            AdaptiveLink(route: sermon.route) { Text(verbatim: sermon.title) }
+                .accessibilityIdentifier("sermon-\(sermon.id)")
+        }
+        if let content = contents[sermon.id] {
+            ForEach(matches) { match in
+                AdaptiveLink(route: .sermonPassage(id: sermon.id, title: sermon.title, speakerID: sermon.speakerID,
+                                                   segment: match.segment, edition: match.block == "arabic" ? nil : match.block, query: query))
+                {
+                    VStack(alignment: .leading) {
+                        let edition = content.editions.first { $0.id == match.block }
+                        Text(verbatim: sermon.title + " · " + (edition.map { sermonLanguage($0.language) + " · " + $0.label } ?? "العربية"))
+                        SearchMatchText(SearchMatch.preview(HadithText.highlighted(match.text, terms: terms), compact: true))
+                    }
+                }
+            }
         }
     }
 

@@ -1,5 +1,6 @@
 package com.aljaroudi.muntathir.ui.literature
 
+import android.icu.text.ListFormatter
 import android.view.View
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -39,8 +40,10 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.ParagraphStyle
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextLinkStyles
@@ -50,6 +53,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.withLink
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -62,6 +66,7 @@ import com.aljaroudi.muntathir.core.figures.FigureLibrary
 import com.aljaroudi.muntathir.core.literature.Poem
 import com.aljaroudi.muntathir.data.library
 import com.aljaroudi.muntathir.ui.components.ScreenScaffold
+import com.aljaroudi.muntathir.ui.components.SectionHeader
 import com.aljaroudi.muntathir.ui.components.currentLocale
 import com.aljaroudi.muntathir.ui.figures.FigureLibraryViewModel
 import com.aljaroudi.muntathir.ui.navigation.FigureProfileRoute
@@ -126,13 +131,17 @@ fun LiteratureScreen(
                 }
 
                 else -> {
+                    val locale = currentLocale()
+                    val groups = remember(poems, locale) { Poem.byAuthor(poems) { byline(it, locale) } }
                     LazyColumn {
-                        items(poems, key = { it.id }) { item ->
-                            ListItem(
-                                headlineContent = { Text(item.title) },
-                                supportingContent = { Text(item.authors.joinToString()) },
-                                modifier = Modifier.clickable { open(PoemRoute(item.id)) },
-                            )
+                        groups.forEach { (byline, group) ->
+                            item(key = "author-$byline") { SectionHeader(byline) }
+                            items(group, key = { it.id }) { item ->
+                                ListItem(
+                                    headlineContent = { Text(item.title) },
+                                    modifier = Modifier.clickable { open(PoemRoute(item.id)) },
+                                )
+                            }
                         }
                     }
                 }
@@ -160,7 +169,14 @@ internal fun PoemReader(
             .padding(vertical = 20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(poem.authors.joinToString(), style = MaterialTheme.typography.titleMedium)
+        Text(byline(poem.authors, currentLocale()), style = MaterialTheme.typography.titleMedium)
+        edition.description?.let {
+            Text(
+                it,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Content),
+            )
+        }
         if (poem.editions.size > 1) {
             Box {
                 TextButton(onClick = { languagesOpen = true }) {
@@ -179,9 +195,32 @@ internal fun PoemReader(
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
             val arabic = Locale.forLanguageTag(edition.language).language == "ar"
+            // «بلسان حال …» above each part spoken in someone's voice.
+            val captions =
+                poem.people.associate { person ->
+                    val name = person.figureID?.let { figures?.byID?.get(it)?.title(currentLocale()) ?: it }
+                    person.id to stringResource(R.string.in_the_voice_of, name ?: person.name ?: person.id)
+                }
+            val inks = poem.people.associate { it.id to speakerInk(it) }
             val verse =
                 buildAnnotatedString {
                     edition.runs.forEachIndexed { index, run ->
+                        val speaker = run.speakerID
+                        if (speaker != null && speaker != edition.runs.getOrNull(index - 1)?.speakerID) {
+                            val caption = SpanStyle(color = inks[speaker] ?: Color.Unspecified, fontSize = 13.sp)
+                            withStyle(ParagraphStyle(lineHeight = 22.sp)) {
+                                val figure = poem.people.firstOrNull { it.id == speaker }?.figureID
+                                if (figure == null) {
+                                    withStyle(caption) { append(captions[speaker].orEmpty()) }
+                                } else {
+                                    val link =
+                                        LinkAnnotation.Clickable("speaker-$figure", TextLinkStyles(caption)) {
+                                            profile(figure)
+                                        }
+                                    withLink(link) { append(captions[speaker].orEmpty()) }
+                                }
+                            }
+                        }
                         val text = run.text.readingDisplay()
                         val first = edition.notesFor(run).firstOrNull()
                         if (first == null) {
@@ -234,7 +273,7 @@ internal fun PoemReader(
                                 ),
                                 style = MaterialTheme.typography.labelLarge,
                             )
-                            Text(note.body)
+                            if (note.body.isNotEmpty()) Text(note.body)
                             poem.people.firstOrNull { it.id == note.personID }?.let { person ->
                                 PersonLabel(person, figures) {
                                     dismiss()
@@ -279,6 +318,19 @@ internal fun PoemReader(
             Text(stringResource(R.string.people_mentioned), style = MaterialTheme.typography.titleMedium)
             poem.mentions.forEach { PersonLabel(it, figures, profile) }
         }
+        if (poem.reciters.isNotEmpty()) {
+            HorizontalDivider()
+            Text(stringResource(R.string.reciters), style = MaterialTheme.typography.titleMedium)
+            val uriHandler = LocalUriHandler.current
+            poem.reciters.forEach { reciter ->
+                val url = reciter.url
+                if (url == null) {
+                    Text(reciter.name)
+                } else {
+                    TextButton(onClick = { uriHandler.openUri(url) }) { Text(reciter.name) }
+                }
+            }
+        }
         if (edition.translator.isNotBlank() || edition.source.isNotBlank()) {
             HorizontalDivider()
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -312,6 +364,11 @@ private fun PersonLabel(
     }
 }
 
+/** Speaker captions use the person note ink, red for Imam al-Husayn. */
+@Composable
+private fun speakerInk(person: Poem.Person): Color =
+    inkFor(if (person.figureID == "husayn-ibn-ali") "husayn" else "person")
+
 /**
  * Note text colors: low-chroma inks close to the text color, so a noted phrase never reads as a
  * highlight. Notes about Imam al-Husayn are red. iOS and the literature editor use the same values.
@@ -320,14 +377,23 @@ private fun PersonLabel(
 private fun noteInk(
     poem: Poem,
     note: Poem.Note,
-): Color {
+): Color = inkFor(if (poem.figureID(note) == "husayn-ibn-ali") "husayn" else note.kind)
+
+@Composable
+private fun inkFor(ink: String): Color {
     val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     val (light, night) =
-        when {
-            poem.figureID(note) == "husayn-ibn-ali" -> 0xFFB3261E to 0xFFF28B82
-            note.kind == "person" -> 0xFF1F4E79 to 0xFFA9C8EA
-            note.kind == "meaning" -> 0xFF6B4E16 to 0xFFE6CC94
+        when (ink) {
+            "husayn" -> 0xFFB3261E to 0xFFF28B82
+            "person" -> 0xFF1F4E79 to 0xFFA9C8EA
+            "meaning" -> 0xFF6B4E16 to 0xFFE6CC94
             else -> 0xFF4B5563 to 0xFFBAC2CC
         }
     return Color(if (dark) night else light)
 }
+
+/** The authors as one credit, joined the way [locale] lists names. */
+private fun byline(
+    authors: List<String>,
+    locale: Locale,
+): String = ListFormatter.getInstance(locale).format(authors)

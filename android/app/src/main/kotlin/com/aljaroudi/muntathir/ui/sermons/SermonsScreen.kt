@@ -82,6 +82,7 @@ import com.aljaroudi.muntathir.data.FigureStore
 import com.aljaroudi.muntathir.data.library
 import com.aljaroudi.muntathir.ui.components.ScreenScaffold
 import com.aljaroudi.muntathir.ui.components.SearchField
+import com.aljaroudi.muntathir.ui.components.SectionHeader
 import com.aljaroudi.muntathir.ui.components.currentLocale
 import com.aljaroudi.muntathir.ui.navigation.FigureProfileRoute
 import com.aljaroudi.muntathir.ui.navigation.Route
@@ -348,45 +349,67 @@ fun SermonsScreen(
                                 modifier = Modifier.clickable { saved = true },
                             )
                         }
-                        items(
-                            sermons.orEmpty().filter {
-                                terms.isEmpty() ||
-                                    SearchMatch.ranges(it.title, terms).isNotEmpty()
-                            },
-                            key = { it.id },
-                        ) {
-                            val speaker = library?.byID?.get(it.speakerId)
-                            ListItem(
-                                headlineContent = { Text(it.title) },
-                                supportingContent = speaker?.let { figure -> { Text(figure.title(currentLocale())) } },
-                                modifier = Modifier.clickable { onOpen(it.id) },
-                            )
-                        }
-                        if (terms.isNotEmpty() && results.isEmpty() &&
-                            sermons.orEmpty().none { SearchMatch.ranges(it.title, terms).isNotEmpty() }
-                        ) {
+                        val titled =
+                            sermons
+                                .orEmpty()
+                                .filter {
+                                    terms.isEmpty() || SearchMatch.ranges(it.title, terms).isNotEmpty()
+                                }.mapTo(HashSet()) { it.id }
+                        if (terms.isNotEmpty() && results.isEmpty() && titled.isEmpty()) {
                             item { Text(stringResource(R.string.no_results), Modifier.padding(16.dp)) }
                         }
-                        items(results, key = { (sermon, match) ->
-                            "${sermon.id}/${match.segment}/${match.block}"
-                        }) { (sermon, match) ->
-                            val translation = sermon.editions.firstOrNull { it.id == match.block }
-                            val edition = translation?.let { nativeName(it.language) + " · " + it.label() } ?: "العربية"
-                            val text = SearchMatch.text(match.text, collectionQuery)
-                            ListItem(
-                                headlineContent = { Text(sermon.title + " · " + edition) },
-                                supportingContent = {
-                                    Text(
-                                        SearchMatch.preview(text, compact = true).toAnnotatedString(),
-                                    )
-                                },
-                                modifier =
-                                    Modifier.clickable {
-                                        open(
-                                            SermonRoute(sermon.id, match.segment, translation?.id, collectionQuery),
+                        // One section per speaker, in the collection's order: each sermon's title, when it
+                        // matches, then its matching passages. Speakers with nothing matching are left out.
+                        sermons.orEmpty().groupBy { it.speakerId }.forEach { (speakerId, group) ->
+                            val passages = results.filter { it.first.speakerId == speakerId }.groupBy { it.first.id }
+                            val shown = group.filter { it.id in titled || it.id in passages }
+                            if (shown.isEmpty()) return@forEach
+                            item(key = "speaker-$speakerId") {
+                                SectionHeader(
+                                    library
+                                        ?.byID
+                                        ?.get(speakerId)
+                                        ?.title(currentLocale())
+                                        .orEmpty(),
+                                )
+                            }
+                            shown.forEach { sermon ->
+                                if (sermon.id in titled) {
+                                    item(key = sermon.id) {
+                                        ListItem(
+                                            headlineContent = { Text(sermon.title) },
+                                            modifier = Modifier.clickable { onOpen(sermon.id) },
                                         )
-                                    },
-                            )
+                                    }
+                                }
+                                items(passages[sermon.id].orEmpty(), key = { (_, match) ->
+                                    "${sermon.id}/${match.segment}/${match.block}"
+                                }) { (_, match) ->
+                                    val translation = sermon.editions.firstOrNull { it.id == match.block }
+                                    val edition =
+                                        translation?.let { nativeName(it.language) + " · " + it.label() } ?: "العربية"
+                                    val text = SearchMatch.text(match.text, collectionQuery)
+                                    ListItem(
+                                        headlineContent = { Text(sermon.title + " · " + edition) },
+                                        supportingContent = {
+                                            Text(
+                                                SearchMatch.preview(text, compact = true).toAnnotatedString(),
+                                            )
+                                        },
+                                        modifier =
+                                            Modifier.clickable {
+                                                open(
+                                                    SermonRoute(
+                                                        sermon.id,
+                                                        match.segment,
+                                                        translation?.id,
+                                                        collectionQuery,
+                                                    ),
+                                                )
+                                            },
+                                    )
+                                }
+                            }
                         }
                     }
                 }

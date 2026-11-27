@@ -430,6 +430,8 @@
     <string name="literature_unavailable">文學內容無法使用</string>
     <string name="no_poems_yet">尚無詩作</string>
     <string name="people_mentioned">提及的人物</string>
+    <string name="reciters">吟誦者</string>
+    <string name="in_the_voice_of">以%1$s的口吻</string>
     <string name="person">人物</string>
     <string name="word_meaning">詞義</string>
 </resources>

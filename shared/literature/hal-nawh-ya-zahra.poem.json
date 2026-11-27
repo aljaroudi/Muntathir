@@ -1,0 +1,155 @@
+{
+  "id": "hal-nawh-ya-zahra",
+  "title": "هالنوح يا زهراء",
+  "authors": [
+    "علي بن فايز"
+  ],
+  "people": [
+    {
+      "id": "fatima-al-zahra",
+      "figureID": "fatima-al-zahra"
+    },
+    {
+      "id": "husayn-ibn-ali",
+      "figureID": "husayn-ibn-ali"
+    },
+    {
+      "id": "hasan-ibn-ali",
+      "figureID": "hasan-ibn-ali"
+    },
+    {
+      "id": "ali-ibn-abi-talib",
+      "figureID": "ali-ibn-abi-talib"
+    },
+    {
+      "id": "ibn-muljam",
+      "name": "ابن ملجم"
+    }
+  ],
+  "editions": [
+    {
+      "language": "ar",
+      "source": "لطمية على لسان الزهراء، للشاعر ملا علي بن فايز، من إصدار كليم الحسين ١٤٢٨هـ؛ عن قناة القصائد المكتوبة. لم أجد شاهداً مكتوباً ثانياً كاملاً.",
+      "translator": "",
+      "description": "الزهراء تُسأل عن نوحها، فتجيب أن كل مصيبة هانت عندها دون الحسين.",
+      "runs": [
+        {
+          "text": "هالنوح يا ",
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "زهراء",
+          "noteIDs": [
+            "zahra"
+          ],
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": " على منهو تنوحين\n",
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "نوحچ",
+          "noteIDs": [
+            "ch"
+          ],
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": " على ",
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "المسموم",
+          "noteIDs": [
+            "masmum"
+          ],
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": " لو نوحچ على ",
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "حسين",
+          "noteIDs": [
+            "husayn"
+          ],
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "\n\nحنت او نادت والدمع بالخد بادي\nان تسئلوني يا خلگ كلهم أولادي\nلكن امصاب احسين ساطي في افادي\nكل العزا والنوح والصيحة على احسين\n\nابچي على أولادي فنوا بالسيف والسم\nوابچي على ",
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "بوهم",
+          "noteIDs": [
+            "abu"
+          ],
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": " قتيلٍ ل",
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "ابن ملجم",
+          "noteIDs": [
+            "muljam"
+          ],
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "\nوانچان بالله تسألوني يا هو أعظم\nكل المصايب هونتها امصيبة احسين\n\nدهري رماني بالرزايا ابكل غالي\nاو شتت أولادي عن يميني وعن شمالي\nماشوف ساعة فارغ من النوح بالي\nوأعظم علي لي نعى الناعي على احسين\n\nأبچي على أولادي ذبايح يوم عاشور\nوأنا نصبت العزاء ليهم وسط لگبور\nوانسيت ",
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "ضلعي",
+          "noteIDs": [
+            "dil"
+          ],
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": " اللي ابصير الباب مسكور\nكل العزاء والنوح والضجة على احسين\n\nفرگت يا دهر الخنا بحصة الأمجاد\nطيبة حوت الآباء وبارض الطف الأولاد\nبأرض الغري منهم وسامراء وبغداد\nكل المصايب هونتها مصيبة حسين\n\nلا تحسبوني للرضا في طوس ما جيت\nولا الى بغداد ما رحت و تعنيت\nكلهم عليهم نوحت والجيب شگيت\nواعظم عليه لي ذكرت مصيبة احسين\n\nمادري شجنيتوا في دهركم يا أهل البيت\nحتى رماكم في البلا وي ذي التشتيت\nوشلك عليهم يادهر حتى استوفيت\nكل المصايب هونتها مصيبة حسين",
+          "speakerID": "fatima-al-zahra"
+        }
+      ],
+      "notes": {
+        "zahra": {
+          "kind": "person",
+          "personID": "fatima-al-zahra",
+          "body": "فاطمة الزهراء، المتكلمة."
+        },
+        "husayn": {
+          "kind": "person",
+          "personID": "husayn-ibn-ali",
+          "body": "الإمام الحسين. النوح الأعظم عليه."
+        },
+        "masmum": {
+          "kind": "person",
+          "personID": "hasan-ibn-ali",
+          "body": "المسموم: الإمام الحسن بن علي."
+        },
+        "abu": {
+          "kind": "person",
+          "personID": "ali-ibn-abi-talib",
+          "body": "أبوهم: الإمام علي، قتيل ابن ملجم."
+        },
+        "muljam": {
+          "kind": "person",
+          "personID": "ibn-muljam",
+          "body": "عبد الرحمن بن ملجم، قاتل علي."
+        },
+        "dil": {
+          "kind": "meaning",
+          "body": "ضلعي. كناية عن كسر الضلع."
+        },
+        "ch": {
+          "kind": "meaning",
+          "body": "كاف الخطاب للمؤنث: نوحكِ."
+        }
+      }
+    }
+  ]
+}

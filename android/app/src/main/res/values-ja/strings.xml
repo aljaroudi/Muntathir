@@ -430,6 +430,8 @@
     <string name="literature_unavailable">文学を利用できません</string>
     <string name="no_poems_yet">詩はまだありません</string>
     <string name="people_mentioned">登場人物</string>
+    <string name="reciters">朗詠者</string>
+    <string name="in_the_voice_of">%1$sの言葉として</string>
     <string name="person">人物</string>
     <string name="word_meaning">語の意味</string>
 </resources>

@@ -439,6 +439,8 @@
     <string name="literature_unavailable">الأدب غير متاح</string>
     <string name="no_poems_yet">لا توجد قصائد بعد</string>
     <string name="people_mentioned">الأشخاص المذكورون</string>
+    <string name="reciters">المنشدون</string>
+    <string name="in_the_voice_of">بلسان حال %1$s</string>
     <string name="person">شخص</string>
     <string name="word_meaning">معنى الكلمة</string>
 </resources>

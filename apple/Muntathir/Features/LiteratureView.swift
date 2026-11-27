@@ -14,12 +14,13 @@ struct LiteratureView: View {
                 } else {
                     AdaptiveSplit(restorationKey: "literature", defaultSelection: poems.first.map { .poem($0.id) }) { selection in
                         AdaptiveList(selection: selection) {
-                            ForEach(poems) { poem in
-                                AdaptiveLink(route: .poem(poem.id)) {
-                                    VStack(alignment: .leading, spacing: 4) {
-                                        Text(verbatim: poem.title).font(.headline)
-                                        Text(verbatim: poem.authors.joined(separator: ", ")).font(.subheadline).foregroundStyle(.secondary)
-                                    }.padding(.vertical, 4)
+                            ForEach(Poem.byAuthor(poems), id: \.byline) { group in
+                                Section {
+                                    ForEach(group.poems) { poem in
+                                        AdaptiveLink(route: .poem(poem.id)) { Text(verbatim: poem.title) }
+                                    }
+                                } header: {
+                                    Text(verbatim: group.byline)
                                 }
                             }
                         }
@@ -93,14 +94,34 @@ struct PoemReader: View {
         let text: String
     }
 
-    private var stanzas: [[Fragment]] {
-        var result: [[Fragment]] = [[]]
+    /// A paragraph of the poem, in one voice: the poet's, or a speaker's (لسان الحال).
+    private struct Stanza {
+        var speakerID: String?
+        var fragments: [Fragment] = []
+
+        var isBlank: Bool {
+            fragments.allSatisfy { $0.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+        }
+    }
+
+    private var stanzas: [Stanza] {
+        var result = [Stanza()]
         for (index, run) in edition.runs.enumerated() {
             for (part, text) in wording(run).components(separatedBy: "\n\n").enumerated() {
                 if part > 0 {
-                    result.append([])
+                    result.append(Stanza(speakerID: run.speakerID))
                 }
-                result[result.count - 1].append(Fragment(index: index, text: text))
+                // A new voice starts a new paragraph. Line breaks between voices stay with the one before.
+                if run.speakerID != result[result.count - 1].speakerID,
+                   !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                {
+                    if result[result.count - 1].isBlank {
+                        result[result.count - 1].speakerID = run.speakerID
+                    } else {
+                        result.append(Stanza(speakerID: run.speakerID))
+                    }
+                }
+                result[result.count - 1].fragments.append(Fragment(index: index, text: text))
             }
         }
         return result
@@ -108,10 +129,20 @@ struct PoemReader: View {
 
     private func verse(_ fragments: [Fragment]) -> AttributedString {
         var verse = AttributedString()
-        for fragment in fragments {
+        for (position, fragment) in fragments.enumerated() {
             let index = fragment.index
             let run = edition.runs[index]
-            var part = AttributedString(fragment.text)
+            var text = Substring(fragment.text)
+            // Paragraphs split at a change of voice; drop the line break left at either edge.
+            if position == 0 {
+                text = text.drop { $0.isNewline }
+            }
+            if position == fragments.count - 1 {
+                while text.last?.isNewline == true {
+                    text = text.dropLast()
+                }
+            }
+            var part = AttributedString(text)
             if let first = edition.notes(for: run).first {
                 part.link = URL(string: "poem-note:///\(index)")
                 part.underlineStyle = .single
@@ -125,38 +156,60 @@ struct PoemReader: View {
     var body: some View {
         List {
             Section {
-                Text(verbatim: poem.authors.joined(separator: ", "))
+                Text(verbatim: poem.byline)
                     .font(.subheadline).foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: verseAlignment)
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
+                if let description = edition.description {
+                    Text(verbatim: description)
+                        .font(.callout).foregroundStyle(.secondary)
+                        .multilineTextAlignment(verseAlignment == .leading ? .leading : .trailing)
+                        .frame(maxWidth: .infinity, alignment: verseAlignment)
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
+                }
                 let paragraphs = stanzas
                 ForEach(paragraphs.indices, id: \.self) { stanza in
-                    let text = verse(paragraphs[stanza])
-                    Group {
-                        #if os(iOS)
-                            PoemPassage(text: text, language: edition.language) { index in
-                                selected = Selection(stanza: stanza, id: index)
-                            }
-                        #else
-                            Text(text)
-                                .readingText(arabic: Locale.Language(identifier: edition.language).languageCode?.identifier == "ar", hadith: true)
-                                .multilineTextAlignment(verseAlignment == .leading ? .leading : .trailing)
-                                .environment(\.openURL, OpenURLAction { url in
-                                    guard let index = Int(url.lastPathComponent) else { return .discarded }
-                                    selected = Selection(stanza: stanza, id: index)
-                                    return .handled
-                                })
-                        #endif
-                    }
-                    .popover(item: Binding(get: {
-                        selected?.stanza == stanza ? selected : nil
-                    }, set: { value in
-                        if selected?.stanza == stanza {
-                            selected = value
+                    let text = verse(paragraphs[stanza].fragments)
+                    let speaker = paragraphs[stanza].speakerID
+                    let opensPart = speaker != nil && (stanza == 0 || paragraphs[stanza - 1].speakerID != speaker)
+                    VStack(alignment: verseAlignment.horizontal, spacing: 4) {
+                        if opensPart, let person = poem.people.first(where: { $0.id == speaker }) {
+                            speakerCaption(person)
                         }
-                    })) { selection in
-                        notes(at: selection.id)
+                        Group {
+                            #if os(iOS)
+                                PoemPassage(text: text, language: edition.language) { index in
+                                    selected = Selection(stanza: stanza, id: index)
+                                }
+                            #else
+                                Text(text)
+                                    .readingText(arabic: Locale.Language(identifier: edition.language).languageCode?.identifier == "ar", hadith: true)
+                                    .multilineTextAlignment(verseAlignment == .leading ? .leading : .trailing)
+                                    .environment(\.openURL, OpenURLAction { url in
+                                        guard let index = Int(url.lastPathComponent) else { return .discarded }
+                                        selected = Selection(stanza: stanza, id: index)
+                                        return .handled
+                                    })
+                            #endif
+                        }
+                        .popover(item: Binding(get: {
+                            selected?.stanza == stanza ? selected : nil
+                        }, set: { value in
+                            if selected?.stanza == stanza {
+                                selected = value
+                            }
+                        })) { selection in
+                            notes(at: selection.id)
+                        }
+                        .padding(verseAlignment == .leading ? .leading : .trailing, speaker == nil ? 0 : 12)
+                        .overlay(alignment: verseAlignment) {
+                            if let speaker {
+                                // A quiet rule on the side the verse starts from marks the speaker's lines.
+                                Rectangle().fill(speakerInk(speaker).opacity(0.5)).frame(width: 2)
+                            }
+                        }
                     }
                     .frame(maxWidth: .infinity, alignment: verseAlignment)
                 }
@@ -167,6 +220,19 @@ struct PoemReader: View {
             if !poem.mentions.isEmpty {
                 Section("People mentioned") {
                     ForEach(poem.mentions) { person in personView(person) }
+                }
+            }
+            if let reciters = poem.reciters, !reciters.isEmpty {
+                Section("Reciters") {
+                    ForEach(reciters, id: \.self) { reciter in
+                        if let url = reciter.url {
+                            Link(destination: url) {
+                                Label { Text(verbatim: reciter.name) } icon: { Image(systemName: "play.circle") }
+                            }
+                        } else {
+                            Text(verbatim: reciter.name)
+                        }
+                    }
                 }
             }
             if !edition.translator.isEmpty || !edition.source.isEmpty {
@@ -225,7 +291,9 @@ struct PoemReader: View {
                     if let note = edition.notes[id] {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(note.kind.label).font(.caption).foregroundStyle(.secondary)
-                            Text(verbatim: note.body)
+                            if !note.body.isEmpty {
+                                Text(verbatim: note.body)
+                            }
                             if let person = poem.people.first(where: { $0.id == note.personID }) {
                                 personView(person, inNote: true)
                             }
@@ -238,6 +306,23 @@ struct PoemReader: View {
         .presentationDetents([.height(200), .medium, .large])
         .presentationDragIndicator(.visible)
         .presentationCompactAdaptation(.sheet)
+    }
+
+    private func speakerInk(_ personID: String) -> Color {
+        poem.people.first { $0.id == personID }?.figureID == "husayn-ibn-ali" ? NoteInk.husayn : NoteInk.person
+    }
+
+    /// «بلسان حال …» above a part of the poem spoken in someone's voice.
+    @ViewBuilder private func speakerCaption(_ person: Poem.Person) -> some View {
+        let name = person.figureID.map { figures?.byID[$0]?.title(locale) ?? $0 } ?? person.name ?? person.id
+        let caption = Text("In the voice of \(name)").font(.caption.weight(.medium)).foregroundStyle(speakerInk(person.id))
+        if let id = person.figureID {
+            Button { profile = id } label: { caption }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("poem-speaker-" + id)
+        } else {
+            caption
+        }
     }
 
     @ViewBuilder private func personView(_ person: Poem.Person, inNote: Bool = false) -> some View {

@@ -431,6 +431,8 @@
     <string name="literature_unavailable">Littérature indisponible</string>
     <string name="no_poems_yet">Aucun poème pour le moment</string>
     <string name="people_mentioned">Personnes mentionnées</string>
+    <string name="reciters">Récitants</string>
+    <string name="in_the_voice_of">Par la voix de %1$s</string>
     <string name="person">Personne</string>
     <string name="word_meaning">Sens du mot</string>
 </resources>
