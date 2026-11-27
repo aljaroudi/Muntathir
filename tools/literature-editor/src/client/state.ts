@@ -14,7 +14,7 @@ export type Cursor = Partial<Draft> & {
 /** A poem file, or a draft with the editing session around it. */
 export type DocumentFile =
   Poem | { poem: Poem; cursor?: Cursor; source?: string; baseline?: string };
-export type LibraryPoem = { id: string; title: string };
+export type LibraryPoem = { id: string; title: string; authors: string[] };
 export type Figure = {
   id: string;
   verified: boolean;

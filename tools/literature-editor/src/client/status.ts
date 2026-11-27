@@ -1,4 +1,5 @@
 import { createRail } from "./rail.ts";
+import { markLibrary } from "./library.ts";
 import { el, k } from "./dom.ts";
 import { noteClass, speakerLabel, rtl } from "./view.ts";
 import { app, all, active, draft, range, composerOpen, parts, edition } from "./state.ts";
@@ -109,6 +110,7 @@ export function refreshStatus() {
           ? " · Saved"
           : "");
   el("meta").classList.toggle("warn", !app.saved);
+  markLibrary();
   document.title =
     (unsaved() ? "● " : "") + (app.poem.title || fileLabel()) + " — Literature editor";
 }

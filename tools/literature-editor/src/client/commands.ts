@@ -38,6 +38,7 @@ import { speakerCommands } from "./speakers.ts";
 import { showCheatsheet } from "./cheatsheet.ts";
 import { status } from "./status.ts";
 import { createPalette } from "./palette.ts";
+import { toggleLibrary } from "./library.ts";
 
 export function commands(): Command[] {
   const p = draft();
@@ -239,6 +240,14 @@ export function commands(): Command[] {
       confirm: () => unsaved() && "Discard unsaved changes to " + fileLabel() + "?",
       run: () => openPoem(p.id),
     })),
+    {
+      id: "view.library",
+      label: "Show or hide poem list",
+      group: "View",
+      keys: ["Mod-b"],
+      scope: ["global"],
+      run: toggleLibrary,
+    },
     {
       id: "file.new",
       label: "New poem",

@@ -17,8 +17,8 @@ async function listPoems() {
   return Promise.all(
     names.sort().map(async (name) => {
       const id = name.slice(0, -suffix.length);
-      const { title } = await poemFile(id).json();
-      return { id, title };
+      const { title, authors } = await poemFile(id).json();
+      return { id, title, authors };
     }),
   );
 }

@@ -8,6 +8,7 @@ import { metadata } from "./editions.ts";
 import { renderRail, refreshStatus, status } from "./status.ts";
 import { openComposer } from "./notes.ts";
 import { palette, commands } from "./commands.ts";
+import { renderLibrary } from "./library.ts";
 
 export const storage = "literature-editor-draft-v1";
 
@@ -115,6 +116,7 @@ export function restorePrevious() {
 export async function refreshLibrary() {
   try {
     app.library = await (await fetch("/api/poems")).json();
+    renderLibrary();
   } catch {
     status("Couldn't list shared/literature. Is the editor server running?");
   }
