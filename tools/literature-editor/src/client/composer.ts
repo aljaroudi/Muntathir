@@ -2,7 +2,7 @@ import { StateEffect, StateField } from "@codemirror/state";
 import { showTooltip, type EditorView } from "@codemirror/view";
 import { combobox } from "./combobox.ts";
 import { label } from "./keys.ts";
-import type { Note } from "./document.ts";
+import type { Note } from "../poem.ts";
 
 export type Kind = Note["kind"];
 export type Draft = {
@@ -41,20 +41,22 @@ export type ComposerHost = {
   draft(): Draft | undefined;
   people(): string[];
   changed(): void;
+  kindChanged(kind: Kind): void;
   keydown(e: KeyboardEvent): void;
 };
 
 type Mounted = {
-  sync(): void;
+  /** `force` also rewrites the field that has focus, e.g. for a suggestion. */
+  sync(force?: boolean): void;
   focus(field?: "body" | "person"): void;
   setKind(kind: Kind): void;
+  busy(on: boolean): void;
 };
 let mounted: Mounted | null = null;
 export const composerUI = () => mounted;
 
 export function composerExtension(host: ComposerHost) {
   function create(view: EditorView) {
-    const draft = host.draft()!;
     const dom = document.createElement("div");
     dom.className = "composer";
     dom.setAttribute("role", "dialog");
@@ -97,7 +99,14 @@ export function composerExtension(host: ComposerHost) {
     person.root.classList.add("person-field");
 
     const body = document.createElement("textarea");
-    Object.assign(body, { dir: "auto", rows: 2, placeholder: "Write the note…" });
+    Object.assign(body, { dir: "auto", rows: 2 });
+    let busy = false;
+    const placeholder = (kind?: Kind) =>
+      busy
+        ? "Suggesting a meaning…"
+        : kind === "person"
+          ? "Add a note (optional)…"
+          : "Write the note…";
     body.setAttribute("aria-label", "Note text");
     const grow = () => {
       body.style.height = "auto";
@@ -123,7 +132,7 @@ export function composerExtension(host: ComposerHost) {
         e.preventDefault();
         const fields = [person.input, body].filter((f) => !f.closest("[hidden]"));
         const at = fields.indexOf(document.activeElement as HTMLTextAreaElement);
-        fields[(at + (e.shiftKey ? -1 : 1) + fields.length) % fields.length].focus();
+        fields[(at + (e.shiftKey ? -1 : 1) + fields.length) % fields.length]!.focus();
         return;
       }
       host.keydown(e);
@@ -133,22 +142,28 @@ export function composerExtension(host: ComposerHost) {
       const d = host.draft();
       if (!d || d.kind === kind) return;
       d.kind = kind;
-      d.dirty = true;
+      // Retyping an empty new note isn't an edit worth keeping.
+      d.dirty = d.dirty || Boolean(d.id || d.body.trim() || d.person.trim());
       host.changed();
       sync();
       if (kind === "person" && !d.person) person.input.focus();
+      host.kindChanged(kind);
     }
-    function sync() {
+    function sync(force = false) {
       const d = host.draft();
       if (!d) return;
       phrase.textContent = view.state.sliceDoc(d.from, d.to);
-      chipButtons.forEach((b, i) => b.setAttribute("aria-checked", String(kindOrder[i] === d.kind)));
+      chipButtons.forEach((b, i) =>
+        b.setAttribute("aria-checked", String(kindOrder[i] === d.kind)),
+      );
       person.root.hidden = d.kind !== "person";
       if (document.activeElement !== person.input) person.set(d.person);
-      if (document.activeElement !== body) body.value = d.body;
+      if (force || document.activeElement !== body) body.value = d.body;
+      body.placeholder = placeholder(d.kind);
       grow();
       const keys: [string, string][] = [
         ["Mod-Enter", "save"],
+        ...(d.kind === "meaning" ? ([["Mod-g", "suggest"]] as [string, string][]) : []),
         ["Escape", d.dirty ? "keep draft" : "close"],
         ["Mod-Shift-Enter", "move"],
         ["Mod-Shift-Backspace", d.id ? "remove" : "discard"],
@@ -166,6 +181,12 @@ export function composerExtension(host: ComposerHost) {
     const ui: Mounted = {
       sync,
       setKind,
+      busy(on) {
+        dom.classList.toggle("busy", on);
+        busy = on;
+        body.placeholder = placeholder(host.draft()?.kind);
+        body.setAttribute("aria-busy", String(on));
+      },
       focus(field) {
         const d = host.draft();
         const target =

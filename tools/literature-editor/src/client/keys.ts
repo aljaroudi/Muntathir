@@ -1,5 +1,4 @@
-export const mac =
-  typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
+export const mac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
 
 /** A key spec like "Mod-Shift-Enter". Mod is ⌘ on Mac and Ctrl elsewhere. */
 export type Key = string;
@@ -59,7 +58,8 @@ export function matches(key: Key, e: KeyboardEvent) {
     "/": "Slash",
   };
   if (codes[base]) return e.code === codes[base] || (!e.code && e.key === base);
-  if (base.length === 1) return e.key.toLowerCase() === base || e.code === "Key" + base.toUpperCase();
+  if (base.length === 1)
+    return e.key.toLowerCase() === base || e.code === "Key" + base.toUpperCase();
   return e.key === base;
 }
 

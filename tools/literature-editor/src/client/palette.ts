@@ -19,6 +19,7 @@ export function createPalette(options: {
   const prompt = dialog.querySelector<HTMLElement>(".prompt")!;
   let mode: Mode = { type: "search" };
   let only: ((c: Command) => boolean) | undefined;
+  let placeholder = "Type a command…";
   let rows: Command[] = [];
   let active = 0;
   let recent: string[] = [];
@@ -73,12 +74,16 @@ export function createPalette(options: {
       }
       return;
     }
-    input.placeholder = only ? "Open a poem…" : "Type a command…";
+    input.placeholder = placeholder;
     const query = input.value;
     const all = options.commands().filter((c) => c.palette !== false && (!only || only(c)));
     const available = all.filter((c) => !c.unavailable?.());
     if (query.trim()) {
-      rows = rank(available, query, (c) => c.label + " " + c.group + " " + c.id.replace(/[.-]/g, " "));
+      rows = rank(
+        available,
+        query,
+        (c) => c.label + " " + c.group + " " + c.id.replace(/[.-]/g, " "),
+      );
     } else {
       const byId = new Map(available.map((c) => [c.id, c]));
       const first = recent.map((id) => byId.get(id)).filter((c): c is Command => !!c);
@@ -116,7 +121,9 @@ export function createPalette(options: {
     el.querySelector(".keys")!.replaceChildren(
       ...(reason
         ? [Object.assign(document.createElement("em"), { textContent: reason })]
-        : (c.keys ?? []).slice(0, 1).map((k) => Object.assign(document.createElement("kbd"), { textContent: label(k) }))),
+        : (c.keys ?? [])
+            .slice(0, 1)
+            .map((k) => Object.assign(document.createElement("kbd"), { textContent: label(k) }))),
     );
     if (!reason) {
       el.onmousedown = (e) => e.preventDefault();
@@ -152,7 +159,7 @@ export function createPalette(options: {
         const value = input.value.trim();
         if (value) run(mode.command, value);
       } else if (mode.type === "confirm") run(mode.command);
-      else if (rows[active]) choose(rows[active]);
+      else if (rows[active]) choose(rows[active]!);
     } else if (mode.type === "search" && ["ArrowDown", "ArrowUp"].includes(e.key)) {
       e.preventDefault();
       if (!rows.length) return;
@@ -171,11 +178,12 @@ export function createPalette(options: {
 
   return {
     /** `filter` narrows the list, e.g. to poems for quick open. */
-    open(query = "", filter?: (c: Command) => boolean) {
+    open(filter?: (c: Command) => boolean, hint = "Type a command…") {
+      placeholder = hint;
       mode = { type: "search" };
       only = filter;
       active = 0;
-      input.value = query;
+      input.value = "";
       if (!dialog.open) dialog.showModal();
       render();
       input.focus();

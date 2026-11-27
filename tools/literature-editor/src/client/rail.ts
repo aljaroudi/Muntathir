@@ -1,4 +1,5 @@
-import type { Mark, Note } from "./document.ts";
+import type { Mark } from "./document.ts";
+import type { Note } from "../poem.ts";
 
 const kindNames = { general: "Note", meaning: "Word meaning", person: "Person" } as const;
 
@@ -38,7 +39,7 @@ export function createRail(
           const p = document.createElement("p");
           p.dir = "auto";
           p.textContent = m.note.body;
-          li.append(head, q, p);
+          li.append(head, q, ...(m.note.body ? [p] : []));
           li.onclick = () => options.open(m.id);
           cards.set(m.id, li);
           return li;

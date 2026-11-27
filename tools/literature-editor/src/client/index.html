@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Literature editor</title>
-    <link rel="stylesheet" href="/editor.css" />
+    <link rel="stylesheet" href="./editor.css" />
   </head>
   <body>
     <header>
@@ -15,7 +15,22 @@
       <div class="writing">
         <input id="title" dir="auto" aria-label="Poem title" placeholder="Untitled poem" />
         <section id="details" hidden aria-label="Poem details">
+          <label class="wide"
+            >Description: the poem's significance or backstory<textarea
+              id="description"
+              dir="auto"
+              rows="3"
+            ></textarea>
+          </label>
           <label>Authors, one per line<textarea id="authors" dir="auto" rows="2"></textarea></label>
+          <label
+            >Reciters, one per line, each with an optional link<textarea
+              id="reciters"
+              dir="auto"
+              rows="2"
+              placeholder="باسم الكربلائي https://…"
+            ></textarea>
+          </label>
           <label>Language tag<input id="lang" /></label>
           <label>Source credit<input id="source" dir="auto" /></label>
           <label id="translatorLabel">Translator<input id="translator" dir="auto" /></label>
@@ -50,6 +65,6 @@
       <p class="foot">Esc to close</p>
     </dialog>
     <input id="file" hidden type="file" accept=".json" />
-    <script type="module" src="/editor.js"></script>
+    <script type="module" src="./main.ts"></script>
   </body>
 </html>

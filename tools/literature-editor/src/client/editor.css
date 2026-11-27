@@ -50,12 +50,12 @@
 }
 @font-face {
   font-family: "Lateef";
-  src: url("/fonts/Lateef-Light.ttf") format("truetype");
+  src: url("../../../../apple/Muntathir/Resources/Lateef-Light.ttf") format("truetype");
   font-weight: 300;
 }
 @font-face {
   font-family: "Lateef";
-  src: url("/fonts/Lateef-Regular.ttf") format("truetype");
+  src: url("../../../../apple/Muntathir/Resources/Lateef-Regular.ttf") format("truetype");
   font-weight: 400;
 }
 body {
@@ -71,7 +71,9 @@ textarea {
   color: inherit;
 }
 kbd {
-  font: 500 0.78em/1 system-ui, sans-serif;
+  font:
+    500 0.78em/1 system-ui,
+    sans-serif;
   padding: 0.15em 0.35em;
   border: 1px solid var(--line);
   border-bottom-width: 2px;
@@ -138,7 +140,9 @@ main {
   width: 100%;
   background: transparent;
   border: 0;
-  font: 600 1.8rem/1.4 system-ui, sans-serif;
+  font:
+    600 1.8rem/1.4 system-ui,
+    sans-serif;
   padding: 0;
   margin-bottom: 0.4rem;
 }
@@ -161,6 +165,7 @@ main {
   font-size: 0.82rem;
   color: var(--muted);
 }
+#details label.wide,
 #details label:first-child {
   grid-column: 1 / -1;
 }
@@ -178,7 +183,9 @@ main {
   outline: none;
 }
 .cm-content {
-  font: 1.15rem/1.75 system-ui, sans-serif;
+  font:
+    1.15rem/1.75 system-ui,
+    sans-serif;
   padding: 0.5rem 0 !important;
   caret-color: var(--accent);
 }
@@ -196,7 +203,9 @@ main {
 }
 .cm-placeholder {
   color: var(--muted);
-  font: 1.05rem/1.75 system-ui, sans-serif;
+  font:
+    1.05rem/1.75 system-ui,
+    sans-serif;
   unicode-bidi: plaintext;
 }
 /* Arabic reads in Lateef Light, like the apps' reader; other languages use the system font. */
@@ -244,12 +253,16 @@ q:lang(ar) {
   border: 1px solid var(--line);
   border-radius: 0.7rem;
   box-shadow: 0 10px 30px var(--shadow);
-  font: 15px/1.5 system-ui, sans-serif;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
   display: grid;
   gap: 0.5rem;
 }
 .composer q {
-  font: 1rem/1.5 system-ui, sans-serif;
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
   color: var(--muted);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -322,6 +335,15 @@ q:lang(ar) {
 .combo li.current {
   background: var(--hover);
 }
+.composer.busy textarea {
+  background: linear-gradient(90deg, var(--sunken), var(--hover), var(--sunken)) 0 0 / 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
 .hints {
   display: flex;
   flex-wrap: wrap;
@@ -370,7 +392,9 @@ q:lang(ar) {
 }
 .card q {
   display: block;
-  font: 0.95rem/1.5 system-ui, sans-serif;
+  font:
+    0.95rem/1.5 system-ui,
+    sans-serif;
   color: var(--ink);
   quotes: none;
 }
@@ -551,4 +575,24 @@ dialog::backdrop {
   #position {
     display: none;
   }
+}
+
+/* Speaker parts (لسان الحال): a quiet rule beside the lines and a label above them. */
+.cm-line.voiced {
+  border-inline-start: 2px solid color-mix(in srgb, var(--person) 45%, transparent);
+  padding-inline-start: 0.8rem;
+}
+.cm-line.voiced.husayn {
+  border-inline-start-color: color-mix(in srgb, var(--husayn) 55%, transparent);
+}
+.speaker {
+  margin-block: 0.6rem 0.1rem;
+  padding-inline-start: calc(0.8rem + 2px);
+  font:
+    500 0.8rem/1.4 system-ui,
+    sans-serif;
+  color: var(--person);
+}
+.speaker.husayn {
+  color: var(--husayn);
 }

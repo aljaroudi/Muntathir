@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "literature-editor",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["tools/literature-editor/src/server.ts"],
+      "port": 4189,
+      "autoPort": false
+    }
+  ]
+}

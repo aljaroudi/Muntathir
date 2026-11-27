@@ -60,3 +60,6 @@ backend/api/node_modules/
 /telegram/.data/
 /telegram/.state/
 .githooks/commit-msg
+
+# Supplied dictionary source (about 200 MB), read by shared/lexicon/build.py
+/lexicon.sqlite

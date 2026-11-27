@@ -62,7 +62,7 @@ export function combobox(options: {
     } else input.removeAttribute("aria-activedescendant");
   }
   function pick(i: number) {
-    input.value = items[i];
+    input.value = items[i]!;
     options.onInput(input.value);
     show(false);
     options.onPick();

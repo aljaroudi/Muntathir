@@ -20,7 +20,9 @@ export function score(query: string, text: string): number | null {
   const t = fold(text);
   const direct = t.indexOf(q);
   if (direct >= 0)
-    return 1000 - direct + (direct === 0 || boundary.test(t[direct - 1]) ? 200 : 0) - t.length / 100;
+    return (
+      1000 - direct + (direct === 0 || boundary.test(t[direct - 1]!) ? 200 : 0) - t.length / 100
+    );
   let total = 0,
     last = -2,
     at = 0;
@@ -29,7 +31,7 @@ export function score(query: string, text: string): number | null {
     const found = t.indexOf(ch, at);
     if (found < 0) return null;
     total += found === last + 1 ? 8 : 1;
-    if (found === 0 || boundary.test(t[found - 1])) total += 6;
+    if (found === 0 || boundary.test(t[found - 1]!)) total += 6;
     last = found;
     at = found + 1;
   }

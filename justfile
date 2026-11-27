@@ -224,4 +224,4 @@ changelog:
 
 # Open the local poem and footnote editor
 literature-editor:
-    cd tools/literature-editor && bun install --frozen-lockfile && bun server.ts
+    cd tools/literature-editor && bun install --frozen-lockfile && bun start
