@@ -40,6 +40,7 @@ export const anchor = StateField.define<Anchor | null>({
 export type ComposerHost = {
   draft(): Draft | undefined;
   people(): string[];
+  aliases(name: string): string[];
   changed(): void;
   kindChanged(kind: Kind): void;
   keydown(e: KeyboardEvent): void;
@@ -86,6 +87,7 @@ export function composerExtension(host: ComposerHost) {
     const person = combobox({
       placeholder: "Person or verified Figure…",
       choices: host.people,
+      aliases: host.aliases,
       onInput(value) {
         const d = host.draft();
         if (!d) return;

@@ -1,4 +1,5 @@
-import { app, edition, choices } from "./state.ts";
+import { app, edition, choices, aliases } from "./state.ts";
+import { searchNames } from "./figures.ts";
 import { input, authors, reciters, description, el, k, details } from "./dom.ts";
 import { formatReciters, newEdition } from "../poem.ts";
 import { editionKey } from "./keys.ts";
@@ -41,11 +42,15 @@ export function metadata() {
   );
   choices.clear();
   for (const p of app.poem.people) if (!p.figureID && p.name) choices.set(p.name, p);
-  for (const f of app.figures)
+  aliases.clear();
+  for (const f of app.figures) {
+    const name = f.display_names.ar ?? f.display_names.en ?? f.id;
+    aliases.set(name, searchNames(f));
     choices.set(
-      f.display_names.ar ?? f.display_names.en ?? f.id,
+      name,
       app.poem.people.find((p) => p.figureID === f.id) ?? { id: f.id, figureID: f.id },
     );
+  }
 }
 
 export function personName(id?: string) {

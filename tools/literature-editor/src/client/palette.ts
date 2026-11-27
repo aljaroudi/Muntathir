@@ -83,6 +83,7 @@ export function createPalette(options: {
         available,
         query,
         (c) => c.label + " " + c.group + " " + c.id.replace(/[.-]/g, " "),
+        (c) => c.aliases ?? [],
       );
     } else {
       const byId = new Map(available.map((c) => [c.id, c]));

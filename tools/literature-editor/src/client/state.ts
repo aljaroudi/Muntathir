@@ -15,7 +15,12 @@ export type Cursor = Partial<Draft> & {
 export type DocumentFile =
   Poem | { poem: Poem; cursor?: Cursor; source?: string; baseline?: string };
 export type LibraryPoem = { id: string; title: string };
-export type Figure = { id: string; verified: boolean; display_names: Record<string, string> };
+export type Figure = {
+  id: string;
+  verified: boolean;
+  display_names: Record<string, string>;
+  names?: Record<string, Record<string, string | string[]>>;
+};
 
 /** The open poem and the editing session around it. */
 export const app = {
@@ -39,6 +44,9 @@ export const app = {
 
 /** People offered in the pickers, by display name. */
 export const choices = new Map<string, Person>();
+
+/** Other names to search a picker choice by. */
+export const aliases = new Map<string, string[]>();
 
 export const edition = () => app.poem.editions[app.index]!;
 export const all = () => app.view.state.field(marks);

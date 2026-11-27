@@ -1,5 +1,5 @@
 import { Compartment, Prec } from "@codemirror/state";
-import { edition, app, draft, choices, range, active, all } from "./state.ts";
+import { edition, app, draft, choices, aliases, range, active, all } from "./state.ts";
 import {
   EditorView,
   Decoration,
@@ -137,6 +137,7 @@ export function makeState() {
     composerExtension({
       draft,
       people: () => [...choices.keys()],
+      aliases: (name) => aliases.get(name) ?? [],
       changed() {
         save();
         refreshStatus();

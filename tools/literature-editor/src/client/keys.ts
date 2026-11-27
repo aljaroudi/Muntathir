@@ -6,6 +6,8 @@ export type Scope = "editor" | "composer" | "global";
 export type Command = {
   id: string;
   label: string;
+  /** Other names the palette search also finds it by. */
+  aliases?: string[];
   group: string;
   keys?: Key[];
   /** Where the shortcut fires. Palette always can run a command. */

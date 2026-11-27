@@ -6,6 +6,7 @@ let serial = 0;
 export function combobox(options: {
   placeholder: string;
   choices: () => string[];
+  aliases?: (choice: string) => string[];
   onInput: (value: string) => void;
   onPick: () => void;
 }) {
@@ -27,7 +28,7 @@ export function combobox(options: {
   let active = -1;
 
   function render() {
-    items = rank(options.choices(), input.value, (s) => s).slice(0, 8);
+    items = rank(options.choices(), input.value, (s) => s, options.aliases).slice(0, 8);
     if (items.length === 1 && items[0] === input.value) items = [];
     active = items.length && input.value.trim() ? 0 : -1;
     list.replaceChildren(

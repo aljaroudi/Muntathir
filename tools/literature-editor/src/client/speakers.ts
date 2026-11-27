@@ -1,4 +1,4 @@
-import { range, app, all, parts, choices } from "./state.ts";
+import { range, app, all, parts, choices, aliases } from "./state.ts";
 import type { Person } from "../poem.ts";
 import { status } from "./status.ts";
 import { palette } from "./commands.ts";
@@ -93,6 +93,7 @@ export function speakerCommands(): Command[] {
     ...[...choices.keys()].map((name): Command => ({
       id: "speaker." + name,
       label: name,
+      aliases: aliases.get(name),
       group: "Speaker",
       run: () => pick(name),
     })),

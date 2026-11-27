@@ -1,3 +1,4 @@
+import { matchFigures } from "./figures.ts";
 import { app, all, range, draft, choices, active } from "./state.ts";
 import type { Person } from "../poem.ts";
 import { conflict, ordered, type Mark, setMarks } from "./document.ts";
@@ -100,7 +101,7 @@ export function navigate(delta: number) {
   } else inspect(target.id);
 }
 
-export function startNote(kind: Note["kind"] = "general") {
+export function startNote(kind: Note["kind"] = "meaning") {
   const { from, to } = range();
   if (!app.view.state.sliceDoc(from, to).trim()) return status("Select words to add a note.");
   const existing = overlap();
@@ -207,9 +208,7 @@ export function commit() {
 export function resolvePerson(value: string): Person | string {
   let person = choices.get(value);
   if (!person) {
-    const matching = app.figures.filter(
-      (f) => f.id === value || Object.values(f.display_names).includes(value),
-    );
+    const matching = matchFigures(app.figures, value);
     if (matching.length > 1) return "More than one Figure matches. Pick one from the list.";
     const f = matching[0];
     person = f

@@ -38,9 +38,25 @@ export function score(query: string, text: string): number | null {
   return total - t.length / 100;
 }
 
-export function rank<T>(items: T[], query: string, text: (item: T) => string) {
+/** `aliases` are other names for an item. They match only as substrings, to keep noise down. */
+export function rank<T>(
+  items: T[],
+  query: string,
+  text: (item: T) => string,
+  aliases: (item: T) => string[] = () => [],
+) {
+  const q = fold(query).trim();
+  function best(item: T) {
+    const scores = [
+      score(query, text(item)),
+      ...aliases(item)
+        .filter((a) => q && fold(a).includes(q))
+        .map((a) => score(query, a)),
+    ].filter((s) => s !== null);
+    return scores.length ? Math.max(...scores) : null;
+  }
   return items
-    .map((item, order) => ({ item, order, s: score(query, text(item)) }))
+    .map((item, order) => ({ item, order, s: best(item) }))
     .filter((r) => r.s !== null)
     .sort((a, b) => b.s! - a.s! || a.order - b.order)
     .map((r) => r.item);
