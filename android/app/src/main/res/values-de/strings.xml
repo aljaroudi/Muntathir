@@ -426,4 +426,11 @@
     <string name="your_saved_data_could_not_be_opened_please_try_a">Deine gespeicherten Daten konnten nicht geöffnet werden. Bitte versuche es erneut.</string>
     <string name="literal">Wörtlich</string>
     <string name="sermons">Predigten</string>
+    <string name="general_note">Allgemeine Anmerkung</string>
+    <string name="literature">Literatur</string>
+    <string name="literature_unavailable">Literatur nicht verfügbar</string>
+    <string name="no_poems_yet">Noch keine Gedichte</string>
+    <string name="people_mentioned">Erwähnte Personen</string>
+    <string name="person">Person</string>
+    <string name="word_meaning">Wortbedeutung</string>
 </resources>

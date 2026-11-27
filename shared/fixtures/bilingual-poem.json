@@ -1,0 +1,98 @@
+{
+  "id": "reader-fixture",
+  "title": "Two voices",
+  "authors": [
+    "First poet",
+    "Second poet"
+  ],
+  "people": [
+    {
+      "id": "ali",
+      "figureID": "ali-ibn-abi-talib"
+    },
+    {
+      "id": "traveller",
+      "name": "The traveller"
+    }
+  ],
+  "editions": [
+    {
+      "language": "ar",
+      "source": "Test fixture",
+      "translator": "",
+      "runs": [
+        {
+          "text": "نُورٌ\n\n"
+        },
+        {
+          "text": "نُورٌ",
+          "noteIDs": [
+            "word",
+            "image"
+          ]
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "عَلِيّ",
+          "noteIDs": [
+            "name"
+          ]
+        }
+      ],
+      "notes": {
+        "word": {
+          "kind": "meaning",
+          "body": "ضياء"
+        },
+        "image": {
+          "kind": "general",
+          "body": "تكرار"
+        },
+        "name": {
+          "kind": "person",
+          "personID": "ali",
+          "body": "اسم الشخص المذكور."
+        }
+      }
+    },
+    {
+      "language": "en",
+      "source": "Test fixture",
+      "translator": "Fixture translator",
+      "runs": [
+        {
+          "text": "Light\n\nLight for "
+        },
+        {
+          "text": "Ali",
+          "noteIDs": [
+            "ali"
+          ]
+        },
+        {
+          "text": " and "
+        },
+        {
+          "text": "the traveller",
+          "noteIDs": [
+            "traveller"
+          ]
+        }
+      ],
+      "notes": {
+        "ali": {
+          "kind": "person",
+          "personID": "ali",
+          "body": "Named in both editions."
+        },
+        "traveller": {
+          "kind": "person",
+          "personID": "traveller",
+          "body": "An unnamed visitor."
+        }
+      }
+    }
+  ]
+}

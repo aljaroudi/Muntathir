@@ -1,7 +1,3 @@
-Öffne einen Hadith und ein Rechtsgutachten und fordere eine Übersetzung in eine andere Sprache an. Prüfe, dass die Übersetzung mit dem Hinweis auf maschinelle Übersetzung erscheint.
-Durchsuche die Rechtsgutachten und prüfe, dass neu hinzugefügte Gutachten erscheinen und sich korrekt öffnen.
-Öffne den neuen Bereich „Predigten“. Prüfe, dass die Predigten laden und ein Tipp auf einen Redner dessen Profil öffnet.
-Prüfe die neu gestalteten Bildschirme „Heute“ und „Rakaat“ auf iPhone und iPad im hellen und dunklen Erscheinungsbild.
-Navigiere durch Koran, Hadith, Rechtsgutachten und Gespeichertes. Prüfe, dass Scrollen, Suchen und das Öffnen von Einträgen schnell und flüssig sind.
-Öffne „Heute“ und prüfe die neue Sonnen- und Mondanimation am Himmel sowie die Wetterquelle in deiner Sprache.
-Nutze auf dem iPad die Seitenleisten-Tabs. Prüfe, ob der Kalender seine Position behält und den heutigen Tag hervorhebt.
+Öffne „Literatur“, lies ein Gedicht und tippe auf unterstrichene Wörter, um Erläuterungen und erwähnte Personen zu sehen.
+Durchsuche die Predigten, öffne ein Ergebnis und wechsle zwischen den Abschnitten.
+Markiere eine Passage einer Predigt und prüfe, dass sie sich aus „Gespeichert“ wieder öffnen lässt.

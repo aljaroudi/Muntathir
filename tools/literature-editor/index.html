@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Literature editor</title>
+    <link rel="stylesheet" href="/editor.css" />
+  </head>
+  <body>
+    <header>
+      <div role="tablist" id="tabs" aria-label="Editions"></div>
+      <button id="commands" tabindex="-1">Commands <kbd id="shortcut"></kbd></button>
+    </header>
+    <main>
+      <div class="writing">
+        <input id="title" dir="auto" aria-label="Poem title" placeholder="Untitled poem" />
+        <section id="details" hidden aria-label="Poem details">
+          <label>Authors, one per line<textarea id="authors" dir="auto" rows="2"></textarea></label>
+          <label>Language tag<input id="lang" /></label>
+          <label>Source credit<input id="source" dir="auto" /></label>
+          <label id="translatorLabel">Translator<input id="translator" dir="auto" /></label>
+        </section>
+        <div id="editor"></div>
+      </div>
+      <aside id="rail" aria-label="Notes">
+        <ol></ol>
+        <p class="empty">No notes yet. Select words and press ⌘↵.</p>
+      </aside>
+    </main>
+    <footer id="statusbar">
+      <span id="hint" role="status" aria-live="polite"></span>
+      <span id="position"></span>
+      <span id="meta"></span>
+    </footer>
+    <dialog id="palette" aria-label="Commands">
+      <div class="prompt" hidden></div>
+      <input
+        aria-label="Search commands"
+        placeholder="Type a command…"
+        autocomplete="off"
+        role="combobox"
+        aria-controls="results"
+        aria-expanded="true"
+      />
+      <div id="results" role="listbox"></div>
+    </dialog>
+    <dialog id="cheatsheet" aria-label="Keyboard shortcuts">
+      <h2>Keyboard shortcuts</h2>
+      <div class="sheet"></div>
+      <p class="foot">Esc to close</p>
+    </dialog>
+    <input id="file" hidden type="file" accept=".json" />
+    <script type="module" src="/editor.js"></script>
+  </body>
+</html>

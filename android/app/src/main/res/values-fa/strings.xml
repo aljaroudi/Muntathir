@@ -426,4 +426,11 @@
     <string name="your_saved_data_could_not_be_opened_please_try_a">داده‌های ذخیره‌شده باز نشدند. لطفاً دوباره تلاش کنید.</string>
     <string name="literal">لفظ‌به‌لفظ</string>
     <string name="sermons">خطبه‌ها</string>
+    <string name="general_note">یادداشت عمومی</string>
+    <string name="literature">ادبیات</string>
+    <string name="literature_unavailable">ادبیات در دسترس نیست</string>
+    <string name="no_poems_yet">هنوز شعری وجود ندارد</string>
+    <string name="people_mentioned">افراد ذکرشده</string>
+    <string name="person">شخص</string>
+    <string name="word_meaning">معنی واژه</string>
 </resources>

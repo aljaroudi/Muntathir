@@ -68,7 +68,9 @@ private struct Sermon: Identifiable {
 private struct SermonMatch: Identifiable {
     let segment, block, text: String
     let range: NSRange
-    var id: String { "\(segment):\(block):\(range.location):\(range.length)" }
+    var id: String {
+        "\(segment):\(block):\(range.location):\(range.length)"
+    }
 
     static func find(_ content: Sermon.Content, editions: [Sermon.Edition], terms: [String]) -> [Self] {
         guard !terms.isEmpty else { return [] }
@@ -110,7 +112,8 @@ struct SermonsView: View {
                 AdaptiveList(selection: selection) {
                     AdaptiveLink(route: .sermonsSaved) { Label("Saved", systemImage: "bookmark") }
                     if !terms.isEmpty, titles.isEmpty, contents.count == sermons.count,
-                       matches.values.allSatisfy(\.isEmpty) {
+                       matches.values.allSatisfy(\.isEmpty)
+                    {
                         Text("No results")
                     }
                     ForEach(sermons) { sermon in
@@ -130,7 +133,8 @@ struct SermonsView: View {
                         if let content = contents[sermon.id] {
                             ForEach(matches[sermon.id] ?? []) { match in
                                 AdaptiveLink(route: .sermonPassage(id: sermon.id, title: sermon.title, speakerID: sermon.speakerID,
-                                                                 segment: match.segment, edition: match.block == "arabic" ? nil : match.block, query: query)) {
+                                                                   segment: match.segment, edition: match.block == "arabic" ? nil : match.block, query: query))
+                                {
                                     VStack(alignment: .leading) {
                                         let edition = content.editions.first { $0.id == match.block }
                                         Text(verbatim: sermon.title + " · " + (edition.map { sermonLanguage($0.language) + " · " + $0.label } ?? "العربية"))
@@ -152,7 +156,9 @@ struct SermonsView: View {
         .task(id: query.isEmpty || sermons == nil) {
             guard !query.isEmpty, let sermons else { return }
             for sermon in sermons where contents[sermon.id] == nil {
-                if let content = try? await sermon.content(), !Task.isCancelled { contents[sermon.id] = content }
+                if let content = try? await sermon.content(), !Task.isCancelled {
+                    contents[sermon.id] = content
+                }
             }
         }
         .task {
@@ -171,8 +177,8 @@ struct SermonsView: View {
 
 struct SermonDestination: View {
     let id, title, speakerID: String
-    var segment: String? = nil
-    var edition: String? = nil
+    var segment: String?
+    var edition: String?
     var query = ""
     @State private var speaker: Figure?
 
@@ -196,6 +202,7 @@ private struct SermonReader: View {
     private var matches: [SermonMatch] {
         content.map { SermonMatch.find($0, editions: edition.map { [$0] } ?? [], terms: QuranSearchText.queryTerms(query)) } ?? []
     }
+
     @Environment(\.locale) private var locale
     @State private var content: Sermon.Content?
     @State private var failed = false
@@ -264,8 +271,16 @@ private struct SermonReader: View {
             .scrollPosition(id: $position, anchor: .top)
         }
         .environment(\.searchMatchQuery, query)
-        .onChange(of: query) { if finding { resetMatches() } }
-        .onChange(of: selection) { if finding { resetMatches() } }
+        .onChange(of: query) {
+            if finding {
+                resetMatches()
+            }
+        }
+        .onChange(of: selection) {
+            if finding {
+                resetMatches()
+            }
+        }
         .readingBackground()
         .task {
             do {
@@ -342,7 +357,9 @@ private struct SermonReader: View {
 
     private func resetMatches() {
         matchIndex = 0
-        if let first = matches.first { position = first.segment }
+        if let first = matches.first {
+            position = first.segment
+        }
     }
 
     private func move(_ step: Int) {
@@ -379,7 +396,8 @@ struct SermonsSavedView: View {
 
     var body: some View {
         SavedList(highlights: store?.highlights.filter { $0.source.hasPrefix("sermon/") } ?? [],
-                  bookmarks: [], canOpen: { sermon(for: $0.source) != nil }, available: { _ in true }) { entry in
+                  bookmarks: [], canOpen: { sermon(for: $0.source) != nil }, available: { _ in true })
+        { entry in
             if let sermon = sermon(for: entry.source), let segment = entry.source.split(separator: "/").last {
                 SermonDestination(id: sermon.id, title: sermon.title, speakerID: sermon.speakerID,
                                   segment: String(segment), edition: entry.highlight?.block == "arabic" ? nil : entry.highlight?.block)
@@ -387,7 +405,7 @@ struct SermonsSavedView: View {
             }
         }
         .navigationTitle("Saved")
-        .task { sermons = (try? await Sermon.load()) ?? [] }
+        .task { sermons = await (try? Sermon.load()) ?? [] }
     }
 
     private func sermon(for source: String) -> Sermon? {

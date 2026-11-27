@@ -1,7 +1,7 @@
 import Foundation
 
 enum AppTool: String, Codable, CaseIterable, Identifiable, Sendable {
-    case calendar, events, quran, hadith, supplications, sermons, dictionary, rulings, figures, tasbih, rakaat, prayerProgress, qibla
+    case calendar, events, quran, hadith, supplications, sermons, literature, dictionary, rulings, figures, tasbih, rakaat, prayerProgress, qibla
 
     var id: String {
         rawValue
@@ -17,6 +17,7 @@ enum AppTool: String, Codable, CaseIterable, Identifiable, Sendable {
         case .supplications: "Supplications"
         case .dictionary: "Arabic Dictionary"
         case .sermons: "Sermons"
+        case .literature: "Literature"
         case .figures: "Figures"
         case .tasbih: "Tasbih"
         case .rakaat: "Rakaat Tracker"
@@ -35,6 +36,7 @@ enum AppTool: String, Codable, CaseIterable, Identifiable, Sendable {
         case .supplications: "hands.sparkles"
         case .dictionary: "character.book.closed"
         case .sermons: "text.quote"
+        case .literature: "text.book.closed"
         case .figures: "person.2"
         case .tasbih: "circle.dotted"
         case .rakaat: "camera.metering.center.weighted"
@@ -68,7 +70,7 @@ enum AppTool: String, Codable, CaseIterable, Identifiable, Sendable {
     /// Tools that show their list beside the open item when the tab sidebar is available.
     var isSplitCapable: Bool {
         switch self {
-        case .quran, .supplications, .sermons, .figures, .rulings: true
+        case .quran, .supplications, .sermons, .literature, .figures, .rulings: true
         default: false
         }
     }
@@ -85,7 +87,7 @@ enum AppTool: String, Codable, CaseIterable, Identifiable, Sendable {
 
     static let maximumShortcuts = 3
     static let groups: [ToolGroup] = [
-        ToolGroup(id: "library", title: "Library", tools: [.quran, .hadith, .supplications, .sermons, .dictionary]),
+        ToolGroup(id: "library", title: "Library", tools: [.quran, .hadith, .supplications, .sermons, .literature, .dictionary]),
         ToolGroup(id: "rulings", title: "Rulings", tools: [.rulings]),
         ToolGroup(id: "calendar", title: "Calendar", tools: [.calendar, .events, .figures]),
         ToolGroup(id: "practice", title: "Practice", tools: [.qibla, .rakaat, .tasbih, .prayerProgress]),

@@ -1,7 +1,3 @@
-Buka satu hadis dan satu fatwa, kemudian minta terjemahan ke bahasa lain. Pastikan terjemahan dipaparkan bersama notis terjemahan mesin.
-Layari Fatwa dan pastikan fatwa yang baru ditambah dipaparkan dan dibuka dengan betul.
-Buka bahagian Khutbah yang baharu. Pastikan khutbah dimuatkan dan mengetik nama penyampai membuka profilnya.
-Semak skrin Hari Ini dan Rakaat yang direka bentuk semula pada iPhone dan iPad, dalam rupa cerah dan gelap.
-Navigasi Al-Quran, Hadis, Fatwa dan Disimpan. Pastikan penatalan, carian dan pembukaan item terasa pantas dan lancar.
-Buka Hari Ini dan semak animasi matahari dan bulan di langit yang baharu, serta atribusi cuaca dalam bahasa anda.
-Pada iPad, gunakan tab bar sisi. Semak sama ada Kalendar mengekalkan kedudukannya dan menyerlahkan hari ini.
+Buka Sastera, baca sebuah puisi, dan ketik perkataan bergaris bawah untuk melihat nota dan tokoh yang disebut.
+Cari dalam Khutbah, buka satu hasil, dan beralih antara petikan.
+Serlahkan satu petikan khutbah dan pastikan ia boleh dibuka semula daripada Disimpan.

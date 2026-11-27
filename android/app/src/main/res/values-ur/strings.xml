@@ -426,4 +426,11 @@
     <string name="your_saved_data_could_not_be_opened_please_try_a">آپ کا محفوظ ڈیٹا نہیں کھل سکا۔ براہ کرم دوبارہ کوشش کریں۔</string>
     <string name="literal">لفظی</string>
     <string name="sermons">خطبات</string>
+    <string name="general_note">عمومی نوٹ</string>
+    <string name="literature">ادب</string>
+    <string name="literature_unavailable">ادب دستیاب نہیں</string>
+    <string name="no_poems_yet">ابھی کوئی نظم نہیں</string>
+    <string name="people_mentioned">مذکورہ شخصیات</string>
+    <string name="person">شخص</string>
+    <string name="word_meaning">لفظ کا مطلب</string>
 </resources>

@@ -1,7 +1,3 @@
-Abre un hadiz y un dictamen y solicita su traducción a otro idioma. Comprueba que la traducción aparece con el aviso de traducción automática.
-Explora los dictámenes y comprueba que los recién añadidos aparecen y se abren correctamente.
-Abre la nueva sección de Sermones. Comprueba que los sermones cargan y que al tocar a un orador se abre su perfil.
-Revisa las pantallas Hoy y Rakaat rediseñadas en iPhone y iPad, con apariencia clara y oscura.
-Recorre Corán, Hadiz, Dictámenes y Guardados. Comprueba que el desplazamiento, la búsqueda y la apertura de elementos son rápidos y fluidos.
-Abre Hoy y comprueba la nueva animación del sol y la luna en el cielo, y que el crédito del tiempo aparece en tu idioma.
-En iPad, usa las pestañas de la barra lateral. Comprueba que el Calendario conserva su posición y resalta el día de hoy.
+Abre Literatura, lee un poema y toca las palabras subrayadas para ver las notas y las personas mencionadas.
+Busca en Sermones, abre un resultado y muévete entre los pasajes.
+Resalta un pasaje de un sermón y comprueba que vuelve a abrirse desde Guardados.

@@ -18,6 +18,7 @@ enum class AppTool(
     Hadith("hadith"),
     Supplications("supplications"),
     Sermons("sermons"),
+    Literature("literature"),
     Dictionary("dictionary"),
     Rulings("rulings"),
     Figures("figures"),
@@ -42,7 +43,7 @@ enum class AppTool(
 
         val groups: List<List<AppTool>> =
             listOf(
-                listOf(Quran, Hadith, Supplications, Sermons, Dictionary),
+                listOf(Quran, Hadith, Supplications, Sermons, Literature, Dictionary),
                 listOf(Rulings),
                 listOf(Calendar, Events, Figures),
                 listOf(Qibla, Rakaat, Tasbih, PrayerProgress),

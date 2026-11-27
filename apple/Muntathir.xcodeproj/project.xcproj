@@ -34,6 +34,14 @@
     },
   ],
   "files": [
+    { "kind": "folder", "path": "<PROJECT>/../shared/literature", "target-membership": [ "Muntathir" ] },
+    {
+      "path": "<PROJECT>/../shared/fixtures/bilingual-poem.json",
+      "target-membership": [
+        "MuntathirTests/resources",
+        "MuntathirUITests/resources",
+      ],
+    },
     { "path": "<PROJECT>/../shared/sermons/sermons.db", "target-membership": [ "Muntathir/resources" ] },
     { "path": "<PROJECT>/../shared/release-notes/changelog.json", "target-membership": [ "Muntathir/resources" ] },
     { "path": "<PROJECT>/MuntathirUITests/MarketingLabels.swift", "target-membership": [ "MuntathirMacUITests/compile-sources" ] },

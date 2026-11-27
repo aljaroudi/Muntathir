@@ -426,4 +426,11 @@
     <string name="your_saved_data_could_not_be_opened_please_try_a">Kayıtlı verileriniz açılamadı. Lütfen tekrar deneyin.</string>
     <string name="literal">Kelimesi kelimesine</string>
     <string name="sermons">Hutbeler</string>
+    <string name="general_note">Genel not</string>
+    <string name="literature">Edebiyat</string>
+    <string name="literature_unavailable">Edebiyata erişilemiyor</string>
+    <string name="no_poems_yet">Henüz şiir yok</string>
+    <string name="people_mentioned">Adı geçen kişiler</string>
+    <string name="person">Kişi</string>
+    <string name="word_meaning">Sözcük anlamı</string>
 </resources>

@@ -425,4 +425,11 @@
     <string name="your_saved_data_could_not_be_opened_please_try_a">Data tersimpan anda tidak dapat dibuka. Sila cuba lagi.</string>
     <string name="literal">Harfiah</string>
     <string name="sermons">Khutbah</string>
+    <string name="general_note">Nota umum</string>
+    <string name="literature">Kesusasteraan</string>
+    <string name="literature_unavailable">Kesusasteraan tidak tersedia</string>
+    <string name="no_poems_yet">Belum ada puisi</string>
+    <string name="people_mentioned">Individu yang disebut</string>
+    <string name="person">Individu</string>
+    <string name="word_meaning">Makna perkataan</string>
 </resources>

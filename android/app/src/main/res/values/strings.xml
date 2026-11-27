@@ -430,4 +430,11 @@
     <string name="find_in_sermon">Find in sermon</string>
     <string name="previous_sermon_match">Previous match</string>
     <string name="next_sermon_match">Next match</string>
+    <string name="general_note">General note</string>
+    <string name="literature">Literature</string>
+    <string name="literature_unavailable">Literature unavailable</string>
+    <string name="no_poems_yet">No poems yet</string>
+    <string name="people_mentioned">People mentioned</string>
+    <string name="person">Person</string>
+    <string name="word_meaning">Word meaning</string>
 </resources>

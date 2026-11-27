@@ -425,4 +425,11 @@
     <string name="your_saved_data_could_not_be_opened_please_try_a">无法打开已保存的数据。请重试。</string>
     <string name="literal">直译</string>
     <string name="sermons">讲辞</string>
+    <string name="general_note">一般注释</string>
+    <string name="literature">文学</string>
+    <string name="literature_unavailable">文学内容不可用</string>
+    <string name="no_poems_yet">暂无诗作</string>
+    <string name="people_mentioned">提及的人物</string>
+    <string name="person">人物</string>
+    <string name="word_meaning">词义</string>
 </resources>

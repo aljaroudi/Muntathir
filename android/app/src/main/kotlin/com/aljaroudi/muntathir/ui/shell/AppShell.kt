@@ -52,6 +52,7 @@ import com.aljaroudi.muntathir.ui.hadith.HadithIntroductionViewModel
 import com.aljaroudi.muntathir.ui.hadith.HadithSavedScreen
 import com.aljaroudi.muntathir.ui.hadith.HadithSavedViewModel
 import com.aljaroudi.muntathir.ui.hadith.HadithSessionStore
+import com.aljaroudi.muntathir.ui.literature.LiteratureScreen
 import com.aljaroudi.muntathir.ui.location.LocationScreen
 import com.aljaroudi.muntathir.ui.navigation.AppNavigator
 import com.aljaroudi.muntathir.ui.navigation.CreditsRoute
@@ -68,6 +69,7 @@ import com.aljaroudi.muntathir.ui.navigation.HighlightPaletteRoute
 import com.aljaroudi.muntathir.ui.navigation.LocationRoute
 import com.aljaroudi.muntathir.ui.navigation.MonthAdjustmentsRoute
 import com.aljaroudi.muntathir.ui.navigation.OpenRequest
+import com.aljaroudi.muntathir.ui.navigation.PoemRoute
 import com.aljaroudi.muntathir.ui.navigation.QuranReaderRoute
 import com.aljaroudi.muntathir.ui.navigation.QuranSavedRoute
 import com.aljaroudi.muntathir.ui.navigation.RakaatSessionRoute
@@ -254,8 +256,16 @@ fun AppShell(
                                     onBack = detailBack,
                                 )
                             }
+                            entry<PoemRoute>(metadata = ListDetailSceneStrategy.detailPane()) { route ->
+                                LiteratureScreen(route.id, detailBack, open = { navigator.push(it) })
+                            }
                             entry<SermonRoute>(metadata = ListDetailSceneStrategy.detailPane()) { route ->
-                                SermonsScreen(route.id, onBack = detailBack, open = { navigator.push(it) }, destination = route)
+                                SermonsScreen(
+                                    route.id,
+                                    onBack = detailBack,
+                                    open = { navigator.push(it) },
+                                    destination = route,
+                                )
                             }
                             entry<RulingDetailRoute>(metadata = ListDetailSceneStrategy.detailPane()) { route ->
                                 RulingDetailScreen(
@@ -340,6 +350,7 @@ private val LIST_TOOLS =
         ToolRoute(AppTool.Hadith),
         ToolRoute(AppTool.Supplications),
         ToolRoute(AppTool.Sermons),
+        ToolRoute(AppTool.Literature),
         ToolRoute(AppTool.Rulings),
         ToolRoute(AppTool.Figures),
     )
@@ -430,6 +441,10 @@ private fun ToolScreen(
         AppTool.Dictionary -> {
             com.aljaroudi.muntathir.ui.dictionary
                 .DictionaryScreen(onBack = onBack)
+        }
+
+        AppTool.Literature -> {
+            LiteratureScreen(null, onBack, open)
         }
 
         AppTool.Sermons -> {

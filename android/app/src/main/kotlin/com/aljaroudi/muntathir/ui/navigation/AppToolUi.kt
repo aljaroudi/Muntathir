@@ -30,6 +30,7 @@ val AppTool.title: Int
             AppTool.Hadith -> R.string.hadith
             AppTool.Supplications -> R.string.supplications
             AppTool.Dictionary -> R.string.arabic_dictionary
+            AppTool.Literature -> R.string.literature
             AppTool.Sermons -> R.string.sermons
             AppTool.Rulings -> R.string.rulings
             AppTool.Figures -> R.string.figures
@@ -49,6 +50,7 @@ val AppTool.icon: ImageVector
             AppTool.Hadith -> Icons.Outlined.Book
             AppTool.Supplications -> Icons.Outlined.VolunteerActivism
             AppTool.Dictionary -> Icons.Outlined.Book
+            AppTool.Literature -> Icons.Outlined.Book
             AppTool.Sermons -> Icons.AutoMirrored.Outlined.MenuBook
             AppTool.Rulings -> Icons.AutoMirrored.Outlined.Article
             AppTool.Figures -> Icons.Outlined.People

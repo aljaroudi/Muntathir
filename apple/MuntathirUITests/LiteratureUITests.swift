@@ -1,0 +1,75 @@
+import XCTest
+
+final class LiteratureUITests: XCTestCase {
+    @MainActor func testBundledArabicReaderAndReadingOptions() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "-AppleLanguages", "(en)"]
+        app.launch()
+        app.openTool("literature")
+        let title = "مدارس آيات خلت من تلاوة"
+        app.buttons.containing(NSPredicate(format: "label CONTAINS %@", title)).firstMatch.tap()
+        XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: 5))
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "Literature reader"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+        app.buttons["reading-options"].tap()
+        app.buttons["reading-size"].tap()
+        XCTAssertTrue(app.buttons["reading-size-increase"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor func testAdjacentNotesInArabicLayout() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "-AppleLanguages", "(ar)",
+                               "-AppleLocale", "ar_SA", "-showArabicDiacritics", "NO"]
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "bilingual-poem", withExtension: "json"))
+        app.launchEnvironment["UITEST_POEM"] = try Data(contentsOf: url).base64EncodedString()
+        app.launch()
+        app.openTool("literature")
+        app.buttons.containing(NSPredicate(format: "label CONTAINS %@", "Two voices")).firstMatch.tap()
+        for (phrase, explanation) in [("علي", "اسم الشخص المذكور."), ("نور", "ضياء")] {
+            let link = app.links[phrase].firstMatch
+            XCTAssertTrue(link.waitForExistence(timeout: 5))
+            link.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+            let body = app.staticTexts[explanation]
+            XCTAssertTrue(body.waitForExistence(timeout: 5))
+            app.buttons["close-poem-note"].tap()
+        }
+    }
+
+    @MainActor func testBilingualPoemNotesAndFigure() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+                               "-showArabicDiacritics", "NO", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryXL"]
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "bilingual-poem", withExtension: "json"))
+        app.launchEnvironment["UITEST_POEM"] = try Data(contentsOf: url).base64EncodedString()
+        app.launch()
+        app.openTool("literature")
+        app.buttons.containing(NSPredicate(format: "label CONTAINS %@", "Two voices")).firstMatch.tap()
+        let mentionedFigure = app.descendants(matching: .any)["poem-mentioned-ali-ibn-abi-talib"].firstMatch
+        for _ in 0 ..< 3 where !mentionedFigure.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertTrue(mentionedFigure.waitForExistence(timeout: 5))
+        mentionedFigure.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["figure-profile-ali-ibn-abi-talib"].waitForExistence(timeout: 5))
+        app.navigationBars.buttons.firstMatch.tap()
+        let note = app.links["نور"].firstMatch
+        for _ in 0 ..< 3 where !note.isHittable {
+            app.swipeDown()
+        }
+        XCTAssertTrue(note.waitForExistence(timeout: 5), app.debugDescription)
+        note.tap()
+        XCTAssertTrue(app.staticTexts["Word meaning"].waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(app.staticTexts["General note"].exists)
+        app.buttons["close-poem-note"].tap()
+        app.buttons["poem-edition"].firstMatch.tap()
+        app.buttons["English"].firstMatch.tap()
+        app.links["Ali"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Named in both editions."].waitForExistence(timeout: 5))
+        app.buttons["Imam Ali"].firstMatch.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["figure-profile-ali-ibn-abi-talib"].waitForExistence(timeout: 5))
+    }
+}

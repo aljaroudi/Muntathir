@@ -434,4 +434,11 @@
     <string name="find_in_sermon">البحث في الخطبة</string>
     <string name="previous_sermon_match">النتيجة السابقة</string>
     <string name="next_sermon_match">النتيجة التالية</string>
+    <string name="general_note">ملاحظة عامة</string>
+    <string name="literature">الأدب</string>
+    <string name="literature_unavailable">الأدب غير متاح</string>
+    <string name="no_poems_yet">لا توجد قصائد بعد</string>
+    <string name="people_mentioned">الأشخاص المذكورون</string>
+    <string name="person">شخص</string>
+    <string name="word_meaning">معنى الكلمة</string>
 </resources>

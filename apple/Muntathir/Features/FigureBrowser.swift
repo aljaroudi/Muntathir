@@ -10,6 +10,7 @@ enum FigureRoute: Hashable, Codable {
     case supplications
     case sermon(id: String, title: String, speakerID: String)
     case sermonPassage(id: String, title: String, speakerID: String, segment: String, edition: String?, query: String)
+    case poem(String)
     case sermonsSaved
     case quran(QuranSelection)
     case supplication(id: Int, query: String)
@@ -166,6 +167,7 @@ struct FigureRouteView: View {
         case let .observance(_, figureIDs): ObservanceFigurePicker(figureIDs: figureIDs)
         case let .sermonPassage(id, title, speakerID, segment, edition, query):
             SermonDestination(id: id, title: title, speakerID: speakerID, segment: segment, edition: edition, query: query)
+        case let .poem(id): PoemDestination(id: id)
         case .sermonsSaved: SermonsSavedView()
         case let .sermon(id, title, speakerID): SermonDestination(id: id, title: title, speakerID: speakerID)
         case let .quran(selection): QuranSelectionDetail(selection: selection)

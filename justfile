@@ -221,3 +221,7 @@ pre-push: apple-test web-check web-build web-test
 # Generate the English GitHub changelog from the shared release notes
 changelog:
     python3 shared/scripts/generate-changelog.py
+
+# Open the local poem and footnote editor
+literature-editor:
+    cd tools/literature-editor && bun install --frozen-lockfile && bun server.ts

@@ -1,7 +1,3 @@
-Ouvrez un hadith et un avis juridique, puis demandez leur traduction dans une autre langue. Vérifiez que la traduction s’affiche avec l’avertissement de traduction automatique.
-Parcourez les avis juridiques et vérifiez que les nouveaux avis apparaissent et s’ouvrent correctement.
-Ouvrez la nouvelle section Sermons. Vérifiez que les sermons se chargent et que toucher un orateur ouvre son profil.
-Vérifiez les écrans Aujourd’hui et Rakaat repensés sur iPhone et iPad, en apparence claire et sombre.
-Naviguez dans le Coran, les hadiths, les avis juridiques et les éléments enregistrés. Vérifiez que le défilement, la recherche et l’ouverture des éléments sont rapides et fluides.
-Ouvrez Aujourd’hui et vérifiez la nouvelle animation du soleil et de la lune dans le ciel, ainsi que la mention météo dans votre langue.
-Sur iPad, utilisez les onglets de la barre latérale. Vérifiez que le Calendrier conserve sa position et met en évidence aujourd’hui.
+Ouvrez Littérature, lisez un poème et touchez les mots soulignés pour voir les notes et les personnes mentionnées.
+Recherchez dans les sermons, ouvrez un résultat et passez d’un passage à l’autre.
+Surlignez un passage de sermon et vérifiez qu’il se rouvre depuis les éléments enregistrés.

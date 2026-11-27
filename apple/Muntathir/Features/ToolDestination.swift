@@ -23,6 +23,7 @@ struct ToolDestination: View {
             }
         case .dictionary: DictionaryView()
         case .sermons: SermonsView()
+        case .literature: LiteratureView()
         case .figures: FigureBrowser()
         case .tasbih: TasbihView()
         case .rakaat:
