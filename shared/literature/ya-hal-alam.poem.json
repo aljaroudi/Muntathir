@@ -1,0 +1,202 @@
+{
+  "id": "ya-hal-alam",
+  "title": "يا هالعالم",
+  "authors": [
+    "أحمد الهلباوي"
+  ],
+  "people": [
+    {
+      "id": "fatima-al-zahra",
+      "figureID": "fatima-al-zahra"
+    },
+    {
+      "id": "husayn-ibn-ali",
+      "figureID": "husayn-ibn-ali"
+    },
+    {
+      "id": "abdullah-al-radi",
+      "name": "عبد الله الرضيع"
+    },
+    {
+      "id": "zaynab-bint-ali",
+      "figureID": "zaynab-bint-ali"
+    },
+    {
+      "id": "prophet-muhammad",
+      "figureID": "prophet-muhammad"
+    }
+  ],
+  "editions": [
+    {
+      "language": "ar",
+      "source": "لأحمد الهلباوي؛ عن النص المودع في المشروع. حُذفت نقاط الوقف. لم أجد نسخة مكتوبة ثانية.",
+      "translator": "",
+      "description": "لسان حال فاطمة تجد ابنها رمية على الغبرة، حاضناً الرضيع، وبناتها سبايا.",
+      "runs": [
+        {
+          "text": "يهالعالم",
+          "noteIDs": [
+            "alam"
+          ]
+        },
+        {
+          "text": "\nانا ابني رميّة "
+        },
+        {
+          "text": "لكيته",
+          "noteIDs": [
+            "laqayt"
+          ]
+        },
+        {
+          "text": "\nونينه وصلني واجيته\nاحضنه واشم هوا ريته\n\nيهالعالم\nربى بحضني\nبظهر عاشر\nعرفته "
+        },
+        {
+          "text": "حسيني",
+          "noteIDs": [
+            "husayn"
+          ]
+        },
+        {
+          "text": " بالكوّة\nشفت جسمه\nصحت ويلي\nنزف دم نحره على الخوّة\nصحت يبني\nالعطش والحر\nيوالي بجسمك شسوّى\nوصلت يمّه\nوفركت ايدي\nواگولن هوّ مو هوّ\n\nيهالعالم\nانا ابني واخوته ضحايا\n"
+        },
+        {
+          "text": "گضوا",
+          "noteIDs": [
+            "qadaw"
+          ]
+        },
+        {
+          "text": " عالغبرة "
+        },
+        {
+          "text": "ظمايا",
+          "noteIDs": [
+            "zhima"
+          ]
+        },
+        {
+          "text": "\nوخواته خذوها "
+        },
+        {
+          "text": "سبايا",
+          "noteIDs": [
+            "sabaya"
+          ]
+        },
+        {
+          "text": "\n\nيهالعالم\nانگطع گلبي\nلمن شفته\n"
+        },
+        {
+          "text": "سليب",
+          "noteIDs": [
+            "salib"
+          ]
+        },
+        {
+          "text": " وحاضن "
+        },
+        {
+          "text": "اوليده",
+          "noteIDs": [
+            "walid"
+          ]
+        },
+        {
+          "text": "\nعلى وسادة\nرمل نايم\nحبيبي ومجفي على البيدا\nاثر حافر\nعلى ضلوعه\nوگعدت اشتمه بوريده\nجروح الف\nوتسعمية\nوشفت ماكو اصبع بايده\n\nيهالعالم\nدمعتي وراها مصيبة\nانا اغلى "
+        },
+        {
+          "text": "بناتي",
+          "noteIDs": [
+            "banat"
+          ]
+        },
+        {
+          "text": " غريبة\nوحبيبي ثيابه سليبة\n\nيهالعالم\nوكع محّد\nعليه سمّى\nولا أم صاحت اسم الله\nعزيز امه\nجسد عاري\nوغبار الحومة عليه صلّى\nلچن والخيل\nاذا غارت\nمنو اليمنعها توصله\nالمصيبة\nاوليدي مو وحده\nوگع وبحضنه "
+        },
+        {
+          "text": "عبدالله",
+          "noteIDs": [
+            "radi"
+          ]
+        },
+        {
+          "text": "\n\nيهالعالم\nانا ابني غربته چبيرة\nحبيبي فگد له عشيرة\nضحايا واختهم اسيرة\n\nيهالعالم\nانا اوليدي\nوگع ظامي\nيصيح ويحلف "
+        },
+        {
+          "text": "بجدّه",
+          "noteIDs": [
+            "jadd"
+          ]
+        },
+        {
+          "text": "\nالرمل يلهب\nچوى اجدامي\nوانا ادري اوليدي ترف خدّه\nاشتفوا بأبني\nوخذوا ثوبه\nوبقى فوگ الثرى لوحده\nبحوافرهم\nيدوسونه\nوبقى يفك "
+        },
+        {
+          "text": "چفّه",
+          "noteIDs": [
+            "kaff"
+          ]
+        },
+        {
+          "text": " ويسده"
+        }
+      ],
+      "notes": {
+        "alam": {
+          "kind": "meaning",
+          "body": "يا هذا العالم."
+        },
+        "laqayt": {
+          "kind": "meaning",
+          "body": "لقيته."
+        },
+        "husayn": {
+          "kind": "person",
+          "personID": "husayn-ibn-ali",
+          "body": "الحسين. عرفته من الكوّة ظهر العاشر."
+        },
+        "qadaw": {
+          "kind": "meaning",
+          "body": "قضوا."
+        },
+        "zhima": {
+          "kind": "meaning",
+          "body": "ظماء."
+        },
+        "sabaya": {
+          "kind": "meaning",
+          "body": "سبايا."
+        },
+        "salib": {
+          "kind": "meaning",
+          "body": "مسلوب."
+        },
+        "walid": {
+          "kind": "person",
+          "personID": "abdullah-al-radi",
+          "body": "وليده: الرضيع في حضنه."
+        },
+        "banat": {
+          "kind": "person",
+          "personID": "zaynab-bint-ali",
+          "body": "أغلى بناتها: زينب. غريبة أسيرة."
+        },
+        "radi": {
+          "kind": "person",
+          "personID": "abdullah-al-radi",
+          "body": "عبد الله الرضيع. وقع في حضنه."
+        },
+        "jadd": {
+          "kind": "person",
+          "personID": "prophet-muhammad",
+          "body": "جده رسول الله. يحلف به."
+        },
+        "kaff": {
+          "kind": "meaning",
+          "body": "كفّه. يفكّها ويسدّها."
+        }
+      }
+    }
+  ]
+}

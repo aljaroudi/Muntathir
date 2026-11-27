@@ -208,6 +208,7 @@ class FigureLibraryTest {
                     "muhammad-al-baqir",
                     "jafar-al-sadiq",
                     "musa-al-kadhim",
+                    "ali-al-ridha",
                     "muhammad-al-jawad",
                     "ali-al-hadi",
                     "hasan-al-askari",

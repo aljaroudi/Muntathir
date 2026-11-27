@@ -49,11 +49,13 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -63,6 +65,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aljaroudi.muntathir.R
 import com.aljaroudi.muntathir.core.figures.FigureLibrary
+import com.aljaroudi.muntathir.core.literature.Kashida
 import com.aljaroudi.muntathir.core.literature.Poem
 import com.aljaroudi.muntathir.data.library
 import com.aljaroudi.muntathir.ui.components.ScreenScaffold
@@ -202,8 +205,45 @@ internal fun PoemReader(
                     person.id to stringResource(R.string.in_the_voice_of, name ?: person.name ?: person.id)
                 }
             val inks = poem.people.associate { it.id to speakerInk(it) }
+            val style =
+                MaterialTheme.typography.titleLarge.copy(
+                    // The reader's Arabic font (Lateef Light), like iOS; the system font otherwise.
+                    fontFamily = if (arabic) HadithFont else ReaderBodyFont,
+                    fontWeight = if (arabic) FontWeight.Light else FontWeight.Normal,
+                    fontSize = if (arabic) 28.sp else 17.sp,
+                    lineHeight = if (arabic) 49.sp else 30.sp,
+                    textDirection = TextDirection.Content,
+                    textAlign =
+                        if (Locale.forLanguageTag(edition.language).layoutDirection ==
+                            View.LAYOUT_DIRECTION_RTL
+                        ) {
+                            TextAlign.Right
+                        } else {
+                            TextAlign.Left
+                        },
+                )
+            val texts = edition.runs.map { it.text.readingDisplay() }
+            val measurer = rememberTextMeasurer()
+            val density = LocalDensity.current
+            val width = constraints.maxWidth
+            // Tatweels that stretch each Arabic line to the poem's shared edges; captions don't take part.
+            val kashida =
+                remember(texts, width, style, density, arabic) {
+                    if (!arabic || width == Constraints.Infinity) return@remember emptyList()
+                    val measure = { line: String ->
+                        measurer
+                            .measure(line, style, softWrap = false, maxLines = 1)
+                            .size.width
+                            .toFloat()
+                    }
+                    val plain = texts.joinToString("")
+                    // A pixel of slack, so rounding never pushes a stretched line onto a second row.
+                    val tiers = Kashida.tiers(plain.split('\n').map { Kashida.Line(it) }, width - 1f, measure)
+                    Kashida.justify(plain, tiers, measure = measure)
+                }
             val verse =
                 buildAnnotatedString {
+                    var start = 0
                     edition.runs.forEachIndexed { index, run ->
                         val speaker = run.speakerID
                         if (speaker != null && speaker != edition.runs.getOrNull(index - 1)?.speakerID) {
@@ -221,7 +261,16 @@ internal fun PoemReader(
                                 }
                             }
                         }
-                        val text = run.text.readingDisplay()
+                        val plain = texts[index]
+                        // A tatweel belongs to the run of the letter before it, so note links span the stretched word.
+                        val text =
+                            Kashida.apply(
+                                kashida
+                                    .filter { it.offset > start && it.offset <= start + plain.length }
+                                    .map { Kashida.Insertion(it.offset - start, it.count) },
+                                plain,
+                            )
+                        start += plain.length
                         val first = edition.notesFor(run).firstOrNull()
                         if (first == null) {
                             append(text)
@@ -238,23 +287,7 @@ internal fun PoemReader(
                 verse,
                 modifier = Modifier.fillMaxWidth(),
                 onTextLayout = { layout = it },
-                style =
-                    MaterialTheme.typography.titleLarge.copy(
-                        // The reader's Arabic font (Lateef Light), like iOS; the system font otherwise.
-                        fontFamily = if (arabic) HadithFont else ReaderBodyFont,
-                        fontWeight = if (arabic) FontWeight.Light else FontWeight.Normal,
-                        fontSize = if (arabic) 28.sp else 17.sp,
-                        lineHeight = if (arabic) 49.sp else 30.sp,
-                        textDirection = TextDirection.Content,
-                        textAlign =
-                            if (Locale.forLanguageTag(edition.language).layoutDirection ==
-                                View.LAYOUT_DIRECTION_RTL
-                            ) {
-                                TextAlign.Right
-                            } else {
-                                TextAlign.Left
-                            },
-                    ),
+                style = style,
             )
             selected?.let { index ->
                 val run = edition.runs[index]

@@ -85,6 +85,36 @@ struct PoemReader: View {
         return rightToLeft == (layoutDirection == .rightToLeft) ? .leading : .trailing
     }
 
+    /// Room for the rule beside a speaker's lines.
+    private func speakerInset(_ speaker: String?) -> CGFloat {
+        speaker == nil ? 0 : 12
+    }
+
+    private var arabic: Bool {
+        Locale.Language(identifier: edition.language).languageCode?.identifier == "ar"
+    }
+
+    #if !os(iOS)
+        @State private var columnWidth: CGFloat?
+        @AppStorage("readingSizePercent") private var percent = 100
+        @ScaledMetric(relativeTo: .title2) private var arabicSize = 28
+
+        /// Stretches each Arabic line with tatweel to the poem's widest line, as `readingText(arabic:hadith:)` sets it.
+        private func justified(_ text: AttributedString, lines: [(text: String, inset: CGFloat)], inset: CGFloat) -> AttributedString {
+            let size = arabicSize * CGFloat(min(160, max(80, percent))) / 100
+            guard arabic, let columnWidth, let font = PlatformFont(name: "Lateef-Light", size: size) else { return text }
+            let measure: (String) -> CGFloat = { NSAttributedString(string: $0, attributes: [.font: font]).size().width }
+            let tiers = KashidaTiers.tiers(for: lines, width: columnWidth - 1, size: size, measure: measure)
+            var result = text
+            for insertion in Kashida.justify(String(text.characters), tiers: tiers, inset: inset, measure: measure).reversed() {
+                let index = result.unicodeScalars.index(result.startIndex, offsetBy: insertion.offset)
+                // The tatweel takes the attributes of the letter before it, so note links span the stretched word.
+                result.unicodeScalars.insert(contentsOf: repeatElement(Kashida.tatweel, count: insertion.count), at: index)
+            }
+            return result
+        }
+    #endif
+
     private func wording(_ run: Poem.Run) -> String {
         showMarks ? run.text : ArabicDisplay.plain(run.text)
     }
@@ -170,9 +200,17 @@ struct PoemReader: View {
                         .listRowSeparator(.hidden)
                 }
                 let paragraphs = stanzas
+                let verses = paragraphs.map { verse($0.fragments) }
+                // Every line of the poem, so each stanza stretches to the same width.
+                let lines = paragraphs.indices.flatMap { stanza in
+                    String(verses[stanza].characters).components(separatedBy: "\n").map { line in
+                        (text: line, inset: speakerInset(paragraphs[stanza].speakerID))
+                    }
+                }
                 ForEach(paragraphs.indices, id: \.self) { stanza in
-                    let text = verse(paragraphs[stanza].fragments)
+                    let text = verses[stanza]
                     let speaker = paragraphs[stanza].speakerID
+                    let inset = speakerInset(speaker)
                     let opensPart = speaker != nil && (stanza == 0 || paragraphs[stanza - 1].speakerID != speaker)
                     VStack(alignment: verseAlignment.horizontal, spacing: 4) {
                         if opensPart, let person = poem.people.first(where: { $0.id == speaker }) {
@@ -180,13 +218,15 @@ struct PoemReader: View {
                         }
                         Group {
                             #if os(iOS)
-                                PoemPassage(text: text, language: edition.language) { index in
+                                PoemPassage(text: text, language: edition.language, lines: lines, inset: inset) { index in
                                     selected = Selection(stanza: stanza, id: index)
                                 }
                             #else
-                                Text(text)
-                                    .readingText(arabic: Locale.Language(identifier: edition.language).languageCode?.identifier == "ar", hadith: true)
+                                Text(justified(text, lines: lines, inset: inset))
+                                    .readingText(arabic: arabic, hadith: true)
                                     .multilineTextAlignment(verseAlignment == .leading ? .leading : .trailing)
+                                    .frame(maxWidth: .infinity, alignment: verseAlignment)
+                                    .onGeometryChange(for: CGFloat.self) { $0.size.width + inset } action: { columnWidth = $0 }
                                     .environment(\.openURL, OpenURLAction { url in
                                         guard let index = Int(url.lastPathComponent) else { return .discarded }
                                         selected = Selection(stanza: stanza, id: index)
@@ -203,7 +243,7 @@ struct PoemReader: View {
                         })) { selection in
                             notes(at: selection.id)
                         }
-                        .padding(verseAlignment == .leading ? .leading : .trailing, speaker == nil ? 0 : 12)
+                        .padding(verseAlignment == .leading ? .leading : .trailing, inset)
                         .overlay(alignment: verseAlignment) {
                             if let speaker {
                                 // A quiet rule on the side the verse starts from marks the speaker's lines.
@@ -387,17 +427,41 @@ private extension Poem.Note.Kind {
     }
 }
 
+/// Every stanza of a poem shares its tiers; work them out once per width and text size.
+@MainActor private enum KashidaTiers {
+    private static var last: (key: String, tiers: [CGFloat])?
+
+    static func tiers(for lines: [(text: String, inset: CGFloat)], width: CGFloat, size: CGFloat, measure: (String) -> CGFloat) -> [CGFloat] {
+        let key = "\(width) \(size) " + lines.map { "\($0.inset) \($0.text)" }.joined(separator: "\n")
+        if let last, last.key == key {
+            return last.tiers
+        }
+        let tiers = Kashida.tiers(for: lines, width: width, measure: measure)
+        last = (key, tiers)
+        return tiers
+    }
+}
+
 #if os(iOS)
+    private extension NSAttributedString.Key {
+        /// Marks tatweels added to justify a line, so copying leaves them out.
+        static let kashida = NSAttributedString.Key("MuntathirKashida")
+    }
+
     private struct PoemPassage: UIViewRepresentable {
         let text: AttributedString
         let language: String
+        /// Every line of the poem; the widest that fits sets the width each line stretches to.
+        let lines: [(text: String, inset: CGFloat)]
+        /// How far a speaker's rule indents this passage from the column's edge.
+        let inset: CGFloat
         let select: (Int) -> Void
         @AppStorage("readingSizePercent") private var percent = 100
         @ScaledMetric(relativeTo: .body) private var bodySize = 17
         @ScaledMetric(relativeTo: .title2) private var arabicSize = 28
 
         func makeUIView(context: Context) -> UITextView {
-            let view = UITextView()
+            let view = PoemTextView()
             view.isEditable = false
             view.isScrollEnabled = false
             view.backgroundColor = .clear
@@ -410,6 +474,10 @@ private extension Poem.Note.Kind {
 
         func updateUIView(_ view: UITextView, context: Context) {
             context.coordinator.select = select
+            render(view, context.coordinator)
+        }
+
+        private func render(_ view: UITextView, _ coordinator: Coordinator) {
             let locale = Locale.Language(identifier: language)
             let arabic = locale.languageCode?.identifier == "ar"
             let size = (arabic ? arabicSize : bodySize) * CGFloat(min(160, max(80, percent))) / 100
@@ -427,13 +495,45 @@ private extension Poem.Note.Kind {
             }
             let value = NSMutableAttributedString(attributedString: NSAttributedString(styled))
             value.addAttributes([.font: font, .paragraphStyle: paragraph], range: NSRange(location: 0, length: value.length))
-            if view.attributedText != value {
+            if arabic, let width = coordinator.width {
+                if coordinator.source != value || coordinator.justifiedWidth != width {
+                    coordinator.source = value.copy() as? NSAttributedString
+                    coordinator.justifiedWidth = width
+                    coordinator.justified = justify(value, font: font, width: width)
+                }
+                if let justified = coordinator.justified, view.attributedText != justified {
+                    view.attributedText = justified
+                }
+            } else if view.attributedText != value {
                 view.attributedText = value
             }
         }
 
-        func sizeThatFits(_ proposal: ProposedViewSize, uiView: UITextView, context _: Context) -> CGSize? {
+        /// Stretches each line with tatweel to the poem's widest line that fits the column.
+        private func justify(_ value: NSAttributedString, font: UIFont, width: CGFloat) -> NSAttributedString {
+            let measure: (String) -> CGFloat = { NSAttributedString(string: $0, attributes: [.font: font]).size().width }
+            // A point of slack, so rounding never pushes a stretched line onto a second row.
+            let tiers = KashidaTiers.tiers(for: lines, width: width + inset - 1, size: font.pointSize, measure: measure)
+            let string = value.string
+            let result = NSMutableAttributedString(attributedString: value)
+            for insertion in Kashida.justify(string, tiers: tiers, inset: inset, measure: measure).reversed() {
+                let index = string.unicodeScalars.index(string.unicodeScalars.startIndex, offsetBy: insertion.offset)
+                let location = index.utf16Offset(in: string)
+                // The tatweel takes the attributes of the letter before it, so note links span the stretched word.
+                var attributes = value.attributes(at: max(0, location - 1), effectiveRange: nil)
+                attributes[.kashida] = true
+                let tatweels = String(repeating: Character(Kashida.tatweel), count: insertion.count)
+                result.insert(NSAttributedString(string: tatweels, attributes: attributes), at: location)
+            }
+            return result
+        }
+
+        func sizeThatFits(_ proposal: ProposedViewSize, uiView: UITextView, context: Context) -> CGSize? {
             guard let width = proposal.width else { return nil }
+            if width.isFinite, context.coordinator.width != width {
+                context.coordinator.width = width
+                render(uiView, context.coordinator)
+            }
             return uiView.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude))
         }
 
@@ -443,6 +543,11 @@ private extension Poem.Note.Kind {
 
         final class Coordinator: NSObject, UITextViewDelegate {
             var select: (Int) -> Void
+            /// The width SwiftUI last laid the passage out at, and the justified text cached for it.
+            var width: CGFloat?
+            var source: NSAttributedString?
+            var justifiedWidth: CGFloat?
+            var justified: NSAttributedString?
             init(select: @escaping (Int) -> Void) {
                 self.select = select
             }
@@ -451,6 +556,21 @@ private extension Poem.Note.Kind {
                 guard case let .link(url) = textItem.content, let index = Int(url.lastPathComponent) else { return defaultAction }
                 return UIAction { _ in self.select(index) }
             }
+        }
+    }
+
+    /// Copies the verse as written, without the tatweels added to justify it.
+    private final class PoemTextView: UITextView {
+        override func copy(_: Any?) {
+            guard let attributedText, selectedRange.length > 0 else { return }
+            let selection = attributedText.attributedSubstring(from: selectedRange)
+            var text = ""
+            selection.enumerateAttribute(.kashida, in: NSRange(location: 0, length: selection.length)) { value, range, _ in
+                if value == nil {
+                    text += (selection.string as NSString).substring(with: range)
+                }
+            }
+            UIPasteboard.general.string = text
         }
     }
 #endif
