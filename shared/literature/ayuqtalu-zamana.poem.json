@@ -4,6 +4,11 @@
   "authors": [
     "صالح بن عبد الوهاب بن العرندس الحلي"
   ],
+  "reciters": [
+    {
+      "name": "محمود أسيري"
+    }
+  ],
   "people": [
     {
       "id": "husayn-ibn-ali",
@@ -47,7 +52,6 @@
       "language": "ar",
       "source": "رائية ابن العرندس الحلي، ١٠٣ بيتاً من الطويل، مطلع الديوان «طوايا نظامي»؛ عن ويكي شيعة نقلاً عن المنتخب للطريحي والغدير، مقابلةً بنقل موقع الرسول. البيت المشهور ليس المطلع. أُسقطت كشائد النسخ من وسط الكلمات.",
       "translator": "",
-      "description": "يرثي الحسين وأصحابه، ثم يذكر سبي الآل، وفاطمة في المحشر، والمهدي آخذاً بالثار.",
       "runs": [
         {
           "text": "طَوايا نِظامي",
@@ -158,18 +162,24 @@
         },
         "husayn": {
           "kind": "person",
-          "personID": "husayn-ibn-ali",
-          "body": "الإمام الحسين بن علي."
+          "body": "الإمام الحسين بن علي.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "fatima": {
           "kind": "person",
-          "personID": "fatima-al-zahra",
-          "body": "فاطمة الزهراء. مهرها في الرواية ماء الفرات."
+          "body": "فاطمة الزهراء. مهرها في الرواية ماء الفرات.",
+          "personIDs": [
+            "fatima-al-zahra"
+          ]
         },
         "shimr": {
           "kind": "person",
-          "personID": "shimr",
-          "body": "شمر بن ذي الجوشن."
+          "body": "شمر بن ذي الجوشن.",
+          "personIDs": [
+            "shimr"
+          ]
         },
         "khirsan": {
           "kind": "meaning",
@@ -177,23 +187,31 @@
         },
         "yazid": {
           "kind": "person",
-          "personID": "yazid",
-          "body": "يزيد بن معاوية."
+          "body": "يزيد بن معاوية.",
+          "personIDs": [
+            "yazid"
+          ]
         },
         "hurr": {
           "kind": "person",
-          "personID": "hurr",
-          "body": "الحر بن يزيد الرياحي، قُتل بين يدي الحسين."
+          "body": "الحر بن يزيد الرياحي، قُتل بين يدي الحسين.",
+          "personIDs": [
+            "hurr"
+          ]
         },
         "sajjad": {
           "kind": "person",
-          "personID": "ali-zayn-al-abidin",
-          "body": "علي بن الحسين، زين العابدين، أُسر عليلاً."
+          "body": "علي بن الحسين، زين العابدين، أُسر عليلاً.",
+          "personIDs": [
+            "ali-zayn-al-abidin"
+          ]
         },
         "askari": {
           "kind": "person",
-          "personID": "hasan-al-askari",
-          "body": "الإمام الحسن العسكري. وابنه في البيت هو المهدي."
+          "body": "الإمام الحسن العسكري. وابنه في البيت هو المهدي.",
+          "personIDs": [
+            "hasan-al-askari"
+          ]
         },
         "nasl": {
           "kind": "general",
@@ -201,8 +219,10 @@
         },
         "nabi": {
           "kind": "person",
-          "personID": "prophet-muhammad",
-          "body": "رسول الله. علي وصيّه وصهره."
+          "body": "رسول الله. علي وصيّه وصهره.",
+          "personIDs": [
+            "prophet-muhammad"
+          ]
         }
       }
     }

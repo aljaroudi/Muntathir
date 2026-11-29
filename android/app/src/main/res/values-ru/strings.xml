@@ -33,6 +33,7 @@
     <string name="allow_time_sensitive_alerts_in_settings_and_focu">Разрешите срочные уведомления в Настройках и Фокусировании. Звук зависит от бесшумного режима и громкости звонка и уведомлений.</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">Разрешите доступ к камере в настройках для подсчёта земных поклонов.</string>
     <string name="allow_location_access_and_precise_location_in_se">Разрешите доступ к геопозиции и точную геопозицию в настройках, чтобы найти киблу.</string>
+    <string name="allow_location_access_to_see_prayer_times_for_wh">Разрешите доступ к геопозиции, чтобы видеть время молитв там, где вы находитесь. Геопозиция остаётся на этом устройстве.</string>
     <string name="announcement_notifications">Уведомления об объявлениях</string>
     <string name="app_language">Язык приложения</string>
     <string name="apple_weather_attribution">Сведения об источнике Apple Weather</string>
@@ -67,7 +68,6 @@
     <string name="children">Дети</string>
     <string name="children_with_x">Дети с %s</string>
     <string name="chime">Перезвон</string>
-    <string name="choose_a_city_or_use_your_device_location_to_cal">Выберите город или используйте геопозицию устройства для расчёта времени намаза и киблы.</string>
     <string name="choose_a_language">Выберите язык</string>
     <string name="choose_a_location">Выбрать местоположение</string>
     <string name="choose_a_location_in_muntathir">Выбрать местоположение в Muntathir</string>
@@ -75,11 +75,7 @@
     <string name="choose_a_translation_to_read_alongside_arabic">Выберите перевод для чтения вместе с арабским текстом.</string>
     <string name="choose_prayer">Выберите молитву</string>
     <string name="choose_rakaat">Выберите число ракаатов</string>
-    <string name="choose_the_calculation_method_you_follow_you_can">Выберите принятый вами метод расчёта. Его можно изменить позже в настройках.</string>
     <string name="choose_up_to_three_tabs_everything_else_stays_in">Выберите до трёх вкладок. Остальное останется в разделе «Инструменты».</string>
-    <string name="choose_your_app_language">Выберите язык приложения</string>
-    <string name="choose_your_location">Выберите ваше местоположение</string>
-    <string name="choose_your_preferred_language_in_ios_settings_r">Выберите нужный язык в настройках iOS. Вернитесь сюда для продолжения настройки.</string>
     <string name="clear_history">Очистить историю</string>
     <string name="colors_shown">Показываемые цвета</string>
     <string name="compass_unavailable">Компас недоступен</string>
@@ -101,7 +97,6 @@
     <string name="delete_this_highlight">Удалить это выделение?</string>
     <string name="device_direction">Направление устройства</string>
     <string name="device_location">Геопозиция устройства</string>
-    <string name="device_location_stays_on_this_device">Геопозиция устройства остаётся на этом устройстве.</string>
     <string name="dhuhr">Зухр</string>
     <string name="dhuhr_prayer">Намаз зухр</string>
     <string name="discard_changes">Отменить изменения</string>
@@ -324,7 +319,6 @@
     <string name="select_text_to_highlight_it_use_the_passage_acti">Выделите текст, чтобы подсветить его. Добавьте закладку через меню действий отрывка.</string>
     <string name="selected_location">Выбранное местоположение</string>
     <string name="sermons_unavailable">Проповеди недоступны</string>
-    <string name="set_a_location_to_view_prayer_times">Укажите местоположение для просмотра времени намаза.</string>
     <string name="set_location_in_app">Указать местоположение в приложении</string>
     <string name="set_up_muntathir">Настроить Muntathir</string>
     <string name="settings">Настройки</string>
@@ -344,7 +338,6 @@
     <string name="spouses">Супруги</string>
     <string name="start_x">Начать: %s</string>
     <string name="start_tasbih">Начать тасбих</string>
-    <string name="step_x_of_x">Шаг %1$s из %2$s</string>
     <string name="sunrise">Восход</string>
     <string name="sunset">Закат</string>
     <string name="supplication_x">Мольба %d</string>
@@ -435,6 +428,9 @@
     <string name="people_mentioned">Упомянутые люди</string>
     <string name="reciters">Чтецы</string>
     <string name="in_the_voice_of">От лица: %1$s</string>
+    <string name="in_the_voice_of_x_addressing_x">От лица: %1$s, обращаясь к: %2$s</string>
+    <string name="about">О ком</string>
     <string name="person">Человек</string>
     <string name="word_meaning">Значение слова</string>
+    <string name="search_literature">Поиск по литературе</string>
 </resources>

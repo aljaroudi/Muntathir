@@ -43,34 +43,74 @@ export function startSpeaker() {
   palette.open((c) => c.group === "Speaker" && c.id !== "speaker.set", "Who is speaking?");
 }
 
+/** Gives the voice in these lines a new speaker, or the poet's own voice. The addressee is asked next. */
 export function setSpeaker(person: Person | null) {
   const { from, to } = selectedLines();
   if (cutNote(from, to)) return status("Those lines would split a note. Include its whole phrase.");
-  const next: Voice[] = parts().flatMap((v) => {
+  const next = outside(from, to);
+  if (person) next.push({ from, to, personID: person.id });
+  change(next);
+  if (!person) return status("The poet's own voice · " + k("Mod-z") + " to undo");
+  status(speakerLabel(person.id) + " · " + k("Mod-z") + " to undo");
+  palette.open(
+    (c) => c.group === "Addressee" && c.id !== "addressee.set",
+    "Who are they addressing? Esc to skip",
+  );
+}
+
+/** Who the speaker addresses in these lines, or no one in particular. */
+export function setAddressee(person: Person | null) {
+  const { from, to } = selectedLines();
+  const inside = parts().filter((v) => v.from <= to && from <= v.to);
+  if (!inside.length) return status("These lines have no speaker. Set one first.");
+  const next = outside(from, to);
+  for (const v of inside)
+    next.push({
+      from: Math.max(v.from, from),
+      to: Math.min(v.to, to),
+      personID: v.personID,
+      ...(person ? { addresseeID: person.id } : {}),
+    });
+  change(next);
+  const voice = inside[0]!;
+  status(speakerLabel(voice.personID, person?.id) + " · " + k("Mod-z") + " to undo");
+}
+
+/** The parts with the lines `from`–`to` cut out. */
+function outside(from: number, to: number) {
+  return parts().flatMap((v) => {
     if (v.to < from || v.from > to) return [v];
     const kept: Voice[] = [];
     if (v.from < from) kept.push({ ...v, to: from - 1 });
     if (v.to > to) kept.push({ ...v, from: to + 1 });
     return kept;
   });
-  if (person) next.push({ from, to, personID: person.id });
+}
+
+function change(next: Voice[]) {
   app.view.dispatch({
     effects: setVoices.of(normalizeVoices(next, app.view.state.doc)),
     annotations: [isolateHistory.of("full"), Transaction.userEvent.of("input.annotation")],
   });
   metadata();
   app.view.focus();
-  status(
-    (person ? speakerLabel(person.id) : "The poet's own voice") + " · " + k("Mod-z") + " to undo",
-  );
 }
 
+const noSpeaker = () => {
+  const { from, to } = selectedLines();
+  return !parts().some((v) => v.from <= to && from <= v.to) && "These lines have no speaker";
+};
+
+/** A picked or typed name → `then(person)`, or why it can't be. */
+const picking = (then: (person: Person) => unknown) => (value: string) => {
+  const person = resolvePerson(value.trim());
+  if (typeof person === "string") return status(person);
+  then(person);
+};
+
 export function speakerCommands(): Command[] {
-  const pick = (value: string) => {
-    const person = resolvePerson(value.trim());
-    if (typeof person === "string") return status(person);
-    setSpeaker(person);
-  };
+  const speaker = picking(setSpeaker);
+  const addressee = picking(setAddressee);
   return [
     {
       id: "speaker.set",
@@ -84,10 +124,7 @@ export function speakerCommands(): Command[] {
       id: "speaker.clear",
       label: "The poet's own voice",
       group: "Speaker",
-      unavailable: () => {
-        const { from, to } = selectedLines();
-        return !parts().some((v) => v.from <= to && from <= v.to) && "These lines have no speaker";
-      },
+      unavailable: noSpeaker,
       run: () => setSpeaker(null),
     },
     ...[...choices.keys()].map((name): Command => ({
@@ -95,14 +132,50 @@ export function speakerCommands(): Command[] {
       label: name,
       aliases: aliases.get(name),
       group: "Speaker",
-      run: () => pick(name),
+      run: () => speaker(name),
     })),
     {
       id: "speaker.other",
       label: "Someone else…",
       group: "Speaker",
       run: () => {},
-      ask: { placeholder: "Speaker's name", run: (name) => name.trim() && pick(name) },
+      ask: { placeholder: "Speaker's name", run: (name) => name.trim() && speaker(name) },
+    },
+    {
+      id: "addressee.set",
+      label: "Set who these lines address",
+      group: "Addressee",
+      keys: ["Mod-Shift-y"],
+      scope: ["editor"],
+      unavailable: noSpeaker,
+      run: () =>
+        palette.open(
+          (c) => c.group === "Addressee" && c.id !== "addressee.set",
+          "Who are they addressing?",
+        ),
+    },
+    {
+      id: "addressee.none",
+      label: "No one in particular",
+      group: "Addressee",
+      unavailable: noSpeaker,
+      run: () => setAddressee(null),
+    },
+    ...[...choices.keys()].map((name): Command => ({
+      id: "addressee." + name,
+      label: name,
+      aliases: aliases.get(name),
+      group: "Addressee",
+      unavailable: noSpeaker,
+      run: () => addressee(name),
+    })),
+    {
+      id: "addressee.other",
+      label: "Someone else…",
+      group: "Addressee",
+      unavailable: noSpeaker,
+      run: () => {},
+      ask: { placeholder: "Addressee's name", run: (name) => name.trim() && addressee(name) },
     },
   ];
 }

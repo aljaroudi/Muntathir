@@ -1,7 +1,7 @@
 import { generateText } from "ai";
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
 
-export const model = "gemini-flash-latest";
+export const model = "gemini-flash-lite-latest";
 
 /** What the editor sends when a word-meaning note is opened. */
 export type DefineRequest = {

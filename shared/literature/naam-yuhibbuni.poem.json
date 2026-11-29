@@ -4,6 +4,11 @@
   "authors": [
     "عادل أشكناني"
   ],
+  "reciters": [
+    {
+      "name": "محمد الخاقاني"
+    }
+  ],
   "people": [
     {
       "id": "husayn-ibn-ali",
@@ -23,7 +28,6 @@
       "language": "ar",
       "source": "للميرزا عادل أشكناني؛ عن النص المودع في المشروع. حُذفت الفواصل المزخرفة وأقواس الأسماء. لم أجد نسخة مكتوبة ثانية.",
       "translator": "",
-      "description": "الحسين يحبّ من طينته من فاضل طين كربلاء، والخادم يريد أن يكون زهير لا الجعفي.",
       "runs": [
         {
           "text": "نعم "
@@ -104,8 +108,10 @@
       "notes": {
         "hubb": {
           "kind": "person",
-          "personID": "husayn-ibn-ali",
-          "body": "الحسين. نعم يحبّه."
+          "body": "الحسين. نعم يحبّه.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "karbala": {
           "kind": "meaning",
@@ -113,8 +119,10 @@
         },
         "husayn": {
           "kind": "person",
-          "personID": "husayn-ibn-ali",
-          "body": "الحسين. حبّه للعبد أكثر."
+          "body": "الحسين. حبّه للعبد أكثر.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "kaffi": {
           "kind": "meaning",
@@ -122,8 +130,10 @@
         },
         "zuhayr": {
           "kind": "person",
-          "personID": "zuhayr-ibn-al-qayn",
-          "body": "زهير بن القين. ثبت مع الحسين."
+          "body": "زهير بن القين. ثبت مع الحسين.",
+          "personIDs": [
+            "zuhayr-ibn-al-qayn"
+          ]
         },
         "jufi": {
           "kind": "meaning",
@@ -131,8 +141,10 @@
         },
         "akbar": {
           "kind": "person",
-          "personID": "ali-al-akbar",
-          "body": "علي الأكبر. خدّ الحسين على خدّه."
+          "body": "علي الأكبر. خدّ الحسين على خدّه.",
+          "personIDs": [
+            "ali-al-akbar"
+          ]
         },
         "yabqa": {
           "kind": "meaning",

@@ -19,10 +19,9 @@
       "language": "ar",
       "source": "للسيد مهدي البكاء؛ عن النص المودع في المشروع. حُذفت الفواصل المزخرفة. لم أجد نسخة مكتوبة ثانية.",
       "translator": "",
-      "description": "الناس على دين ملوكهم، وهو مملوك الحسين: دينه على القرآن فوق الرمح.",
       "runs": [
         {
-          "text": "الناس على دين ملوكهم\nو أنا "
+          "text": "(الناس على دين ملوكهم)\nو أنا "
         },
         {
           "text": "مملوك الحسين",
@@ -91,18 +90,24 @@
       "notes": {
         "mamlook": {
           "kind": "person",
-          "personID": "husayn-ibn-ali",
-          "body": "الحسين. الناس على دين ملوكهم، وهو مملوكه."
+          "body": "الحسين. الناس على دين ملوكهم، وهو مملوكه.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "dhabih": {
           "kind": "person",
-          "personID": "husayn-ibn-ali",
-          "body": "الذبيح: الحسين."
+          "body": "الذبيح: الحسين.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "sulayman": {
           "kind": "person",
-          "personID": "prophet-sulayman",
-          "body": "سليمان. الملك هنا كخاتمه المسلوب، والمُلك للحسين."
+          "body": "سليمان. الملك هنا كخاتمه المسلوب، والمُلك للحسين.",
+          "personIDs": [
+            "prophet-sulayman"
+          ]
         },
         "qulub": {
           "kind": "meaning",

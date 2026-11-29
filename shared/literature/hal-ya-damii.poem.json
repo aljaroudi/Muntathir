@@ -19,7 +19,6 @@
       "language": "ar",
       "source": "لعبود غفلة؛ عن قناة محبي باسم الكربلائي، بداية محرم. لم أجد نسخة مكتوبة ثانية. في العنوان «هل يدمعي»، والمطلع «هل يا دمعي».",
       "translator": "",
-      "description": "هلال المحرم ينعى: أمسى الحسين ذبيحاً، وسرور آل أمية.",
       "runs": [
         {
           "text": "هل يا دمعي "
@@ -94,18 +93,24 @@
         },
         "husayn": {
           "kind": "person",
-          "personID": "husayn-ibn-ali",
-          "body": "الحسين. أمسى ذبيحاً."
+          "body": "الحسين. أمسى ذبيحاً.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "dil": {
           "kind": "person",
-          "personID": "fatima-al-zahra",
-          "body": "ضلعها: فاطمة. مجد الحمولة."
+          "body": "ضلعها: فاطمة. مجد الحمولة.",
+          "personIDs": [
+            "fatima-al-zahra"
+          ]
         },
         "bint": {
           "kind": "person",
-          "personID": "husayn-ibn-ali",
-          "body": "ابن بنت النبي: الحسين."
+          "body": "ابن بنت النبي: الحسين.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         }
       }
     }

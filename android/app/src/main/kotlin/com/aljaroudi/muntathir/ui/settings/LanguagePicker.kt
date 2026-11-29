@@ -2,15 +2,19 @@ package com.aljaroudi.muntathir.ui.settings
 
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -62,15 +66,41 @@ private fun matchesScript(
  */
 @Composable
 fun AppLanguageRow(modifier: Modifier = Modifier) {
+    LanguageChooser { current, open ->
+        ListItem(
+            headlineContent = { Text(stringResource(R.string.app_language)) },
+            supportingContent = { Text(current?.let(::languageName) ?: stringResource(R.string.system_default)) },
+            leadingContent = { Icon(Icons.Outlined.Language, contentDescription = null) },
+            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+            modifier =
+                modifier
+                    .testTag(
+                        "app-language",
+                    ).selectable(selected = false, role = Role.Button, onClick = open),
+        )
+    }
+}
+
+/** [AppLanguageRow] as a secondary button, for the welcome page. */
+@Composable
+fun AppLanguageButton(modifier: Modifier = Modifier) {
+    LanguageChooser { current, open ->
+        OutlinedButton(onClick = open, modifier = modifier.testTag("app-language")) {
+            Icon(Icons.Outlined.Language, contentDescription = null, Modifier.size(ButtonDefaults.IconSize))
+            Text(
+                stringResource(R.string.app_language) + " · " +
+                    (current?.let(::languageName) ?: stringResource(R.string.system_default)),
+                Modifier.padding(start = ButtonDefaults.IconSpacing),
+            )
+        }
+    }
+}
+
+@Composable
+private fun LanguageChooser(content: @Composable (current: String?, open: () -> Unit) -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
     val current = currentLanguage()
-    ListItem(
-        headlineContent = { Text(stringResource(R.string.app_language)) },
-        supportingContent = { Text(current?.let(::languageName) ?: stringResource(R.string.system_default)) },
-        leadingContent = { Icon(Icons.Outlined.Language, contentDescription = null) },
-        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-        modifier = modifier.testTag("app-language").selectable(selected = false, role = Role.Button) { open = true },
-    )
+    content(current) { open = true }
     if (open) {
         LanguageDialog(current, onDismiss = { open = false }) { tag ->
             open = false

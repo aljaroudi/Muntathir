@@ -43,6 +43,8 @@ export type ComposerHost = {
   aliases(name: string): string[];
   changed(): void;
   kindChanged(kind: Kind): void;
+  /** A name was picked from the list: the name alone is a whole person note. */
+  picked(): void;
   keydown(e: KeyboardEvent): void;
 };
 
@@ -85,7 +87,8 @@ export function composerExtension(host: ComposerHost) {
     chips.append(...chipButtons);
 
     const person = combobox({
-      placeholder: "Person or verified Figure…",
+      multiple: true,
+      placeholder: "People or verified Figures, separated by commas…",
       choices: host.people,
       aliases: host.aliases,
       onInput(value) {
@@ -96,7 +99,7 @@ export function composerExtension(host: ComposerHost) {
         host.changed();
         sync();
       },
-      onPick: () => body.focus(),
+      onPick: () => host.picked(),
     });
     person.root.classList.add("person-field");
 
@@ -159,13 +162,13 @@ export function composerExtension(host: ComposerHost) {
         b.setAttribute("aria-checked", String(kindOrder[i] === d.kind)),
       );
       person.root.hidden = d.kind !== "person";
-      if (document.activeElement !== person.input) person.set(d.person);
+      if (force || document.activeElement !== person.input) person.set(d.person);
       if (force || document.activeElement !== body) body.value = d.body;
       body.placeholder = placeholder(d.kind);
       grow();
       const keys: [string, string][] = [
         ["Mod-Enter", "save"],
-        ...(d.kind === "meaning" ? ([["Mod-g", "suggest"]] as [string, string][]) : []),
+        ...(d.kind !== "general" ? ([["Mod-g", "suggest"]] as [string, string][]) : []),
         ["Escape", d.dirty ? "keep draft" : "close"],
         ["Mod-Shift-Enter", "move"],
         ["Mod-Shift-Backspace", d.id ? "remove" : "discard"],

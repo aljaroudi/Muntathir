@@ -92,15 +92,7 @@ struct TodayView: View {
                                     && $0.date > now
                             }
                         if prayers.isEmpty {
-                            ContentUnavailableView {
-                                Label("Prayer Times Unavailable", systemImage: "clock")
-                            } description: {
-                                Text("This location needs to be updated to calculate prayer times.")
-                            } actions: {
-                                NavigationLink("Choose a location") {
-                                    LocationPicker()
-                                }
-                            }
+                            LocationPrompt(message: "This location needs to be updated to calculate prayer times.")
                         } else if model.preferences.horizontalPrayerTimes {
                             Divider()
                             HorizontalPrayerTimes(prayers: prayers, next: next?.name) { prayer in
@@ -151,23 +143,9 @@ struct TodayView: View {
                             }
                         }
                     } else {
-                        ContentUnavailableView {
-                            Label(
-                                "Prayer Times Unavailable",
-                                systemImage: "clock"
-                            )
-                        } description: {
-                            Text("Set a location to view prayer times.")
-                        } actions: {
-                            NavigationLink {
-                                LocationPicker()
-                            } label: {
-                                Label(
-                                    "Choose a location",
-                                    systemImage: "location"
-                                )
-                            }
-                        }
+                        LocationPrompt(
+                            message: "Allow location access to see prayer times for where you are. Your location stays on this device."
+                        )
                     }
                 }
                 .appTip(.prayers, enabled: !prayers.isEmpty)
@@ -490,3 +468,50 @@ struct UpcomingEventCard: View {
             .environment(\.dynamicTypeSize, .accessibility2)
     }
 #endif
+
+/// Today's empty prayer card: asks for the device location in place, so prayer times appear without
+/// leaving Today, and offers city search for people who keep location access off.
+private struct LocationPrompt: View {
+    var message: LocalizedStringKey
+    @Environment(AppModel.self) private var model
+    @State private var locating = false
+
+    var body: some View {
+        let service = model.locationService
+        ContentUnavailableView {
+            Label("Prayer Times Unavailable", systemImage: "clock")
+        } description: {
+            Text(message)
+        } actions: {
+            Button {
+                locating = true
+                service.locate()
+            } label: {
+                if locating, service.isBusy {
+                    ProgressView()
+                } else {
+                    Label("Use device location", systemImage: "location")
+                }
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(locating && service.isBusy)
+            .accessibilityIdentifier("use-device-location")
+            NavigationLink {
+                LocationPicker()
+            } label: {
+                Label("Search for a city", systemImage: "magnifyingglass")
+            }
+            .accessibilityIdentifier("search-for-a-city")
+            if locating, let message = service.message {
+                Text(message)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .onChange(of: service.current) { _, location in
+            guard locating, let location else { return }
+            locating = false
+            model.applyLive(location)
+        }
+    }
+}

@@ -30,6 +30,7 @@
     <string name="allow_time_sensitive_alerts_in_settings_and_focu">設定と集中モードで即時通知を許可してください。サウンドは消音モードと着信音・通知音の音量に従います。</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">サジダを数えるには、設定でカメラへのアクセスを許可してください。</string>
     <string name="allow_location_access_and_precise_location_in_se">キブラを確認するには、設定で位置情報へのアクセスと「正確な位置情報」を許可してください。</string>
+    <string name="allow_location_access_to_see_prayer_times_for_wh">現在地の礼拝時刻を表示するには、位置情報へのアクセスを許可してください。位置情報はこのデバイス内にとどまります。</string>
     <string name="announcement_notifications">発表の通知</string>
     <string name="app_language">Appの言語</string>
     <string name="apple_weather_attribution">Apple Weatherの出典</string>
@@ -64,7 +65,6 @@
     <string name="children">子</string>
     <string name="children_with_x">%sとの子</string>
     <string name="chime">チャイム</string>
-    <string name="choose_a_city_or_use_your_device_location_to_cal">都市を選択するか、デバイスの位置情報を使って礼拝時刻とキブラを計算します。</string>
     <string name="choose_a_language">言語を選択</string>
     <string name="choose_a_location">場所を選択</string>
     <string name="choose_a_location_in_muntathir">Muntathirで場所を選択</string>
@@ -72,11 +72,7 @@
     <string name="choose_a_translation_to_read_alongside_arabic">アラビア語と併せて読む翻訳を選びます。</string>
     <string name="choose_prayer">礼拝を選択</string>
     <string name="choose_rakaat">ラカア数を選択</string>
-    <string name="choose_the_calculation_method_you_follow_you_can">従う計算方式を選択してください。後で設定から変更できます。</string>
     <string name="choose_up_to_three_tabs_everything_else_stays_in">タブは3つまで選べます。その他の項目はツールに表示されます。</string>
-    <string name="choose_your_app_language">Appの言語を選択</string>
-    <string name="choose_your_location">現在地を選択</string>
-    <string name="choose_your_preferred_language_in_ios_settings_r">iOSの設定で希望する言語を選び、ここに戻って設定を続けてください。</string>
     <string name="clear_history">履歴を消去</string>
     <string name="colors_shown">表示する色の数</string>
     <string name="compass_unavailable">コンパスを利用できません</string>
@@ -98,7 +94,6 @@
     <string name="delete_this_highlight">このハイライトを削除しますか？</string>
     <string name="device_direction">デバイスの向き</string>
     <string name="device_location">デバイスの位置情報</string>
-    <string name="device_location_stays_on_this_device">デバイスの位置情報はこのデバイス内にのみ保存されます。</string>
     <string name="dhuhr">ズフル</string>
     <string name="dhuhr_prayer">ズフルの礼拝</string>
     <string name="discard_changes">変更を破棄</string>
@@ -321,7 +316,6 @@
     <string name="select_text_to_highlight_it_use_the_passage_acti">テキストを選択してハイライトできます。本文の操作からブックマークを追加できます。</string>
     <string name="selected_location">選択した場所</string>
     <string name="sermons_unavailable">説教を読み込めません</string>
-    <string name="set_a_location_to_view_prayer_times">礼拝時刻を表示する場所を設定してください。</string>
     <string name="set_location_in_app">Appで場所を設定</string>
     <string name="set_up_muntathir">Muntathirを設定</string>
     <string name="settings">設定</string>
@@ -341,7 +335,6 @@
     <string name="spouses">配偶者</string>
     <string name="start_x">%sを開始</string>
     <string name="start_tasbih">タスビーフを始める</string>
-    <string name="step_x_of_x">ステップ%1$s／%2$s</string>
     <string name="sunrise">日の出</string>
     <string name="sunset">日の入り</string>
     <string name="supplication_x">祈願 %d</string>
@@ -432,6 +425,9 @@
     <string name="people_mentioned">登場人物</string>
     <string name="reciters">朗詠者</string>
     <string name="in_the_voice_of">%1$sの言葉として</string>
+    <string name="in_the_voice_of_x_addressing_x">%2$sに語りかける%1$sの言葉として</string>
+    <string name="about">この詩の主題</string>
     <string name="person">人物</string>
     <string name="word_meaning">語の意味</string>
+    <string name="search_literature">文学を検索</string>
 </resources>

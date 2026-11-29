@@ -104,7 +104,8 @@ reciters.oninput = () => {
 };
 
 details.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && !(e.target instanceof HTMLTextAreaElement)) {
+  const target = e.target as HTMLElement;
+  if (e.key === "Enter" && !(target instanceof HTMLTextAreaElement) && !target.closest(".combo")) {
     e.preventDefault();
     toggleDetails(false);
   }

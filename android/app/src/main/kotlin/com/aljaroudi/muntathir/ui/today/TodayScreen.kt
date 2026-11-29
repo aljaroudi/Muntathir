@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -40,7 +41,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -80,6 +80,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.core.view.WindowCompat
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aljaroudi.muntathir.R
 import com.aljaroudi.muntathir.core.calendar.EventTiming
@@ -91,13 +92,24 @@ import com.aljaroudi.muntathir.ui.components.currentLocale
 import com.aljaroudi.muntathir.ui.components.icon
 import com.aljaroudi.muntathir.ui.components.rememberNotificationPermission
 import com.aljaroudi.muntathir.ui.components.title
+import com.aljaroudi.muntathir.ui.location.DeviceLocationControls
+import com.aljaroudi.muntathir.ui.location.DeviceLocationSection
+import com.aljaroudi.muntathir.ui.location.LocateStatus
 import kotlinx.coroutines.flow.first
 import java.time.Duration
 import java.util.Locale
 
 /** Callbacks from Today; the shell routes them. */
 class TodayActions(
-    val onChooseLocation: () -> Unit = {},
+    /** Asks for the device location in place, so prayer times appear without leaving Today. */
+    val locationPrompt: @Composable () -> Unit = {
+        DeviceLocationControls(
+            null,
+            LocateStatus.Idle,
+            onLocate = {},
+            horizontalAlignment = Alignment.CenterHorizontally,
+        )
+    },
     val onOpenCalendar: () -> Unit = {},
     val onAlert: (PrayerName, Boolean) -> Unit = { _, _ -> },
     val onHide: (PrayerName) -> Unit = {},
@@ -108,7 +120,6 @@ class TodayActions(
 @Composable
 fun TodayScreen(
     viewModel: TodayViewModel,
-    onChooseLocation: () -> Unit,
     onOpenCalendar: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -122,7 +133,9 @@ fun TodayScreen(
     TodayContent(
         state,
         TodayActions(
-            onChooseLocation = onChooseLocation,
+            locationPrompt = {
+                DeviceLocationSection(hiltViewModel(), horizontalAlignment = Alignment.CenterHorizontally)
+            },
             onOpenCalendar = onOpenCalendar,
             onAlert = { prayer, enabled ->
                 if (enabled) {
@@ -312,13 +325,16 @@ private fun PrayerCard(
             }
             when {
                 state.location == null -> {
-                    Unavailable(stringResource(R.string.set_a_location_to_view_prayer_times), actions.onChooseLocation)
+                    Unavailable(
+                        stringResource(R.string.allow_location_access_to_see_prayer_times_for_wh),
+                        actions.locationPrompt,
+                    )
                 }
 
                 state.prayers.isEmpty() -> {
                     Unavailable(
                         stringResource(R.string.this_location_needs_to_be_updated_to_calculate_p),
-                        actions.onChooseLocation,
+                        actions.locationPrompt,
                     )
                 }
 
@@ -342,7 +358,7 @@ private fun PrayerCard(
 @Composable
 private fun Unavailable(
     message: String,
-    onChooseLocation: () -> Unit,
+    locationPrompt: @Composable () -> Unit,
 ) {
     Column(
         Modifier.fillMaxWidth().padding(vertical = 16.dp),
@@ -357,9 +373,8 @@ private fun Unavailable(
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        FilledTonalButton(onClick = onChooseLocation, Modifier.testTag("choose-location")) {
-            Text(stringResource(R.string.choose_a_location))
-        }
+        Spacer(Modifier.height(4.dp))
+        locationPrompt()
     }
 }
 

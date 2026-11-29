@@ -31,7 +31,6 @@
       "language": "ar",
       "source": "لطمية على لسان الزهراء، للشاعر ملا علي بن فايز، من إصدار كليم الحسين ١٤٢٨هـ؛ عن قناة القصائد المكتوبة. لم أجد شاهداً مكتوباً ثانياً كاملاً.",
       "translator": "",
-      "description": "الزهراء تُسأل عن نوحها، فتجيب أن كل مصيبة هانت عندها دون الحسين.",
       "runs": [
         {
           "text": "هالنوح يا ",
@@ -235,28 +234,38 @@
       "notes": {
         "zahra": {
           "kind": "person",
-          "personID": "fatima-al-zahra",
-          "body": "فاطمة الزهراء، المتكلمة."
+          "body": "فاطمة الزهراء، المتكلمة.",
+          "personIDs": [
+            "fatima-al-zahra"
+          ]
         },
         "husayn": {
           "kind": "person",
-          "personID": "husayn-ibn-ali",
-          "body": "الإمام الحسين. النوح الأعظم عليه."
+          "body": "الإمام الحسين. النوح الأعظم عليه.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "masmum": {
           "kind": "person",
-          "personID": "hasan-ibn-ali",
-          "body": "المسموم: الإمام الحسن بن علي."
+          "body": "المسموم: الإمام الحسن بن علي.",
+          "personIDs": [
+            "hasan-ibn-ali"
+          ]
         },
         "abu": {
           "kind": "person",
-          "personID": "ali-ibn-abi-talib",
-          "body": "أبوهم: الإمام علي، قتيل ابن ملجم."
+          "body": "أبوهم: الإمام علي، قتيل ابن ملجم.",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
         },
         "muljam": {
           "kind": "person",
           "body": "عبد الرحمن بن ملجم، قاتل أمير المؤمنين",
-          "personID": "ibn-muljam"
+          "personIDs": [
+            "ibn-muljam"
+          ]
         },
         "ch": {
           "kind": "meaning",
@@ -265,17 +274,23 @@
         "acdf48dc-9720-49fa-bb9a-c3686e37488e": {
           "kind": "person",
           "body": "",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "14734937-e938-4100-b0d9-c5087ed4b2a2": {
           "kind": "person",
           "body": "",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "08705765-c364-4695-8504-dda544cbdedd": {
           "kind": "person",
           "body": "",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "015623dc-77cb-49d1-a454-86c14a6d4e15": {
           "kind": "meaning",
@@ -284,7 +299,9 @@
         "2d656083-4511-44b6-89e6-eb124208d43a": {
           "kind": "person",
           "body": "",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "ca8a2a63-6839-4d87-b2f0-cf967404658d": {
           "kind": "meaning",
@@ -293,12 +310,16 @@
         "26e1f3d7-a978-40e3-9866-346ba8afebf3": {
           "kind": "person",
           "body": "",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "b31601f4-be58-46c5-b8ff-2db51b231883": {
           "kind": "person",
           "body": "",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "4b988e85-db13-4b72-95a1-6cde240c2dfa": {
           "kind": "meaning",
@@ -311,12 +332,16 @@
         "cb19ca5f-7348-4ec9-9454-bb94b7c704d7": {
           "kind": "person",
           "body": "",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "ea1e276f-f886-4fcc-8faa-c21acce8dac8": {
           "kind": "person",
           "body": "",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         }
       }
     }

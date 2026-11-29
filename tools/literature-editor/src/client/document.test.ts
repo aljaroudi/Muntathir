@@ -10,6 +10,7 @@ import {
   conflict,
   voices,
   setVoices,
+  normalizeVoices,
   activeMark,
   ordered,
   type Mark,
@@ -93,17 +94,25 @@ test("re-serializing a bundled poem after an edit keeps note order", async () =>
 test("speaker parts survive edits as whole lines, round-trip, and undo with the text", () => {
   const edition = fixture.editions[1];
   let state = documentState(edition);
-  expect(state.field(voices)).toEqual([{ from: 7, to: 38, personID: "ali" }]);
+  expect(state.field(voices)).toEqual([
+    { from: 7, to: 38, personID: "ali", addresseeID: "traveller" },
+  ]);
   expect(serialize(state).runs).toEqual(edition.runs);
   // Typing inside and at the end of the part keeps it on whole lines.
   state = state.update({ changes: { from: state.doc.length, insert: "!" } }).state;
-  expect(state.field(voices)).toEqual([{ from: 7, to: 39, personID: "ali" }]);
+  expect(state.field(voices)).toEqual([
+    { from: 7, to: 39, personID: "ali", addresseeID: "traveller" },
+  ]);
   // Removing the blank line above keeps the part on its own line.
   const closer = state.update({ changes: { from: 6, to: 7 } }).state;
-  expect(closer.field(voices)).toEqual([{ from: 6, to: 38, personID: "ali" }]);
+  expect(closer.field(voices)).toEqual([
+    { from: 6, to: 38, personID: "ali", addresseeID: "traveller" },
+  ]);
   // Joining the part's line onto the poet's line makes the whole joined line the part.
   const joined = closer.update({ changes: { from: 5, to: 6 } }).state;
-  expect(joined.field(voices)).toEqual([{ from: 0, to: 37, personID: "ali" }]);
+  expect(joined.field(voices)).toEqual([
+    { from: 0, to: 37, personID: "ali", addresseeID: "traveller" },
+  ]);
   // Removing the speaker is one undoable step.
   const cleared = state.update({
     effects: setVoices.of([]),
@@ -112,7 +121,44 @@ test("speaker parts survive edits as whole lines, round-trip, and undo with the 
   expect(serialize(cleared).runs.some((r: Run) => r.speakerID)).toBe(false);
   let restored = cleared;
   undo({ state: cleared, dispatch: (tr) => (restored = tr.state) });
-  expect(restored.field(voices)).toEqual([{ from: 7, to: 39, personID: "ali" }]);
+  expect(restored.field(voices)).toEqual([
+    { from: 7, to: 39, personID: "ali", addresseeID: "traveller" },
+  ]);
+});
+
+test("a part's addressee round-trips, and parts to different people stay apart", () => {
+  const edition = structuredClone(fixture.editions[1]);
+  let state = documentState(edition);
+  // The same speaker addressing someone else on the next lines starts a new part.
+  state = state.update({ changes: { from: state.doc.length, insert: "\nTo you" } }).state;
+  const end = state.doc.length;
+  state = state.update({
+    effects: setVoices.of([
+      { ...state.field(voices)[0]!, to: 38 },
+      { from: 39, to: end, personID: "ali" },
+    ]),
+  }).state;
+  expect(state.field(voices)).toEqual([
+    { from: 7, to: 38, personID: "ali", addresseeID: "traveller" },
+    { from: 39, to: end, personID: "ali" },
+  ]);
+  const runs = serialize(state).runs;
+  expect(runs.at(-1)).toEqual({ text: "To you", speakerID: "ali" });
+  expect(runs.at(-2)).toEqual({ text: "\n" });
+  expect(runs.at(-3)?.addresseeID).toBe("traveller");
+  expect(documentState({ ...edition, runs }).field(voices)).toEqual(state.field(voices));
+  // Touching parts of the same speaker and addressee merge into one.
+  const merged = state.update({
+    effects: setVoices.of(
+      normalizeVoices(
+        state.field(voices).map((v) => ({ ...v, addresseeID: "traveller" })),
+        state.doc,
+      ),
+    ),
+  }).state;
+  expect(merged.field(voices)).toEqual([
+    { from: 7, to: end, personID: "ali", addresseeID: "traveller" },
+  ]);
 });
 
 test("the active note is the smallest phrase around the caret or selection", () => {

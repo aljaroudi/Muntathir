@@ -7,7 +7,6 @@
     <string name="decrease_x">تقليل %1$s</string>
     <string name="increase_x">زيادة %1$s</string>
     <string name="update_location">تحديث الموقع</string>
-    <string name="use_your_device_location_to_calculate_prayer_times">استخدم موقع جهازك لحساب أوقات الصلاة والقبلة.</string>
     <string name="location_access_is_disabled_allow_it_in_settings">الوصول إلى الموقع معطّل. اسمح به في الإعدادات لحساب أوقات الصلاة.</string>
     <string name="could_not_find_your_location_try_again">تعذّر تحديد موقعك. حاول مرة أخرى.</string>
     <string name="system_default">لغة النظام</string>

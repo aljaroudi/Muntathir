@@ -23,7 +23,7 @@
       "language": "ar",
       "source": "ميمية الفرزدق في مدح الإمام علي بن الحسين زين العابدين (٢٧ بيتاً)؛ عن ويكي مصدر العربية. والخبر مرويّ في كتاب الأغاني لأبي الفرج الأصفهاني، وبحار الأنوار للمجلسي.",
       "translator": "",
-      "description": "رُوي أنّ هشام بن عبد الملك حجّ قبل خلافته فلم يقدر على استلام الحجر من الزحام، ثم أقبل الإمام علي بن الحسين زين العابدين فانفرج له الناس حتى استلمه. فسأل رجلٌ من أهل الشام: من هذا؟ فقال هشام: لا أعرفه. فقال الفرزدق: أنا أعرفه، وأنشد هذه القصيدة، فحبسه هشام.",
+      "description": "رُوي أنّ هشام بن عبد الملك حجّ قبل خلافته فلم يقدر على استلام الحجر من الزحام، ثم أقبل الإمام علي بن الحسين زين العابدين فانفرج له الناس حتى استلمه. فسأل رجلٌ من أهل الشام: من هذا؟",
       "runs": [
         {
           "text": "هَذا الّذي تَعرِفُ "
@@ -275,7 +275,9 @@
         "prophet": {
           "kind": "person",
           "body": "يعني رسول الله محمداً ﷺ، جدّ الممدوح.",
-          "personID": "prophet-muhammad"
+          "personIDs": [
+            "prophet-muhammad"
+          ]
         },
         "alam": {
           "kind": "meaning",
@@ -284,7 +286,9 @@
         "fatima": {
           "kind": "person",
           "body": "السيدة فاطمة الزهراء بنت رسول الله ﷺ، جدّة الإمام السجاد.",
-          "personID": "fatima-al-zahra"
+          "personIDs": [
+            "fatima-al-zahra"
+          ]
         },
         "wakf": {
           "kind": "meaning",
@@ -333,7 +337,9 @@
         "jadd": {
           "kind": "person",
           "body": "جدّه رسول الله محمد ﷺ، الذي فُضّل على الأنبياء.",
-          "personID": "prophet-muhammad"
+          "personIDs": [
+            "prophet-muhammad"
+          ]
         },
         "naba": {
           "kind": "meaning",
@@ -362,12 +368,16 @@
         "sajjad": {
           "kind": "person",
           "body": "الإمام علي بن الحسين، زين العابدين والسجاد، وهو الممدوح بالقصيدة.",
-          "personID": "ali-zayn-al-abidin"
+          "personIDs": [
+            "ali-zayn-al-abidin"
+          ]
         },
         "e9fda19c-63f2-45ee-8b03-f041bac3e104": {
           "kind": "person",
           "body": "رسول الله",
-          "personID": "prophet-muhammad"
+          "personIDs": [
+            "prophet-muhammad"
+          ]
         },
         "a63dfa27-dffe-43a9-a93a-98142338cdf4": {
           "kind": "meaning",

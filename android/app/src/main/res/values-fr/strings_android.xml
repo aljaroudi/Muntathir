@@ -7,7 +7,6 @@
     <string name="decrease_x">Diminuer %1$s</string>
     <string name="increase_x">Augmenter %1$s</string>
     <string name="update_location">Mettre à jour la position</string>
-    <string name="use_your_device_location_to_calculate_prayer_times">Utilisez la position de l\'appareil pour calculer les heures de prière et la qibla.</string>
     <string name="location_access_is_disabled_allow_it_in_settings">L\'accès à la position est désactivé. Autorisez-le dans les Paramètres pour calculer les heures de prière.</string>
     <string name="could_not_find_your_location_try_again">Impossible de trouver votre position. Réessayez.</string>
     <string name="system_default">Langue du système</string>

@@ -82,3 +82,58 @@ test("speaker parts name a person and cover whole lines", () => {
   delete ending.editions[1].runs[4].speakerID;
   expect(() => validate(ending, true, figures)).toThrow("end at the end of a line");
 });
+
+test("an addressee belongs to a speaker part, which then covers whole lines to one person", () => {
+  const poem = structuredClone(fixture);
+  const runs = poem.editions[1].runs;
+  for (const run of runs.slice(1)) run.addresseeID = "nobody";
+  expect(() => validate(poem, true, figures)).toThrow("Only a speaker part can address someone.");
+  for (const run of runs.slice(1)) run.addresseeID = "traveller";
+  delete runs[2].addresseeID;
+  // Changing addressee mid-line splits the part mid-line.
+  expect(() => validate(poem, true, figures)).toThrow("end at the end of a line");
+  for (const run of runs) delete run.addresseeID;
+  expect(validate(poem, true, figures)).toBe(poem);
+  const lone = structuredClone(fixture);
+  delete lone.editions[1].runs[1].speakerID;
+  lone.editions[1].runs.splice(0, 2, { text: "Light\n\nLight for ", addresseeID: "ali" });
+  expect(() => validate(lone, true, figures)).toThrow("Only a speaker part can address someone.");
+});
+
+test("who the poem is about names people in the poem, once each", () => {
+  const poem = structuredClone(fixture);
+  expect(poem.subjectIDs).toEqual(["ali"]);
+  poem.subjectIDs.push("traveller");
+  expect(validate(poem, true, figures)).toBe(poem);
+  poem.subjectIDs.push("ali");
+  expect(() => validate(poem, true, figures)).toThrow("subjectIDs");
+  poem.subjectIDs = ["nobody"];
+  expect(() => validate(poem, true, figures)).toThrow("Choose a person for who the poem is about.");
+  poem.subjectIDs = [];
+  expect(() => validate(poem, true, figures)).toThrow("subjectIDs");
+  delete poem.subjectIDs;
+  expect(validate(poem, true, figures)).toBe(poem);
+});
+
+test("every shipped poem follows poem.schema.json and resolves its references", async () => {
+  const library = `${import.meta.dir}/../../../shared/literature`;
+  const names = await Array.fromAsync(new Bun.Glob("*.poem.json").scan(library));
+  expect(names.length).toBeGreaterThan(0);
+  for (const name of names) {
+    const poem = await Bun.file(`${library}/${name}`).json();
+    expect(() => validate(poem, true, figures), name).not.toThrow();
+  }
+});
+
+test("the schema rejects misshapen notes with where they are", () => {
+  const poem = structuredClone(fixture);
+  const [id, note] = Object.entries<any>(poem.editions[0].notes).find(
+    ([, n]) => n.kind !== "person",
+  )!;
+  note.personIDs = ["ali"];
+  expect(() => validate(poem, true, figures)).toThrow(`editions/0/notes/${id}`);
+  const person = structuredClone(fixture);
+  const p = Object.values<any>(person.editions[0].notes).find((n) => n.kind === "person")!;
+  p.personIDs = [];
+  expect(() => validate(person, true, figures)).toThrow("personIDs");
+});

@@ -31,6 +31,7 @@
     <string name="allow_time_sensitive_alerts_in_settings_and_focu">Ayarlar ve Odak içinde Zamana Duyarlı uyarılara izin verin. Ses, Sessiz moda ve Zil Sesi ve Uyarılar düzeyine uyar.</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">Secdeleri saymak için Ayarlar’dan kamera erişimine izin verin.</string>
     <string name="allow_location_access_and_precise_location_in_se">Kıbleyi bulmak için Ayarlar’da konum erişimine ve Tam Konum’a izin verin.</string>
+    <string name="allow_location_access_to_see_prayer_times_for_wh">Bulunduğunuz yerin namaz vakitlerini görmek için konum erişimine izin verin. Konumunuz bu cihazda kalır.</string>
     <string name="announcement_notifications">Duyuru bildirimleri</string>
     <string name="app_language">Uygulama dili</string>
     <string name="apple_weather_attribution">Apple Weather kaynak bilgisi</string>
@@ -65,7 +66,6 @@
     <string name="children">Çocuklar</string>
     <string name="children_with_x">%s ile çocukları</string>
     <string name="chime">Çan melodisi</string>
-    <string name="choose_a_city_or_use_your_device_location_to_cal">Namaz vakitlerini ve kıbleyi hesaplamak için bir şehir seçin veya aygıtınızın konumunu kullanın.</string>
     <string name="choose_a_language">Dil seçin</string>
     <string name="choose_a_location">Konum seç</string>
     <string name="choose_a_location_in_muntathir">Muntathir’de konum seç</string>
@@ -73,11 +73,7 @@
     <string name="choose_a_translation_to_read_alongside_arabic">Arapça metnin yanında okumak için bir çeviri seçin.</string>
     <string name="choose_prayer">Namazı seçin</string>
     <string name="choose_rakaat">Rekât sayısını seçin</string>
-    <string name="choose_the_calculation_method_you_follow_you_can">Takip ettiğiniz hesaplama yöntemini seçin. Daha sonra Ayarlar’dan değiştirebilirsiniz.</string>
     <string name="choose_up_to_three_tabs_everything_else_stays_in">En fazla üç sekme seçin. Diğerleri Araçlar’da kalır.</string>
-    <string name="choose_your_app_language">Uygulama dilinizi seçin</string>
-    <string name="choose_your_location">Konumunuzu seçin</string>
-    <string name="choose_your_preferred_language_in_ios_settings_r">iOS Ayarları’ndan tercih ettiğiniz dili seçin. Kuruluma devam etmek için buraya dönün.</string>
     <string name="clear_history">Geçmişi temizle</string>
     <string name="colors_shown">Gösterilen renkler</string>
     <string name="compass_unavailable">Pusula kullanılamıyor</string>
@@ -99,7 +95,6 @@
     <string name="delete_this_highlight">Bu vurgu silinsin mi?</string>
     <string name="device_direction">Aygıt yönü</string>
     <string name="device_location">Aygıt konumu</string>
-    <string name="device_location_stays_on_this_device">Aygıt konumu bu aygıtta kalır.</string>
     <string name="dhuhr">Öğle</string>
     <string name="dhuhr_prayer">Öğle namazı</string>
     <string name="discard_changes">Değişiklikleri sil</string>
@@ -322,7 +317,6 @@
     <string name="select_text_to_highlight_it_use_the_passage_acti">Vurgulamak için metni seçin. Yer imi eklemek için metin bölümünün işlemlerini kullanın.</string>
     <string name="selected_location">Seçilen konum</string>
     <string name="sermons_unavailable">Hutbelere erişilemiyor</string>
-    <string name="set_a_location_to_view_prayer_times">Namaz vakitlerini görmek için bir konum ayarlayın.</string>
     <string name="set_location_in_app">Konumu uygulamada ayarla</string>
     <string name="set_up_muntathir">Muntathir’i kur</string>
     <string name="settings">Ayarlar</string>
@@ -342,7 +336,6 @@
     <string name="spouses">Eşler</string>
     <string name="start_x">%s namazını başlat</string>
     <string name="start_tasbih">Tesbihe başla</string>
-    <string name="step_x_of_x">Adım %1$s / %2$s</string>
     <string name="sunrise">Güneşin doğuşu</string>
     <string name="sunset">Güneşin batışı</string>
     <string name="supplication_x">Dua %d</string>
@@ -433,6 +426,9 @@
     <string name="people_mentioned">Adı geçen kişiler</string>
     <string name="reciters">Okuyanlar</string>
     <string name="in_the_voice_of">%1$s ağzından</string>
+    <string name="in_the_voice_of_x_addressing_x">%1$s ağzından, %2$s’a hitaben</string>
+    <string name="about">Hakkında</string>
     <string name="person">Kişi</string>
     <string name="word_meaning">Sözcük anlamı</string>
+    <string name="search_literature">Edebiyatta ara</string>
 </resources>

@@ -9,8 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -22,9 +20,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -39,7 +35,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -50,12 +45,8 @@ import androidx.lifecycle.viewModelScope
 import com.aljaroudi.muntathir.R
 import com.aljaroudi.muntathir.core.app.AppModel
 import com.aljaroudi.muntathir.core.app.AppState
-import com.aljaroudi.muntathir.core.app.DeviceState
-import com.aljaroudi.muntathir.core.prayer.PrayerMethod
 import com.aljaroudi.muntathir.ui.components.rememberNotificationPermission
-import com.aljaroudi.muntathir.ui.components.title
-import com.aljaroudi.muntathir.ui.location.DeviceLocationSection
-import com.aljaroudi.muntathir.ui.settings.AppLanguageRow
+import com.aljaroudi.muntathir.ui.settings.AppLanguageButton
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -71,12 +62,13 @@ class OnboardingViewModel
 
         fun move(by: Int) = viewModelScope.launch { model.moveOnboarding(by) }
 
-        fun setMethod(method: PrayerMethod) = viewModelScope.launch { model.update { it.copy(prayerMethod = method) } }
-
         fun complete() = viewModelScope.launch { model.completeOnboarding() }
     }
 
-/** Swift `OnboardingView`: five steps, persisted on every move so setup resumes after a restart. */
+/**
+ * Swift `OnboardingView`: a welcome page (with the app language) and prayer reminders, persisted on every move
+ * so setup resumes after a restart. The location is asked for on Today, and the method stays at its default.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OnboardingScreen(
@@ -121,64 +113,36 @@ fun OnboardingScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Column(Modifier.widthIn(max = 560.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(24.dp)) {
-                val count = DeviceState.STEPS.last + 1
-                Text(
-                    stringResource(R.string.step_x_of_x, "${step + 1}", "$count"),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                LinearProgressIndicator(progress = { (step + 1f) / count }, Modifier.fillMaxWidth())
-                when (step) {
-                    0 -> {
-                        Welcome()
+                if (step == 0) {
+                    Welcome()
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Button(
+                            onClick = { viewModel.move(1) },
+                            modifier = Modifier.fillMaxWidth().testTag("onboarding-continue"),
+                        ) { Text(stringResource(R.string.get_started)) }
+                        AppLanguageButton(Modifier.fillMaxWidth())
                     }
-
-                    1 -> {
-                        Heading(R.string.choose_your_app_language)
-                        AppLanguageRow()
-                    }
-
-                    2 -> {
-                        Heading(R.string.choose_your_location)
-                        Text(stringResource(R.string.use_your_device_location_to_calculate_prayer_times))
-                        DeviceLocationSection(hiltViewModel())
-                    }
-
-                    3 -> {
-                        Heading(R.string.prayer_calculations)
-                        Text(stringResource(R.string.choose_the_calculation_method_you_follow_you_can))
-                        MethodPicker(state.preferences.prayerMethod, viewModel::setMethod)
-                    }
-
-                    else -> {
-                        Heading(R.string.prayer_reminders)
-                        Text(stringResource(R.string.enable_notifications_for_your_selected_prayers_y))
-                        if (denied) {
-                            Text(stringResource(R.string.notifications_are_disabled_enable_them_in_system))
-                            Button(onClick = viewModel::complete, Modifier.testTag("onboarding-finish")) {
-                                Text(stringResource(R.string.finish_setup))
-                            }
-                        } else {
-                            Button(onClick = {
-                                requesting = true
-                                requestNotifications()
-                            }, enabled = !requesting) { Text(stringResource(R.string.enable_notifications)) }
-                            TextButton(
-                                onClick = viewModel::complete,
-                                enabled = !requesting,
-                                modifier = Modifier.testTag("onboarding-finish"),
-                            ) {
-                                Text(stringResource(R.string.not_now))
-                            }
+                } else {
+                    Heading(R.string.prayer_reminders)
+                    Text(stringResource(R.string.enable_notifications_for_your_selected_prayers_y))
+                    if (denied) {
+                        Text(stringResource(R.string.notifications_are_disabled_enable_them_in_system))
+                        Button(onClick = viewModel::complete, Modifier.testTag("onboarding-finish")) {
+                            Text(stringResource(R.string.finish_setup))
+                        }
+                    } else {
+                        Button(onClick = {
+                            requesting = true
+                            requestNotifications()
+                        }, enabled = !requesting) { Text(stringResource(R.string.enable_notifications)) }
+                        TextButton(
+                            onClick = viewModel::complete,
+                            enabled = !requesting,
+                            modifier = Modifier.testTag("onboarding-finish"),
+                        ) {
+                            Text(stringResource(R.string.not_now))
                         }
                     }
-                }
-                if (step < DeviceState.STEPS.last) {
-                    Button(
-                        onClick = { viewModel.move(1) },
-                        enabled = step != 2 || state.location?.isValid == true,
-                        modifier = Modifier.testTag("onboarding-continue"),
-                    ) { Text(stringResource(if (step == 0) R.string.get_started else R.string.continue_text)) }
                 }
             }
         }
@@ -216,28 +180,5 @@ private fun Feature(
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
         Text(stringResource(text))
-    }
-}
-
-@Composable
-fun MethodPicker(
-    selected: PrayerMethod,
-    onSelect: (PrayerMethod) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Column(modifier.selectableGroup()) {
-        PrayerMethod.entries.forEach { method ->
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .selectable(selected = method == selected, role = Role.RadioButton) { onSelect(method) }
-                    .padding(vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                RadioButton(selected = method == selected, onClick = null)
-                Text(stringResource(method.title))
-            }
-        }
     }
 }

@@ -39,7 +39,6 @@
       "language": "ar",
       "source": "للملا عطية الجمري، «حرق الخيام بالنار»، ٢٣ بيتاً من الجمرات الودية؛ عن شعراء أهل البيت. في مقتطف المنبر «بالخيم نار» و«صغار» و«يا حسين»، لا «الخيم بالنار» و«زغار» و«يحسين».",
       "translator": "",
-      "description": "زينب تحتار وقد شُبّت الخيام، فتنادي الحسين، فيردّها إلى سكينة ثم إلى العباس والأكبر والقاسم.",
       "runs": [
         {
           "text": "زينب احتارت",
@@ -144,8 +143,10 @@
       "notes": {
         "zaynab": {
           "kind": "person",
-          "personID": "zaynab-bint-ali",
-          "body": "زينب. احتارت عند حرق الخيام."
+          "body": "زينب. احتارت عند حرق الخيام.",
+          "personIDs": [
+            "zaynab-bint-ali"
+          ]
         },
         "zughar": {
           "kind": "meaning",
@@ -153,13 +154,17 @@
         },
         "husayn": {
           "kind": "person",
-          "personID": "husayn-ibn-ali",
-          "body": "الحسين. طريح، وهي تناديه."
+          "body": "الحسين. طريح، وهي تناديه.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "sukayna": {
           "kind": "person",
-          "personID": "sukayna-bint-al-husayn",
-          "body": "سكينة. يردّها إليه حتى لا يذيبها نوحه."
+          "body": "سكينة. يردّها إليه حتى لا يذيبها نوحه.",
+          "personIDs": [
+            "sukayna-bint-al-husayn"
+          ]
         },
         "yamin": {
           "kind": "meaning",
@@ -167,23 +172,31 @@
         },
         "abbas": {
           "kind": "person",
-          "personID": "abbas-ibn-ali",
-          "body": "العباس. على الشريعة، كفوفه قطيعة."
+          "body": "العباس. على الشريعة، كفوفه قطيعة.",
+          "personIDs": [
+            "abbas-ibn-ali"
+          ]
         },
         "akbar": {
           "kind": "person",
-          "personID": "ali-al-akbar",
-          "body": "علي الأكبر. أيست منه."
+          "body": "علي الأكبر. أيست منه.",
+          "personIDs": [
+            "ali-al-akbar"
+          ]
         },
         "mustafa": {
           "kind": "person",
-          "personID": "prophet-muhammad",
-          "body": "المصطفى. الأكبر يشبهه."
+          "body": "المصطفى. الأكبر يشبهه.",
+          "personIDs": [
+            "prophet-muhammad"
+          ]
         },
         "jasim": {
           "kind": "person",
-          "personID": "qasim-ibn-al-hasan",
-          "body": "القاسم. تنوح عنده فلا تردّ الروح."
+          "body": "القاسم. تنوح عنده فلا تردّ الروح.",
+          "personIDs": [
+            "qasim-ibn-al-hasan"
+          ]
         },
         "zada": {
           "kind": "meaning",

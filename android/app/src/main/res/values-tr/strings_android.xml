@@ -7,7 +7,6 @@
     <string name="decrease_x">%1$s azalt</string>
     <string name="increase_x">%1$s artır</string>
     <string name="update_location">Konumu güncelle</string>
-    <string name="use_your_device_location_to_calculate_prayer_times">Namaz vakitlerini ve kıbleyi hesaplamak için cihaz konumunu kullanın.</string>
     <string name="location_access_is_disabled_allow_it_in_settings">Konum erişimi kapalı. Namaz vakitlerini hesaplamak için Ayarlar\'dan izin verin.</string>
     <string name="could_not_find_your_location_try_again">Konumunuz bulunamadı. Tekrar deneyin.</string>
     <string name="system_default">Sistem varsayılanı</string>

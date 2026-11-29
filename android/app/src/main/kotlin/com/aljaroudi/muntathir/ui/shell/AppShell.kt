@@ -182,7 +182,6 @@ fun AppShell(
                             entry<TodayRoute> {
                                 TodayScreen(
                                     hiltViewModel(),
-                                    onChooseLocation = { navigator.push(LocationRoute) },
                                     onOpenCalendar = {
                                         val calendar = ToolRoute(AppTool.Calendar)
                                         if (calendar in tabs) navigator.select(calendar) else navigator.push(calendar)
@@ -257,7 +256,12 @@ fun AppShell(
                                 )
                             }
                             entry<PoemRoute>(metadata = ListDetailSceneStrategy.detailPane()) { route ->
-                                LiteratureScreen(route.id, detailBack, open = { navigator.push(it) })
+                                LiteratureScreen(
+                                    route.id,
+                                    detailBack,
+                                    open = { navigator.push(it) },
+                                    edition = route.edition,
+                                )
                             }
                             entry<SermonRoute>(metadata = ListDetailSceneStrategy.detailPane()) { route ->
                                 SermonsScreen(

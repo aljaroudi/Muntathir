@@ -25,7 +25,6 @@
       "language": "ar",
       "source": "أهزوجة بلا شاعر مسمّى؛ عن موقع قصيدي. المطلع وبند «صلوا على أحمد» موافقان لأهازيج معاريس القطيف، وفيها «أبو حسين» مكان «أبو الحسنين»، و«بالله يا سامعين» مكان «ختام المرسلين». قصيدة عبدالله القرمزي التي تفتتح بالمطلع نفسه قصيدة أخرى في مولد الحجة.",
       "translator": "",
-      "description": "صلوات على النبي وعلي، ثم المعراج، ورؤية علي يصلي في السماء.",
       "runs": [
         {
           "text": "يا سامع الصوت صل على "
@@ -97,13 +96,17 @@
       "notes": {
         "nabi": {
           "kind": "person",
-          "personID": "prophet-muhammad",
-          "body": "رسول الله محمد."
+          "body": "رسول الله محمد.",
+          "personIDs": [
+            "prophet-muhammad"
+          ]
         },
         "ali": {
           "kind": "person",
-          "personID": "ali-ibn-abi-talib",
-          "body": "علي بن أبي طالب، ابن عم النبي."
+          "body": "علي بن أبي طالب، ابن عم النبي.",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
         },
         "fatima": {
           "kind": "meaning",
@@ -111,18 +114,24 @@
         },
         "jibril": {
           "kind": "person",
-          "personID": "jibril",
-          "body": "جبريل، دلّ النبي في المعراج."
+          "body": "جبريل، دلّ النبي في المعراج.",
+          "personIDs": [
+            "jibril"
+          ]
         },
         "karrar": {
           "kind": "person",
-          "personID": "ali-ibn-abi-talib",
-          "body": "الكرار: علي."
+          "body": "الكرار: علي.",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
         },
         "zahra": {
           "kind": "person",
-          "personID": "fatima-al-zahra",
-          "body": "فاطمة الزهراء."
+          "body": "فاطمة الزهراء.",
+          "personIDs": [
+            "fatima-al-zahra"
+          ]
         },
         "laad": {
           "kind": "meaning",

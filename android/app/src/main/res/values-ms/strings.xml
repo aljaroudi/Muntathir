@@ -30,6 +30,7 @@
     <string name="allow_time_sensitive_alerts_in_settings_and_focu">Benarkan amaran peka masa dalam Tetapan dan Fokus. Bunyi mengikut mod Senyap dan kelantangan Nada Dering dan Amaran.</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">Benarkan akses kamera dalam Tetapan untuk mengira sujud.</string>
     <string name="allow_location_access_and_precise_location_in_se">Benarkan akses lokasi dan Lokasi Tepat dalam Tetapan untuk mencari kiblat.</string>
+    <string name="allow_location_access_to_see_prayer_times_for_wh">Benarkan akses lokasi untuk melihat waktu solat di tempat anda. Lokasi anda kekal pada peranti ini.</string>
     <string name="announcement_notifications">Pemberitahuan pengumuman</string>
     <string name="app_language">Bahasa aplikasi</string>
     <string name="apple_weather_attribution">Atribusi Apple Weather</string>
@@ -64,7 +65,6 @@
     <string name="children">Anak</string>
     <string name="children_with_x">Anak bersama %s</string>
     <string name="chime">Loceng lembut</string>
-    <string name="choose_a_city_or_use_your_device_location_to_cal">Pilih bandar atau gunakan lokasi peranti untuk mengira waktu solat dan kiblat.</string>
     <string name="choose_a_language">Pilih bahasa</string>
     <string name="choose_a_location">Pilih lokasi</string>
     <string name="choose_a_location_in_muntathir">Pilih lokasi dalam Muntathir</string>
@@ -72,11 +72,7 @@
     <string name="choose_a_translation_to_read_alongside_arabic">Pilih terjemahan untuk dibaca bersama teks Arab.</string>
     <string name="choose_prayer">Pilih solat</string>
     <string name="choose_rakaat">Pilih bilangan rakaat</string>
-    <string name="choose_the_calculation_method_you_follow_you_can">Pilih kaedah pengiraan yang anda ikuti. Anda boleh mengubahnya kemudian dalam Seting.</string>
     <string name="choose_up_to_three_tabs_everything_else_stays_in">Pilih sehingga tiga tab. Yang lain kekal dalam Alatan.</string>
-    <string name="choose_your_app_language">Pilih bahasa aplikasi anda</string>
-    <string name="choose_your_location">Pilih lokasi anda</string>
-    <string name="choose_your_preferred_language_in_ios_settings_r">Pilih bahasa dalam Seting iOS. Kembali ke sini untuk meneruskan persediaan.</string>
     <string name="clear_history">Padam sejarah</string>
     <string name="colors_shown">Warna dipaparkan</string>
     <string name="compass_unavailable">Kompas tidak tersedia</string>
@@ -98,7 +94,6 @@
     <string name="delete_this_highlight">Padam sorotan ini?</string>
     <string name="device_direction">Arah peranti</string>
     <string name="device_location">Lokasi peranti</string>
-    <string name="device_location_stays_on_this_device">Lokasi peranti kekal pada peranti ini.</string>
     <string name="dhuhr">Zohor</string>
     <string name="dhuhr_prayer">Solat Zohor</string>
     <string name="discard_changes">Buang perubahan</string>
@@ -321,7 +316,6 @@
     <string name="select_text_to_highlight_it_use_the_passage_acti">Pilih teks untuk menyerlahkannya. Gunakan tindakan petikan untuk menambah penanda buku.</string>
     <string name="selected_location">Lokasi dipilih</string>
     <string name="sermons_unavailable">Khutbah tidak tersedia</string>
-    <string name="set_a_location_to_view_prayer_times">Tetapkan lokasi untuk melihat waktu solat.</string>
     <string name="set_location_in_app">Tetapkan lokasi dalam aplikasi</string>
     <string name="set_up_muntathir">Sediakan Muntathir</string>
     <string name="settings">Seting</string>
@@ -341,7 +335,6 @@
     <string name="spouses">Pasangan</string>
     <string name="start_x">Mulakan %s</string>
     <string name="start_tasbih">Mulakan tasbih</string>
-    <string name="step_x_of_x">Langkah %1$s daripada %2$s</string>
     <string name="sunrise">Syuruk</string>
     <string name="sunset">Matahari terbenam</string>
     <string name="supplication_x">Doa %d</string>
@@ -432,6 +425,9 @@
     <string name="people_mentioned">Individu yang disebut</string>
     <string name="reciters">Munsyid</string>
     <string name="in_the_voice_of">Dengan suara %1$s</string>
+    <string name="in_the_voice_of_x_addressing_x">Dengan suara %1$s, kepada %2$s</string>
+    <string name="about">Tentang</string>
     <string name="person">Individu</string>
     <string name="word_meaning">Makna perkataan</string>
+    <string name="search_literature">Cari kesusasteraan</string>
 </resources>

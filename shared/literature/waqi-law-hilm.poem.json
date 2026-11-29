@@ -1,0 +1,191 @@
+{
+  "id": "waqi-law-hilm",
+  "title": "واقع لو حلم",
+  "authors": [
+    "عادل أشكناني"
+  ],
+  "people": [
+    {
+      "id": "ruqayya-bint-al-husayn",
+      "figureID": "ruqayya-bint-al-husayn"
+    },
+    {
+      "id": "zaynab-bint-ali",
+      "figureID": "zaynab-bint-ali"
+    },
+    {
+      "id": "husayn-ibn-ali",
+      "figureID": "husayn-ibn-ali"
+    }
+  ],
+  "editions": [
+    {
+      "language": "ar",
+      "source": "للميرزا عادل أشكناني؛ عن النص المودع في المشروع. حُذفت نقاط الوقف «..».",
+      "translator": "",
+      "description": "",
+      "runs": [
+        {
+          "text": "ما أدري واقع لو حلم\nوأنا اللي بعيوني ",
+          "speakerID": "ruqayya-bint-al-husayn"
+        },
+        {
+          "text": "شفته",
+          "noteIDs": [
+            "shufta"
+          ],
+          "speakerID": "ruqayya-bint-al-husayn"
+        },
+        {
+          "text": "\nيم راسي واقف مبتسم\nلكنها مجروح شفته\n\nتالي تدنّا ويمي قعد",
+          "speakerID": "ruqayya-bint-al-husayn"
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "text": "صاح ونحب يا عمّة يا عمة\nگلّي ",
+          "speakerID": "husayn-ibn-ali",
+          "addresseeID": "ruqayya-bint-al-husayn"
+        },
+        {
+          "text": "اجيلچ",
+          "noteIDs": [
+            "ajilich"
+          ],
+          "speakerID": "husayn-ibn-ali",
+          "addresseeID": "ruqayya-bint-al-husayn"
+        },
+        {
+          "text": " بلا جسد\nيا للعجب يا عمّه يا عمّه\nباچر وعدنه بس الوعد\nابطشت الذهب يا عمّه يا عمّه",
+          "speakerID": "husayn-ibn-ali",
+          "addresseeID": "ruqayya-bint-al-husayn"
+        },
+        {
+          "text": "\n\n"
+        },
+        {
+          "text": "وينه؟ أنا ",
+          "speakerID": "ruqayya-bint-al-husayn"
+        },
+        {
+          "text": "رقية",
+          "noteIDs": [
+            "ruqayya"
+          ],
+          "speakerID": "ruqayya-bint-al-husayn"
+        },
+        {
+          "text": " و",
+          "speakerID": "ruqayya-bint-al-husayn"
+        },
+        {
+          "text": "حسين",
+          "noteIDs": [
+            "1280c9ae-74a4-4846-86e5-7d834687323d"
+          ],
+          "speakerID": "ruqayya-bint-al-husayn"
+        },
+        {
+          "text": " اريده\nوينه؟ متى أضمّه و",
+          "speakerID": "ruqayya-bint-al-husayn"
+        },
+        {
+          "text": "أشتَم",
+          "noteIDs": [
+            "5c6ed359-71bd-4b38-af19-65f4509f9dbc"
+          ],
+          "speakerID": "ruqayya-bint-al-husayn"
+        },
+        {
+          "text": " وريده\nوينه؟ ريته يمر على راسي بيده",
+          "speakerID": "ruqayya-bint-al-husayn"
+        },
+        {
+          "text": "\n\n"
+        },
+        {
+          "text": "رقيه عمّه حبيبچ الـ طوّل غيابه\nرقيه عمّه اجالچ بليل الخرابة\nرقيه عمّه شيل الغطه عن ",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "الطشت",
+          "noteIDs": [
+            "tasht"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "\nشوفي ",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "الأبو",
+          "noteIDs": [
+            "dede6fbe-f190-4cb1-92d8-691a23e990d9"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": " شيبه صبح بالدّم خضابه",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "\n\nهذا حسين يالناشدتي وينه\nهذا حسين راسه "
+        },
+        {
+          "text": "گاطعينه",
+          "noteIDs": [
+            "qati"
+          ]
+        },
+        {
+          "text": "\nهذا حسين واصوابه ابجبينه"
+        }
+      ],
+      "notes": {
+        "shufta": {
+          "kind": "meaning",
+          "body": "رأيته."
+        },
+        "ajilich": {
+          "kind": "meaning",
+          "body": "أجي لك."
+        },
+        "ruqayya": {
+          "kind": "person",
+          "body": "رقية. تسأل عن الحسين.",
+          "personIDs": [
+            "ruqayya-bint-al-husayn"
+          ]
+        },
+        "tasht": {
+          "kind": "meaning",
+          "body": "الطست."
+        },
+        "qati": {
+          "kind": "meaning",
+          "body": "قاطعينه."
+        },
+        "1280c9ae-74a4-4846-86e5-7d834687323d": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        },
+        "5c6ed359-71bd-4b38-af19-65f4509f9dbc": {
+          "kind": "meaning",
+          "body": "أشم"
+        },
+        "dede6fbe-f190-4cb1-92d8-691a23e990d9": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { networkInterfaces } from "node:os"; // Bun has no native equivalent.
 import index from "./client/index.html";
 import { define, type DefineRequest } from "./define.ts";
+import { identify, type IdentifyRequest } from "./identify.ts";
 import { fileName, validate } from "./poem.ts";
 
 const root = `${import.meta.dir}/../../..`;
@@ -79,6 +80,20 @@ const server = Bun.serve({
           return Response.json({ saved: `shared/literature/${id}${suffix}` });
         } catch (e) {
           return problem(message(e));
+        }
+      },
+    },
+    "/api/identify": {
+      async POST(req) {
+        const key = await geminiKey();
+        if (!key) return problem("Set GEMINI_API_KEY to suggest people.", 503);
+        try {
+          const request = (await req.json()) as IdentifyRequest;
+          if (!request.phrase?.trim() || !request.choices?.length)
+            return problem("Nothing to identify.");
+          return Response.json({ names: await identify(request, key) });
+        } catch (e) {
+          return problem(message(e), 502);
         }
       },
     },

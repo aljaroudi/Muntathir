@@ -35,7 +35,6 @@
       "language": "ar",
       "source": "للشيخ كاظم منظور الكربلائي؛ عن موقع القصائد الولائية، مقابلةً بقناة القصائد المكتوبة. في اللازمة مرة «الجفن». في شعراء أهل البيت نص آخر باللازمة نفسها وأبياته غير هذه.",
       "translator": "",
-      "description": "لسان حال القاسم يودع أمه رملة: اذكريني إذا مرّت زفة شباب، فحنّتي دمي.",
       "runs": [
         {
           "text": "يمه ذكريني",
@@ -192,13 +191,17 @@
         },
         "jasim": {
           "kind": "person",
-          "personID": "qasim-ibn-al-hasan",
-          "body": "جاسم: القاسم بن الحسن."
+          "body": "جاسم: القاسم بن الحسن.",
+          "personIDs": [
+            "qasim-ibn-al-hasan"
+          ]
         },
         "ramla": {
           "kind": "person",
-          "personID": "ramla",
-          "body": "رملة، أم القاسم."
+          "body": "رملة، أم القاسم.",
+          "personIDs": [
+            "ramla"
+          ]
         },
         "qalbi": {
           "kind": "meaning",
@@ -218,28 +221,38 @@
         },
         "jadd": {
           "kind": "person",
-          "personID": "prophet-muhammad",
-          "body": "جده رسول الله."
+          "body": "جده رسول الله.",
+          "personIDs": [
+            "prophet-muhammad"
+          ]
         },
         "hasan": {
           "kind": "person",
-          "personID": "hasan-ibn-ali",
-          "body": "الحسن بن علي، أبو القاسم."
+          "body": "الحسن بن علي، أبو القاسم.",
+          "personIDs": [
+            "hasan-ibn-ali"
+          ]
         },
         "amm": {
           "kind": "person",
-          "personID": "husayn-ibn-ali",
-          "body": "عمه الحسين. يفزع إليه في الطف."
+          "body": "عمه الحسين. يفزع إليه في الطف.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "zahra": {
           "kind": "person",
-          "personID": "fatima-al-zahra",
-          "body": "فاطمة الزهراء، جدته."
+          "body": "فاطمة الزهراء، جدته.",
+          "personIDs": [
+            "fatima-al-zahra"
+          ]
         },
         "amm2": {
           "kind": "person",
-          "personID": "husayn-ibn-ali",
-          "body": "عمه الحسين. تربّى في حجره."
+          "body": "عمه الحسين. تربّى في حجره.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         }
       }
     }

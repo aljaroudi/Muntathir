@@ -17,7 +17,8 @@ struct Poem: Decodable, Identifiable {
         enum Kind: String, Decodable { case person, meaning, general }
         let kind: Kind
         let body: String
-        let personID: String?
+        /// Who a person note is about: ids in `people`.
+        let personIDs: [String]?
     }
 
     struct Run: Decodable {
@@ -25,6 +26,8 @@ struct Poem: Decodable, Identifiable {
         let noteIDs: [String]?
         /// The person whose voice (لسان الحال) this run is in. Speaker parts cover whole lines.
         let speakerID: String?
+        /// The person the speaker addresses in this part; only set alongside `speakerID`.
+        let addresseeID: String?
     }
 
     struct Edition: Decodable {
@@ -42,12 +45,23 @@ struct Poem: Decodable, Identifiable {
     let id, title: String
     let authors: [String]
     let reciters: [Reciter]?
+    /// Who the poem is about: ids in `people`.
+    let subjectIDs: [String]?
     let people: [Person]
 
-    /// The Figure a person note is about, if it links one.
-    func figureID(of note: Note) -> String? {
-        guard let id = note.personID else { return nil }
-        return people.first { $0.id == id }?.figureID
+    /// The people the poem is about, in the poem's order.
+    var subjects: [Person] {
+        (subjectIDs ?? []).compactMap { id in people.first { $0.id == id } }
+    }
+
+    /// The people a person note is about, in the note's order.
+    func people(in note: Note) -> [Person] {
+        (note.personIDs ?? []).compactMap { id in people.first { $0.id == id } }
+    }
+
+    /// The Figures a person note links.
+    func figureIDs(of note: Note) -> [String] {
+        people(in: note).compactMap(\.figureID)
     }
 
     let editions: [Edition]
@@ -64,13 +78,44 @@ struct Poem: Decodable, Identifiable {
             .sorted { $0.byline.localizedStandardCompare($1.byline) == .orderedAscending }
     }
 
-    /// People named in person notes or speaking a part of the poem, in reading order.
+    /// A line of verse matching a search, in one edition.
+    struct LineMatch: Identifiable {
+        let edition, line: Int
+        let text: String
+        var id: String {
+            "\(edition):\(line)"
+        }
+    }
+
+    /// The edition's lines of verse, with runs joined so a line split at a note reads whole; blank lines left out.
+    static func lines(in edition: Edition) -> [String] {
+        edition.runs.map(\.text).joined().components(separatedBy: "\n")
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { !$0.isEmpty }
+    }
+
+    /// Whether the title or the poets match the search.
+    func titleMatches(_ terms: [String]) -> Bool {
+        !terms.isEmpty && ([title] + authors).contains { !SearchMatch.ranges(in: $0, terms: terms).isEmpty }
+    }
+
+    /// Each line, in every edition, that matches the search.
+    func lineMatches(_ terms: [String]) -> [LineMatch] {
+        guard !terms.isEmpty else { return [] }
+        return editions.indices.flatMap { edition in
+            Self.lines(in: editions[edition]).enumerated().compactMap { line, text in
+                SearchMatch.ranges(in: text, terms: terms).isEmpty ? nil : LineMatch(edition: edition, line: line, text: text)
+            }
+        }
+    }
+
+    /// People named in person notes, speaking a part of the poem or addressed in one, in reading order.
     var mentions: [Person] {
         var seen: Set<String> = []
         return editions.flatMap { edition in
             edition.runs.flatMap { run in
-                let named = edition.notes(for: run).filter { $0.kind == .person }.compactMap(\.personID)
-                return ([run.speakerID].compactMap(\.self) + named).compactMap { id -> Person? in
+                let named = edition.notes(for: run).filter { $0.kind == .person }.flatMap { $0.personIDs ?? [] }
+                return ([run.speakerID, run.addresseeID].compactMap(\.self) + named).compactMap { id -> Person? in
                     guard seen.insert(id).inserted else { return nil }
                     return people.first { $0.id == id }
                 }

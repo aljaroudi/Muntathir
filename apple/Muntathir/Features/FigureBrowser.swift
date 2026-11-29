@@ -11,6 +11,8 @@ enum FigureRoute: Hashable, Codable {
     case sermon(id: String, title: String, speakerID: String)
     case sermonPassage(id: String, title: String, speakerID: String, segment: String, edition: String?, query: String)
     case poem(String)
+    /// A poem opened from a matching line in search, in that line's edition.
+    case poemLine(id: String, edition: Int, line: Int)
     case sermonsSaved
     case quran(QuranSelection)
     case supplication(id: Int, query: String)
@@ -168,6 +170,7 @@ struct FigureRouteView: View {
         case let .sermonPassage(id, title, speakerID, segment, edition, query):
             SermonDestination(id: id, title: title, speakerID: speakerID, segment: segment, edition: edition, query: query)
         case let .poem(id): PoemDestination(id: id)
+        case let .poemLine(id, edition, _): PoemDestination(id: id, edition: edition)
         case .sermonsSaved: SermonsSavedView()
         case let .sermon(id, title, speakerID): SermonDestination(id: id, title: title, speakerID: speakerID)
         case let .quran(selection): QuranSelectionDetail(selection: selection)

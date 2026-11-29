@@ -2,7 +2,7 @@
   "id": "sallat-ala-jism",
   "title": "صلّت على جسم الحسين",
   "authors": [
-    "رضا بن محمد الموسوي الهندي"
+    "السيد رضا الهندي"
   ],
   "people": [
     {
@@ -19,7 +19,6 @@
       "language": "ar",
       "source": "منتخبٌ من قصيدة السيد رضا الموسوي الهندي في رثاء الحسين، ١٥ بيتاً مما دار في المجالس؛ عن منتدى الكفيل، مقابلةً بنقل شبكة نور الإحقاقي الذي يبدأ من بيت «صلّت على جسم الحسين». لم أجد في هذين الشاهدين ديواناً أطول من هذا المنتخب.",
       "translator": "",
-      "description": "يخاطب الحسينُ الجيشَ بأنه ابن بنت نبيّهم، ثم تصلّي السيوف على جسمه، فيمضي ظامئاً، ويُرفع رأسه على الرمح وهو يتلو الكتاب.",
       "runs": [
         {
           "text": "لم أنسه إذ قام فيهم خاطباً\nفإذا همُ لا يملكون خطابا\n\nيدعو ألستُ أنا ابن بنت "
@@ -197,13 +196,17 @@
       "notes": {
         "husayn": {
           "kind": "person",
-          "personID": "husayn-ibn-ali",
-          "body": "الإمام الحسين بن علي."
+          "body": "الإمام الحسين بن علي.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "nabi": {
           "kind": "person",
-          "personID": "prophet-muhammad",
-          "body": "رسول الله محمد، جدّ الحسين."
+          "body": "رسول الله محمد، جدّ الحسين.",
+          "personIDs": [
+            "prophet-muhammad"
+          ]
         },
         "zuba": {
           "kind": "meaning",
@@ -224,7 +227,9 @@
         "5ab61dbe-9470-40cb-b46e-1a84082ac442": {
           "kind": "person",
           "body": "",
-          "personID": "prophet-muhammad"
+          "personIDs": [
+            "prophet-muhammad"
+          ]
         },
         "56c0f07f-0482-4460-b186-915dcea2432b": {
           "kind": "meaning",
@@ -233,7 +238,9 @@
         "77395cf0-14c4-47a8-868e-7df77acf8d13": {
           "kind": "person",
           "body": "",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "bd52dabe-3fe0-49e6-b220-b553d5d36d4b": {
           "kind": "meaning",
@@ -242,12 +249,16 @@
         "4e0203b3-c54e-4fb7-95eb-35eb9f153c5a": {
           "kind": "person",
           "body": "",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "4fd05d06-41a5-41fe-ae79-2aa6cc0f96c1": {
           "kind": "person",
           "body": "",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "f56b2f8a-f1af-41bc-b087-1d964cb72b2b": {
           "kind": "meaning",
@@ -268,7 +279,9 @@
         "fb260409-26ec-4c78-b0c4-80eec9a2fa95": {
           "kind": "person",
           "body": "",
-          "personID": "prophet-muhammad"
+          "personIDs": [
+            "prophet-muhammad"
+          ]
         },
         "de36e794-1f79-4692-9be6-b574da8cb8bb": {
           "kind": "meaning",
@@ -277,12 +290,16 @@
         "dbfe307d-615f-452a-ba99-da2d5d316a2c": {
           "kind": "person",
           "body": "",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "a0f7a637-6db0-4d76-a0c5-ee7878c589fe": {
           "kind": "person",
           "body": "",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         }
       }
     }

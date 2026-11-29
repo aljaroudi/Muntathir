@@ -32,7 +32,7 @@ data class DeviceState(
     val deliveredAnnouncements: Set<String> = emptySet(),
 ) {
     companion object {
-        val STEPS = 0..4
+        val STEPS = 0..1
     }
 }
 
@@ -197,14 +197,13 @@ class AppModel private constructor(
             mutableState.value = current.copy(device = device)
         }
 
-    suspend fun completeOnboarding(): Boolean =
+    /** Finishes setup; a location is asked for on Today, not here. */
+    suspend fun completeOnboarding() =
         mutex.withLock {
             val current = mutableState.value
-            if (current.location?.isValid != true) return false
             val device = current.device.copy(onboardingCompleted = true, onboardingStep = 0)
             storage.saveDevice(device)
             mutableState.value = current.copy(device = device)
-            true
         }
 
     /** Applies a feed's confirmations and announces the current and next months'. Throws [CalendarException] on conflict. */

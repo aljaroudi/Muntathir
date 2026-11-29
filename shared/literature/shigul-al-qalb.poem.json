@@ -35,7 +35,6 @@
       "language": "ar",
       "source": "للشيخ كاظم منظور الكربلائي، وقرأها حمزة الصغير؛ عن شبكة رافد. المطلع موافق لما أُرسل، وفيه «وجعله» لا «واجعله»، و«إنولد» لا «نولد»، و«آخره» لا «آخرة». في رافد «دنيا وآخرهوياك» مرة واحدة، وفُصلت. لم أجد شاهداً مكتوباً ثانياً للقصيدة كلها.",
       "translator": "",
-      "description": "عهد مع علي من خلق آدم إلى الغدير: حبه يزكّي العمل في الدارين.",
       "runs": [
         {
           "text": "شيگول",
@@ -233,13 +232,17 @@
         },
         "haydar": {
           "kind": "person",
-          "personID": "ali-ibn-abi-talib",
-          "body": "حيدر: الإمام علي بن أبي طالب."
+          "body": "حيدر: الإمام علي بن أبي طالب.",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
         },
         "jibril": {
           "kind": "person",
-          "personID": "jibril",
-          "body": "جبريل. أخذ قبضة التراب التي خُلق منها آدم."
+          "body": "جبريل. أخذ قبضة التراب التي خُلق منها آدم.",
+          "personIDs": [
+            "jibril"
+          ]
         },
         "badi": {
           "kind": "meaning",
@@ -259,18 +262,24 @@
         },
         "yunus": {
           "kind": "person",
-          "personID": "yunus",
-          "body": "النبي يونس. نُجّي من الحوت."
+          "body": "النبي يونس. نُجّي من الحوت.",
+          "personIDs": [
+            "yunus"
+          ]
         },
         "nuh": {
           "kind": "person",
-          "personID": "nuh",
-          "body": "النبي نوح. صُنعت له السفينة."
+          "body": "النبي نوح. صُنعت له السفينة.",
+          "personIDs": [
+            "nuh"
+          ]
         },
         "nabi": {
           "kind": "person",
-          "personID": "prophet-muhammad",
-          "body": "رسول الله محمد. نور علي من شمعته."
+          "body": "رسول الله محمد. نور علي من شمعته.",
+          "personIDs": [
+            "prophet-muhammad"
+          ]
         },
         "ygul": {
           "kind": "meaning",
@@ -278,8 +287,10 @@
         },
         "nimrod": {
           "kind": "person",
-          "personID": "nimrod",
-          "body": "نمرود. أُطفئت ناره."
+          "body": "نمرود. أُطفئت ناره.",
+          "personIDs": [
+            "nimrod"
+          ]
         },
         "galbi": {
           "kind": "meaning",

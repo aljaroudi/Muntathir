@@ -25,7 +25,6 @@
       "language": "ar",
       "source": "أهزوجة معاريس من تراث القطيف، والنص نفسه متعارف في البحرين؛ عن منتدى تاروت، والافتتاح موافق لنقل ملتقى الشعراء. في الشاهد «أبفاطم»، والمعنى بفاطم. في البحرين تُكتب «عگب» و«خلايگ». الأداء يعيد المطلع، والنص المكتوب يورده مرة.",
       "translator": "",
-      "description": "يهزجون لعلي بردّ الشمس، وقتل مرحب، وركوب كتف النبي.",
       "runs": [
         {
           "text": "شي الله "
@@ -115,8 +114,10 @@
       "notes": {
         "ali": {
           "kind": "person",
-          "personID": "ali-ibn-abi-talib",
-          "body": "يا أبا الحسن: الإمام علي."
+          "body": "يا أبا الحسن: الإمام علي.",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
         },
         "aqb": {
           "kind": "meaning",
@@ -132,28 +133,38 @@
         },
         "haydar": {
           "kind": "person",
-          "personID": "ali-ibn-abi-talib",
-          "body": "حيدر: علي بن أبي طالب."
+          "body": "حيدر: علي بن أبي طالب.",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
         },
         "nabi": {
           "kind": "person",
-          "personID": "prophet-muhammad",
-          "body": "رسول الله محمد. رقي علي كتفه وكسر الأصنام."
+          "body": "رسول الله محمد. رقي علي كتفه وكسر الأصنام.",
+          "personIDs": [
+            "prophet-muhammad"
+          ]
         },
         "fatima": {
           "kind": "person",
-          "personID": "fatima-al-zahra",
-          "body": "فاطمة الزهراء. زوّجه الله إياها."
+          "body": "فاطمة الزهراء. زوّجه الله إياها.",
+          "personIDs": [
+            "fatima-al-zahra"
+          ]
         },
         "marhab": {
           "kind": "person",
-          "personID": "marhab",
-          "body": "مرحب اليهودي، قتله علي في خيبر."
+          "body": "مرحب اليهودي، قتله علي في خيبر.",
+          "personIDs": [
+            "marhab"
+          ]
         },
         "abu": {
           "kind": "person",
-          "personID": "ali-ibn-abi-talib",
-          "body": "أبو الحسنين: علي، أبو الحسن والحسين."
+          "body": "أبو الحسنين: علي، أبو الحسن والحسين.",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
         }
       }
     }

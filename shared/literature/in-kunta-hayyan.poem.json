@@ -4,6 +4,11 @@
   "authors": [
     "عادل أشكناني"
   ],
+  "reciters": [
+    {
+      "name": "محمود أسيري"
+    }
+  ],
   "people": [
     {
       "id": "abbas-ibn-ali",
@@ -19,7 +24,7 @@
       "language": "ar",
       "source": "لميرزا عادل أشكناني، ذو الحجة ١٤٤٤ هـ، عن النص المودع في المشروع. حُذفت نقاط الوقف «..» والفواصل المزخرفة. لم أجد نسخة مكتوبة ثانية.",
       "translator": "",
-      "description": "لسان حال زينب تنادي العباس وقد وصلوا حدود الخيام: إن كنت حياً فأجب.",
+      "description": "لسان حال السيدة زينب مخاطبةً الإمام الحسين من فوق التل",
       "runs": [
         {
           "text": "إن كنت حيًّا أجبنا\nإن كنت ميْتاً سلام\n"
@@ -100,8 +105,10 @@
       "notes": {
         "kiram": {
           "kind": "person",
-          "personID": "abbas-ibn-ali",
-          "body": "يا ابن الكرام: العباس."
+          "body": "يا ابن الكرام: العباس.",
+          "personIDs": [
+            "abbas-ibn-ali"
+          ]
         },
         "qawm": {
           "kind": "meaning",
@@ -109,8 +116,10 @@
         },
         "adla": {
           "kind": "person",
-          "personID": "abbas-ibn-ali",
-          "body": "يا مهشّم الأضلاع: العباس."
+          "body": "يا مهشّم الأضلاع: العباس.",
+          "personIDs": [
+            "abbas-ibn-ali"
+          ]
         },
         "shgul": {
           "kind": "meaning",
@@ -118,8 +127,10 @@
         },
         "rasul": {
           "kind": "person",
-          "personID": "prophet-muhammad",
-          "body": "آل الرسول. يُسحقون تحت الخيول."
+          "body": "آل الرسول. يُسحقون تحت الخيول.",
+          "personIDs": [
+            "prophet-muhammad"
+          ]
         },
         "sahaq": {
           "kind": "meaning",
@@ -131,8 +142,10 @@
         },
         "wali": {
           "kind": "person",
-          "personID": "abbas-ibn-ali",
-          "body": "الوالي: العباس."
+          "body": "الوالي: العباس.",
+          "personIDs": [
+            "abbas-ibn-ali"
+          ]
         }
       }
     }

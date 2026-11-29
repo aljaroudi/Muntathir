@@ -7,7 +7,6 @@
     <string name="decrease_x">کاهش %1$s</string>
     <string name="increase_x">افزایش %1$s</string>
     <string name="update_location">به‌روزرسانی مکان</string>
-    <string name="use_your_device_location_to_calculate_prayer_times">از مکان دستگاه برای محاسبهٔ اوقات نماز و قبله استفاده کنید.</string>
     <string name="location_access_is_disabled_allow_it_in_settings">دسترسی به مکان غیرفعال است. برای محاسبهٔ اوقات نماز آن را در تنظیمات مجاز کنید.</string>
     <string name="could_not_find_your_location_try_again">مکان شما پیدا نشد. دوباره تلاش کنید.</string>
     <string name="system_default">پیش‌فرض سیستم</string>

@@ -1945,6 +1945,95 @@
         }
       }
     },
+    "About" : {
+      "comment" : "Heading for the people a poem is about.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "موضوع القصيدة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobre"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دربارهٔ"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À propos de"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentang"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Su"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "題材"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentang"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "О ком"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hakkında"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "موضوع"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关于"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關於"
+          }
+        }
+      }
+    },
     "About %@" : {
       "localizations" : {
         "ar" : {
@@ -3439,6 +3528,95 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "請在設定中允許位置存取和精確位置，以確定朝向。"
+          }
+        }
+      }
+    },
+    "Allow location access to see prayer times for where you are. Your location stays on this device." : {
+      "comment" : "Shown on Today in place of prayer times until a location is set.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسمح بالوصول إلى الموقع لعرض أوقات الصلاة في مكانك. يبقى موقعك على هذا الجهاز."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaube den Standortzugriff, um die Gebetszeiten für deinen Ort zu sehen. Dein Standort bleibt auf diesem Gerät."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite el acceso a la ubicación para ver los horarios de oración de donde estás. Tu ubicación se queda en este dispositivo."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "برای دیدن اوقات نماز محل خود، اجازهٔ دسترسی به مکان را بدهید. مکان شما روی همین دستگاه می‌ماند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisez l’accès à la position pour voir les horaires de prière là où vous êtes. Votre position reste sur cet appareil."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izinkan akses lokasi untuk melihat waktu salat di tempat Anda. Lokasi Anda tetap di perangkat ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consenti l’accesso alla posizione per vedere gli orari di preghiera dove ti trovi. La tua posizione resta su questo dispositivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在地の礼拝時刻を表示するには、位置情報へのアクセスを許可してください。位置情報はこのデバイス内にとどまります。"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benarkan akses lokasi untuk melihat waktu solat di tempat anda. Lokasi anda kekal pada peranti ini."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешите доступ к геопозиции, чтобы видеть время молитв там, где вы находитесь. Геопозиция остаётся на этом устройстве."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bulunduğunuz yerin namaz vakitlerini görmek için konum erişimine izin verin. Konumunuz bu cihazda kalır."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اپنے مقام کے نماز کے اوقات دیکھنے کے لیے مقام تک رسائی کی اجازت دیں۔ آپ کا مقام اسی ڈیوائس پر رہتا ہے۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许访问位置以查看你所在地的礼拜时间。你的位置仅保存在此设备上。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允許存取位置以查看你所在地的禮拜時間。你的位置僅保存在此裝置上。"
           }
         }
       }
@@ -7151,94 +7329,6 @@
         }
       }
     },
-    "Choose a city or use your device location to calculate prayer times and Qibla." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اختر مدينة أو استخدم موقع جهازك لحساب أوقات الصلاة واتجاه القبلة."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wähle eine Stadt oder verwende den Gerätestandort, um Gebetszeiten und Qibla zu berechnen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige una ciudad o usa la ubicación del dispositivo para calcular los horarios de oración y la alquibla."
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "برای محاسبهٔ اوقات نماز و قبله، شهری را انتخاب کنید یا از مکان دستگاه استفاده کنید."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choisissez une ville ou utilisez la position de l’appareil pour calculer les horaires de prière et la Qibla."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilih kota atau gunakan lokasi perangkat untuk menghitung waktu salat dan kiblat."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scegli una città o usa la posizione del dispositivo per calcolare gli orari di preghiera e la Qibla."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "都市を選択するか、デバイスの位置情報を使って礼拝時刻とキブラを計算します。"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilih bandar atau gunakan lokasi peranti untuk mengira waktu solat dan kiblat."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выберите город или используйте геопозицию устройства для расчёта времени намаза и киблы."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Namaz vakitlerini ve kıbleyi hesaplamak için bir şehir seçin veya aygıtınızın konumunu kullanın."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "نماز کے اوقات اور قبلہ معلوم کرنے کے لیے شہر منتخب کریں یا آلے کا مقام استعمال کریں۔"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "选择城市或使用设备位置，以计算礼拜时间和朝向。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "選擇城市或使用裝置位置，以計算禮拜時間和朝向。"
-          }
-        }
-      }
-    },
     "Choose a location" : {
       "localizations" : {
         "ar" : {
@@ -7771,94 +7861,6 @@
         }
       }
     },
-    "Choose the calculation method you follow. You can change it later in Settings." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اختر طريقة الحساب التي تتبعها. يمكنك تغييرها لاحقًا في الإعدادات."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wähle deine Berechnungsmethode. Du kannst sie später in den Einstellungen ändern."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige tu método de cálculo. Puedes cambiarlo después en Ajustes."
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "روش محاسبهٔ مورد نظر را انتخاب کنید. بعداً می‌توانید آن را در تنظیمات تغییر دهید."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choisissez votre méthode de calcul. Vous pourrez la modifier dans Réglages."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilih metode perhitungan yang Anda ikuti. Anda dapat mengubahnya nanti di Pengaturan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scegli il tuo metodo di calcolo. Potrai cambiarlo in Impostazioni."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "従う計算方式を選択してください。後で設定から変更できます。"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilih kaedah pengiraan yang anda ikuti. Anda boleh mengubahnya kemudian dalam Seting."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выберите принятый вами метод расчёта. Его можно изменить позже в настройках."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Takip ettiğiniz hesaplama yöntemini seçin. Daha sonra Ayarlar’dan değiştirebilirsiniz."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اپنا طریقۂ حساب منتخب کریں۔ بعد میں ترتیبات میں اسے بدل سکتے ہیں۔"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "选择您遵循的计算方法。稍后可在设置中更改。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "選擇您遵循的計算方法。稍後可在設定中更改。"
-          }
-        }
-      }
-    },
     "Choose up to three tabs. Everything else stays in Tools." : {
       "localizations" : {
         "ar" : {
@@ -7943,358 +7945,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "最多選擇三個分頁。其餘項目保留在工具中。"
-          }
-        }
-      }
-    },
-    "Choose your app language" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اختر لغة التطبيق"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wähle deine App-Sprache"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige el idioma de la app"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "زبان برنامه را انتخاب کنید"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choisissez la langue de l’app"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilih bahasa aplikasi"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scegli la lingua dell’app"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Appの言語を選択"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilih bahasa aplikasi anda"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выберите язык приложения"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uygulama dilinizi seçin"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ایپ کی زبان منتخب کریں"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "选择 App 语言"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "選擇 App 語言"
-          }
-        }
-      }
-    },
-    "Choose your location" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اختر موقعك"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wähle deinen Standort"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige tu ubicación"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "مکان خود را انتخاب کنید"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choisissez votre position"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilih lokasi Anda"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scegli la tua posizione"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "現在地を選択"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilih lokasi anda"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выберите ваше местоположение"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Konumunuzu seçin"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اپنا مقام منتخب کریں"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "选择您的位置"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "選擇您的位置"
-          }
-        }
-      }
-    },
-    "Choose your preferred language in iOS Settings. Return here to continue setup." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اختر لغتك المفضلة في إعدادات iOS. ثم عُد إلى هنا لمتابعة الإعداد."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wähle deine Sprache in den iOS-Einstellungen. Kehre hierher zurück, um die Einrichtung fortzusetzen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige tu idioma en los ajustes de iOS. Vuelve aquí para continuar la configuración."
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "زبان دلخواه را در تنظیمات iOS انتخاب کنید. برای ادامهٔ راه‌اندازی به اینجا برگردید."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choisissez votre langue dans les réglages iOS. Revenez ici pour poursuivre la configuration."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilih bahasa di Pengaturan iOS. Kembali ke sini untuk melanjutkan penyiapan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scegli la lingua nelle impostazioni di iOS. Torna qui per continuare la configurazione."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iOSの設定で希望する言語を選び、ここに戻って設定を続けてください。"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilih bahasa dalam Seting iOS. Kembali ke sini untuk meneruskan persediaan."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выберите нужный язык в настройках iOS. Вернитесь сюда для продолжения настройки."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iOS Ayarları’ndan tercih ettiğiniz dili seçin. Kuruluma devam etmek için buraya dönün."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iOS کی ترتیبات میں اپنی زبان منتخب کریں۔ ابتدائی ترتیب جاری رکھنے کے لیے یہاں واپس آئیں۔"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在 iOS 设置中选择您的首选语言。然后返回这里继续设置。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在 iOS 設定中選擇您的偏好語言。然後返回這裡繼續設定。"
-          }
-        }
-      }
-    },
-    "Choose your preferred language in System Settings. Return here to continue setup." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اختر لغتك المفضلة في إعدادات النظام. ثم عُد إلى هنا لمتابعة الإعداد."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wähle deine Sprache in den Systemeinstellungen. Kehre hierher zurück, um die Einrichtung fortzusetzen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige tu idioma en Ajustes del Sistema. Vuelve aquí para continuar la configuración."
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "زبان دلخواه را در تنظیمات سیستم انتخاب کنید. برای ادامهٔ راه‌اندازی به اینجا برگردید."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choisissez votre langue dans Réglages Système. Revenez ici pour poursuivre la configuration."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilih bahasa di Pengaturan Sistem. Kembali ke sini untuk melanjutkan penyiapan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scegli la lingua in Impostazioni di Sistema. Torna qui per continuare la configurazione."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "システム設定で希望する言語を選び、ここに戻って設定を続けてください。"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilih bahasa dalam Seting Sistem. Kembali ke sini untuk meneruskan persediaan."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выберите нужный язык в Системных настройках. Вернитесь сюда для продолжения настройки."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sistem Ayarları’ndan tercih ettiğiniz dili seçin. Kuruluma devam etmek için buraya dönün."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "سسٹم سیٹنگز میں اپنی زبان منتخب کریں۔ ابتدائی ترتیب جاری رکھنے کے لیے یہاں واپس آئیں۔"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在“系统设置”中选择您的首选语言。然后返回这里继续设置。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在「系統設定」中選擇您的偏好語言。然後返回這裡繼續設定。"
           }
         }
       }
@@ -8740,6 +8390,7 @@
       }
     },
     "Continue" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -10233,94 +9884,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "裝置位置"
-          }
-        }
-      }
-    },
-    "Device location stays on this device." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يبقى موقع الجهاز على هذا الجهاز فقط."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der Gerätestandort bleibt auf diesem Gerät."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La ubicación del dispositivo permanece en este dispositivo."
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "مکان دستگاه فقط روی همین دستگاه می‌ماند."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La position de l’appareil reste sur cet appareil."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lokasi perangkat tetap tersimpan di perangkat ini."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La posizione del dispositivo rimane su questo dispositivo."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "デバイスの位置情報はこのデバイス内にのみ保存されます。"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lokasi peranti kekal pada peranti ini."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Геопозиция устройства остаётся на этом устройстве."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aygıt konumu bu aygıtta kalır."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "آلے کا مقام اسی آلے پر رہتا ہے۔"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "设备位置仅保留在此设备上。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "裝置位置僅保留在此裝置上。"
           }
         }
       }
@@ -17142,7 +16705,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "بلسان حال %@"
+            "value" : "لسان حال %@"
           }
         },
         "de" : {
@@ -17221,6 +16784,95 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "以%@的口吻"
+          }
+        }
+      }
+    },
+    "In the voice of %@, addressing %@" : {
+      "comment" : "Above lines of a poem spoken in someone's voice (لسان الحال) to someone. The first argument is the speaker's name, the second the person addressed.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لسان حال %1$@ مخاطبًا %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In der Stimme von %1$@, an %2$@ gerichtet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En la voz de %1$@, dirigiéndose a %2$@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "به زبان حال %1$@ خطاب به %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Par la voix de %1$@, s’adressant à %2$@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dengan suara %1$@, kepada %2$@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con la voce di %1$@, rivolgendosi a %2$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@の言葉として、%2$@に語りかけて"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dengan suara %1$@, kepada %2$@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "От лица: %1$@, обращаясь к: %2$@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ ağzından, %2$@ kişisine hitaben"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بزبانِ حال %1$@، %2$@ سے مخاطب"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以%1$@的口吻，对%2$@说"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以%1$@的口吻，對%2$@說"
           }
         }
       }
@@ -20672,6 +20324,7 @@
       }
     },
     "Method" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -33760,6 +33413,95 @@
         }
       }
     },
+    "Search literature" : {
+      "comment" : "The placeholder text for a search bar that filters poems by title, poet, or verse.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابحث في الأدب"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Literatur durchsuchen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar en literatura"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جستجو در ادبیات"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher dans la littérature"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cari sastra"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca nella letteratura"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文学を検索"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cari kesusasteraan"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск по литературе"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edebiyatta ara"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ادب میں تلاش کریں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜索文学"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜尋文學"
+          }
+        }
+      }
+    },
     "Search sermons" : {
       "comment" : "The placeholder text for a search bar that filters sermons.",
       "isCommentAutoGenerated" : true,
@@ -34374,96 +34116,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "無法載入講辭"
-          }
-        }
-      }
-    },
-    "Set a location to view prayer times." : {
-      "comment" : "A description of the content of a view that lets the user set a location.",
-      "isCommentAutoGenerated" : true,
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "حدد موقعًا لعرض أوقات الصلاة"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lege einen Standort fest, um Gebetszeiten anzuzeigen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Establece una ubicación para ver los horarios de oración."
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "برای دیدن اوقات نماز مکانی تنظیم کنید."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Définissez un lieu pour afficher les horaires de prière."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Atur lokasi untuk melihat waktu salat."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Imposta una posizione per visualizzare gli orari di preghiera."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "礼拝時刻を表示する場所を設定してください。"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tetapkan lokasi untuk melihat waktu solat."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Укажите местоположение для просмотра времени намаза."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Namaz vakitlerini görmek için bir konum ayarlayın."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "نماز کے اوقات دیکھنے کے لیے مقام مقرر کریں۔"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请设置位置以查看礼拜时间。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請設定位置以查看禮拜時間。"
           }
         }
       }
@@ -36228,102 +35880,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "開始讚念"
-          }
-        }
-      }
-    },
-    "Step %@ of %@" : {
-      "comment" : "A step indicator showing the current onboarding step number and the total number of onboarding steps. The first argument is the current onboarding step number. The second argument is the total number of onboarding steps.",
-      "isCommentAutoGenerated" : true,
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الخطوة %1$@ من %2$@"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Schritt %1$@ von %2$@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Step %1$@ of %2$@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Paso %1$@ de %2$@"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "مرحلهٔ %1$@ از %2$@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Étape %1$@ sur %2$@"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Langkah %1$@ dari %2$@"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Passaggio %1$@ di %2$@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ステップ%1$@／%2$@"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Langkah %1$@ daripada %2$@"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Шаг %1$@ из %2$@"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adım %1$@ / %2$@"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "مرحلہ %1$@ از %2$@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第 %1$@ 步，共 %2$@ 步"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第 %1$@ 步，共 %2$@ 步"
           }
         }
       }

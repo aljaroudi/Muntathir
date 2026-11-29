@@ -11,10 +11,12 @@ import {
   removeHere,
   navigate,
   openComposer,
+  select,
 } from "./notes.ts";
+import type { Note } from "../poem.ts";
 import { kindOrder, setKind, composerUI } from "./composer.ts";
 import { kinds, newPoem } from "../poem.ts";
-import { suggestMeaning } from "./suggest.ts";
+import { suggestMeaning, suggestPerson } from "./suggest.ts";
 import { undo, redo } from "@codemirror/commands";
 import { details, input, k, el } from "./dom.ts";
 import {
@@ -35,6 +37,7 @@ import {
   restorePrevious,
 } from "./files.ts";
 import { speakerCommands } from "./speakers.ts";
+import { focusSubjects } from "./subjects.ts";
 import { showCheatsheet } from "./cheatsheet.ts";
 import { status } from "./status.ts";
 import { createPalette } from "./palette.ts";
@@ -63,13 +66,15 @@ export function commands(): Command[] {
       scope: ["editor"],
       run: primary,
     },
-    ...kindOrder.map((kind): Command => ({
+    ...kindOrder.map((kind, i): Command => ({
       id: "note.add." + kind,
       label: "Add " + kinds[kind].toLowerCase() + " note",
       group: "Note",
-      unavailable: () =>
-        range().empty ? "Select words first" : app.moving && "Finish moving first",
-      run: () => startNote(kind),
+      // The same keys as the kind chips: straight from the poem to that kind of note.
+      keys: ["Alt-" + (i + 1)],
+      scope: ["editor"],
+      unavailable: () => app.moving && "Finish moving first",
+      run: () => addKind(kind),
     })),
     {
       id: "note.save",
@@ -100,14 +105,14 @@ export function commands(): Command[] {
     })),
     {
       id: "note.suggest",
-      label: "Suggest meaning",
+      label: draft()?.kind === "person" ? "Suggest person" : "Suggest meaning",
       group: "Note",
       keys: ["Mod-g"],
       scope: ["composer"],
       unavailable: () =>
         (!composerOpen() && "Open a note first") ||
-        (draft()?.kind !== "meaning" && "Make it a word meaning note first"),
-      run: () => suggestMeaning(true),
+        (draft()?.kind === "general" && "Make it a meaning or person note first"),
+      run: () => (draft()?.kind === "person" ? suggestPerson(true) : suggestMeaning(true)),
     },
     {
       id: "note.move",
@@ -169,11 +174,20 @@ export function commands(): Command[] {
     },
     {
       id: "doc.details",
-      label: details.hidden ? "Edit description, authors, reciters and credits" : "Close details",
+      label: details.hidden
+        ? "Edit details: description, authors, reciters, who it's about, credits"
+        : "Close details",
       group: "Poem",
       keys: ["Mod-."],
       scope: ["global"],
       run: () => toggleDetails(),
+    },
+    {
+      id: "doc.about",
+      label: "Set who the poem is about",
+      group: "Poem",
+      aliases: ["subjects", "about", "people"],
+      run: focusSubjects,
     },
     {
       id: "doc.title",
@@ -310,6 +324,16 @@ export function commands(): Command[] {
       run: escape,
     },
   ];
+}
+
+/** Alt-1…3 in the poem: a note of that kind on the selection, or the word at the caret. */
+function addKind(kind: Note["kind"]) {
+  if (range().empty) {
+    const word = app.view.state.wordAt(range().head);
+    if (!word) return status("Select words to add a note.");
+    select(word.from, word.to);
+  }
+  startNote(kind);
 }
 
 export function quickOpen() {

@@ -31,6 +31,7 @@
     <string name="allow_time_sensitive_alerts_in_settings_and_focu">Autorisez les notifications urgentes dans Réglages et Concentration. Le son respecte le mode Silence et le volume Sonnerie et alertes.</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">Autorisez l’accès à la caméra dans Réglages pour compter les prosternations.</string>
     <string name="allow_location_access_and_precise_location_in_se">Autorisez l’accès à la position et la position exacte dans Réglages pour trouver la Qibla.</string>
+    <string name="allow_location_access_to_see_prayer_times_for_wh">Autorisez l’accès à la position pour voir les horaires de prière là où vous êtes. Votre position reste sur cet appareil.</string>
     <string name="announcement_notifications">Notifications d’annonces</string>
     <string name="app_language">Langue de l’app</string>
     <string name="apple_weather_attribution">Mentions Apple Weather</string>
@@ -65,7 +66,6 @@
     <string name="children">Enfants</string>
     <string name="children_with_x">Enfants avec %s</string>
     <string name="chime">Carillon</string>
-    <string name="choose_a_city_or_use_your_device_location_to_cal">Choisissez une ville ou utilisez la position de l’appareil pour calculer les horaires de prière et la Qibla.</string>
     <string name="choose_a_language">Choisir une langue</string>
     <string name="choose_a_location">Choisir un lieu</string>
     <string name="choose_a_location_in_muntathir">Choisir un lieu dans Muntathir</string>
@@ -73,11 +73,7 @@
     <string name="choose_a_translation_to_read_alongside_arabic">Choisissez une traduction à lire avec le texte arabe.</string>
     <string name="choose_prayer">Choisir la prière</string>
     <string name="choose_rakaat">Choisir les rakats</string>
-    <string name="choose_the_calculation_method_you_follow_you_can">Choisissez votre méthode de calcul. Vous pourrez la modifier dans Réglages.</string>
     <string name="choose_up_to_three_tabs_everything_else_stays_in">Choisissez jusqu’à trois onglets. Le reste reste dans Outils.</string>
-    <string name="choose_your_app_language">Choisissez la langue de l’app</string>
-    <string name="choose_your_location">Choisissez votre position</string>
-    <string name="choose_your_preferred_language_in_ios_settings_r">Choisissez votre langue dans les réglages iOS. Revenez ici pour poursuivre la configuration.</string>
     <string name="clear_history">Effacer l’historique</string>
     <string name="colors_shown">Couleurs affichées</string>
     <string name="compass_unavailable">Boussole indisponible</string>
@@ -99,7 +95,6 @@
     <string name="delete_this_highlight">Supprimer ce surlignage ?</string>
     <string name="device_direction">Direction de l’appareil</string>
     <string name="device_location">Position de l’appareil</string>
-    <string name="device_location_stays_on_this_device">La position de l’appareil reste sur cet appareil.</string>
     <string name="dhuhr">Dhuhr</string>
     <string name="dhuhr_prayer">Prière du Dhuhr</string>
     <string name="discard_changes">Abandonner les modifications</string>
@@ -322,7 +317,6 @@
     <string name="select_text_to_highlight_it_use_the_passage_acti">Sélectionnez du texte pour le surligner. Utilisez les actions du passage pour ajouter un signet.</string>
     <string name="selected_location">Lieu sélectionné</string>
     <string name="sermons_unavailable">Sermons indisponibles</string>
-    <string name="set_a_location_to_view_prayer_times">Définissez un lieu pour afficher les horaires de prière.</string>
     <string name="set_location_in_app">Définir le lieu dans l’app</string>
     <string name="set_up_muntathir">Configurer Muntathir</string>
     <string name="settings">Réglages</string>
@@ -342,7 +336,6 @@
     <string name="spouses">Conjoints</string>
     <string name="start_x">Commencer %s</string>
     <string name="start_tasbih">Commencer le tasbih</string>
-    <string name="step_x_of_x">Étape %1$s sur %2$s</string>
     <string name="sunrise">Lever du soleil</string>
     <string name="sunset">Coucher du soleil</string>
     <string name="supplication_x">Invocation %d</string>
@@ -433,6 +426,9 @@
     <string name="people_mentioned">Personnes mentionnées</string>
     <string name="reciters">Récitants</string>
     <string name="in_the_voice_of">Par la voix de %1$s</string>
+    <string name="in_the_voice_of_x_addressing_x">Par la voix de %1$s, s’adressant à %2$s</string>
+    <string name="about">À propos de</string>
     <string name="person">Personne</string>
     <string name="word_meaning">Sens du mot</string>
+    <string name="search_literature">Rechercher dans la littérature</string>
 </resources>

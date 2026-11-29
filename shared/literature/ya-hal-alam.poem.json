@@ -31,7 +31,7 @@
       "language": "ar",
       "source": "لأحمد الهلباوي؛ عن النص المودع في المشروع. حُذفت نقاط الوقف. لم أجد نسخة مكتوبة ثانية.",
       "translator": "",
-      "description": "لسان حال فاطمة تجد ابنها رمية على الغبرة، حاضناً الرضيع، وبناتها سبايا.",
+      "description": "لسان حال الصديقة الزهراء في العاشر",
       "runs": [
         {
           "text": "يهالعالم",
@@ -153,8 +153,10 @@
         },
         "husayn": {
           "kind": "person",
-          "personID": "husayn-ibn-ali",
-          "body": "الحسين. عرفته من الكوّة ظهر العاشر."
+          "body": "الحسين. عرفته من الكوّة ظهر العاشر.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "qadaw": {
           "kind": "meaning",
@@ -174,23 +176,31 @@
         },
         "walid": {
           "kind": "person",
-          "personID": "abdullah-al-radi",
-          "body": "وليده: الرضيع في حضنه."
+          "body": "وليده: الرضيع في حضنه.",
+          "personIDs": [
+            "abdullah-al-radi"
+          ]
         },
         "banat": {
           "kind": "person",
-          "personID": "zaynab-bint-ali",
-          "body": "أغلى بناتها: زينب. غريبة أسيرة."
+          "body": "أغلى بناتها: زينب. غريبة أسيرة.",
+          "personIDs": [
+            "zaynab-bint-ali"
+          ]
         },
         "radi": {
           "kind": "person",
-          "personID": "abdullah-al-radi",
-          "body": "عبد الله الرضيع. وقع في حضنه."
+          "body": "عبد الله الرضيع. وقع في حضنه.",
+          "personIDs": [
+            "abdullah-al-radi"
+          ]
         },
         "jadd": {
           "kind": "person",
-          "personID": "prophet-muhammad",
-          "body": "جده رسول الله. يحلف به."
+          "body": "جده رسول الله. يحلف به.",
+          "personIDs": [
+            "prophet-muhammad"
+          ]
         },
         "kaff": {
           "kind": "meaning",

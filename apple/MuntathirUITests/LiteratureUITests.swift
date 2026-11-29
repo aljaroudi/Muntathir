@@ -38,6 +38,29 @@ final class LiteratureUITests: XCTestCase {
         }
     }
 
+    @MainActor func testSearchOpensMatchingLineInItsEdition() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "bilingual-poem", withExtension: "json"))
+        app.launchEnvironment["UITEST_POEM"] = try Data(contentsOf: url).base64EncodedString()
+        app.launch()
+        app.openTool("literature")
+        let field = app.searchFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("nothing like this")
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "No Results")).firstMatch.waitForExistence(timeout: 5))
+        field.buttons.firstMatch.tap()
+        // Clearing drops keyboard focus on iPad.
+        field.tap()
+        field.typeText("traveller")
+        let line = app.buttons.containing(NSPredicate(format: "label CONTAINS %@", "Two voices · English")).firstMatch
+        XCTAssertTrue(line.waitForExistence(timeout: 5), app.debugDescription)
+        line.tap()
+        XCTAssertTrue(app.links["Ali"].firstMatch.waitForExistence(timeout: 5), app.debugDescription)
+    }
+
     @MainActor func testBilingualPoemNotesAndFigure() throws {
         continueAfterFailure = false
         let app = XCUIApplication()

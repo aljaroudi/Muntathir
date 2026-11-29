@@ -27,7 +27,6 @@
       "language": "ar",
       "source": "مقطع العباس من قصيدة السيد جعفر الحلي «وجه الصباح عليّ ليل مظلم»، كما أفرده موقع شعراء أهل البيت، مقابلةً بمنتدى الكفيل. في الكفيل «يذاق» لا «يذاف»، و«انصرن» لا «إن صرن»، و«ضرب السلاح» لا «عض السلاح». في القصيدة التامة «برمحه» لا «برمحها»، وبعد هذا المقطع أبيات ليست هنا.",
       "translator": "",
-      "description": "العباس يكرّ والقوم قد عبست وجوههم، ثم يهوِي عند العلقمي، فيأتيه الحسين.",
       "runs": [
         {
           "text": "عبست وجوه القوم خوف الموت\nو"
@@ -108,18 +107,24 @@
       "notes": {
         "abbas": {
           "kind": "person",
-          "personID": "abbas-ibn-ali",
-          "body": "العباس بن علي. يكرّ والقوم قد عبست وجوههم."
+          "body": "العباس بن علي. يكرّ والقوم قد عبست وجوههم.",
+          "personIDs": [
+            "abbas-ibn-ali"
+          ]
         },
         "abbas2": {
           "kind": "person",
-          "personID": "abbas-ibn-ali",
-          "body": "أبو الفضل: العباس."
+          "body": "أبو الفضل: العباس.",
+          "personIDs": [
+            "abbas-ibn-ali"
+          ]
         },
         "fawatim": {
           "kind": "person",
-          "personID": "fatima-al-zahra",
-          "body": "الفواطم: نساء أهل البيت."
+          "body": "الفواطم: نساء أهل البيت.",
+          "personIDs": [
+            "fatima-al-zahra"
+          ]
         },
         "qarnayn": {
           "kind": "meaning",
@@ -135,13 +140,17 @@
         },
         "husayn": {
           "kind": "person",
-          "personID": "husayn-ibn-ali",
-          "body": "الحسين. مشى إلى مصرع أخيه."
+          "body": "الحسين. مشى إلى مصرع أخيه.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "nabi": {
           "kind": "person",
-          "personID": "prophet-muhammad",
-          "body": "بنات محمد: نساء أهل البيت."
+          "body": "بنات محمد: نساء أهل البيت.",
+          "personIDs": [
+            "prophet-muhammad"
+          ]
         }
       }
     }

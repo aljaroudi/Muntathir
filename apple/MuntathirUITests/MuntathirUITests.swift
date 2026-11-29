@@ -158,7 +158,8 @@ final class MuntathirUITests: XCTestCase {
         app.launchArguments = ["--ui-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         XCTAssertTrue(app.buttons["Today"].firstMatch.waitForExistence(timeout: 10))
-        app.buttons["Choose a location"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["use-device-location"].firstMatch.exists)
+        app.buttons["search-for-a-city"].firstMatch.tap()
         XCTAssertTrue(app.searchFields["Search for a city"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["Use device location"].exists)
     }

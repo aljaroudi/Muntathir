@@ -30,6 +30,7 @@
     <string name="allow_time_sensitive_alerts_in_settings_and_focu">请在设置和专注模式中允许时效性通知。声音遵循静音模式以及铃声和提醒音量。</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">请在设置中允许相机访问，以计算叩头次数。</string>
     <string name="allow_location_access_and_precise_location_in_se">请在设置中允许位置访问和精确位置，以确定朝向。</string>
+    <string name="allow_location_access_to_see_prayer_times_for_wh">允许访问位置以查看你所在地的礼拜时间。你的位置仅保存在此设备上。</string>
     <string name="announcement_notifications">公告通知</string>
     <string name="app_language">App 语言</string>
     <string name="apple_weather_attribution">Apple Weather 来源信息</string>
@@ -64,7 +65,6 @@
     <string name="children">子女</string>
     <string name="children_with_x">与%s的子女</string>
     <string name="chime">风铃</string>
-    <string name="choose_a_city_or_use_your_device_location_to_cal">选择城市或使用设备位置，以计算礼拜时间和朝向。</string>
     <string name="choose_a_language">选择语言</string>
     <string name="choose_a_location">选择位置</string>
     <string name="choose_a_location_in_muntathir">在 Muntathir 中选择位置</string>
@@ -72,11 +72,7 @@
     <string name="choose_a_translation_to_read_alongside_arabic">选择与阿拉伯语原文一起阅读的译文。</string>
     <string name="choose_prayer">选择礼拜</string>
     <string name="choose_rakaat">选择拜数</string>
-    <string name="choose_the_calculation_method_you_follow_you_can">选择您遵循的计算方法。稍后可在设置中更改。</string>
     <string name="choose_up_to_three_tabs_everything_else_stays_in">最多选择三个标签页。其余项目保留在工具中。</string>
-    <string name="choose_your_app_language">选择 App 语言</string>
-    <string name="choose_your_location">选择您的位置</string>
-    <string name="choose_your_preferred_language_in_ios_settings_r">在 iOS 设置中选择您的首选语言。然后返回这里继续设置。</string>
     <string name="clear_history">清除历史记录</string>
     <string name="colors_shown">显示颜色数量</string>
     <string name="compass_unavailable">指南针不可用</string>
@@ -98,7 +94,6 @@
     <string name="delete_this_highlight">删除此高亮标记？</string>
     <string name="device_direction">设备方向</string>
     <string name="device_location">设备位置</string>
-    <string name="device_location_stays_on_this_device">设备位置仅保留在此设备上。</string>
     <string name="dhuhr">晌礼</string>
     <string name="dhuhr_prayer">晌礼拜功</string>
     <string name="discard_changes">放弃更改</string>
@@ -321,7 +316,6 @@
     <string name="select_text_to_highlight_it_use_the_passage_acti">选择文本以高亮显示。通过段落操作添加书签。</string>
     <string name="selected_location">所选位置</string>
     <string name="sermons_unavailable">无法载入讲辞</string>
-    <string name="set_a_location_to_view_prayer_times">请设置位置以查看礼拜时间。</string>
     <string name="set_location_in_app">在 App 中设置位置</string>
     <string name="set_up_muntathir">设置 Muntathir</string>
     <string name="settings">设置</string>
@@ -341,7 +335,6 @@
     <string name="spouses">配偶</string>
     <string name="start_x">开始%s</string>
     <string name="start_tasbih">开始赞念</string>
-    <string name="step_x_of_x">第 %1$s 步，共 %2$s 步</string>
     <string name="sunrise">日出</string>
     <string name="sunset">日落</string>
     <string name="supplication_x">祈祷 %d</string>
@@ -432,6 +425,9 @@
     <string name="people_mentioned">提及的人物</string>
     <string name="reciters">吟诵者</string>
     <string name="in_the_voice_of">以%1$s的口吻</string>
+    <string name="in_the_voice_of_x_addressing_x">以%1$s的口吻，对%2$s说</string>
+    <string name="about">关于</string>
     <string name="person">人物</string>
     <string name="word_meaning">词义</string>
+    <string name="search_literature">搜索文学</string>
 </resources>

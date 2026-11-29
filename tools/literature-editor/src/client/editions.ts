@@ -7,6 +7,7 @@ import { closeComposer } from "./notes.ts";
 import { makeState, ensureAnchor } from "./view.ts";
 import { renderRail, refreshStatus, status } from "./status.ts";
 import { save } from "./files.ts";
+import { renderSubjects } from "./subjects.ts";
 
 export const credits = [
   ["lang", "language"],
@@ -26,6 +27,8 @@ export function metadata() {
   for (const [id, key] of credits) input(id).value = edition()[key];
   description.value = edition().description ?? "";
   el("translatorLabel").hidden = !app.index;
+  el("editionName").textContent = editionName(app.index) + " · changes with the tab";
+  el("detailsHint").textContent = k("Mod-.") + " or Esc to close";
   el("tabs").replaceChildren(
     ...app.poem.editions.map((_, i) => {
       const b = document.createElement("button");
@@ -51,6 +54,7 @@ export function metadata() {
       app.poem.people.find((p) => p.figureID === f.id) ?? { id: f.id, figureID: f.id },
     );
   }
+  renderSubjects();
 }
 
 export function personName(id?: string) {
@@ -109,6 +113,8 @@ export function removeEdition() {
 
 export function toggleDetails(show = details.hidden) {
   details.hidden = !show;
-  if (show) description.focus();
-  else app.view.focus();
+  if (!show) return app.view.focus();
+  // Start where there's something left to fill in.
+  const fields = [description, authors, reciters, input("source")];
+  (fields.find((f) => !f.value.trim()) ?? description).focus();
 }

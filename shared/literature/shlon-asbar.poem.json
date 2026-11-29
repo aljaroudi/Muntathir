@@ -4,6 +4,11 @@
   "authors": [
     "جابر الكاظمي"
   ],
+  "reciters": [
+    {
+      "name": "باسم الكربلائي"
+    }
+  ],
   "people": [
     {
       "id": "ali-zayn-al-abidin",
@@ -35,7 +40,7 @@
       "language": "ar",
       "source": "لطمية على لسان علي بن الحسين، للشاعر جابر الكاظمي؛ عن قناة القصائد المكتوبة، والافتتاح موافق لنقل موسوعة القصائد الحسينية في شبكة الموصل. «شلونأصبر» في النقل الأول وصلٌ نسخي، والفصل هو اللفظ.",
       "translator": "",
-      "description": "السجاد يرد على من يلومه في البكاء: رأى أهله قتلى، ويوسفُ رجع ويعقوبُ بكى.",
+      "description": "لسان حال الإمام السجاد",
       "runs": [
         {
           "text": "شلون أصبر على الآه\nوأترك نحيبي\nبيدي دفنت ",
@@ -133,18 +138,24 @@
       "notes": {
         "sajjad": {
           "kind": "person",
-          "personID": "ali-zayn-al-abidin",
-          "body": "علي بن الحسين، السجاد، المتكلم."
+          "body": "علي بن الحسين، السجاد، المتكلم.",
+          "personIDs": [
+            "ali-zayn-al-abidin"
+          ]
         },
         "hamza": {
           "kind": "person",
-          "personID": "abu-hamza",
-          "body": "أبو حمزة الثمالي، يُروى أنه رأى السجاد يبكي فكلّمه."
+          "body": "أبو حمزة الثمالي، يُروى أنه رأى السجاد يبكي فكلّمه.",
+          "personIDs": [
+            "abu-hamza"
+          ]
         },
         "baqir": {
           "kind": "person",
-          "personID": "muhammad-al-baqir",
-          "body": "الإمام محمد الباقر. «بو الباقر» كنية السجاد."
+          "body": "الإمام محمد الباقر. «بو الباقر» كنية السجاد.",
+          "personIDs": [
+            "muhammad-al-baqir"
+          ]
         },
         "qa": {
           "kind": "meaning",
@@ -152,8 +163,10 @@
         },
         "husayn": {
           "kind": "person",
-          "personID": "husayn-ibn-ali",
-          "body": "الإمام الحسين."
+          "body": "الإمام الحسين.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "awdhar": {
           "kind": "meaning",
@@ -161,13 +174,17 @@
         },
         "yusuf": {
           "kind": "person",
-          "personID": "yusuf",
-          "body": "النبي يوسف. رجع إلى أبيه، والحسين لم يرجع."
+          "body": "النبي يوسف. رجع إلى أبيه، والحسين لم يرجع.",
+          "personIDs": [
+            "yusuf"
+          ]
         },
         "yaqub": {
           "kind": "person",
-          "personID": "yaqub",
-          "body": "النبي يعقوب، بكى على يوسف حتى ابيضت عيناه."
+          "body": "النبي يعقوب، بكى على يوسف حتى ابيضت عيناه.",
+          "personIDs": [
+            "yaqub"
+          ]
         }
       }
     }

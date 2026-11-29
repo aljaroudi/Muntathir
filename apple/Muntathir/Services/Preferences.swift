@@ -94,7 +94,7 @@ struct Preferences: Codable, Equatable, Sendable {
     init(defaults: UserDefaults = .standard, cloud: NSUbiquitousKeyValueStore? = .default, feedClient: FeedClient? = nil) {
         self.defaults = defaults; self.cloud = cloud
         onboardingCompleted = defaults.bool(forKey: "onboardingCompleted")
-        onboardingStep = min(4, max(0, defaults.integer(forKey: "onboardingStep")))
+        onboardingStep = min(Self.lastOnboardingStep, max(0, defaults.integer(forKey: "onboardingStep")))
         self.feedClient = feedClient
         let decoded = defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(Preferences.self, from: $0) }
         preferences = decoded?.isValid == true ? decoded! : Preferences()
@@ -128,19 +128,19 @@ struct Preferences: Codable, Equatable, Sendable {
     }
 
     func moveOnboarding(by offset: Int) {
-        onboardingStep = min(4, max(0, onboardingStep + offset))
+        onboardingStep = min(Self.lastOnboardingStep, max(0, onboardingStep + offset))
         defaults.set(onboardingStep, forKey: "onboardingStep")
     }
 
-    @discardableResult
-    func completeOnboarding() -> Bool {
-        guard location?.isValid == true else { return false }
+    /// Welcome, then prayer reminders; the location is asked for on Today.
+    static let lastOnboardingStep = 1
+
+    func completeOnboarding() {
         defaults.set(true, forKey: "onboardingCompleted")
         onboardingCompleted = true
         onboardingStep = 0
         defaults.removeObject(forKey: "onboardingStep")
         reschedule()
-        return true
     }
 
     private func receiveCloud() {

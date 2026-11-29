@@ -67,8 +67,11 @@ import com.aljaroudi.muntathir.R
 import com.aljaroudi.muntathir.core.figures.FigureLibrary
 import com.aljaroudi.muntathir.core.literature.Kashida
 import com.aljaroudi.muntathir.core.literature.Poem
+import com.aljaroudi.muntathir.core.text.QuranSearchText
+import com.aljaroudi.muntathir.core.text.SearchMatch
 import com.aljaroudi.muntathir.data.library
 import com.aljaroudi.muntathir.ui.components.ScreenScaffold
+import com.aljaroudi.muntathir.ui.components.SearchField
 import com.aljaroudi.muntathir.ui.components.SectionHeader
 import com.aljaroudi.muntathir.ui.components.currentLocale
 import com.aljaroudi.muntathir.ui.figures.FigureLibraryViewModel
@@ -76,6 +79,7 @@ import com.aljaroudi.muntathir.ui.navigation.FigureProfileRoute
 import com.aljaroudi.muntathir.ui.navigation.PoemRoute
 import com.aljaroudi.muntathir.ui.navigation.Route
 import com.aljaroudi.muntathir.ui.reader.readingDisplay
+import com.aljaroudi.muntathir.ui.reader.toAnnotatedString
 import com.aljaroudi.muntathir.ui.theme.HadithFont
 import com.aljaroudi.muntathir.ui.theme.ReaderBodyFont
 import kotlinx.coroutines.Dispatchers
@@ -88,6 +92,7 @@ fun LiteratureScreen(
     id: String?,
     onBack: (() -> Unit)?,
     open: (Route) -> Unit,
+    edition: Int = 0,
 ) {
     val assets = LocalContext.current.assets
     val collection by produceState<Result<List<Poem>>?>(null, assets) {
@@ -125,7 +130,7 @@ fun LiteratureScreen(
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
                         val store: FigureLibraryViewModel = hiltViewModel()
                         val state by store.library.collectAsStateWithLifecycle()
-                        PoemReader(poem, state.library) { open(FigureProfileRoute(it)) }
+                        PoemReader(poem, state.library, edition) { open(FigureProfileRoute(it)) }
                     }
                 }
 
@@ -135,15 +140,64 @@ fun LiteratureScreen(
 
                 else -> {
                     val locale = currentLocale()
-                    val groups = remember(poems, locale) { Poem.byAuthor(poems) { byline(it, locale) } }
+                    var query by rememberSaveable { mutableStateOf("") }
+                    val terms = remember(query) { QuranSearchText.queryTerms(query) }
+                    // Found once per search; a poem shows when its title, poets or any of its lines match.
+                    val titles =
+                        remember(poems, terms) { poems.filter { it.titleMatches(terms) }.mapTo(HashSet()) { it.id } }
+                    val lines =
+                        remember(poems, terms) {
+                            poems.associate { it.id to it.lineMatches(terms) }.filterValues { it.isNotEmpty() }
+                        }
+                    val groups =
+                        remember(poems, locale, titles, lines) {
+                            val shown = poems.filter { terms.isEmpty() || it.id in titles || it.id in lines }
+                            Poem.byAuthor(shown) { byline(it, locale) }
+                        }
                     LazyColumn {
+                        item {
+                            SearchField(
+                                query = query,
+                                onQuery = { query = it },
+                                onSubmit = {},
+                                placeholder = stringResource(R.string.search_literature),
+                            )
+                        }
+                        if (groups.isEmpty()) {
+                            item { Text(stringResource(R.string.no_results), Modifier.padding(16.dp)) }
+                        }
                         groups.forEach { (byline, group) ->
                             item(key = "author-$byline") { SectionHeader(byline) }
-                            items(group, key = { it.id }) { item ->
-                                ListItem(
-                                    headlineContent = { Text(item.title) },
-                                    modifier = Modifier.clickable { open(PoemRoute(item.id)) },
-                                )
+                            group.forEach { entry ->
+                                if (terms.isEmpty() || entry.id in titles) {
+                                    item(key = entry.id) {
+                                        ListItem(
+                                            headlineContent = { Text(entry.title) },
+                                            modifier = Modifier.clickable { open(PoemRoute(entry.id)) },
+                                        )
+                                    }
+                                }
+                                items(
+                                    lines[entry.id].orEmpty(),
+                                    key = { "${entry.id}/${it.edition}/${it.line}" },
+                                ) { match ->
+                                    val language =
+                                        Locale
+                                            .forLanguageTag(
+                                                entry.editions[match.edition].language,
+                                            ).displayName
+                                    ListItem(
+                                        headlineContent = { Text(entry.title + " · " + language) },
+                                        supportingContent = {
+                                            Text(
+                                                SearchMatch
+                                                    .preview(SearchMatch.text(match.text, query), compact = true)
+                                                    .toAnnotatedString(),
+                                            )
+                                        },
+                                        modifier = Modifier.clickable { open(PoemRoute(entry.id, match.edition)) },
+                                    )
+                                }
                             }
                         }
                     }
@@ -158,9 +212,12 @@ fun LiteratureScreen(
 internal fun PoemReader(
     poem: Poem,
     figures: FigureLibrary? = null,
+    initialEdition: Int = 0,
     profile: (String) -> Unit,
 ) {
-    var language by rememberSaveable(poem.id) { mutableIntStateOf(0) }
+    var language by rememberSaveable(poem.id, initialEdition) {
+        mutableIntStateOf(initialEdition.takeIf { it in poem.editions.indices } ?: 0)
+    }
     var languagesOpen by remember { mutableStateOf(false) }
     var selected by remember(language, poem.id) { mutableStateOf<Int?>(null) }
     val edition = poem.editions[language]
@@ -198,12 +255,15 @@ internal fun PoemReader(
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
             val arabic = Locale.forLanguageTag(edition.language).language == "ar"
-            // «بلسان حال …» above each part spoken in someone's voice.
-            val captions =
+            // «لسان حال …» above each part spoken in someone's voice, «… مخاطبًا …» when it addresses someone.
+            // The templates carry markers where the names go, so each name can link to its Figure.
+            val names =
                 poem.people.associate { person ->
                     val name = person.figureID?.let { figures?.byID?.get(it)?.title(currentLocale()) ?: it }
-                    person.id to stringResource(R.string.in_the_voice_of, name ?: person.name ?: person.id)
+                    person.id to (name ?: person.name ?: person.id)
                 }
+            val voiceCaption = stringResource(R.string.in_the_voice_of, SPEAKER_MARK)
+            val addressCaption = stringResource(R.string.in_the_voice_of_x_addressing_x, SPEAKER_MARK, ADDRESSEE_MARK)
             val inks = poem.people.associate { it.id to speakerInk(it) }
             val style =
                 MaterialTheme.typography.titleLarge.copy(
@@ -246,18 +306,39 @@ internal fun PoemReader(
                     var start = 0
                     edition.runs.forEachIndexed { index, run ->
                         val speaker = run.speakerID
-                        if (speaker != null && speaker != edition.runs.getOrNull(index - 1)?.speakerID) {
+                        val addressee = run.addresseeID.takeIf { speaker != null }
+                        val previous = edition.runs.getOrNull(index - 1)
+                        if (speaker != null &&
+                            (speaker != previous?.speakerID || addressee != previous.addresseeID)
+                        ) {
                             val caption = SpanStyle(color = inks[speaker] ?: Color.Unspecified, fontSize = 13.sp)
-                            withStyle(ParagraphStyle(lineHeight = 22.sp)) {
-                                val figure = poem.people.firstOrNull { it.id == speaker }?.figureID
+
+                            // A name links to its Figure; the words around it link to the speaker's.
+                            fun appendCaption(
+                                text: String,
+                                id: String,
+                                role: String,
+                            ) {
+                                val figure = poem.person(id)?.figureID
                                 if (figure == null) {
-                                    withStyle(caption) { append(captions[speaker].orEmpty()) }
+                                    withStyle(caption) { append(text) }
                                 } else {
                                     val link =
-                                        LinkAnnotation.Clickable("speaker-$figure", TextLinkStyles(caption)) {
+                                        LinkAnnotation.Clickable("$role-$index-$figure", TextLinkStyles(caption)) {
                                             profile(figure)
                                         }
-                                    withLink(link) { append(captions[speaker].orEmpty()) }
+                                    withLink(link) { append(text) }
+                                }
+                            }
+                            withStyle(ParagraphStyle(lineHeight = 22.sp)) {
+                                val template = if (addressee == null) voiceCaption else addressCaption
+                                val (beforeAddressee, afterAddressee) =
+                                    template.split(ADDRESSEE_MARK).let { it.first() to it.getOrElse(1) { "" } }
+                                val speakerName = names[speaker].orEmpty()
+                                appendCaption(beforeAddressee.replace(SPEAKER_MARK, speakerName), speaker, "speaker")
+                                if (addressee != null) {
+                                    appendCaption(names[addressee].orEmpty(), addressee, "addressee")
+                                    appendCaption(afterAddressee.replace(SPEAKER_MARK, speakerName), speaker, "speaker")
                                 }
                             }
                         }
@@ -307,7 +388,7 @@ internal fun PoemReader(
                                 style = MaterialTheme.typography.labelLarge,
                             )
                             if (note.body.isNotEmpty()) Text(note.body)
-                            poem.people.firstOrNull { it.id == note.personID }?.let { person ->
+                            poem.peopleIn(note).forEach { person ->
                                 PersonLabel(person, figures) {
                                     dismiss()
                                     profile(it)
@@ -350,6 +431,11 @@ internal fun PoemReader(
             HorizontalDivider()
             Text(stringResource(R.string.people_mentioned), style = MaterialTheme.typography.titleMedium)
             poem.mentions.forEach { PersonLabel(it, figures, profile) }
+        }
+        if (poem.subjects.isNotEmpty()) {
+            HorizontalDivider()
+            Text(stringResource(R.string.about), style = MaterialTheme.typography.titleMedium)
+            poem.subjects.forEach { PersonLabel(it, figures, profile) }
         }
         if (poem.reciters.isNotEmpty()) {
             HorizontalDivider()
@@ -397,6 +483,10 @@ private fun PersonLabel(
     }
 }
 
+// Where the speaker's and addressee's names go in a caption template.
+private const val SPEAKER_MARK = "\u0001"
+private const val ADDRESSEE_MARK = "\u0002"
+
 /** Speaker captions use the person note ink, red for Imam al-Husayn. */
 @Composable
 private fun speakerInk(person: Poem.Person): Color =
@@ -410,7 +500,7 @@ private fun speakerInk(person: Poem.Person): Color =
 private fun noteInk(
     poem: Poem,
     note: Poem.Note,
-): Color = inkFor(if (poem.figureID(note) == "husayn-ibn-ali") "husayn" else note.kind)
+): Color = inkFor(if ("husayn-ibn-ali" in poem.figureIDs(note)) "husayn" else note.kind)
 
 @Composable
 private fun inkFor(ink: String): Color {

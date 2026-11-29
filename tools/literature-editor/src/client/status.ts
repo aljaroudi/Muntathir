@@ -95,7 +95,7 @@ export function refreshStatus() {
     (at >= 0
       ? "Note " + (at + 1) + " of " + list.length + " · " + kinds[a!.note.kind]
       : list.length + (list.length === 1 ? " note" : " notes")) +
-    (voice ? " · " + speakerLabel(voice.personID) : "");
+    (voice ? " · " + speakerLabel(voice.personID, voice.addresseeID) : "");
   el("meta").textContent =
     editionName(app.index) +
     " · " +

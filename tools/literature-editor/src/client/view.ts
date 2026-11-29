@@ -10,15 +10,15 @@ import {
 } from "@codemirror/view";
 import { marks, activeMark, voices, documentState, serialize } from "./document.ts";
 import type { Note } from "../poem.ts";
-import { anchor, composerExtension, setAnchor } from "./composer.ts";
+import { anchor, composerExtension, composerUI, setAnchor } from "./composer.ts";
 import { personName } from "./editions.ts";
 import { k } from "./dom.ts";
 import { dispatch } from "./commands.ts";
 import { historyKeymap, defaultKeymap } from "@codemirror/commands";
 import { save } from "./files.ts";
 import { refreshStatus, renderRail } from "./status.ts";
-import { suggestMeaning } from "./suggest.ts";
-import { inspect } from "./notes.ts";
+import { suggestMeaning, suggestPerson } from "./suggest.ts";
+import { inspect, commit } from "./notes.ts";
 
 export const direction = new Compartment();
 
@@ -62,7 +62,7 @@ export const decorations = EditorView.decorations.compute([marks, anchor, "selec
   return Decoration.set(ranges, true);
 });
 
-/** The «بلسان حال …» label above a speaker part. */
+/** The «لسان حال …» label above a speaker part. */
 export class SpeakerLabel extends WidgetType {
   constructor(
     readonly text: string,
@@ -82,9 +82,12 @@ export class SpeakerLabel extends WidgetType {
   }
 }
 
-export function speakerLabel(personID: string) {
+/** «لسان حال X», and «مخاطبًا Y» when the part addresses someone. */
+export function speakerLabel(personID: string, addresseeID?: string) {
   const name = personName(personID) ?? personID;
-  return rtl(edition().language) ? "بلسان حال " + name : "In the voice of " + name;
+  const to = addresseeID && (personName(addresseeID) ?? addresseeID);
+  if (rtl(edition().language)) return "لسان حال " + name + (to ? " مخاطبًا " + to : "");
+  return "In the voice of " + name + (to ? ", addressing " + to : "");
 }
 
 export const speakerDecorations = EditorView.decorations.compute([voices], (state) => {
@@ -97,7 +100,7 @@ export const speakerDecorations = EditorView.decorations.compute([voices], (stat
       pos = line.to + 1;
     }
     const label = Decoration.widget({
-      widget: new SpeakerLabel(speakerLabel(v.personID), className),
+      widget: new SpeakerLabel(speakerLabel(v.personID, v.addresseeID), className),
       side: -1,
       block: true,
     });
@@ -114,8 +117,10 @@ export function speakerClass(personID: string) {
 
 /** Notes about Imam al-Husayn read in red, as in the apps. */
 export function noteClass(note: Note) {
-  const person = note.personID && app.poem.people.find((p) => p.id === note.personID);
-  return note.kind + (person && person.figureID === husayn ? " husayn" : "");
+  const about = (note.personIDs ?? []).some(
+    (id) => app.poem.people.find((p) => p.id === id)?.figureID === husayn,
+  );
+  return note.kind + (about ? " husayn" : "");
 }
 
 export function makeState() {
@@ -142,7 +147,9 @@ export function makeState() {
         save();
         refreshStatus();
       },
-      kindChanged: (kind) => kind === "meaning" && suggestMeaning(),
+      kindChanged: (kind) =>
+        kind === "meaning" ? suggestMeaning() : kind === "person" && suggestPerson(),
+      picked: () => (draft()?.body.trim() ? composerUI()?.focus("body") : commit()),
       keydown: (e) => dispatch(e, "composer"),
     }),
     EditorView.domEventHandlers({

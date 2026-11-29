@@ -31,7 +31,8 @@ export function createRail(
           head.querySelector(".n")!.textContent = String(i + 1);
           head.querySelector(".kind")!.textContent =
             m.note.kind === "person"
-              ? (options.person(m.note.personID) ?? kindNames.person)
+              ? (m.note.personIDs ?? []).map((id) => options.person(id) ?? id).join("، ") ||
+                kindNames.person
               : kindNames[m.note.kind];
           const q = document.createElement("q");
           q.dir = "auto";

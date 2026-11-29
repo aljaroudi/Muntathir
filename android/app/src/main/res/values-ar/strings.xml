@@ -35,6 +35,7 @@
     <string name="allow_time_sensitive_alerts_in_settings_and_focu">اسمح بالإشعارات الحساسة للوقت في الإعدادات والتركيز. يخضع الصوت للنمط الصامت ومستوى صوت الرنين والتنبيهات.</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">اسمح بالوصول إلى الكاميرا في الإعدادات لعدّ السجدات.</string>
     <string name="allow_location_access_and_precise_location_in_se">اسمح بالوصول إلى الموقع والموقع الدقيق في الإعدادات لتحديد القبلة.</string>
+    <string name="allow_location_access_to_see_prayer_times_for_wh">اسمح بالوصول إلى الموقع لعرض أوقات الصلاة في مكانك. يبقى موقعك على هذا الجهاز.</string>
     <string name="announcement_notifications">تنبيهات الإعلانات</string>
     <string name="app_language">لغة التطبيق</string>
     <string name="apple_weather_attribution">مصادر بيانات طقس Apple</string>
@@ -69,7 +70,6 @@
     <string name="children">الأبناء</string>
     <string name="children_with_x">الأبناء مع %s</string>
     <string name="chime">نغمة</string>
-    <string name="choose_a_city_or_use_your_device_location_to_cal">اختر مدينة أو استخدم موقع جهازك لحساب أوقات الصلاة واتجاه القبلة.</string>
     <string name="choose_a_language">اختر اللغة</string>
     <string name="choose_a_location">اختر موقعًا</string>
     <string name="choose_a_location_in_muntathir">اختر موقعًا في منتظِر</string>
@@ -77,11 +77,7 @@
     <string name="choose_a_translation_to_read_alongside_arabic">اختر ترجمة لقراءتها إلى جانب النص العربي.</string>
     <string name="choose_prayer">اختر الصلاة</string>
     <string name="choose_rakaat">اختر عدد الركعات</string>
-    <string name="choose_the_calculation_method_you_follow_you_can">اختر طريقة الحساب التي تتبعها. يمكنك تغييرها لاحقًا في الإعدادات.</string>
     <string name="choose_up_to_three_tabs_everything_else_stays_in">اختر حتى ثلاث علامات تبويب. تبقى بقية الأقسام في الأدوات.</string>
-    <string name="choose_your_app_language">اختر لغة التطبيق</string>
-    <string name="choose_your_location">اختر موقعك</string>
-    <string name="choose_your_preferred_language_in_ios_settings_r">اختر لغتك المفضلة في إعدادات iOS. ثم عُد إلى هنا لمتابعة الإعداد.</string>
     <string name="clear_history">مسح السجل</string>
     <string name="colors_shown">عدد الألوان المعروضة</string>
     <string name="compass_unavailable">البوصلة غير متاحة</string>
@@ -103,7 +99,6 @@
     <string name="delete_this_highlight">هل تريد حذف هذا التظليل؟</string>
     <string name="device_direction">اتجاه الجهاز</string>
     <string name="device_location">موقع الجهاز</string>
-    <string name="device_location_stays_on_this_device">يبقى موقع الجهاز على هذا الجهاز فقط.</string>
     <string name="dhuhr">الظهر</string>
     <string name="dhuhr_prayer">صلاة الظهر</string>
     <string name="discard_changes">تجاهل التغييرات</string>
@@ -326,7 +321,6 @@
     <string name="select_text_to_highlight_it_use_the_passage_acti">حدد النص لتظليله. استخدم إجراءات المقطع لإضافة إشارة مرجعية.</string>
     <string name="selected_location">الموقع المحدّد</string>
     <string name="sermons_unavailable">تعذّر تحميل الخُطب</string>
-    <string name="set_a_location_to_view_prayer_times">حدد موقعًا لعرض أوقات الصلاة</string>
     <string name="set_location_in_app">حدّد الموقع في التطبيق</string>
     <string name="set_up_muntathir">إعداد منتظر</string>
     <string name="settings">الإعدادات</string>
@@ -346,7 +340,6 @@
     <string name="spouses">أزواج</string>
     <string name="start_x">ابدأ %s</string>
     <string name="start_tasbih">ابدأ التسبيح</string>
-    <string name="step_x_of_x">الخطوة %1$s من %2$s</string>
     <string name="sunrise">الشروق</string>
     <string name="sunset">الغروب</string>
     <string name="supplication_x">الدعاء %d</string>
@@ -430,6 +423,7 @@
     <string name="your_saved_data_could_not_be_opened_please_try_a">تعذر فتح بياناتك المحفوظة. يرجى المحاولة مرة أخرى.</string>
     <string name="literal">حرفية</string>
     <string name="sermons">الخُطب</string>
+    <string name="search_literature">ابحث في الأدب</string>
     <string name="search_sermons">البحث في الخطب</string>
     <string name="find_in_sermon">البحث في الخطبة</string>
     <string name="previous_sermon_match">النتيجة السابقة</string>
@@ -440,7 +434,9 @@
     <string name="no_poems_yet">لا توجد قصائد بعد</string>
     <string name="people_mentioned">الأشخاص المذكورون</string>
     <string name="reciters">المنشدون</string>
-    <string name="in_the_voice_of">بلسان حال %1$s</string>
+    <string name="in_the_voice_of">لسان حال %1$s</string>
+    <string name="in_the_voice_of_x_addressing_x">لسان حال %1$s مخاطبًا %2$s</string>
+    <string name="about">عن</string>
     <string name="person">شخص</string>
     <string name="word_meaning">معنى الكلمة</string>
 </resources>

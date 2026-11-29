@@ -1,11 +1,31 @@
 // The shape of a *.poem.json file, and the checks both the browser and the server run on it.
+// shared/literature/poem.schema.json is the format; the types here mirror it.
+
+import { Ajv2020, type ErrorObject } from "ajv/dist/2020.js";
+import schema from "../../../shared/literature/poem.schema.json";
+
+const matchesSchema = new Ajv2020({ allErrors: false }).compile(schema);
+
+/** The first schema error, said where it is: "editions/0/notes/x: must have required property 'body'". */
+function schemaError(errors: ErrorObject[] | null | undefined) {
+  const e = errors?.[0];
+  if (!e) return "Invalid poem.";
+  return (e.instancePath.slice(1) || "poem") + ": " + e.message;
+}
 
 export type Note = {
   kind: "general" | "person" | "meaning";
   body: string;
-  personID?: string;
+  /** Who a person note is about: ids in the poem’s people, at least one. */
+  personIDs?: string[];
 };
-export type Run = { text: string; noteIDs?: string[]; speakerID?: string };
+export type Run = {
+  text: string;
+  noteIDs?: string[];
+  speakerID?: string;
+  /** Who the speaker addresses in this part: an id in the poem’s people. Only with speakerID. */
+  addresseeID?: string;
+};
 export type Edition = {
   runs: Run[];
   notes: Record<string, Note>;
@@ -23,6 +43,8 @@ export type Poem = {
   authors: string[];
   /** Who recited the poem, with an optional link to the recording. */
   reciters?: Reciter[];
+  /** Who the poem is about: ids in the poem’s people. */
+  subjectIDs?: string[];
   people: Person[];
   editions: Edition[];
 };
@@ -81,82 +103,45 @@ export const formatReciters = (reciters: Reciter[] = []) =>
  * ready to ship, with every linked Figure among the verified `figures`.
  */
 export function validate(data: unknown, finished: boolean, figures: Set<string> = new Set()): Poem {
-  // Untrusted JSON: every field is checked below before it is returned as a Poem.
+  if (!matchesSchema(data)) throw Error(schemaError(matchesSchema.errors));
+  // The schema has checked the shape; what's left is how the parts refer to each other.
   const poem = data as any;
   const check: (ok: unknown, message: string) => asserts ok = (ok, message) => {
     if (!ok) throw Error(message);
   };
-  const string = (v: unknown): v is string => typeof v === "string";
-  const filled = (v: unknown) => string(v) && !!v.trim();
-  const link = (v: unknown) =>
-    string(v) && URL.canParse(v) && /^https?:$/.test(new URL(v).protocol);
-  check(
-    filled(poem.id) && /^[a-zA-Z0-9_-]+$/.test(poem.id) && string(poem.title),
-    "Invalid poem ID or title.",
-  );
-  check(Array.isArray(poem.authors) && poem.authors.every(filled), "Invalid author list.");
+  const filled = (v: unknown) => typeof v === "string" && !!v.trim();
   check(!finished || filled(poem.title), "Enter a title before exporting.");
   check(
-    poem.reciters == null ||
-      (Array.isArray(poem.reciters) &&
-        poem.reciters.every((r: any) => filled(r?.name) && (r.url == null || link(r.url)))),
-    "Each reciter needs a name, and a link must be a web address.",
-  );
-  check(
-    Array.isArray(poem.people) && Array.isArray(poem.editions) && poem.editions.length,
-    "Missing people or editions.",
+    (poem.reciters ?? []).every((r: Reciter) => r.url == null || URL.canParse(r.url)),
+    "A reciter link must be a web address.",
   );
   const ids = new Set<string>();
   const linked = new Set();
   for (const person of poem.people) {
-    check(
-      filled(person.id) && (person.figureID != null || filled(person.name)) && !ids.has(person.id),
-      "Invalid or duplicate person.",
-    );
+    check(!ids.has(person.id), "Duplicate person.");
     if (person.figureID != null) {
-      check(
-        filled(person.figureID) && !linked.has(person.figureID),
-        "Duplicate or invalid Figure link.",
-      );
+      check(!linked.has(person.figureID), "Duplicate Figure link.");
       check(!finished || figures.has(person.figureID), "A linked Figure is unavailable.");
       linked.add(person.figureID);
     }
     ids.add(person.id);
   }
+  check(
+    (poem.subjectIDs ?? []).every((id: string) => ids.has(id)),
+    "Choose a person for who the poem is about.",
+  );
   const languages = new Set();
   for (const edition of poem.editions) {
-    check(
-      string(edition.language) &&
-        string(edition.source) &&
-        string(edition.translator) &&
-        (edition.description == null || string(edition.description)),
-      "Invalid edition credits.",
-    );
     if (finished) {
       const [lang] = Intl.getCanonicalLocales(edition.language);
       check(lang && !languages.has(lang), "Each edition needs its own language.");
       languages.add(lang);
     }
-    check(
-      Array.isArray(edition.runs) &&
-        edition.runs.length &&
-        edition.notes &&
-        typeof edition.notes === "object" &&
-        !Array.isArray(edition.notes),
-      "Invalid edition.",
-    );
     const used = new Set();
     for (const run of edition.runs) {
-      check(
-        string(run.text) && (run.noteIDs === undefined || Array.isArray(run.noteIDs)),
-        "Invalid text run.",
-      );
       for (const id of run.noteIDs ?? []) {
         check(
-          filled(id) &&
-            !used.has(id) &&
-            Object.hasOwn(edition.notes, id) &&
-            (!finished || filled(run.text)),
+          !used.has(id) && Object.hasOwn(edition.notes, id) && (!finished || filled(run.text)),
           "Invalid phrase anchor.",
         );
         used.add(id);
@@ -166,34 +151,34 @@ export function validate(data: unknown, finished: boolean, figures: Set<string> 
       !finished || edition.runs.some((run: any) => filled(run.text)),
       "Each edition needs poem text.",
     );
-    // Speaker parts (لسان الحال): runs in a row with the same speakerID, covering whole lines.
+    // Speaker parts (لسان الحال): runs in a row with the same speaker and addressee, covering whole lines.
     const full = edition.runs.map((run: any) => run.text).join("");
+    const part = (run: any) =>
+      run?.speakerID == null ? undefined : run.speakerID + "\u0000" + (run.addresseeID ?? "");
     let offset = 0;
     edition.runs.forEach((run: any, i: number) => {
       check(run.speakerID == null || ids.has(run.speakerID), "Choose a person for the speaker.");
-      const before = edition.runs[i - 1]?.speakerID;
-      if (run.speakerID != null && run.speakerID !== before)
+      check(
+        run.addresseeID == null || (run.speakerID != null && ids.has(run.addresseeID)),
+        "Only a speaker part can address someone.",
+      );
+      const voice = part(run);
+      if (voice != null && voice !== part(edition.runs[i - 1]))
         check(
           offset === 0 || full[offset - 1] === "\n",
           "A speaker part must start at the beginning of a line.",
         );
       offset += run.text.length;
-      const after = edition.runs[i + 1]?.speakerID;
-      if (run.speakerID != null && run.speakerID !== after)
+      if (voice != null && voice !== part(edition.runs[i + 1]))
         check(
           offset === full.length || full[offset] === "\n",
           "A speaker part must end at the end of a line.",
         );
     });
     for (const [id, note] of Object.entries<any>(edition.notes)) {
+      check(used.has(id), "A note isn't attached to any phrase.");
       check(
-        used.has(id) &&
-          Object.hasOwn(kinds, note.kind) &&
-          (note.kind === "person" ? string(note.body) : filled(note.body)),
-        "Invalid or unattached note.",
-      );
-      check(
-        note.kind === "person" ? ids.has(note.personID) : note.personID == null,
+        (note.personIDs ?? []).every((id: string) => ids.has(id)),
         "Choose a person for the note.",
       );
     }

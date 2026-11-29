@@ -23,7 +23,6 @@
       "language": "ar",
       "source": "أربعة أبيات قال دعبل إنه أثبتها في قصيدته؛ عن بحار الأنوار (ج ٤٥، نوح الجن). الدواوين الرقمية تزيد بيت «عجباً لمصقول أصابك حده»، وبحار ينسبه إلى نوح الجن لا إلى ما أثبته دعبل.",
       "translator": "",
-      "description": "يأمر بزيارة قبر الحسين في العراق، ويعصي من ينهى عنها، ويذكر أن عمّه جعفر الطيار.",
       "runs": [
         {
           "text": "زُر خَيرَ قَبرٍ بِالعِراقِ يُزارُ\nوَاعصِ الحِمارَ فَمَن نَهاكَ حِمارُ\n\nلِمَ لا أَزورُكَ يا "
@@ -83,8 +82,10 @@
       "notes": {
         "husayn": {
           "kind": "person",
-          "personID": "husayn-ibn-ali",
-          "body": "الإمام الحسين بن علي. قبره بكربلاء."
+          "body": "الإمام الحسين بن علي. قبره بكربلاء.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "nizar": {
           "kind": "meaning",
@@ -97,17 +98,23 @@
         "jafar": {
           "kind": "person",
           "body": "جعفر بن أبي طالب، الطيار، عمّ الحسين. استشهد بمؤتة.",
-          "personID": "jafar-al-tayyar"
+          "personIDs": [
+            "jafar-al-tayyar"
+          ]
         },
         "296b6c86-c3b2-40f0-a74e-7cebe29819f3": {
           "kind": "person",
           "body": "",
-          "personID": "ali-ibn-abi-talib"
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
         },
         "03fd35c8-6e9a-4b39-bfc4-fe16a117e5cd": {
           "kind": "person",
           "body": "",
-          "personID": "jafar-al-tayyar"
+          "personIDs": [
+            "jafar-al-tayyar"
+          ]
         }
       }
     }

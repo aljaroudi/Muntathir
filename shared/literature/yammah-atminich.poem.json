@@ -1,8 +1,13 @@
 {
   "id": "yammah-atminich",
-  "title": "يمه أطمنج عليه",
+  "title": "يمه أطمنچ عليه",
   "authors": [
     "إيهاب المالكي"
+  ],
+  "reciters": [
+    {
+      "name": "باسم الكربلائي"
+    }
   ],
   "people": [
     {
@@ -39,7 +44,7 @@
       "language": "ar",
       "source": "لإيهاب المالكي؛ عن قناة محبي باسم الكربلائي، مجلس ٤ محرم ١٤٣٧، مقابلةً بقناة القصائد المكتوبة. اللازمة تُكتب گطعت وكطعت وقطعت، وأُبقيت كما في القناة. في ٢٠١٦ «جفج» مرة، وفي القناة الأخرى ونسخة ١٤٤٧ «چفك»، فأُثبت «جفك». نسخة الاستوديو ١٤٤٧ تزيد مستهلاً «موت يوليدي» وخاتمة «يالكتبتينه قصيدة»، وليست هنا. في القصائد المكتوبة «ذني الثنين» لا «دني الأثنين»، و«روحي صعدت» لا «روح صعدت».",
       "translator": "",
-      "description": "لسان حال العباس يطمئن أمه أم البنين: الأربعة فدوا الحسين، وقطعوا يديه.",
+      "description": "لسان حال العباس يطمئن أمه أم البنين",
       "runs": [
         {
           "text": "يُّمّه أطمنج",
@@ -189,8 +194,10 @@
       "notes": {
         "umm": {
           "kind": "person",
-          "personID": "umm-al-banin",
-          "body": "يا أماه. المخاطبة أم البنين."
+          "body": "يا أماه. المخاطبة أم البنين.",
+          "personIDs": [
+            "umm-al-banin"
+          ]
         },
         "qata": {
           "kind": "meaning",
@@ -210,8 +217,10 @@
         },
         "husayn": {
           "kind": "person",
-          "personID": "husayn-ibn-ali",
-          "body": "الحسين. الأربعة: أبناء أم البنين."
+          "body": "الحسين. الأربعة: أبناء أم البنين.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "nash": {
           "kind": "meaning",
@@ -219,23 +228,31 @@
         },
         "zahra": {
           "kind": "person",
-          "personID": "fatima-al-zahra",
-          "body": "الزهراء. يقطع الوصل لخاطرها."
+          "body": "الزهراء. يقطع الوصل لخاطرها.",
+          "personIDs": [
+            "fatima-al-zahra"
+          ]
         },
         "abbas": {
           "kind": "person",
-          "personID": "abbas-ibn-ali",
-          "body": "العباس. هو الذي يوصل الإحساس."
+          "body": "العباس. هو الذي يوصل الإحساس.",
+          "personIDs": [
+            "abbas-ibn-ali"
+          ]
         },
         "mustafa": {
           "kind": "person",
-          "personID": "prophet-muhammad",
-          "body": "المصطفى. راية الصبر من دينه."
+          "body": "المصطفى. راية الصبر من دينه.",
+          "personIDs": [
+            "prophet-muhammad"
+          ]
         },
         "aqila": {
           "kind": "person",
-          "personID": "zaynab-bint-ali",
-          "body": "العقيلة: زينب. يرسل إليها سلامه."
+          "body": "العقيلة: زينب. يرسل إليها سلامه.",
+          "personIDs": [
+            "zaynab-bint-ali"
+          ]
         },
         "qantara": {
           "kind": "meaning",
@@ -243,23 +260,31 @@
         },
         "haydar": {
           "kind": "person",
-          "personID": "ali-ibn-abi-talib",
-          "body": "حيدر: علي. «ابن حيدر»: العباس."
+          "body": "حيدر: علي. «ابن حيدر»: العباس.",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
         },
         "zaynab": {
           "kind": "person",
-          "personID": "zaynab-bint-ali",
-          "body": "زينب. نيران خيمها."
+          "body": "زينب. نيران خيمها.",
+          "personIDs": [
+            "zaynab-bint-ali"
+          ]
         },
         "fatima": {
           "kind": "person",
-          "personID": "fatima-al-zahra",
-          "body": "فاطمة. «ماتت فاطمة والله حياها»: أم البنين قامت مقامها."
+          "body": "فاطمة. «ماتت فاطمة والله حياها»: أم البنين قامت مقامها.",
+          "personIDs": [
+            "fatima-al-zahra"
+          ]
         },
         "nabi": {
           "kind": "person",
-          "personID": "prophet-muhammad",
-          "body": "رسول الله. يلقاه بعد القتل."
+          "body": "رسول الله. يلقاه بعد القتل.",
+          "personIDs": [
+            "prophet-muhammad"
+          ]
         }
       }
     }

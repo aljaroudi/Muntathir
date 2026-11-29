@@ -281,27 +281,37 @@
         "ali": {
           "kind": "person",
           "body": "الإمام علي بن أبي طالب، أمير المؤمنين ووصيّ رسول الله محمد ﷺ.",
-          "personID": "ali-ibn-abi-talib"
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
         },
         "husayn": {
           "kind": "person",
           "body": "الإمام الحسين بن علي، سبط النبي محمد ﷺ وسيد الشهداء.",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "jafar": {
           "kind": "person",
           "body": "جعفر بن أبي طالب، أخو الإمام علي، المعروف بجعفر الطيّار.",
-          "personID": "jafar-ibn-abi-talib"
+          "personIDs": [
+            "jafar-ibn-abi-talib"
+          ]
         },
         "hamza": {
           "kind": "person",
           "body": "حمزة بن عبد المطلب، عمّ النبي محمد ﷺ وسيد الشهداء يوم أُحد.",
-          "personID": "hamza-ibn-abd-al-muttalib"
+          "personIDs": [
+            "hamza-ibn-abd-al-muttalib"
+          ]
         },
         "sajjad": {
           "kind": "person",
           "body": "الإمام علي بن الحسين زين العابدين، الملقّب بالسجّاد.",
-          "personID": "ali-zayn-al-abidin"
+          "personIDs": [
+            "ali-zayn-al-abidin"
+          ]
         },
         "calluses": {
           "kind": "meaning",
@@ -310,12 +320,16 @@
         "hasan": {
           "kind": "person",
           "body": "الإمامان الحسن والحسين ابنا علي وفاطمة.",
-          "personID": "hasan-ibn-ali"
+          "personIDs": [
+            "hasan-ibn-ali"
+          ]
         },
         "prophet": {
           "kind": "person",
           "body": "رسول الله محمد ﷺ.",
-          "personID": "prophet-muhammad"
+          "personIDs": [
+            "prophet-muhammad"
+          ]
         },
         "ihna-tirat": {
           "kind": "meaning",
@@ -324,12 +338,16 @@
         "fatima": {
           "kind": "person",
           "body": "فاطمة الزهراء بنت رسول الله محمد ﷺ.",
-          "personID": "fatima-al-zahra"
+          "personIDs": [
+            "fatima-al-zahra"
+          ]
         },
         "kadhim": {
           "kind": "person",
           "body": "الإمام موسى بن جعفر الكاظم، المدفون في الكاظمية ببغداد.",
-          "personID": "musa-al-kadhim"
+          "personIDs": [
+            "musa-al-kadhim"
+          ]
         },
         "tus-verses": {
           "kind": "general",
@@ -338,7 +356,9 @@
         "ridha": {
           "kind": "person",
           "body": "الإمام علي بن موسى الرضا، الذي قصدَه دعبل بمرو وأنشد هذه القصيدة بين يديه.",
-          "personID": "ali-al-ridha"
+          "personIDs": [
+            "ali-al-ridha"
+          ]
         },
         "lazabat": {
           "kind": "meaning",
@@ -355,7 +375,9 @@
         "mahdi": {
           "kind": "person",
           "body": "الحجة بن الحسن المهدي المنتظر؛ قال الإمام الرضا لدعبل عند هذين البيتين: «يا خزاعي نطق روح القدس على لسانك بهذين البيتين».",
-          "personID": "muhammad-al-mahdi"
+          "personIDs": [
+            "muhammad-al-mahdi"
+          ]
         },
         "munsul": {
           "kind": "meaning",

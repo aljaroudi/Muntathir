@@ -14,6 +14,9 @@
       "name": "Second reciter"
     }
   ],
+  "subjectIDs": [
+    "ali"
+  ],
   "people": [
     {
       "id": "ali",
@@ -62,7 +65,7 @@
         },
         "name": {
           "kind": "person",
-          "personID": "ali",
+          "personIDs": ["ali"],
           "body": "اسم الشخص المذكور."
         }
       }
@@ -77,36 +80,40 @@
         },
         {
           "text": "Light for ",
-          "speakerID": "ali"
+          "speakerID": "ali",
+          "addresseeID": "traveller"
         },
         {
           "text": "Ali",
           "noteIDs": [
             "ali"
           ],
-          "speakerID": "ali"
+          "speakerID": "ali",
+          "addresseeID": "traveller"
         },
         {
           "text": " and ",
-          "speakerID": "ali"
+          "speakerID": "ali",
+          "addresseeID": "traveller"
         },
         {
           "text": "the traveller",
           "noteIDs": [
             "traveller"
           ],
-          "speakerID": "ali"
+          "speakerID": "ali",
+          "addresseeID": "traveller"
         }
       ],
       "notes": {
         "ali": {
           "kind": "person",
-          "personID": "ali",
+          "personIDs": ["ali"],
           "body": "Named in both editions."
         },
         "traveller": {
           "kind": "person",
-          "personID": "traveller",
+          "personIDs": ["traveller"],
           "body": "An unnamed visitor."
         }
       }

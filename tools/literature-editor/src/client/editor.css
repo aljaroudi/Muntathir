@@ -151,30 +151,153 @@ main {
 }
 #details {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.2rem 1rem;
+  gap: 0.9rem;
   margin-block: 0.6rem 1rem;
-  padding: 0.8rem 1rem;
+  padding: 0.8rem 1rem 1rem;
   border: 1px solid var(--line);
   border-radius: 0.6rem;
   background: var(--surface);
+  box-shadow: 0 1px 2px var(--shadow);
 }
-#details label {
-  display: grid;
-  gap: 0.15rem;
-  font-size: 0.82rem;
+#details[hidden] {
+  display: none;
+}
+.details-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.details-head h2 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.details-head .hint {
+  font-size: 0.78rem;
   color: var(--muted);
 }
-#details label.wide,
-#details label:first-child {
+#details .group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.7rem 1rem;
+  margin: 0;
+  padding: 0.8rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+#details legend {
+  float: left;
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 0.1rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+#details legend small {
+  margin-inline-start: 0.4rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+#details .field {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  min-width: 0;
+}
+#details .field.wide {
   grid-column: 1 / -1;
 }
+#details .field[hidden] {
+  display: none;
+}
+#details .name {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+#details .help {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
 #details input,
-#details textarea {
+#details textarea,
+#details .people {
+  width: 100%;
   border: 1px solid var(--line);
-  border-radius: 0.35rem;
-  padding: 0.35rem 0.5rem;
+  border-radius: 0.45rem;
+  padding: 0.4rem 0.55rem;
   color: var(--text);
+  background: var(--sunken);
+  font: inherit;
+}
+#details textarea {
+  resize: none;
+  field-sizing: content;
+  min-height: 2.3rem;
+}
+#details input:focus,
+#details textarea:focus,
+#details .people:focus-within {
+  outline: none;
+  border-color: var(--focus);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 18%, transparent);
+}
+#details .people {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.35rem;
+  min-height: 2.3rem;
+}
+#details .people .combo {
+  flex: 1 1 10rem;
+}
+#details .people .combo input {
+  border: 0;
+  padding: 0.2rem 0.25rem;
+  background: transparent;
+  box-shadow: none;
+}
+.person-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.3rem 0.15rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--person) 40%, var(--line));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--person) 8%, var(--surface));
+  color: var(--person);
+  font-size: 0.85rem;
+}
+.person-chip.husayn {
+  border-color: color-mix(in srgb, var(--husayn) 40%, var(--line));
+  background: color-mix(in srgb, var(--husayn) 8%, var(--surface));
+  color: var(--husayn);
+}
+.person-chip button {
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  line-height: 1;
+}
+.person-chip button:hover {
+  background: color-mix(in srgb, currentColor 15%, transparent);
 }
 .cm-editor {
   min-height: 50vh;

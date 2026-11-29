@@ -40,7 +40,6 @@
       "language": "ar",
       "source": "قصيدة مُلمّعة على لسان زينب، للشاعر جابر الكاظمي؛ عن قناة القصائد المكتوبة. «أنا زينب أنا وأخت الحسن وحسين» بندٌ فيها لا قصيدة مستقلة. نُسبت في نقل آخر إلى علي حسين تلال، والمشهور نسبتها إلى جابر.",
       "translator": "",
-      "description": "زينب تخاطب يزيد في الشام: كِد كيدك، فذكر آل البيت لا يُمحى.",
       "runs": [
         {
           "text": "عجيبٌ يا ",
@@ -326,8 +325,10 @@
       "notes": {
         "hind": {
           "kind": "person",
-          "personID": "yazid",
-          "body": "ابن هند: يزيد. هند جدة أبيه معاوية، والخطاب في مجلس الشام."
+          "body": "ابن هند: يزيد. هند جدة أبيه معاوية، والخطاب في مجلس الشام.",
+          "personIDs": [
+            "yazid"
+          ]
         },
         "zaynab": {
           "kind": "general",
@@ -335,23 +336,31 @@
         },
         "zaynab-p": {
           "kind": "person",
-          "personID": "zaynab-bint-ali",
-          "body": "زينب بنت علي، المتكلمة."
+          "body": "زينب بنت علي، المتكلمة.",
+          "personIDs": [
+            "zaynab-bint-ali"
+          ]
         },
         "hasan": {
           "kind": "person",
-          "personID": "hasan-ibn-ali",
-          "body": "الإمام الحسن بن علي."
+          "body": "الإمام الحسن بن علي.",
+          "personIDs": [
+            "hasan-ibn-ali"
+          ]
         },
         "husayn": {
           "kind": "person",
-          "personID": "husayn-ibn-ali",
-          "body": "الإمام الحسين."
+          "body": "الإمام الحسين.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "wasi": {
           "kind": "person",
           "body": "",
-          "personID": "ali-ibn-abi-talib"
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
         },
         "yama": {
           "kind": "meaning",
@@ -359,8 +368,10 @@
         },
         "nabi": {
           "kind": "person",
-          "personID": "prophet-muhammad",
-          "body": "رسول الله. قتل الحسين قتلٌ له في المعنى."
+          "body": "رسول الله. قتل الحسين قتلٌ له في المعنى.",
+          "personIDs": [
+            "prophet-muhammad"
+          ]
         },
         "67f98183-b07b-49c8-8a21-5ad71ba9369a": {
           "kind": "meaning",
@@ -393,12 +404,16 @@
         "a9505f17-832d-41a7-8d74-197afefd3006": {
           "kind": "person",
           "body": "",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "0195cabe-4714-4e52-a0ee-0b3c6a3fc8e5": {
           "kind": "person",
           "body": "",
-          "personID": "yazid"
+          "personIDs": [
+            "yazid"
+          ]
         },
         "3a0450bd-2ecd-4eac-8052-a7a2c9658c70": {
           "kind": "meaning",
@@ -407,7 +422,9 @@
         "5af19fdc-4de4-43c6-b240-5ba62232c795": {
           "kind": "person",
           "body": "",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "735b6cbd-3ac4-445c-9c78-3f9353572c6d": {
           "kind": "meaning",
@@ -416,7 +433,9 @@
         "ff58ba87-c198-493e-98dc-8a94440aed21": {
           "kind": "person",
           "body": "",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "4d7103a9-37e0-4500-924b-b6319d38fba4": {
           "kind": "meaning",
@@ -429,12 +448,16 @@
         "b48259f7-f7a4-4e98-9b9b-1d4c1fa5c593": {
           "kind": "person",
           "body": "",
-          "personID": "ali-ibn-abi-talib"
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
         },
         "5ba3d665-f819-4e12-a876-f9dea7137c17": {
           "kind": "person",
           "body": "",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "3eb05dd9-6814-478f-b2a6-ce41c60b6630": {
           "kind": "meaning",

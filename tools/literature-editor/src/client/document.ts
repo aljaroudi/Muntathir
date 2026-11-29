@@ -4,10 +4,17 @@ import type { Edition, Note, Run } from "../poem.ts";
 
 export type Mark = { from: number; to: number; id: string; note: Note };
 
-/** Whole lines spoken in someone's voice (لسان الحال). `personID` is an id in the poem's people. */
-export type Voice = { from: number; to: number; personID: string };
+/**
+ * Whole lines spoken in someone's voice (لسان الحال), optionally to someone.
+ * `personID` and `addresseeID` are ids in the poem's people.
+ */
+export type Voice = { from: number; to: number; personID: string; addresseeID?: string };
 
-/** Snaps parts to whole lines, drops empty ones, and merges touching parts of the same person. */
+/** Whether two parts are the same voice: the same speaker, to the same person. */
+export const sameVoice = (a: Omit<Voice, "from" | "to">, b: Omit<Voice, "from" | "to">) =>
+  a.personID === b.personID && a.addresseeID === b.addresseeID;
+
+/** Snaps parts to whole lines, drops empty ones, and merges touching parts of the same voice. */
 export function normalizeVoices(list: Voice[], doc: Text) {
   const result: Voice[] = [];
   for (const v of [...list].sort((a, b) => a.from - b.from)) {
@@ -16,12 +23,11 @@ export function normalizeVoices(list: Voice[], doc: Text) {
     if (from >= to) continue;
     const last = result.at(-1);
     if (last && from <= last.to + 1) {
-      if (last.personID === v.personID) last.to = Math.max(last.to, to);
-      else if (to > last.to + 1)
-        result.push({ from: doc.lineAt(last.to + 1).from, to, personID: v.personID });
+      if (sameVoice(last, v)) last.to = Math.max(last.to, to);
+      else if (to > last.to + 1) result.push({ ...v, from: doc.lineAt(last.to + 1).from, to });
       continue;
     }
-    result.push({ from, to, personID: v.personID });
+    result.push({ ...v, from, to });
   }
   return result;
 }
@@ -69,9 +75,13 @@ export function documentState(edition: Edition, extensions: Extension = []) {
     const from = offset;
     offset += run.text.replace(/\r\n?/g, "\n").length;
     if (run.speakerID) {
+      const voice = {
+        personID: run.speakerID,
+        ...(run.addresseeID ? { addresseeID: run.addresseeID } : {}),
+      };
       const last = parts.at(-1);
-      if (last?.personID === run.speakerID && last.to === from) last.to = offset;
-      else parts.push({ from, to: offset, personID: run.speakerID });
+      if (last && sameVoice(last, voice) && last.to === from) last.to = offset;
+      else parts.push({ from, to: offset, ...voice });
     }
     return (run.noteIDs ?? []).map((id) => ({
       from,
@@ -125,14 +135,24 @@ export function serialize(state: EditorState, order: string[] = []) {
     const noteIDs = all
       .filter((m) => m.from < m.to && m.from <= from && to <= m.to)
       .map((m) => m.id);
-    const speakerID = parts.find((v) => v.from <= from && to <= v.to)?.personID;
+    const voice = parts.find((v) => v.from <= from && to <= v.to);
+    const speakerID = voice?.personID;
+    const addresseeID = voice?.addresseeID;
     const last = runs.at(-1);
-    if (last && !noteIDs.length && !last.noteIDs && last.speakerID === speakerID) last.text += text;
+    if (
+      last &&
+      !noteIDs.length &&
+      !last.noteIDs &&
+      last.speakerID === speakerID &&
+      last.addresseeID === addresseeID
+    )
+      last.text += text;
     else
       runs.push({
         text,
         ...(noteIDs.length ? { noteIDs } : {}),
         ...(speakerID ? { speakerID } : {}),
+        ...(addresseeID ? { addresseeID } : {}),
       });
   });
   if (!runs.length) runs.push({ text: "" });

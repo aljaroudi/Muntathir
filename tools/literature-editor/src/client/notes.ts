@@ -1,11 +1,12 @@
 import { matchFigures } from "./figures.ts";
+import { names, separator } from "./combobox.ts";
 import { app, all, range, draft, choices, active } from "./state.ts";
 import type { Person } from "../poem.ts";
 import { conflict, ordered, type Mark, setMarks } from "./document.ts";
 import type { Note } from "../poem.ts";
 import { setAnchor, composerUI } from "./composer.ts";
 import { refreshStatus, status } from "./status.ts";
-import { suggestMeaning } from "./suggest.ts";
+import { suggestMeaning, suggestPerson } from "./suggest.ts";
 import { save } from "./files.ts";
 import { k } from "./dom.ts";
 import { crossesPart } from "./speakers.ts";
@@ -34,6 +35,7 @@ export function openComposer() {
   composerUI()?.focus();
   refreshStatus();
   if (p.kind === "meaning") suggestMeaning();
+  if (p.kind === "person") suggestPerson();
 }
 
 /** Esc: a clean draft disappears, an edited one stays as a dashed phrase. */
@@ -64,15 +66,19 @@ export function inspect(id: string) {
     );
   }
   if (p?.id !== id) {
-    const person = app.poem.people.find((p) => p.id === m.note.personID);
-    const found = [...choices].find(([, p]) => p.id === person?.id)?.[0];
+    const named = (m.note.personIDs ?? []).map((id) => {
+      const person = app.poem.people.find((p) => p.id === id);
+      return (
+        [...choices].find(([, p]) => p.id === id)?.[0] ?? person?.name ?? person?.figureID ?? id
+      );
+    });
     app.pending[app.index] = {
       from: m.from,
       to: m.to,
       id,
       kind: m.note.kind,
       body: m.note.body,
-      person: found ?? person?.name ?? person?.figureID ?? "",
+      person: named.join(separator),
       dirty: false,
     };
   }
@@ -184,14 +190,15 @@ export function commit() {
     );
   const note: Note = { kind: p.kind, body };
   if (p.kind === "person") {
-    const value = p.person.trim();
-    if (!value) {
+    const values = names(p.person);
+    if (!values.length) {
       composerUI()?.focus("person");
       return status("Choose a Figure or type a name.");
     }
-    const person = resolvePerson(value);
-    if (typeof person === "string") return status(person);
-    note.personID = person.id;
+    const people = values.map(resolvePerson);
+    const problem = people.find((x) => typeof x === "string");
+    if (problem) return status(problem);
+    note.personIDs = [...new Set(people.map((x) => (x as Person).id))];
   }
   const mark = { from: p.from, to: p.to, id: p.id ?? uuid(), note };
   const next = p.id ? all().map((m) => (m.id === p.id ? mark : m)) : [...all(), mark];

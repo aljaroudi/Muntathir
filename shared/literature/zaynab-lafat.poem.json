@@ -4,6 +4,11 @@
   "authors": [
     "عبد الحسين الشرع"
   ],
+  "reciters": [
+    {
+      "name": "باسم الكربلائي"
+    }
+  ],
   "people": [
     {
       "id": "zaynab-bint-ali",
@@ -39,7 +44,6 @@
       "language": "ar",
       "source": "لعبد الحسين الشرع، من إصدار العدل السماوي؛ عن قناة محبي باسم الكربلائي، مقابلةً بقناة القصائد المكتوبة. في القناة الأخرى بعض الگاف قاف، و«ابجتلى» لا «ابچتلى».",
       "translator": "",
-      "description": "زينب تلتفت إلى الحسين تسأله على من هذا الفزع، فيعدّ لها مصرع الأكبر والقاسم والعباس والرضيع.",
       "runs": [
         {
           "text": "زينب لفت",
@@ -144,18 +148,24 @@
       "notes": {
         "zaynab": {
           "kind": "person",
-          "personID": "zaynab-bint-ali",
-          "body": "زينب. تلتفت إلى الحسين."
+          "body": "زينب. تلتفت إلى الحسين.",
+          "personIDs": [
+            "zaynab-bint-ali"
+          ]
         },
         "husayn": {
           "kind": "person",
-          "personID": "husayn-ibn-ali",
-          "body": "الحسين."
+          "body": "الحسين.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "umm": {
           "kind": "person",
-          "personID": "fatima-al-zahra",
-          "body": "ضلع أمك: فاطمة."
+          "body": "ضلع أمك: فاطمة.",
+          "personIDs": [
+            "fatima-al-zahra"
+          ]
         },
         "qawm": {
           "kind": "meaning",
@@ -167,18 +177,24 @@
         },
         "akbar": {
           "kind": "person",
-          "personID": "ali-al-akbar",
-          "body": "علي الأكبر. مطروح على الأرض."
+          "body": "علي الأكبر. مطروح على الأرض.",
+          "personIDs": [
+            "ali-al-akbar"
+          ]
         },
         "jasim": {
           "kind": "person",
-          "personID": "qasim-ibn-al-hasan",
-          "body": "جاسم: القاسم بن الحسن. بدل العرس والحناء."
+          "body": "جاسم: القاسم بن الحسن. بدل العرس والحناء.",
+          "personIDs": [
+            "qasim-ibn-al-hasan"
+          ]
         },
         "abbas": {
           "kind": "person",
-          "personID": "abbas-ibn-ali",
-          "body": "أخوها العباس. نائم على النهر."
+          "body": "أخوها العباس. نائم على النهر.",
+          "personIDs": [
+            "abbas-ibn-ali"
+          ]
         },
         "kufuf": {
           "kind": "meaning",
@@ -186,8 +202,10 @@
         },
         "radi": {
           "kind": "person",
-          "personID": "abdullah-al-radi",
-          "body": "عبد الله الرضيع. نحره مطوّق بالدم."
+          "body": "عبد الله الرضيع. نحره مطوّق بالدم.",
+          "personIDs": [
+            "abdullah-al-radi"
+          ]
         },
         "qata": {
           "kind": "meaning",

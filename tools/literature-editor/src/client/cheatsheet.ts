@@ -13,7 +13,10 @@ export function showCheatsheet() {
     groups.set(c.group, [...(groups.get(c.group) ?? []), c]);
   }
   const extra: [string, string, string][] = [
-    ["Note", "Alt-1 … Alt-3", "Kind: general, meaning, person"],
+    ["Note", "Alt-1", "General note on the selection or word"],
+    ["Note", "Alt-2", "Word meaning (Gemini suggests one)"],
+    ["Note", "Alt-3", "Person or Figure (Gemini suggests who)"],
+    ["Note", "Alt-1 … Alt-3", "In a note: switch its kind"],
     ["Edition", editionKey(1) + " … " + editionKey(9), "Switch edition"],
   ];
   const body = cheatsheet.querySelector(".sheet")!;
@@ -24,7 +27,14 @@ export function showCheatsheet() {
       h.textContent = group;
       const dl = document.createElement("dl");
       const rows: [string, string][] = list
-        .filter((c) => !(c.id.startsWith("note.kind.") || c.id.startsWith("edition.")))
+        .filter(
+          (c) =>
+            !(
+              c.id.startsWith("note.kind.") ||
+              c.id.startsWith("note.add.") ||
+              c.id.startsWith("edition.")
+            ),
+        )
         .map((c) => [c.keys!.map(k).join("  "), sheetLabel(c)]);
       for (const [g, keys, text] of extra)
         if (g === group) rows.push([keys.split(" … ").map(k).join(" … "), text]);
@@ -51,7 +61,7 @@ export function sheetLabel(c: Command) {
     "note.primary": "Add a note, or edit the note under the caret",
     "note.save": "Save note (while writing)",
     "note.close": "Close note, keep unsaved text",
-    "note.suggest": "Suggest a word meaning with Gemini",
+    "note.suggest": "Suggest a word meaning or person with Gemini",
     "note.move": "Move a note to another phrase",
     "note.remove": "Remove or discard a note",
     "doc.details": "Description, authors, reciters and credits",

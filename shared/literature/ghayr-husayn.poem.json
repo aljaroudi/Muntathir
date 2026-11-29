@@ -2,7 +2,7 @@
   "id": "ghayr-husayn",
   "title": "حنا غير حسين ما عندنا وسيلة",
   "authors": [
-    "مهدي الأموي الكربلائي"
+    "مهدي الكربلائي"
   ],
   "reciters": [
     {
@@ -36,7 +36,7 @@
       "language": "ar",
       "source": "قصيدة «إحنه غير حسين ما عدنه وسيلة» للشاعر مهدي بن عبد الرزاق السلامي الملقّب بالأموي الكربلائي (١٩٢٦–٢٠٠١م)، بأداء الملا حمزة الصغير في الصحن الحسيني سنة ١٩٧٦م؛ عن شبكة الكفيل والعتبة الحسينية المقدسة.",
       "translator": "",
-      "description": "قصيدة ملمّعة تجمع بين الدارجة العراقية والفصحى؛ نظمها مهدي الأموي الكربلائي سنة ١٩٧٤م ونقّح أبياتها الفصيحة السيد صدر الدين الشهرستاني، وألقاها الملا حمزة الصغير في الصحن الحسيني سنة ١٩٧٦م.",
+      "description": "قصيدة ملمّعة تجمع بين الدارجة العراقية والفصحى؛ نظمها مهدي الكربلائي سنة ١٩٧٤م ونقّح أبياتها الفصيحة السيد صدر الدين الشهرستاني، وألقاها الملا حمزة الصغير في الصحن الحسيني سنة ١٩٧٦م.",
       "runs": [
         {
           "text": "إحنه",
@@ -227,7 +227,9 @@
         "husayn": {
           "kind": "person",
           "body": "الإمام الحسين بن علي، سبط رسول الله محمد ﷺ وسيد الشهداء.",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "means": {
           "kind": "meaning",
@@ -244,7 +246,9 @@
         "rayhana": {
           "kind": "person",
           "body": "إشارة إلى قول النبي محمد ﷺ في الحسن والحسين: «هما ريحانتاي من الدنيا».",
-          "personID": "prophet-muhammad"
+          "personIDs": [
+            "prophet-muhammad"
+          ]
         },
         "saa": {
           "kind": "meaning",
@@ -253,17 +257,23 @@
         "futrus": {
           "kind": "person",
           "body": "مَلَكٌ رُوي في المأثور أن الله ردّ عليه جناحيه ببركة تمريغهما بمهد الإمام الحسين يوم ولادته.",
-          "personID": "futrus"
+          "personIDs": [
+            "futrus"
+          ]
         },
         "jibril": {
           "kind": "person",
           "body": "جبرائيل أمين الوحي، في إشارة إلى رواية نزوله لتهنئة النبي بولادة الحسين وهزّه مهده.",
-          "personID": "jibril"
+          "personIDs": [
+            "jibril"
+          ]
         },
         "isa": {
           "kind": "person",
           "body": "رسول الله عيسى بن مريم، الذي اشتهر بمعجزة الكلام في المهد صبياً.",
-          "personID": "prophet-isa"
+          "personIDs": [
+            "prophet-isa"
+          ]
         },
         "ishma": {
           "kind": "meaning",
@@ -272,47 +282,65 @@
         "2a33b663-5a8c-4c83-a408-20865bb20807": {
           "kind": "person",
           "body": "",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "d2af995c-ac4d-446e-95e0-698a6032fc95": {
           "kind": "person",
           "body": "",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "5b7e9794-4b2b-40f6-a218-2bd0c9c46616": {
           "kind": "person",
           "body": "",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "7d62024a-8717-4958-b64d-eecc2edd977c": {
           "kind": "person",
           "body": "",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "02985412-7b1e-4555-b180-f5aa04ba54bc": {
           "kind": "person",
           "body": "",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "46ca986c-ec27-493d-9bab-042ecc092c46": {
           "kind": "person",
           "body": "السبط ابن البنت، أي: ابن فاطمة الزهراء بنت رسول الله ﷺ",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "bcc27de2-efbe-4c9a-9ddd-9b705a0808de": {
           "kind": "person",
           "body": "",
-          "personID": "prophet-muhammad"
+          "personIDs": [
+            "prophet-muhammad"
+          ]
         },
         "ed68a296-ebfd-4b4a-baae-6ac6febf6f87": {
           "kind": "person",
           "body": "",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "f36131e4-531a-4af9-9a0b-0f1f9c7c7644": {
           "kind": "person",
           "body": "",
-          "personID": "husayn-ibn-ali"
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         }
       }
     }

@@ -17,34 +17,29 @@ final class OnboardingUITests: XCTestCase {
         XCTAssertFalse(dismiss.waitForExistence(timeout: 3))
     }
 
-    @MainActor func testLocationRequiredAndPickerAvailable() {
+    @MainActor func testSetupSkipsLocationAndTodayAsksForIt() {
         let app = launch()
-        app.buttons["onboarding-continue"].tap()
         XCTAssertTrue(app.buttons["app-language-settings"].exists)
         app.buttons["onboarding-continue"].tap()
-        XCTAssertFalse(app.buttons["onboarding-continue"].isEnabled)
-        app.buttons["Choose a location"].tap()
+        app.buttons["onboarding-finish"].tap()
+        XCTAssertTrue(app.buttons["Today"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["use-device-location"].firstMatch.waitForExistence(timeout: 5))
+        app.buttons["search-for-a-city"].firstMatch.tap()
         XCTAssertTrue(app.searchFields["Search for a city"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["Use device location"].exists)
     }
 
     @MainActor func testBackInterruptionAndCompletion() {
         let app = launch(extra: ["--ui-testing-mecca"])
         capture("Welcome", in: app)
         app.buttons["onboarding-continue"].tap()
-        XCTAssertTrue(app.staticTexts["Choose your app language"].exists)
+        XCTAssertTrue(app.staticTexts["Prayer reminders"].exists)
         app.terminate()
         app.launchArguments.removeAll { $0 == "--ui-testing-mecca" }
         app.launchArguments.append("--ui-testing-preserve-state")
         app.launch()
-        XCTAssertTrue(app.staticTexts["Choose your app language"].waitForExistence(timeout: 5))
-        app.buttons["onboarding-continue"].tap()
-        XCTAssertTrue(app.staticTexts["Mecca"].exists)
-        app.buttons["onboarding-continue"].tap()
-        XCTAssertTrue(app.staticTexts["Prayer calculations"].exists)
+        XCTAssertTrue(app.staticTexts["Prayer reminders"].waitForExistence(timeout: 5))
         app.buttons["onboarding-back"].tap()
-        XCTAssertTrue(app.staticTexts["Choose your location"].exists)
-        app.buttons["onboarding-continue"].tap()
+        XCTAssertTrue(app.staticTexts["Welcome to Muntathir"].exists)
         app.buttons["onboarding-continue"].tap()
         XCTAssertTrue(app.buttons["Enable notifications"].exists)
         app.buttons["onboarding-finish"].tap()
@@ -57,32 +52,28 @@ final class OnboardingUITests: XCTestCase {
 
     @MainActor func testLanguageSettingsOpensAndResumesSetup() {
         let app = launch(extra: ["--ui-testing-mecca"])
-        app.buttons["onboarding-continue"].tap()
         app.buttons["app-language-settings"].tap()
         let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
         XCTAssertTrue(settings.wait(for: .runningForeground, timeout: 10))
         app.activate()
-        XCTAssertTrue(app.staticTexts["Choose your app language"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Welcome to Muntathir"].waitForExistence(timeout: 5))
         app.buttons["onboarding-continue"].tap()
-        XCTAssertTrue(app.staticTexts["Choose your location"].exists)
+        XCTAssertTrue(app.staticTexts["Prayer reminders"].exists)
     }
 
     @MainActor func testArabicAtAccessibilitySize() {
         let app = launch(extra: ["--ui-testing-mecca", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"], arabic: true)
         XCTAssertTrue(app.staticTexts["مرحبًا بك في منتظر"].waitForExistence(timeout: 5))
         capture("Arabic welcome accessibility", in: app)
-        for _ in 0 ..< 4 {
-            tapScrolling(app.buttons["onboarding-continue"], in: app)
-        }
+        tapScrolling(app.buttons["onboarding-continue"], in: app)
         tapScrolling(app.buttons["onboarding-finish"], in: app)
         XCTAssertTrue(app.buttons["اليوم"].firstMatch.waitForExistence(timeout: 5))
     }
 
-    @MainActor func testLocationDenialKeepsCitySearchAvailable() {
+    @MainActor func testLocationDenialOnTodayKeepsCitySearchAvailable() {
         let app = launch()
         app.buttons["onboarding-continue"].tap()
-        app.buttons["onboarding-continue"].tap()
-        app.buttons["Choose a location"].tap()
+        app.buttons["onboarding-finish"].tap()
         let monitor = addUIInterruptionMonitor(withDescription: "Location permission") { alert in
             for title in ["Don’t Allow", "Don't Allow"] where alert.buttons[title].exists {
                 alert.buttons[title].tap()
@@ -91,19 +82,16 @@ final class OnboardingUITests: XCTestCase {
             return false
         }
         defer { removeUIInterruptionMonitor(monitor) }
-        app.buttons["Use device location"].tap()
+        app.buttons["use-device-location"].firstMatch.tap()
         app.navigationBars.firstMatch.tap()
         XCTAssertTrue(app.staticTexts["Location access is disabled. Search for a city instead."].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.searchFields["Search for a city"].exists)
-        app.buttons["Use device location"].tap()
-        XCTAssertTrue(app.searchFields["Search for a city"].exists)
+        app.buttons["search-for-a-city"].firstMatch.tap()
+        XCTAssertTrue(app.searchFields["Search for a city"].waitForExistence(timeout: 5))
     }
 
     @MainActor func testNotificationDenialAllowsCompletion() {
         let app = launch(extra: ["--ui-testing-mecca"])
-        for _ in 0 ..< 4 {
-            app.buttons["onboarding-continue"].tap()
-        }
+        app.buttons["onboarding-continue"].tap()
         let monitor = addUIInterruptionMonitor(withDescription: "Notification permission") { alert in
             let deny = alert.buttons["Don’t Allow"]
             if deny.exists {

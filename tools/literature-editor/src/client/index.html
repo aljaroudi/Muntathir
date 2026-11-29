@@ -15,26 +15,56 @@
       <nav id="library" aria-label="Poems in shared/literature"></nav>
       <div class="writing">
         <input id="title" dir="auto" aria-label="Poem title" placeholder="Untitled poem" />
-        <section id="details" hidden aria-label="Poem details">
-          <label class="wide"
-            >Description: the poem's significance or backstory<textarea
-              id="description"
-              dir="auto"
-              rows="3"
-            ></textarea>
-          </label>
-          <label>Authors, one per line<textarea id="authors" dir="auto" rows="2"></textarea></label>
-          <label
-            >Reciters, one per line, each with an optional link<textarea
-              id="reciters"
-              dir="auto"
-              rows="2"
-              placeholder="باسم الكربلائي https://…"
-            ></textarea>
-          </label>
-          <label>Language tag<input id="lang" /></label>
-          <label>Source credit<input id="source" dir="auto" /></label>
-          <label id="translatorLabel">Translator<input id="translator" dir="auto" /></label>
+        <section id="details" hidden aria-labelledby="detailsTitle">
+          <header class="details-head">
+            <h2 id="detailsTitle">Poem details</h2>
+            <span class="hint" id="detailsHint"></span>
+          </header>
+          <fieldset class="group">
+            <legend>Poem <small>shared by every edition</small></legend>
+            <label class="field"
+              ><span class="name">Authors</span
+              ><textarea id="authors" dir="auto" rows="1"></textarea
+              ><span class="help">One per line</span>
+            </label>
+            <label class="field"
+              ><span class="name">Reciters</span
+              ><textarea
+                id="reciters"
+                dir="auto"
+                rows="1"
+                placeholder="باسم الكربلائي https://…"
+              ></textarea
+              ><span class="help"
+                >One per line, a recording link after the name if there is one</span
+              >
+            </label>
+            <div class="field wide" id="aboutField">
+              <span class="name" id="aboutLabel">About</span>
+              <div class="people" id="subjects" role="group" aria-labelledby="aboutLabel"></div>
+              <span class="help"
+                >Who the poem is about. Type a name or Figure; ⌫ in the empty field removes the
+                last.</span
+              >
+            </div>
+          </fieldset>
+          <fieldset class="group">
+            <legend>This edition <small id="editionName"></small></legend>
+            <label class="field wide"
+              ><span class="name">Description</span
+              ><textarea id="description" dir="auto" rows="2"></textarea
+              ><span class="help"
+                >The poem's significance or backstory, in this edition's language</span
+              >
+            </label>
+            <label class="field"><span class="name">Language tag</span><input id="lang" /></label>
+            <label class="field"
+              ><span class="name">Source credit</span><input id="source" dir="auto"
+            /></label>
+            <label class="field" id="translatorLabel"
+              ><span class="name">Translator</span><input id="translator" dir="auto"
+            /></label>
+          </fieldset>
         </section>
         <div id="editor"></div>
       </div>

@@ -31,6 +31,7 @@
     <string name="allow_time_sensitive_alerts_in_settings_and_focu">ترتیبات اور فوکس میں وقت کے لحاظ سے حساس انتباہات کی اجازت دیں۔ آواز خاموش موڈ اور رنگ ٹون اور انتباہات کی آواز کے مطابق ہوگی۔</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">سجدے گننے کے لیے ترتیبات میں کیمرے تک رسائی کی اجازت دیں۔</string>
     <string name="allow_location_access_and_precise_location_in_se">قبلہ تلاش کرنے کے لیے ترتیبات میں مقام تک رسائی اور درست مقام کی اجازت دیں۔</string>
+    <string name="allow_location_access_to_see_prayer_times_for_wh">اپنے مقام کے نماز کے اوقات دیکھنے کے لیے مقام تک رسائی کی اجازت دیں۔ آپ کا مقام اسی ڈیوائس پر رہتا ہے۔</string>
     <string name="announcement_notifications">اعلانات کی اطلاعات</string>
     <string name="app_language">ایپ کی زبان</string>
     <string name="apple_weather_attribution">Apple Weather ماخذ کی معلومات</string>
@@ -65,7 +66,6 @@
     <string name="children">اولاد</string>
     <string name="children_with_x">%s سے اولاد</string>
     <string name="chime">گھنٹی کی دھن</string>
-    <string name="choose_a_city_or_use_your_device_location_to_cal">نماز کے اوقات اور قبلہ معلوم کرنے کے لیے شہر منتخب کریں یا آلے کا مقام استعمال کریں۔</string>
     <string name="choose_a_language">زبان منتخب کریں</string>
     <string name="choose_a_location">مقام منتخب کریں</string>
     <string name="choose_a_location_in_muntathir">منتظر میں مقام منتخب کریں</string>
@@ -73,11 +73,7 @@
     <string name="choose_a_translation_to_read_alongside_arabic">عربی متن کے ساتھ پڑھنے کے لیے ترجمہ منتخب کریں۔</string>
     <string name="choose_prayer">نماز منتخب کریں</string>
     <string name="choose_rakaat">رکعتوں کی تعداد منتخب کریں</string>
-    <string name="choose_the_calculation_method_you_follow_you_can">اپنا طریقۂ حساب منتخب کریں۔ بعد میں ترتیبات میں اسے بدل سکتے ہیں۔</string>
     <string name="choose_up_to_three_tabs_everything_else_stays_in">زیادہ سے زیادہ تین ٹیبز منتخب کریں۔ باقی سب اوزار میں رہیں گے۔</string>
-    <string name="choose_your_app_language">ایپ کی زبان منتخب کریں</string>
-    <string name="choose_your_location">اپنا مقام منتخب کریں</string>
-    <string name="choose_your_preferred_language_in_ios_settings_r">iOS کی ترتیبات میں اپنی زبان منتخب کریں۔ ابتدائی ترتیب جاری رکھنے کے لیے یہاں واپس آئیں۔</string>
     <string name="clear_history">سرگزشت صاف کریں</string>
     <string name="colors_shown">دکھائے جانے والے رنگ</string>
     <string name="compass_unavailable">قطب نما دستیاب نہیں</string>
@@ -99,7 +95,6 @@
     <string name="delete_this_highlight">یہ نمایاں حصہ حذف کریں؟</string>
     <string name="device_direction">آلے کی سمت</string>
     <string name="device_location">آلے کا مقام</string>
-    <string name="device_location_stays_on_this_device">آلے کا مقام اسی آلے پر رہتا ہے۔</string>
     <string name="dhuhr">ظہر</string>
     <string name="dhuhr_prayer">نمازِ ظہر</string>
     <string name="discard_changes">تبدیلیاں مسترد کریں</string>
@@ -322,7 +317,6 @@
     <string name="select_text_to_highlight_it_use_the_passage_acti">متن نمایاں کرنے کے لیے اسے منتخب کریں۔ بک مارک شامل کرنے کے لیے عبارت کے اختیارات استعمال کریں۔</string>
     <string name="selected_location">منتخب مقام</string>
     <string name="sermons_unavailable">خطبات دستیاب نہیں</string>
-    <string name="set_a_location_to_view_prayer_times">نماز کے اوقات دیکھنے کے لیے مقام مقرر کریں۔</string>
     <string name="set_location_in_app">ایپ میں مقام مقرر کریں</string>
     <string name="set_up_muntathir">منتظر کی ابتدائی ترتیب</string>
     <string name="settings">ترتیبات</string>
@@ -342,7 +336,6 @@
     <string name="spouses">شریکِ حیات</string>
     <string name="start_x">%s شروع کریں</string>
     <string name="start_tasbih">تسبیح شروع کریں</string>
-    <string name="step_x_of_x">مرحلہ %1$s از %2$s</string>
     <string name="sunrise">طلوعِ آفتاب</string>
     <string name="sunset">غروبِ آفتاب</string>
     <string name="supplication_x">دعا %d</string>
@@ -433,6 +426,9 @@
     <string name="people_mentioned">مذکورہ شخصیات</string>
     <string name="reciters">پڑھنے والے</string>
     <string name="in_the_voice_of">بزبانِ حال %1$s</string>
+    <string name="in_the_voice_of_x_addressing_x">بزبانِ حال %1$s، %2$s سے مخاطب</string>
+    <string name="about">کے بارے میں</string>
     <string name="person">شخص</string>
     <string name="word_meaning">لفظ کا مطلب</string>
+    <string name="search_literature">ادب میں تلاش کریں</string>
 </resources>

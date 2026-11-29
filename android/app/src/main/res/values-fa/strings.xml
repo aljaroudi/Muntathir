@@ -31,6 +31,7 @@
     <string name="allow_time_sensitive_alerts_in_settings_and_focu">هشدارهای حساس به زمان را در تنظیمات و تمرکز مجاز کنید. صدا تابع حالت بی‌صدا و بلندی صدای زنگ و هشدار است.</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">برای شمارش سجده‌ها، دسترسی به دوربین را در تنظیمات مجاز کنید.</string>
     <string name="allow_location_access_and_precise_location_in_se">برای یافتن قبله، دسترسی به موقعیت مکانی و موقعیت دقیق را در تنظیمات فعال کنید.</string>
+    <string name="allow_location_access_to_see_prayer_times_for_wh">برای دیدن اوقات نماز محل خود، اجازهٔ دسترسی به مکان را بدهید. مکان شما روی همین دستگاه می‌ماند.</string>
     <string name="announcement_notifications">اعلان اطلاعیه‌ها</string>
     <string name="app_language">زبان برنامه</string>
     <string name="apple_weather_attribution">اطلاعات منبع Apple Weather</string>
@@ -65,7 +66,6 @@
     <string name="children">فرزندان</string>
     <string name="children_with_x">فرزندان با %s</string>
     <string name="chime">آوای زنگ</string>
-    <string name="choose_a_city_or_use_your_device_location_to_cal">برای محاسبهٔ اوقات نماز و قبله، شهری را انتخاب کنید یا از مکان دستگاه استفاده کنید.</string>
     <string name="choose_a_language">زبان را انتخاب کنید</string>
     <string name="choose_a_location">انتخاب مکان</string>
     <string name="choose_a_location_in_muntathir">انتخاب مکان در منتظر</string>
@@ -73,11 +73,7 @@
     <string name="choose_a_translation_to_read_alongside_arabic">ترجمه‌ای را برای خواندن در کنار متن عربی انتخاب کنید.</string>
     <string name="choose_prayer">نماز را انتخاب کنید</string>
     <string name="choose_rakaat">تعداد رکعت را انتخاب کنید</string>
-    <string name="choose_the_calculation_method_you_follow_you_can">روش محاسبهٔ مورد نظر را انتخاب کنید. بعداً می‌توانید آن را در تنظیمات تغییر دهید.</string>
     <string name="choose_up_to_three_tabs_everything_else_stays_in">حداکثر سه زبانه انتخاب کنید. بقیه در ابزارها باقی می‌مانند.</string>
-    <string name="choose_your_app_language">زبان برنامه را انتخاب کنید</string>
-    <string name="choose_your_location">مکان خود را انتخاب کنید</string>
-    <string name="choose_your_preferred_language_in_ios_settings_r">زبان دلخواه را در تنظیمات iOS انتخاب کنید. برای ادامهٔ راه‌اندازی به اینجا برگردید.</string>
     <string name="clear_history">پاک کردن سابقه</string>
     <string name="colors_shown">تعداد رنگ‌های نمایان</string>
     <string name="compass_unavailable">قطب‌نما در دسترس نیست</string>
@@ -99,7 +95,6 @@
     <string name="delete_this_highlight">این برجسته‌سازی حذف شود؟</string>
     <string name="device_direction">جهت دستگاه</string>
     <string name="device_location">مکان دستگاه</string>
-    <string name="device_location_stays_on_this_device">مکان دستگاه فقط روی همین دستگاه می‌ماند.</string>
     <string name="dhuhr">ظهر</string>
     <string name="dhuhr_prayer">نماز ظهر</string>
     <string name="discard_changes">صرف‌نظر از تغییرات</string>
@@ -322,7 +317,6 @@
     <string name="select_text_to_highlight_it_use_the_passage_acti">متن را برای برجسته‌سازی انتخاب کنید. از گزینه‌های بخش برای افزودن نشانک استفاده کنید.</string>
     <string name="selected_location">مکان انتخاب‌شده</string>
     <string name="sermons_unavailable">خطبه‌ها در دسترس نیستند</string>
-    <string name="set_a_location_to_view_prayer_times">برای دیدن اوقات نماز مکانی تنظیم کنید.</string>
     <string name="set_location_in_app">تنظیم مکان در برنامه</string>
     <string name="set_up_muntathir">راه‌اندازی منتظر</string>
     <string name="settings">تنظیمات</string>
@@ -342,7 +336,6 @@
     <string name="spouses">همسران</string>
     <string name="start_x">شروع %s</string>
     <string name="start_tasbih">شروع تسبیح</string>
-    <string name="step_x_of_x">مرحلهٔ %1$s از %2$s</string>
     <string name="sunrise">طلوع آفتاب</string>
     <string name="sunset">غروب آفتاب</string>
     <string name="supplication_x">دعای %d</string>
@@ -433,6 +426,9 @@
     <string name="people_mentioned">افراد ذکرشده</string>
     <string name="reciters">مداحان</string>
     <string name="in_the_voice_of">به زبان حال %1$s</string>
+    <string name="in_the_voice_of_x_addressing_x">به زبان حال %1$s خطاب به %2$s</string>
+    <string name="about">درباره</string>
     <string name="person">شخص</string>
     <string name="word_meaning">معنی واژه</string>
+    <string name="search_literature">جستجو در ادبیات</string>
 </resources>

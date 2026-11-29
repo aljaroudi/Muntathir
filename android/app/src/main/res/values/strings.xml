@@ -31,6 +31,7 @@
     <string name="allow_time_sensitive_alerts_in_settings_and_focu">Allow Time Sensitive alerts in Settings and Focus. Sound follows Silent mode and your Ringtone and Alerts volume.</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">Allow camera access in Settings to count sujood.</string>
     <string name="allow_location_access_and_precise_location_in_se">Allow location access and Precise Location in Settings to find Qibla.</string>
+    <string name="allow_location_access_to_see_prayer_times_for_wh">Allow location access to see prayer times for where you are. Your location stays on this device.</string>
     <string name="announcement_notifications">Announcement notifications</string>
     <string name="app_language">App language</string>
     <string name="apple_weather_attribution">Apple Weather attribution</string>
@@ -65,7 +66,6 @@
     <string name="children">Children</string>
     <string name="children_with_x">Children with %s</string>
     <string name="chime">Chime</string>
-    <string name="choose_a_city_or_use_your_device_location_to_cal">Choose a city or use your device location to calculate prayer times and Qibla.</string>
     <string name="choose_a_language">Choose a language</string>
     <string name="choose_a_location">Choose a location</string>
     <string name="choose_a_location_in_muntathir">Choose a location in Muntathir</string>
@@ -73,11 +73,7 @@
     <string name="choose_a_translation_to_read_alongside_arabic">Choose a translation to read alongside Arabic.</string>
     <string name="choose_prayer">Choose prayer</string>
     <string name="choose_rakaat">Choose rakaat</string>
-    <string name="choose_the_calculation_method_you_follow_you_can">Choose the calculation method you follow. You can change it later in Settings.</string>
     <string name="choose_up_to_three_tabs_everything_else_stays_in">Choose up to three tabs. Everything else stays in Tools.</string>
-    <string name="choose_your_app_language">Choose your app language</string>
-    <string name="choose_your_location">Choose your location</string>
-    <string name="choose_your_preferred_language_in_ios_settings_r">Choose your preferred language in iOS Settings. Return here to continue setup.</string>
     <string name="clear_history">Clear history</string>
     <string name="colors_shown">Colors shown</string>
     <string name="compass_unavailable">Compass unavailable</string>
@@ -99,7 +95,6 @@
     <string name="delete_this_highlight">Delete this highlight?</string>
     <string name="device_direction">Device direction</string>
     <string name="device_location">Device location</string>
-    <string name="device_location_stays_on_this_device">Device location stays on this device.</string>
     <string name="dhuhr">Dhuhr</string>
     <string name="dhuhr_prayer">Dhuhr prayer</string>
     <string name="discard_changes">Discard changes</string>
@@ -322,7 +317,6 @@
     <string name="select_text_to_highlight_it_use_the_passage_acti">Select text to highlight it. Use the passage actions to add a bookmark.</string>
     <string name="selected_location">Selected location</string>
     <string name="sermons_unavailable">Sermons unavailable</string>
-    <string name="set_a_location_to_view_prayer_times">Set a location to view prayer times.</string>
     <string name="set_location_in_app">Set location in app</string>
     <string name="set_up_muntathir">Set up Muntathir</string>
     <string name="settings">Settings</string>
@@ -342,7 +336,6 @@
     <string name="spouses">Spouses</string>
     <string name="start_x">Start %s</string>
     <string name="start_tasbih">Start Tasbih</string>
-    <string name="step_x_of_x">Step %1$s of %2$s</string>
     <string name="sunrise">Sunrise</string>
     <string name="sunset">Sunset</string>
     <string name="supplication_x">Supplication %d</string>
@@ -426,6 +419,7 @@
     <string name="your_saved_data_could_not_be_opened_please_try_a">Your saved data could not be opened. Please try again.</string>
     <string name="literal">Literal</string>
     <string name="sermons">Sermons</string>
+    <string name="search_literature">Search literature</string>
     <string name="search_sermons">Search sermons</string>
     <string name="find_in_sermon">Find in sermon</string>
     <string name="previous_sermon_match">Previous match</string>
@@ -437,6 +431,8 @@
     <string name="people_mentioned">People mentioned</string>
     <string name="reciters">Reciters</string>
     <string name="in_the_voice_of">In the voice of %1$s</string>
+    <string name="in_the_voice_of_x_addressing_x">In the voice of %1$s, addressing %2$s</string>
+    <string name="about">About</string>
     <string name="person">Person</string>
     <string name="word_meaning">Word meaning</string>
 </resources>

@@ -27,7 +27,6 @@
       "language": "ar",
       "source": "للشيخ محمد بن نصار، من إصدار كنت ولا زلت؛ عن قناة محبي باسم الكربلائي، مقابلةً بقناة القصائد المكتوبة. النسختان تتفقان في الأبيات. كُتب «إ» الوصل في القناة همزة وصل، وأُثبتت ألفاً.",
       "translator": "",
-      "description": "لسان حال زينب تخاطب الشمر: اذبحني وخلّ أخي الحسين يسدر، ثم ترى رأسه على الرمح.",
       "runs": [
         {
           "text": "بالله "
@@ -116,8 +115,10 @@
         },
         "husayn": {
           "kind": "person",
-          "personID": "husayn-ibn-ali",
-          "body": "الحسين. تطلب أن يُترك يسدر."
+          "body": "الحسين. تطلب أن يُترك يسدر.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "yo": {
           "kind": "meaning",
@@ -125,18 +126,24 @@
         },
         "zaynab": {
           "kind": "person",
-          "personID": "zaynab-bint-ali",
-          "body": "زينب. خيّبها رفع الرأس."
+          "body": "زينب. خيّبها رفع الرأس.",
+          "personIDs": [
+            "zaynab-bint-ali"
+          ]
         },
         "sukayna": {
           "kind": "person",
-          "personID": "sukayna-bint-al-husayn",
-          "body": "سكينة. صاحت حين رأت الرأس."
+          "body": "سكينة. صاحت حين رأت الرأس.",
+          "personIDs": [
+            "sukayna-bint-al-husayn"
+          ]
         },
         "ali": {
           "kind": "person",
-          "personID": "ali-ibn-abi-talib",
-          "body": "الليث أبونا: علي."
+          "body": "الليث أبونا: علي.",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
         },
         "naghar": {
           "kind": "meaning",

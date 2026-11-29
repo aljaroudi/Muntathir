@@ -27,7 +27,6 @@
       "language": "ar",
       "source": "لطمية على لسان العباس، للشاعر جابر الكاظمي؛ عن قناة القصائد المكتوبة (باسم الكربلائي)، مقابلةً بشبكة رافد. في رافد «ناتف ضرغام» وهي تصحيف «بنات الضرغام». وفي شعراء أهل البيت نقلٌ أقصر أبدل «الجفين» بـ«الكفين».",
       "translator": "",
-      "description": "العباس يحدّث أباه علياً بوصيته، ثم بكفالته للعيال، وبسقوط الراية بعد قطع يديه.",
       "runs": [
         {
           "text": "يابو السبطين",
@@ -121,8 +120,10 @@
       "notes": {
         "abu": {
           "kind": "person",
-          "personID": "ali-ibn-abi-talib",
-          "body": "أبو السبطين: الإمام علي بن أبي طالب."
+          "body": "أبو السبطين: الإمام علي بن أبي طالب.",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
         },
         "jifain": {
           "kind": "meaning",
@@ -138,18 +139,24 @@
         },
         "abbas": {
           "kind": "person",
-          "personID": "abbas-ibn-ali",
-          "body": "العباس بن علي، المتكلم في القصيدة."
+          "body": "العباس بن علي، المتكلم في القصيدة.",
+          "personIDs": [
+            "abbas-ibn-ali"
+          ]
         },
         "husayn": {
           "kind": "person",
-          "personID": "husayn-ibn-ali",
-          "body": "الإمام الحسين."
+          "body": "الإمام الحسين.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "zaynab": {
           "kind": "person",
-          "personID": "zaynab-bint-ali",
-          "body": "زينب بنت علي."
+          "body": "زينب بنت علي.",
+          "personIDs": [
+            "zaynab-bint-ali"
+          ]
         },
         "awdhar": {
           "kind": "meaning",

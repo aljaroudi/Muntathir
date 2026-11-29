@@ -1,10 +1,8 @@
 package com.aljaroudi.muntathir.ui.onboarding
 
 import android.Manifest
-import androidx.compose.ui.test.assertIsEnabled
-import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.test.rule.GrantPermissionRule
@@ -15,7 +13,6 @@ import com.aljaroudi.muntathir.core.app.AppStorage
 import com.aljaroudi.muntathir.data.StorageModule
 import com.aljaroudi.muntathir.location.DeviceLocator
 import com.aljaroudi.muntathir.location.LocationModule
-import com.aljaroudi.muntathir.ui.components.Formats
 import dagger.hilt.android.testing.BindValue
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
@@ -47,20 +44,18 @@ class OnboardingTest {
     val locator: DeviceLocator = FakeLocator()
 
     @Test
-    fun setupNeedsALocationAndPersistsEachStep() {
+    fun setupSkipsLocationAndTodayAsksForIt() {
+        compose.onNodeWithTag("app-language").assertExists()
         compose.onNodeWithTag("onboarding-continue").performClick() // Welcome
-        compose.onNodeWithTag("onboarding-continue").performClick() // Language
-        assertEquals(2, memory.device.onboardingStep)
-        compose.onNodeWithTag("onboarding-continue").assertIsNotEnabled()
-        compose.onNodeWithTag("use-device-location").performClick()
-        compose.waitUntil { memory.device.liveLocation != null }
-        val locale = compose.activity.resources.configuration.locales[0]
-        compose.onNodeWithTag("location-name").assertTextEquals(Formats.place(FakeLocator.MECCA, locale))
-        compose.onNodeWithTag("onboarding-continue").assertIsEnabled().performClick()
-        compose.onNodeWithTag("onboarding-continue").performClick() // Method
+        assertEquals(1, memory.device.onboardingStep)
         compose.onNodeWithTag("onboarding-finish").performClick() // Not now
         compose.waitUntil { memory.device.onboardingCompleted }
+        assertEquals(null, memory.device.liveLocation)
         compose.onNodeWithTag("tab-today").assertExists()
+        compose.onNodeWithTag("use-device-location").performClick()
+        compose.waitUntil { memory.device.liveLocation != null }
+        compose.waitUntil { compose.onAllNodesWithTag("prayer-fajr").fetchSemanticsNodes().isNotEmpty() }
         assertEquals(FakeLocator.MECCA, memory.device.liveLocation)
+        compose.onNodeWithTag("use-device-location").assertDoesNotExist()
     }
 }

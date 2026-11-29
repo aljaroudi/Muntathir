@@ -3,6 +3,26 @@ import SwiftUI
 struct LiteratureView: View {
     @State private var poems: [Poem]?
     @State private var failed = false
+    @State private var query = ""
+    /// Matches for `query`, found once per search instead of on every render.
+    @State private var matches = Matches()
+    @AppStorage("showArabicDiacritics") private var showMarks = true
+    @Environment(\.locale) private var locale
+
+    private struct Matches {
+        var terms: [String] = []
+        var titles: Set<String> = []
+        var lines: [String: [Poem.LineMatch]] = [:]
+
+        func shows(_ poem: Poem) -> Bool {
+            terms.isEmpty || titles.contains(poem.id) || lines[poem.id] != nil
+        }
+    }
+
+    private struct Filter: Equatable {
+        let query: String
+        let loaded: Bool
+    }
 
     var body: some View {
         Group {
@@ -13,17 +33,7 @@ struct LiteratureView: View {
                     ContentUnavailableView("No poems yet", systemImage: "text.book.closed")
                 } else {
                     AdaptiveSplit(restorationKey: "literature", defaultSelection: poems.first.map { .poem($0.id) }) { selection in
-                        AdaptiveList(selection: selection) {
-                            ForEach(Poem.byAuthor(poems), id: \.byline) { group in
-                                Section {
-                                    ForEach(group.poems) { poem in
-                                        AdaptiveLink(route: .poem(poem.id)) { Text(verbatim: poem.title) }
-                                    }
-                                } header: {
-                                    Text(verbatim: group.byline)
-                                }
-                            }
-                        }
+                        list(poems, selection: selection)
                     }
                 }
             } else {
@@ -31,22 +41,78 @@ struct LiteratureView: View {
             }
         }
         .navigationTitle("Literature")
+        .onChange(of: Filter(query: query, loaded: poems != nil), initial: true) { refreshMatches() }
         .task {
             do { poems = try await Poem.collection() }
             catch { failed = true }
         }
     }
+
+    private func list(_ poems: [Poem], selection: Binding<FigureRoute?>) -> some View {
+        let groups = Poem.byAuthor(poems.filter(matches.shows))
+        return AdaptiveList(selection: selection) {
+            if groups.isEmpty {
+                ContentUnavailableView.search(text: query)
+            }
+            ForEach(groups, id: \.byline) { group in
+                Section {
+                    ForEach(group.poems) { poem in
+                        row(poem)
+                    }
+                } header: {
+                    Text(verbatim: group.byline)
+                }
+            }
+        }
+        .searchable(text: $query, placement: .alwaysVisible, prompt: "Search literature")
+    }
+
+    /// A poem's title, unless only its lines match, followed by its matching lines.
+    @ViewBuilder private func row(_ poem: Poem) -> some View {
+        if matches.terms.isEmpty || matches.titles.contains(poem.id) {
+            AdaptiveLink(route: .poem(poem.id)) { Text(verbatim: poem.title) }
+        }
+        ForEach(matches.lines[poem.id] ?? []) { match in
+            let language = poem.editions[match.edition].language
+            AdaptiveLink(route: .poemLine(id: poem.id, edition: match.edition, line: match.line)) {
+                VStack(alignment: .leading) {
+                    Text(verbatim: poem.title + " · " + (locale.localizedString(forIdentifier: language) ?? language))
+                    let text = showMarks ? match.text : ArabicDisplay.plain(match.text)
+                    SearchMatchText(SearchMatch.preview(HadithText.highlighted(text, terms: matches.terms), compact: true))
+                }
+            }
+        }
+    }
+
+    private func refreshMatches() {
+        let terms = QuranSearchText.queryTerms(query)
+        var found = Matches(terms: terms)
+        for poem in poems ?? [] {
+            if poem.titleMatches(terms) {
+                found.titles.insert(poem.id)
+            }
+            let lines = poem.lineMatches(terms)
+            if !lines.isEmpty {
+                found.lines[poem.id] = lines
+            }
+        }
+        matches = found
+    }
 }
 
 struct PoemDestination: View {
     let id: String
+    /// The edition to open in: the one a search match was found in.
+    var edition = 0
     @State private var poem: Poem?
     @State private var failed = false
 
     var body: some View {
         Group {
             if let poem {
-                PoemReader(poem: poem)
+                PoemReader(poem: poem, edition: edition)
+                    // A fresh reader per edition, so moving between matches in one poem switches its translation.
+                    .id(edition)
             } else if failed {
                 ContentUnavailableView("Literature unavailable", systemImage: "exclamationmark.triangle")
             } else {
@@ -64,7 +130,7 @@ struct PoemReader: View {
     let poem: Poem
     @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var textSizePresented = false
-    @State private var language = 0
+    @State private var language: Int
     private struct Selection: Identifiable {
         let stanza: Int
         let id: Int
@@ -76,6 +142,12 @@ struct PoemReader: View {
     @AppStorage("showArabicDiacritics") private var showMarks = true
     @Environment(\.locale) private var locale
     @Environment(\.layoutDirection) private var layoutDirection
+
+    init(poem: Poem, edition: Int = 0) {
+        self.poem = poem
+        _language = State(initialValue: poem.editions.indices.contains(edition) ? edition : 0)
+    }
+
     private var edition: Poem.Edition {
         poem.editions[language]
     }
@@ -127,6 +199,8 @@ struct PoemReader: View {
     /// A paragraph of the poem, in one voice: the poet's, or a speaker's (لسان الحال).
     private struct Stanza {
         var speakerID: String?
+        /// Whom the speaker addresses in this paragraph, if anyone.
+        var addresseeID: String?
         var fragments: [Fragment] = []
 
         var isBlank: Bool {
@@ -139,16 +213,19 @@ struct PoemReader: View {
         for (index, run) in edition.runs.enumerated() {
             for (part, text) in wording(run).components(separatedBy: "\n\n").enumerated() {
                 if part > 0 {
-                    result.append(Stanza(speakerID: run.speakerID))
+                    result.append(Stanza(speakerID: run.speakerID, addresseeID: run.addresseeID))
                 }
-                // A new voice starts a new paragraph. Line breaks between voices stay with the one before.
-                if run.speakerID != result[result.count - 1].speakerID,
+                // A new voice, or the same voice turning to someone else, starts a new paragraph.
+                // Line breaks between voices stay with the one before.
+                let last = result[result.count - 1]
+                if (run.speakerID, run.addresseeID) != (last.speakerID, last.addresseeID),
                    !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                 {
-                    if result[result.count - 1].isBlank {
+                    if last.isBlank {
                         result[result.count - 1].speakerID = run.speakerID
+                        result[result.count - 1].addresseeID = run.addresseeID
                     } else {
-                        result.append(Stanza(speakerID: run.speakerID))
+                        result.append(Stanza(speakerID: run.speakerID, addresseeID: run.addresseeID))
                     }
                 }
                 result[result.count - 1].fragments.append(Fragment(index: index, text: text))
@@ -210,11 +287,13 @@ struct PoemReader: View {
                 ForEach(paragraphs.indices, id: \.self) { stanza in
                     let text = verses[stanza]
                     let speaker = paragraphs[stanza].speakerID
+                    let addressee = paragraphs[stanza].addresseeID
                     let inset = speakerInset(speaker)
-                    let opensPart = speaker != nil && (stanza == 0 || paragraphs[stanza - 1].speakerID != speaker)
+                    let opensPart = speaker != nil && (stanza == 0
+                        || (paragraphs[stanza - 1].speakerID, paragraphs[stanza - 1].addresseeID) != (speaker, addressee))
                     VStack(alignment: verseAlignment.horizontal, spacing: 4) {
                         if opensPart, let person = poem.people.first(where: { $0.id == speaker }) {
-                            speakerCaption(person)
+                            speakerCaption(person, addressing: poem.people.first { $0.id == addressee })
                         }
                         Group {
                             #if os(iOS)
@@ -260,6 +339,11 @@ struct PoemReader: View {
             if !poem.mentions.isEmpty {
                 Section("People mentioned") {
                     ForEach(poem.mentions) { person in personView(person) }
+                }
+            }
+            if !poem.subjects.isEmpty {
+                Section("About") {
+                    ForEach(poem.subjects) { person in personView(person, identifier: "poem-subject-") }
                 }
             }
             if let reciters = poem.reciters, !reciters.isEmpty {
@@ -334,7 +418,7 @@ struct PoemReader: View {
                             if !note.body.isEmpty {
                                 Text(verbatim: note.body)
                             }
-                            if let person = poem.people.first(where: { $0.id == note.personID }) {
+                            ForEach(poem.people(in: note)) { person in
                                 personView(person, inNote: true)
                             }
                         }
@@ -352,10 +436,38 @@ struct PoemReader: View {
         poem.people.first { $0.id == personID }?.figureID == "husayn-ibn-ali" ? NoteInk.husayn : NoteInk.person
     }
 
-    /// «بلسان حال …» above a part of the poem spoken in someone's voice.
-    @ViewBuilder private func speakerCaption(_ person: Poem.Person) -> some View {
-        let name = person.figureID.map { figures?.byID[$0]?.title(locale) ?? $0 } ?? person.name ?? person.id
-        let caption = Text("In the voice of \(name)").font(.caption.weight(.medium)).foregroundStyle(speakerInk(person.id))
+    private func name(of person: Poem.Person) -> String {
+        person.figureID.map { figures?.byID[$0]?.title(locale) ?? $0 } ?? person.name ?? person.id
+    }
+
+    /// A person's name, linking to their Figure profile when they have one.
+    private func linkedName(of person: Poem.Person) -> AttributedString {
+        var name = AttributedString(name(of: person))
+        if let id = person.figureID {
+            name.link = URL(string: "poem-figure:///" + id)
+        }
+        return name
+    }
+
+    /// «لسان حال … مخاطبًا …» above a part of the poem spoken in someone's voice, to someone if the part says.
+    @ViewBuilder private func speakerCaption(_ person: Poem.Person, addressing addressee: Poem.Person?) -> some View {
+        let ink = speakerInk(person.id)
+        if let addressee {
+            Text(AttributedString(localized: "In the voice of \(linkedName(of: person)), addressing \(linkedName(of: addressee))"))
+                .font(.caption.weight(.medium)).foregroundStyle(ink).tint(ink)
+                .environment(\.openURL, OpenURLAction { url in
+                    guard url.scheme == "poem-figure" else { return .systemAction }
+                    profile = url.lastPathComponent
+                    return .handled
+                })
+                .accessibilityIdentifier("poem-speaker-" + (person.figureID ?? person.id))
+        } else {
+            plainSpeakerCaption(person, ink: ink)
+        }
+    }
+
+    @ViewBuilder private func plainSpeakerCaption(_ person: Poem.Person, ink: Color) -> some View {
+        let caption = Text("In the voice of \(name(of: person))").font(.caption.weight(.medium)).foregroundStyle(ink)
         if let id = person.figureID {
             Button { profile = id } label: { caption }
                 .buttonStyle(.plain)
@@ -365,12 +477,12 @@ struct PoemReader: View {
         }
     }
 
-    @ViewBuilder private func personView(_ person: Poem.Person, inNote: Bool = false) -> some View {
+    @ViewBuilder private func personView(_ person: Poem.Person, inNote: Bool = false, identifier: String = "poem-mentioned-") -> some View {
         if let id = person.figureID {
             let title = figures?.byID[id]?.title(locale) ?? id
             if !inNote {
                 NavigationLink(value: FigureRoute.profile(id)) { Text(verbatim: title) }
-                    .accessibilityIdentifier("poem-mentioned-" + id)
+                    .accessibilityIdentifier(identifier + id)
             } else {
                 Button(title) {
                     selected = nil
@@ -393,7 +505,7 @@ private enum NoteInk {
     static let husayn = ink(light: 0xB3261E, dark: 0xF28B82)
 
     static func color(for note: Poem.Note, in poem: Poem) -> Color {
-        if poem.figureID(of: note) == "husayn-ibn-ali" {
+        if poem.figureIDs(of: note).contains("husayn-ibn-ali") {
             return husayn
         }
         switch note.kind {

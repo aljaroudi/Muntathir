@@ -94,6 +94,8 @@ data class HadithSavedRoute(
 @Serializable
 data class PoemRoute(
     val id: String,
+    /** The edition to open in: the one a search match was found in. */
+    val edition: Int = 0,
 ) : DetailRoute
 
 @Serializable

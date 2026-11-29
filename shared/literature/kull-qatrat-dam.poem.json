@@ -23,7 +23,6 @@
       "language": "ar",
       "source": "لطمية للشاعر جابر الكاظمي؛ عن شبكة رافد، والافتتاح موافق لنقل منتديات درر العراق.",
       "translator": "",
-      "description": "العاشق يرى جراح الحسين في دمه، ويعجب من ظمئه إلى جنب الماء، ومن ليلة العاشر.",
       "runs": [
         {
           "text": "كل قطرة دم بشرياني\nتهتف باسمك "
@@ -86,13 +85,17 @@
       "notes": {
         "husayn": {
           "kind": "person",
-          "personID": "husayn-ibn-ali",
-          "body": "الإمام الحسين بن علي."
+          "body": "الإمام الحسين بن علي.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
         },
         "akbar": {
           "kind": "person",
-          "personID": "ali-al-akbar",
-          "body": "علي الأكبر بن الحسين. «بو الأكبر» نداؤه."
+          "body": "علي الأكبر بن الحسين. «بو الأكبر» نداؤه.",
+          "personIDs": [
+            "ali-al-akbar"
+          ]
         },
         "yama": {
           "kind": "meaning",
@@ -100,8 +103,10 @@
         },
         "dawud": {
           "kind": "person",
-          "personID": "prophet-dawud",
-          "body": "النبي داوود، لان له الحديد."
+          "body": "النبي داوود، لان له الحديد.",
+          "personIDs": [
+            "prophet-dawud"
+          ]
         },
         "zami": {
           "kind": "meaning",

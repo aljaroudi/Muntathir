@@ -1,0 +1,169 @@
+{
+  "id": "rai-al-shiyam",
+  "title": "يوم الذي راعي الشيم",
+  "authors": [
+    "مهدي عباس العبايچي"
+  ],
+  "people": [
+    {
+      "id": "abbas-ibn-ali",
+      "figureID": "abbas-ibn-ali"
+    },
+    {
+      "id": "zaynab-bint-ali",
+      "figureID": "zaynab-bint-ali"
+    },
+    {
+      "id": "husayn-ibn-ali",
+      "figureID": "husayn-ibn-ali"
+    },
+    {
+      "id": "ali-ibn-abi-talib",
+      "figureID": "ali-ibn-abi-talib"
+    }
+  ],
+  "editions": [
+    {
+      "language": "ar",
+      "source": "لمهدي عباس العبايچي، إصدار قل ما تشاء؛ عن قناة محبي باسم الكربلائي. في الطلب «مهدي بن عباد». لم أجد نسخة مكتوبة ثانية.",
+      "translator": "",
+      "description": "العباس يشد الراحلة ويكفل محمل زينب، ثم يُسأل كيف تُسيَّر بلا ولي.",
+      "runs": [
+        {
+          "text": "يوم الذي "
+        },
+        {
+          "text": "راعي الشيم",
+          "noteIDs": [
+            "rai"
+          ]
+        },
+        {
+          "text": "\nأنوى يشد الراحله\nجاب المحامل للحرم\nكل فرد وجه "
+        },
+        {
+          "text": "حيد إله",
+          "noteIDs": [
+            "hayyad"
+          ]
+        },
+        {
+          "text": "\n\nطب لعد "
+        },
+        {
+          "text": "زينب",
+          "noteIDs": [
+            "zaynab"
+          ]
+        },
+        {
+          "text": " مبتسم\n"
+        },
+        {
+          "text": "عباس راعي",
+          "noteIDs": [
+            "abbas"
+          ]
+        },
+        {
+          "text": " المرجله\nقال الها يا مهجة علي\nقومي نروح لكربله\nقالت له خويه ومحملي\nمن هو الذي يتكفله\nگال الها عيناج ابشري\n"
+        },
+        {
+          "text": "أمرچ",
+          "noteIDs": [
+            "amr"
+          ]
+        },
+        {
+          "text": " نود نتكفله\n\nقالت له نعمين الذخر\nبوجودك الممشى يحله\nطلعن وعباس يحدي\nوالظعن ضج إهلا هله\nكل ساعه عباس ونزل\nمحمل الحرّة يعدله\nصد له لحسين وناشده\n"
+        },
+        {
+          "text": "شنهي",
+          "noteIDs": [
+            "shunhi"
+          ]
+        },
+        {
+          "text": " نزلتك بالفله\n\nگله يخويه نزلتي\nتدري باختنا مدلله\nما تحمل الذل والهضم\nفطنت على العز والعلا\nريتك يعباس اتحضر\nيوم اطلعت من كربله\nسترت وجهها اجفوفها\nوالدمعة عالخد سايله\n\nرضعان عدها مقيدة\nو "
+        },
+        {
+          "text": "النوگ",
+          "noteIDs": [
+            "nuq"
+          ]
+        },
+        {
+          "text": " صعبة مهزلة\nزينب "
+        },
+        {
+          "text": "يسيرة",
+          "noteIDs": [
+            "asira"
+          ]
+        },
+        {
+          "text": " بلا ولي\nيا "
+        },
+        {
+          "text": "با الحسن",
+          "noteIDs": [
+            "abu-hasan"
+          ]
+        },
+        {
+          "text": " عيد البلاء\nترضى يحيدر شيمتك\nشمر وزجر بيها وله\nلو رادت الناقة تعثر\nيضرب بناتك حرملة"
+        }
+      ],
+      "notes": {
+        "rai": {
+          "kind": "person",
+          "body": "راعي الشيم: العباس. ينوي شد الراحلة.",
+          "personIDs": [
+            "abbas-ibn-ali"
+          ]
+        },
+        "hayyad": {
+          "kind": "meaning",
+          "body": "حيّد إليه. مال بوجهه نحوه."
+        },
+        "zaynab": {
+          "kind": "person",
+          "body": "زينب. يسألها أن تقوم لكربلاء.",
+          "personIDs": [
+            "zaynab-bint-ali"
+          ]
+        },
+        "abbas": {
+          "kind": "person",
+          "body": "العباس. راعي المرجلة.",
+          "personIDs": [
+            "abbas-ibn-ali"
+          ]
+        },
+        "amr": {
+          "kind": "meaning",
+          "body": "أمرك."
+        },
+        "shunhi": {
+          "kind": "meaning",
+          "body": "ما هذه."
+        },
+        "nuq": {
+          "kind": "meaning",
+          "body": "النوق."
+        },
+        "asira": {
+          "kind": "meaning",
+          "body": "أسيرة."
+        },
+        "abu-hasan": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
+        }
+      }
+    }
+  ]
+}

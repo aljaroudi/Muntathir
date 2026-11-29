@@ -31,6 +31,7 @@
     <string name="allow_time_sensitive_alerts_in_settings_and_focu">Consenti gli avvisi urgenti in Impostazioni e Full immersion. L’audio segue la modalità Silenzioso e il volume Suoneria e avvisi.</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">Consenti l’accesso alla fotocamera in Impostazioni per contare le prostrazioni.</string>
     <string name="allow_location_access_and_precise_location_in_se">Consenti l’accesso alla posizione e la posizione esatta nelle Impostazioni per trovare la Qibla.</string>
+    <string name="allow_location_access_to_see_prayer_times_for_wh">Consenti l’accesso alla posizione per vedere gli orari di preghiera dove ti trovi. La tua posizione resta su questo dispositivo.</string>
     <string name="announcement_notifications">Notifiche degli annunci</string>
     <string name="app_language">Lingua dell’app</string>
     <string name="apple_weather_attribution">Attribuzione Apple Weather</string>
@@ -65,7 +66,6 @@
     <string name="children">Figli</string>
     <string name="children_with_x">Figli con %s</string>
     <string name="chime">Carillon</string>
-    <string name="choose_a_city_or_use_your_device_location_to_cal">Scegli una città o usa la posizione del dispositivo per calcolare gli orari di preghiera e la Qibla.</string>
     <string name="choose_a_language">Scegli una lingua</string>
     <string name="choose_a_location">Scegli posizione</string>
     <string name="choose_a_location_in_muntathir">Scegli posizione in Muntathir</string>
@@ -73,11 +73,7 @@
     <string name="choose_a_translation_to_read_alongside_arabic">Scegli una traduzione da leggere accanto al testo arabo.</string>
     <string name="choose_prayer">Scegli la preghiera</string>
     <string name="choose_rakaat">Scegli le rakaat</string>
-    <string name="choose_the_calculation_method_you_follow_you_can">Scegli il tuo metodo di calcolo. Potrai cambiarlo in Impostazioni.</string>
     <string name="choose_up_to_three_tabs_everything_else_stays_in">Scegli fino a tre schede. Tutto il resto rimane in Strumenti.</string>
-    <string name="choose_your_app_language">Scegli la lingua dell’app</string>
-    <string name="choose_your_location">Scegli la tua posizione</string>
-    <string name="choose_your_preferred_language_in_ios_settings_r">Scegli la lingua nelle impostazioni di iOS. Torna qui per continuare la configurazione.</string>
     <string name="clear_history">Cancella cronologia</string>
     <string name="colors_shown">Colori mostrati</string>
     <string name="compass_unavailable">Bussola non disponibile</string>
@@ -99,7 +95,6 @@
     <string name="delete_this_highlight">Eliminare questa evidenziazione?</string>
     <string name="device_direction">Direzione del dispositivo</string>
     <string name="device_location">Posizione del dispositivo</string>
-    <string name="device_location_stays_on_this_device">La posizione del dispositivo rimane su questo dispositivo.</string>
     <string name="dhuhr">Dhuhr</string>
     <string name="dhuhr_prayer">Preghiera del Dhuhr</string>
     <string name="discard_changes">Annulla modifiche</string>
@@ -322,7 +317,6 @@
     <string name="select_text_to_highlight_it_use_the_passage_acti">Seleziona il testo per evidenziarlo. Usa le azioni del brano per aggiungere un segnalibro.</string>
     <string name="selected_location">Posizione selezionata</string>
     <string name="sermons_unavailable">Sermoni non disponibili</string>
-    <string name="set_a_location_to_view_prayer_times">Imposta una posizione per visualizzare gli orari di preghiera.</string>
     <string name="set_location_in_app">Imposta posizione nell’app</string>
     <string name="set_up_muntathir">Configura Muntathir</string>
     <string name="settings">Impostazioni</string>
@@ -342,7 +336,6 @@
     <string name="spouses">Coniugi</string>
     <string name="start_x">Inizia %s</string>
     <string name="start_tasbih">Inizia il tasbih</string>
-    <string name="step_x_of_x">Passaggio %1$s di %2$s</string>
     <string name="sunrise">Alba</string>
     <string name="sunset">Tramonto</string>
     <string name="supplication_x">Supplica %d</string>
@@ -433,6 +426,9 @@
     <string name="people_mentioned">Persone menzionate</string>
     <string name="reciters">Recitatori</string>
     <string name="in_the_voice_of">Con la voce di %1$s</string>
+    <string name="in_the_voice_of_x_addressing_x">Con la voce di %1$s, rivolgendosi a %2$s</string>
+    <string name="about">Su</string>
     <string name="person">Persona</string>
     <string name="word_meaning">Significato della parola</string>
+    <string name="search_literature">Cerca nella letteratura</string>
 </resources>

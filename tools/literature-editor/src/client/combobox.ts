@@ -2,6 +2,14 @@ import { rank } from "./fuzzy.ts";
 
 let serial = 0;
 
+export const separator = "، ";
+/** The names in a comma-separated field. */
+export const names = (value: string) =>
+  value
+    .split(/[,،]/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
 /** A text field with a keyboard-driven suggestion list. Free text is allowed. */
 export function combobox(options: {
   placeholder: string;
@@ -9,6 +17,8 @@ export function combobox(options: {
   aliases?: (choice: string) => string[];
   onInput: (value: string) => void;
   onPick: () => void;
+  /** Several choices, separated by commas: the list completes the last one. */
+  multiple?: boolean;
 }) {
   const id = "combo-" + ++serial;
   const root = document.createElement("div");
@@ -28,9 +38,12 @@ export function combobox(options: {
   let active = -1;
 
   function render() {
-    items = rank(options.choices(), input.value, (s) => s, options.aliases).slice(0, 8);
-    if (items.length === 1 && items[0] === input.value) items = [];
-    active = items.length && input.value.trim() ? 0 : -1;
+    const { head, query } = split();
+    const taken = new Set(names(head));
+    const choices = options.choices().filter((c) => !taken.has(c));
+    items = rank(choices, query, (s) => s, options.aliases).slice(0, 8);
+    if (items.length === 1 && items[0] === query.trim()) items = [];
+    active = items.length && query.trim() ? 0 : -1;
     list.replaceChildren(
       ...items.map((text, i) => {
         const li = document.createElement("li");
@@ -62,11 +75,20 @@ export function combobox(options: {
       list.children[active]?.scrollIntoView({ block: "nearest" });
     } else input.removeAttribute("aria-activedescendant");
   }
-  function pick(i: number) {
-    input.value = items[i]!;
+  /** What's before the name being typed, and the name being typed. */
+  function split() {
+    if (!options.multiple) return { head: "", query: input.value };
+    const at = Math.max(input.value.lastIndexOf(","), input.value.lastIndexOf("،")) + 1;
+    return { head: input.value.slice(0, at), query: input.value.slice(at) };
+  }
+  /** Tab picks and leaves room for another name; Enter picks and is done. */
+  function pick(i: number, more = false) {
+    const { head } = split();
+    input.value = (head ? head.trimEnd() + " " : "") + items[i]! + (more ? separator : "");
     options.onInput(input.value);
     show(false);
-    options.onPick();
+    if (more) render();
+    else options.onPick();
   }
   input.addEventListener("input", () => {
     options.onInput(input.value);
@@ -93,7 +115,7 @@ export function combobox(options: {
       }
     } else if (e.key === "Tab" && !e.shiftKey && open && active >= 0) {
       e.preventDefault();
-      pick(active);
+      pick(active, options.multiple);
     } else if (e.key === "Escape" && open) {
       e.preventDefault();
       e.stopPropagation();

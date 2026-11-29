@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -86,15 +87,35 @@ class DeviceLocationViewModel
 fun DeviceLocationSection(
     viewModel: DeviceLocationViewModel,
     modifier: Modifier = Modifier,
+    horizontalAlignment: Alignment.Horizontal = Alignment.Start,
 ) {
     val location by viewModel.location.collectAsStateWithLifecycle()
     val status by viewModel.status.collectAsStateWithLifecycle()
-    val context = LocalContext.current
     val permission =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission(), viewModel::onPermission)
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    DeviceLocationControls(
+        location,
+        status,
+        onLocate = { permission.launch(Manifest.permission.ACCESS_COARSE_LOCATION) },
+        modifier = modifier,
+        horizontalAlignment = horizontalAlignment,
+    )
+}
+
+/** [DeviceLocationSection]'s button and messages, without the view model (for previews and screenshots). */
+@Composable
+fun DeviceLocationControls(
+    location: SavedLocation?,
+    status: LocateStatus,
+    onLocate: () -> Unit,
+    modifier: Modifier = Modifier,
+    horizontalAlignment: Alignment.Horizontal = Alignment.Start,
+) {
+    val context = LocalContext.current
+    val textAlign = if (horizontalAlignment == Alignment.CenterHorizontally) TextAlign.Center else TextAlign.Start
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = horizontalAlignment) {
         FilledTonalButton(
-            onClick = { permission.launch(Manifest.permission.ACCESS_COARSE_LOCATION) },
+            onClick = onLocate,
             enabled = status != LocateStatus.Locating,
             modifier = Modifier.testTag("use-device-location"),
         ) {
@@ -119,6 +140,7 @@ fun DeviceLocationSection(
                 Text(
                     stringResource(R.string.location_access_is_disabled_allow_it_in_settings),
                     color = MaterialTheme.colorScheme.error,
+                    textAlign = textAlign,
                 )
                 TextButton(onClick = {
                     context.startActivity(
@@ -134,6 +156,7 @@ fun DeviceLocationSection(
                 Text(
                     stringResource(R.string.could_not_find_your_location_try_again),
                     color = MaterialTheme.colorScheme.error,
+                    textAlign = textAlign,
                 )
             }
 
