@@ -104,6 +104,34 @@ class QiblaTest {
         compose.onNodeWithTag("qibla-aligned").assertDoesNotExist()
     }
 
+    private fun withoutHeading(compass: QiblaSession.Compass) {
+        reading.value =
+            QiblaReading(
+                QiblaSession.Status.Ready,
+                QiblaSession.Fix(24.7136, 46.6753, accuracy = 5.0, time = 0.0),
+                heading = null,
+                compass = compass,
+            )
+    }
+
+    @Test
+    fun asksToCalibrateAnInaccurateCompass() {
+        withoutHeading(QiblaSession.Compass.Uncalibrated)
+        openQibla()
+        waitFor("qibla-map-ready")
+        waitFor("qibla-calibrate")
+        compose.onNodeWithTag("qibla-aligned").assertDoesNotExist()
+    }
+
+    @Test
+    fun withoutACompassShowsTheBearing() {
+        withoutHeading(QiblaSession.Compass.Missing)
+        openQibla()
+        waitFor("qibla-map-ready")
+        waitFor("qibla-bearing")
+        compose.onNodeWithTag("qibla-calibrate").assertDoesNotExist()
+    }
+
     @Test
     fun confirmsAlignmentWithTheKaaba() {
         ready(heading = 244.0)

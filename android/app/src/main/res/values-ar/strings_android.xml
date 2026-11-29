@@ -26,4 +26,8 @@
     <string name="fonts">الخطوط</string>
     <string name="silence_notifications_while_praying">إسكات الإشعارات أثناء الصلاة</string>
     <string name="silence_notifications_footer">اسمح بالوصول إلى «عدم الإزعاج» ليُفعَّل أثناء العدّ ويُوقَف عند الانتهاء.</string>
+    <string name="qibla_finding_direction">جارٍ تحديد الاتجاه…</string>
+    <string name="qibla_calibrate_compass">عايِر البوصلة</string>
+    <string name="qibla_calibrate_compass_hint">حرّك هاتفك على شكل الرقم 8، بعيدًا عن المعادن والمغناطيس.</string>
+    <string name="qibla_low_accuracy">دقة منخفضة (±%1$s)</string>
 </resources>

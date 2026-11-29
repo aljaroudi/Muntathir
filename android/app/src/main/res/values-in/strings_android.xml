@@ -26,4 +26,8 @@
     <string name="fonts">Font</string>
     <string name="silence_notifications_while_praying">Senyapkan notifikasi saat salat</string>
     <string name="silence_notifications_footer">Izinkan akses Jangan Ganggu agar aktif selama penghitungan dan mati setelah selesai.</string>
+    <string name="qibla_finding_direction">Mencari arah…</string>
+    <string name="qibla_calibrate_compass">Kalibrasi kompas</string>
+    <string name="qibla_calibrate_compass_hint">Gerakkan ponsel membentuk angka 8, jauh dari logam dan magnet.</string>
+    <string name="qibla_low_accuracy">Akurasi rendah (±%1$s)</string>
 </resources>

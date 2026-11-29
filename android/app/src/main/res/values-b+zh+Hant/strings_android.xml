@@ -26,4 +26,8 @@
     <string name="fonts">字體</string>
     <string name="silence_notifications_while_praying">禮拜時靜音通知</string>
     <string name="silence_notifications_footer">允許「勿擾」權限後，計數期間會自動開啟勿擾，結束後關閉。</string>
+    <string name="qibla_finding_direction">正在確定方向…</string>
+    <string name="qibla_calibrate_compass">校準指南針</string>
+    <string name="qibla_calibrate_compass_hint">遠離金屬和磁鐵，將手機按「8」字形移動。</string>
+    <string name="qibla_low_accuracy">精確度較低（±%1$s）</string>
 </resources>

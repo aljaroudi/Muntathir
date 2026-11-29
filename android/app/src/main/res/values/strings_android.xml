@@ -30,4 +30,10 @@
     <!-- Rakaat setup: optional Do Not Disturb access for sessions. -->
     <string name="silence_notifications_while_praying">Silence notifications while praying</string>
     <string name="silence_notifications_footer">Allow Do Not Disturb access to turn it on while counting and off when you finish.</string>
+    <!-- Qibla: compass states. Android has no system calibration prompt, so the app shows its own. -->
+    <string name="qibla_finding_direction">Finding direction…</string>
+    <string name="qibla_calibrate_compass">Calibrate your compass</string>
+    <string name="qibla_calibrate_compass_hint">Move your phone in a figure-8, away from metal and magnets.</string>
+    <!-- %1$s is an angle, e.g. "8°". -->
+    <string name="qibla_low_accuracy">Low accuracy (±%1$s)</string>
 </resources>

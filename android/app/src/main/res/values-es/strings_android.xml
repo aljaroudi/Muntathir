@@ -26,4 +26,8 @@
     <string name="fonts">Fuentes</string>
     <string name="silence_notifications_while_praying">Silenciar notificaciones al rezar</string>
     <string name="silence_notifications_footer">Permite el acceso a No molestar para activarlo durante el conteo y desactivarlo al terminar.</string>
+    <string name="qibla_finding_direction">Buscando la dirección…</string>
+    <string name="qibla_calibrate_compass">Calibra la brújula</string>
+    <string name="qibla_calibrate_compass_hint">Mueve el teléfono trazando un ocho, lejos de metales e imanes.</string>
+    <string name="qibla_low_accuracy">Precisión baja (±%1$s)</string>
 </resources>

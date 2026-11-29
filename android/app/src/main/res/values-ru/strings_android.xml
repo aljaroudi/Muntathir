@@ -26,4 +26,8 @@
     <string name="fonts">Шрифты</string>
     <string name="silence_notifications_while_praying">Без уведомлений во время молитвы</string>
     <string name="silence_notifications_footer">Разрешите доступ к режиму «Не беспокоить», чтобы он включался на время подсчёта и выключался после.</string>
+    <string name="qibla_finding_direction">Определение направления…</string>
+    <string name="qibla_calibrate_compass">Откалибруйте компас</string>
+    <string name="qibla_calibrate_compass_hint">Подвигайте телефон восьмёркой вдали от металла и магнитов.</string>
+    <string name="qibla_low_accuracy">Низкая точность (±%1$s)</string>
 </resources>

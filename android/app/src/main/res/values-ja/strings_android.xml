@@ -26,4 +26,8 @@
     <string name="fonts">フォント</string>
     <string name="silence_notifications_while_praying">礼拝中は通知を消音</string>
     <string name="silence_notifications_footer">「サイレント モード」へのアクセスを許可すると、カウント中はオンになり、終了後にオフになります。</string>
+    <string name="qibla_finding_direction">方角を確認中…</string>
+    <string name="qibla_calibrate_compass">コンパスを調整してください</string>
+    <string name="qibla_calibrate_compass_hint">金属や磁石から離れて、スマートフォンを8の字に動かしてください。</string>
+    <string name="qibla_low_accuracy">精度が低い（±%1$s）</string>
 </resources>

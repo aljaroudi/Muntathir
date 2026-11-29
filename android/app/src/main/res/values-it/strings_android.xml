@@ -26,4 +26,8 @@
     <string name="fonts">Caratteri</string>
     <string name="silence_notifications_while_praying">Silenzia le notifiche durante la preghiera</string>
     <string name="silence_notifications_footer">Consenti l’accesso a Non disturbare per attivarlo durante il conteggio e disattivarlo alla fine.</string>
+    <string name="qibla_finding_direction">Ricerca della direzione…</string>
+    <string name="qibla_calibrate_compass">Calibra la bussola</string>
+    <string name="qibla_calibrate_compass_hint">Muovi il telefono disegnando un 8, lontano da metalli e magneti.</string>
+    <string name="qibla_low_accuracy">Precisione bassa (±%1$s)</string>
 </resources>

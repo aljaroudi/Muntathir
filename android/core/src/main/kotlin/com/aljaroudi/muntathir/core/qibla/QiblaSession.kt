@@ -13,6 +13,12 @@ class QiblaSession(
 ) {
     enum class Status { Locating, Ready, Settings, Failed }
 
+    /**
+     * The compass, separate from [heading] so the screen can tell why there is none: no reading yet, readings too
+     * inaccurate to use (Android has no system calibration prompt), or no sensor at all.
+     */
+    enum class Compass { Waiting, Uncalibrated, Ready, Missing }
+
     data class Fix(
         val latitude: Double,
         val longitude: Double,
@@ -34,6 +40,8 @@ class QiblaSession(
         private set
     var heading: Heading? = null
         private set
+    var compass = Compass.Waiting
+        private set
     var startedAt: Double? = null
         private set
 
@@ -43,6 +51,7 @@ class QiblaSession(
         stop()
         startedAt = now
         status = Status.Locating
+        compass = Compass.Waiting
     }
 
     fun stop() {
@@ -88,8 +97,24 @@ class QiblaSession(
         reading: Heading,
         now: Double,
     ) {
-        if (!isRunning) return
+        if (!isRunning || compass == Compass.Missing) return
         heading = reading.takeIf { acceptsHeading(it, now) }
+        compass =
+            when {
+                heading != null -> Compass.Ready
+
+                // A fresh, finite direction rejected only for its error: the compass needs calibrating.
+                reading.degrees.isFinite() && (now - reading.time) in 0.0..MAX_AGE -> Compass.Uncalibrated
+
+                else -> compass
+            }
+    }
+
+    /** The device has no compass sensor. */
+    fun noCompass() {
+        if (!isRunning) return
+        heading = null
+        compass = Compass.Missing
     }
 
     /** Drops the heading after the screen rotates, until the sensor reports in the new orientation. */
@@ -100,7 +125,12 @@ class QiblaSession(
     /** Call about once a second: expires stale readings and times out a search. */
     fun refresh(now: Double) {
         val start = startedAt ?: return
-        heading?.let { if (!acceptsHeading(it, now)) heading = null }
+        heading?.let {
+            if (!acceptsHeading(it, now)) {
+                heading = null
+                compass = Compass.Uncalibrated
+            }
+        }
         fix?.let {
             if (!accepts(it, since = earliest(start), now = now)) {
                 fix = null

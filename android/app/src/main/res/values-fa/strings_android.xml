@@ -26,4 +26,8 @@
     <string name="fonts">قلم‌ها</string>
     <string name="silence_notifications_while_praying">بی‌صدا کردن اعلان‌ها هنگام نماز</string>
     <string name="silence_notifications_footer">دسترسی «مزاحم نشوید» را مجاز کنید تا هنگام شمارش روشن و پس از پایان خاموش شود.</string>
+    <string name="qibla_finding_direction">در حال یافتن جهت…</string>
+    <string name="qibla_calibrate_compass">قطب‌نما را کالیبره کنید</string>
+    <string name="qibla_calibrate_compass_hint">گوشی را به شکل عدد ۸ حرکت دهید، دور از فلز و آهن‌ربا.</string>
+    <string name="qibla_low_accuracy">دقت پایین (±%1$s)</string>
 </resources>

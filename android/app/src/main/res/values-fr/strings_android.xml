@@ -26,4 +26,8 @@
     <string name="fonts">Polices</string>
     <string name="silence_notifications_while_praying">Silencer les notifications pendant la prière</string>
     <string name="silence_notifications_footer">Autorisez l’accès à Ne pas déranger pour l’activer pendant le comptage et le désactiver à la fin.</string>
+    <string name="qibla_finding_direction">Recherche de la direction…</string>
+    <string name="qibla_calibrate_compass">Calibrez la boussole</string>
+    <string name="qibla_calibrate_compass_hint">Déplacez votre téléphone en formant un 8, loin du métal et des aimants.</string>
+    <string name="qibla_low_accuracy">Précision faible (±%1$s)</string>
 </resources>

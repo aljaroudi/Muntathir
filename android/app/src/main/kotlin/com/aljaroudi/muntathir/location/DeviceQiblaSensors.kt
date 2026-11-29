@@ -59,7 +59,7 @@ class DeviceQiblaSensors
                 session.start(now())
 
                 fun emit() {
-                    trySend(QiblaReading(session.status, session.fix, session.heading))
+                    trySend(QiblaReading(session.status, session.fix, session.heading, session.compass))
                 }
 
                 val locations = context.getSystemService<LocationManager>()
@@ -170,8 +170,13 @@ class DeviceQiblaSensors
             private var declination: Pair<QiblaSession.Fix, Double>? = null
 
             fun start() {
-                // No compass: the heading stays null and the screen shows "Compass unavailable".
-                sensor?.let { sensors?.registerListener(this, it, SensorManager.SENSOR_DELAY_UI) }
+                // No compass: the screen shows "Compass unavailable" with the bearing from true north.
+                if (sensor == null) {
+                    session.noCompass()
+                    emit()
+                    return
+                }
+                sensors?.registerListener(this, sensor, SensorManager.SENSOR_DELAY_UI)
             }
 
             fun stop() {

@@ -26,4 +26,8 @@
     <string name="fonts">Yazı tipleri</string>
     <string name="silence_notifications_while_praying">Namaz sırasında bildirimleri sessize al</string>
     <string name="silence_notifications_footer">Rahatsız Etmeyin erişimine izin verin; sayım sırasında açılır, bitince kapanır.</string>
+    <string name="qibla_finding_direction">Yön bulunuyor…</string>
+    <string name="qibla_calibrate_compass">Pusulayı kalibre edin</string>
+    <string name="qibla_calibrate_compass_hint">Telefonunuzu metal ve mıknatıslardan uzakta 8 çizecek şekilde hareket ettirin.</string>
+    <string name="qibla_low_accuracy">Düşük doğruluk (±%1$s)</string>
 </resources>

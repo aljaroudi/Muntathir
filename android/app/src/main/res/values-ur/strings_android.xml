@@ -26,4 +26,8 @@
     <string name="fonts">فونٹس</string>
     <string name="silence_notifications_while_praying">نماز کے دوران اطلاعات خاموش کریں</string>
     <string name="silence_notifications_footer">«ڈسٹرب نہ کریں» تک رسائی کی اجازت دیں تاکہ گنتی کے دوران یہ آن رہے اور ختم ہونے پر بند ہو جائے۔</string>
+    <string name="qibla_finding_direction">سمت معلوم کی جا رہی ہے…</string>
+    <string name="qibla_calibrate_compass">قطب نما کیلیبریٹ کریں</string>
+    <string name="qibla_calibrate_compass_hint">فون کو 8 کی شکل میں حرکت دیں، دھات اور مقناطیس سے دور۔</string>
+    <string name="qibla_low_accuracy">کم درستی (±%1$s)</string>
 </resources>
