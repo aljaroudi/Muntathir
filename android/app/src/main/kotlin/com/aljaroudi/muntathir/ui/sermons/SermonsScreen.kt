@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -23,6 +22,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
@@ -38,6 +38,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -83,6 +84,7 @@ import com.aljaroudi.muntathir.data.library
 import com.aljaroudi.muntathir.ui.components.ScreenScaffold
 import com.aljaroudi.muntathir.ui.components.SearchField
 import com.aljaroudi.muntathir.ui.components.SectionHeader
+import com.aljaroudi.muntathir.ui.components.TopBarSearch
 import com.aljaroudi.muntathir.ui.components.currentLocale
 import com.aljaroudi.muntathir.ui.navigation.FigureProfileRoute
 import com.aljaroudi.muntathir.ui.navigation.Route
@@ -236,22 +238,44 @@ fun SermonsScreen(
     var sizing by rememberSaveable { mutableStateOf(false) }
     BackHandler(enabled = saved) { saved = false }
     val edition = sermon?.editions?.firstOrNull { it.id == selection }
+    val matches =
+        remember(sermon, edition, readerQuery) {
+            sermon?.matches(QuranSearchText.queryTerms(readerQuery), listOfNotNull(edition)).orEmpty()
+        }
+    var matchIndex by remember(readerQuery, edition) { mutableIntStateOf(0) }
     ScreenScaffold(
         sermon?.title ?: stringResource(if (saved) R.string.saved else R.string.sermons),
         onBack = if (saved) ({ saved = false }) else onBack,
         actions = {
             if (sermon != null) {
+                IconButton(onClick = { finding = true }, Modifier.testTag("sermon-find")) {
+                    Icon(Icons.Outlined.Search, stringResource(R.string.find_in_sermon))
+                }
                 IconButton(modifier = Modifier.testTag("sermon-edition"), onClick = { showEditions = true }) {
                     val label = edition?.let { nativeName(it.language) + " · " + it.label() } ?: "العربية"
                     Icon(Icons.Outlined.Translate, stringResource(R.string.translations) + " · " + label)
                 }
-                TextButton(onClick = {
-                    finding = !finding
-                    if (!finding) readerQuery = ""
-                }) { Text(stringResource(R.string.find_in_sermon)) }
                 ReadingOptionsMenu(onTextSize = { sizing = true })
             }
         },
+        search =
+            if (finding && sermon != null) {
+                TopBarSearch(
+                    query = readerQuery,
+                    onQuery = { readerQuery = it },
+                    placeholder = stringResource(R.string.find_in_sermon),
+                    onClose = {
+                        finding = false
+                        readerQuery = ""
+                    },
+                    matches = matches.size,
+                    current = matchIndex,
+                    onPrevious = { matchIndex = (matchIndex + matches.size - 1) % matches.size },
+                    onNext = { matchIndex = (matchIndex + 1) % matches.size },
+                )
+            } else {
+                null
+            },
     ) { padding ->
         val modifier = Modifier.fillMaxSize().padding(padding)
         when {
@@ -274,8 +298,7 @@ fun SermonsScreen(
                     destination?.segment,
                     destination?.highlight,
                     readerQuery,
-                    finding,
-                    { readerQuery = it },
+                    matches.getOrNull(matchIndex).takeIf { finding },
                     highlights,
                     { editing = HighlightDraft(listOf(it), existing = false) },
                     { hits ->
@@ -304,110 +327,114 @@ fun SermonsScreen(
                             }
                         }
                     }
-                LazyColumn(modifier) {
-                    if (saved) {
-                        items(highlights.filter { it.source.startsWith("sermon/") }, key = { it.id }) { highlight ->
-                            val parts = highlight.source.split('/')
-                            if (parts.size == 3) {
-                                ListItem(
-                                    headlineContent = { Text(highlight.excerpt) },
-                                    supportingContent = { Text(highlight.note.ifBlank { highlight.reference }) },
-                                    trailingContent = {
-                                        TextButton(onClick = {
-                                            editing =
-                                                HighlightDraft(listOf(highlight), existing = true)
-                                        }) {
-                                            Text(stringResource(R.string.edit_highlight))
-                                        }
-                                    },
-                                    modifier =
-                                        Modifier.clickable {
-                                            open(
-                                                SermonRoute(
-                                                    parts[1],
-                                                    parts[2],
-                                                    highlight.block.takeUnless { it == "arabic" },
-                                                    highlight = highlight.id,
-                                                ),
-                                            )
-                                        },
-                                )
-                            }
-                        }
-                    } else {
-                        item {
-                            SearchField(
-                                query = collectionQuery,
-                                onQuery = { collectionQuery = it },
-                                onSubmit = {},
-                                placeholder = stringResource(R.string.search_sermons),
-                            )
-                        }
-                        item {
-                            ListItem(
-                                headlineContent = { Text(stringResource(R.string.saved)) },
-                                modifier = Modifier.clickable { saved = true },
-                            )
-                        }
-                        val titled =
-                            sermons
-                                .orEmpty()
-                                .filter {
-                                    terms.isEmpty() || SearchMatch.ranges(it.title, terms).isNotEmpty()
-                                }.mapTo(HashSet()) { it.id }
-                        if (terms.isNotEmpty() && results.isEmpty() && titled.isEmpty()) {
-                            item { Text(stringResource(R.string.no_results), Modifier.padding(16.dp)) }
-                        }
-                        // One section per speaker, in the collection's order: each sermon's title, when it
-                        // matches, then its matching passages. Speakers with nothing matching are left out.
-                        sermons.orEmpty().groupBy { it.speakerId }.forEach { (speakerId, group) ->
-                            val passages = results.filter { it.first.speakerId == speakerId }.groupBy { it.first.id }
-                            val shown = group.filter { it.id in titled || it.id in passages }
-                            if (shown.isEmpty()) return@forEach
-                            item(key = "speaker-$speakerId") {
-                                SectionHeader(
-                                    library
-                                        ?.byID
-                                        ?.get(speakerId)
-                                        ?.title(currentLocale())
-                                        .orEmpty(),
-                                )
-                            }
-                            shown.forEach { sermon ->
-                                if (sermon.id in titled) {
-                                    item(key = sermon.id) {
-                                        ListItem(
-                                            headlineContent = { Text(sermon.title) },
-                                            modifier = Modifier.clickable { onOpen(sermon.id) },
-                                        )
-                                    }
-                                }
-                                items(passages[sermon.id].orEmpty(), key = { (_, match) ->
-                                    "${sermon.id}/${match.segment}/${match.block}"
-                                }) { (_, match) ->
-                                    val translation = sermon.editions.firstOrNull { it.id == match.block }
-                                    val edition =
-                                        translation?.let { nativeName(it.language) + " · " + it.label() } ?: "العربية"
-                                    val text = SearchMatch.text(match.text, collectionQuery)
+                Column(modifier) {
+                    if (!saved) {
+                        SearchField(
+                            query = collectionQuery,
+                            onQuery = { collectionQuery = it },
+                            onSubmit = {},
+                            placeholder = stringResource(R.string.search_sermons),
+                        )
+                    }
+                    LazyColumn(Modifier.weight(1f)) {
+                        if (saved) {
+                            items(highlights.filter { it.source.startsWith("sermon/") }, key = { it.id }) { highlight ->
+                                val parts = highlight.source.split('/')
+                                if (parts.size == 3) {
                                     ListItem(
-                                        headlineContent = { Text(sermon.title + " · " + edition) },
-                                        supportingContent = {
-                                            Text(
-                                                SearchMatch.preview(text, compact = true).toAnnotatedString(),
-                                            )
+                                        headlineContent = { Text(highlight.excerpt) },
+                                        supportingContent = { Text(highlight.note.ifBlank { highlight.reference }) },
+                                        trailingContent = {
+                                            TextButton(onClick = {
+                                                editing =
+                                                    HighlightDraft(listOf(highlight), existing = true)
+                                            }) {
+                                                Text(stringResource(R.string.edit_highlight))
+                                            }
                                         },
                                         modifier =
                                             Modifier.clickable {
                                                 open(
                                                     SermonRoute(
-                                                        sermon.id,
-                                                        match.segment,
-                                                        translation?.id,
-                                                        collectionQuery,
+                                                        parts[1],
+                                                        parts[2],
+                                                        highlight.block.takeUnless { it == "arabic" },
+                                                        highlight = highlight.id,
                                                     ),
                                                 )
                                             },
                                     )
+                                }
+                            }
+                        } else {
+                            item {
+                                ListItem(
+                                    headlineContent = { Text(stringResource(R.string.saved)) },
+                                    modifier = Modifier.clickable { saved = true },
+                                )
+                            }
+                            val titled =
+                                sermons
+                                    .orEmpty()
+                                    .filter {
+                                        terms.isEmpty() || SearchMatch.ranges(it.title, terms).isNotEmpty()
+                                    }.mapTo(HashSet()) { it.id }
+                            if (terms.isNotEmpty() && results.isEmpty() && titled.isEmpty()) {
+                                item { Text(stringResource(R.string.no_results), Modifier.padding(16.dp)) }
+                            }
+                            // One section per speaker, in the collection's order: each sermon's title, when it
+                            // matches, then its matching passages. Speakers with nothing matching are left out.
+                            sermons.orEmpty().groupBy { it.speakerId }.forEach { (speakerId, group) ->
+                                val passages =
+                                    results.filter { it.first.speakerId == speakerId }.groupBy { it.first.id }
+                                val shown = group.filter { it.id in titled || it.id in passages }
+                                if (shown.isEmpty()) return@forEach
+                                item(key = "speaker-$speakerId") {
+                                    SectionHeader(
+                                        library
+                                            ?.byID
+                                            ?.get(speakerId)
+                                            ?.title(currentLocale())
+                                            .orEmpty(),
+                                    )
+                                }
+                                shown.forEach { sermon ->
+                                    if (sermon.id in titled) {
+                                        item(key = sermon.id) {
+                                            ListItem(
+                                                headlineContent = { Text(sermon.title) },
+                                                modifier = Modifier.clickable { onOpen(sermon.id) },
+                                            )
+                                        }
+                                    }
+                                    items(passages[sermon.id].orEmpty(), key = { (_, match) ->
+                                        "${sermon.id}/${match.segment}/${match.block}"
+                                    }) { (_, match) ->
+                                        val translation = sermon.editions.firstOrNull { it.id == match.block }
+                                        val edition =
+                                            translation?.let { nativeName(it.language) + " · " + it.label() }
+                                                ?: "العربية"
+                                        val text = SearchMatch.text(match.text, collectionQuery)
+                                        ListItem(
+                                            headlineContent = { Text(sermon.title + " · " + edition) },
+                                            supportingContent = {
+                                                Text(
+                                                    SearchMatch.preview(text, compact = true).toAnnotatedString(),
+                                                )
+                                            },
+                                            modifier =
+                                                Modifier.clickable {
+                                                    open(
+                                                        SermonRoute(
+                                                            sermon.id,
+                                                            match.segment,
+                                                            translation?.id,
+                                                            collectionQuery,
+                                                        ),
+                                                    )
+                                                },
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -486,19 +513,12 @@ private fun Reader(
     initialSegment: String?,
     focusedHighlight: String?,
     query: String,
-    finding: Boolean,
-    onQuery: (String) -> Unit,
+    active: SermonMatch?,
     highlights: List<ReadingHighlight>,
     create: (ReadingHighlight) -> Unit,
     edit: (List<ReadingHighlight>) -> Unit,
 ) {
-    val matches =
-        remember(sermon, edition, query) {
-            sermon.matches(QuranSearchText.queryTerms(query), listOfNotNull(edition))
-        }
     val listState = rememberLazyListState()
-    var matchIndex by remember(query, edition) { mutableStateOf(0) }
-    val active = matches.getOrNull(matchIndex).takeIf { finding }
     LaunchedEffect(initialSegment, sermon) {
         val index = sermon.segments.indexOfFirst { it.id == initialSegment }
         if (index >= 0) listState.scrollToItem(index + 1)
@@ -519,21 +539,6 @@ private fun Reader(
     val bodySize = ReadingTextStyle.bodySize(percent)
     val accent = MaterialTheme.colorScheme.primary
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        if (finding) {
-            SearchField(query, onQuery, onSubmit = {}, placeholder = stringResource(R.string.find_in_sermon))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(if (matches.isEmpty()) "0" else "${matchIndex + 1} / ${matches.size}")
-                TextButton(enabled = matches.isNotEmpty(), onClick = {
-                    matchIndex =
-                        (matchIndex + matches.size - 1) % matches.size
-                }) {
-                    Text(stringResource(R.string.previous_sermon_match))
-                }
-                TextButton(enabled = matches.isNotEmpty(), onClick = { matchIndex = (matchIndex + 1) % matches.size }) {
-                    Text(stringResource(R.string.next_sermon_match))
-                }
-            }
-        }
         LazyColumn(
             state = listState,
             modifier = Modifier.widthIn(max = 640.dp).fillMaxWidth().testTag("sermon-passages"),

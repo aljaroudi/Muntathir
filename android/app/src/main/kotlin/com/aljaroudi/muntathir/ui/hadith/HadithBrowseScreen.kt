@@ -49,6 +49,7 @@ import com.aljaroudi.muntathir.core.text.SearchRelevance
 import com.aljaroudi.muntathir.ui.components.EmptyState
 import com.aljaroudi.muntathir.ui.components.Formats
 import com.aljaroudi.muntathir.ui.components.LoadingState
+import com.aljaroudi.muntathir.ui.components.PinnedSearchLayout
 import com.aljaroudi.muntathir.ui.components.ScreenScaffold
 import com.aljaroudi.muntathir.ui.components.SearchField
 import com.aljaroudi.muntathir.ui.components.SectionHeader
@@ -161,7 +162,7 @@ fun HadithBrowseScreen(
             LaunchedEffect(restoredRow, rows, state.loading) {
                 val row = restoredRow ?: return@LaunchedEffect
                 if (state.loading) return@LaunchedEffect
-                rows.indexOfFirst { it.key == row }.takeIf { it >= 0 }?.let { list.scrollToItem(it + 1) }
+                rows.indexOfFirst { it.key == row }.takeIf { it >= 0 }?.let { list.scrollToItem(it) }
                 viewModel.rowRestored()
             }
             val end by remember {
@@ -174,76 +175,80 @@ fun HadithBrowseScreen(
             LaunchedEffect(end, state.hasMore) {
                 if (state.hasMore && (end ?: 0) >= list.layoutInfo.totalItemsCount - 5) viewModel.loadMore()
             }
-            LazyColumn(Modifier.fillMaxSize().testTag("hadith-list"), state = list, contentPadding = padding) {
-                item(key = "search") {
-                    SearchField(
-                        query = query,
-                        onQuery = viewModel::setQuery,
-                        onSubmit = viewModel::submit,
-                        placeholder = stringResource(R.string.search_hadith),
-                        onFocusChange = { focused = it },
-                    )
-                }
-                if (focused && query.isBlank()) {
-                    recentSearches(recent, viewModel::search, viewModel::removeRecent, viewModel::clearRecent)
-                }
-                items(rows, key = { it.key }) { row ->
-                    when (row) {
-                        BrowseRow.Saved -> {
-                            ListItem(
-                                headlineContent = { Text(stringResource(R.string.saved)) },
-                                leadingContent = { Icon(Icons.Outlined.BookmarkBorder, null) },
-                                modifier = Modifier.clickable { onOpen(HadithSavedRoute()) }.testTag("hadith-saved"),
-                            )
-                        }
+            PinnedSearchLayout(padding, header = {
+                SearchField(
+                    query = query,
+                    onQuery = viewModel::setQuery,
+                    onSubmit = viewModel::submit,
+                    placeholder = stringResource(R.string.search_hadith),
+                    onFocusChange = { focused = it },
+                )
+            }) { insets ->
+                LazyColumn(Modifier.fillMaxSize().testTag("hadith-list"), state = list, contentPadding = insets) {
+                    if (focused && query.isBlank()) {
+                        recentSearches(recent, viewModel::search, viewModel::removeRecent, viewModel::clearRecent)
+                    }
+                    items(rows, key = { it.key }) { row ->
+                        when (row) {
+                            BrowseRow.Saved -> {
+                                ListItem(
+                                    headlineContent = { Text(stringResource(R.string.saved)) },
+                                    leadingContent = { Icon(Icons.Outlined.BookmarkBorder, null) },
+                                    modifier =
+                                        Modifier.clickable { onOpen(HadithSavedRoute()) }.testTag("hadith-saved"),
+                                )
+                            }
 
-                        is BrowseRow.Header -> {
-                            SectionHeader(row.title)
-                        }
+                            is BrowseRow.Header -> {
+                                SectionHeader(row.title)
+                            }
 
-                        is BrowseRow.Book -> {
-                            BookRow(row.book) { open(HadithBrowseRoute(row.book.id)) }
-                        }
+                            is BrowseRow.Book -> {
+                                BookRow(row.book) { open(HadithBrowseRoute(row.book.id)) }
+                            }
 
-                        is BrowseRow.Introduction -> {
-                            ListItem(
-                                headlineContent = {
-                                    Text(
-                                        stringResource(R.string.introduction),
-                                        style = MaterialTheme.typography.titleMedium,
-                                    )
-                                },
-                                modifier =
-                                    Modifier
-                                        .clickable { onOpen(HadithIntroductionRoute(row.introduction.id)) }
-                                        .testTag("hadith-introduction-${row.introduction.id}"),
-                            )
-                        }
+                            is BrowseRow.Introduction -> {
+                                ListItem(
+                                    headlineContent = {
+                                        Text(
+                                            stringResource(R.string.introduction),
+                                            style = MaterialTheme.typography.titleMedium,
+                                        )
+                                    },
+                                    modifier =
+                                        Modifier
+                                            .clickable { onOpen(HadithIntroductionRoute(row.introduction.id)) }
+                                            .testTag("hadith-introduction-${row.introduction.id}"),
+                                )
+                            }
 
-                        is BrowseRow.Chapter -> {
-                            ChapterRow(row.chapter) {
-                                if (route.chapterID == row.chapter.id) {
-                                    viewModel.setQuery("")
-                                } else {
-                                    open(HadithBrowseRoute(row.chapter.collectionID, row.chapter.id))
+                            is BrowseRow.Chapter -> {
+                                ChapterRow(row.chapter) {
+                                    if (route.chapterID == row.chapter.id) {
+                                        viewModel.setQuery("")
+                                    } else {
+                                        open(HadithBrowseRoute(row.chapter.collectionID, row.chapter.id))
+                                    }
                                 }
                             }
-                        }
 
-                        is BrowseRow.Narration -> {
-                            HadithPreviewRow(
-                                row.narration,
-                                searching = submitted.isNotBlank(),
-                                showEnglish = showEnglish,
-                                onClick = { open(HadithDetailRoute(row.narration.id, submitted.trim())) },
-                                modifier = Modifier.testTag("hadith-result-${row.narration.id}"),
-                            )
+                            is BrowseRow.Narration -> {
+                                HadithPreviewRow(
+                                    row.narration,
+                                    searching = submitted.isNotBlank(),
+                                    showEnglish = showEnglish,
+                                    onClick = { open(HadithDetailRoute(row.narration.id, submitted.trim())) },
+                                    modifier = Modifier.testTag("hadith-result-${row.narration.id}"),
+                                )
+                            }
                         }
                     }
-                }
-                item(key = "status") {
-                    Status(viewModel, state, query, submitted, rows.any { it !is BrowseRow.Saved }) {
-                        open(HadithBrowseRoute(query = submitted.trim()))
+                    // Keyed apart while loading: as the only row on screen it would otherwise anchor the list, which
+                    // would then follow it to the bottom as the rows load in above it.
+                    item(key = if (state.loading) "status-loading" else "status") {
+                        Status(viewModel, state, query, submitted, rows.any { it !is BrowseRow.Saved }) {
+                            open(HadithBrowseRoute(query = submitted.trim()))
+                        }
                     }
                 }
             }

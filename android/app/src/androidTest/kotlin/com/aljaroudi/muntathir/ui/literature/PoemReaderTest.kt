@@ -1,6 +1,9 @@
 package com.aljaroudi.muntathir.ui.literature
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
@@ -58,19 +61,22 @@ class PoemReaderTest {
                         .FigureLibrary(it.readText(), emptyList())
                 }
         var figure: String? = null
+        // The edition picker lives in the screen's app bar; the reader shows whichever edition it's given.
+        var language by mutableIntStateOf(0)
         compose.setContent {
             CompositionLocalProvider(
                 LocalShowArabicDiacritics provides false,
                 LocalDensity provides Density(LocalDensity.current.density, 1.8f),
-            ) { PoemReader(poem, figures) { figure = it } }
+            ) { PoemReader(poem, figures, language) { figure = it } }
         }
         compose.onNodeWithText("نور\n\nنور علي").performFirstLinkClick()
         compose.waitUntil(5_000) { compose.onAllNodes(hasText("Word meaning")).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Word meaning").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("General note").performScrollTo().assertIsDisplayed()
         Espresso.pressBack()
-        compose.onNodeWithText(Locale.forLanguageTag("ar").displayName).performClick()
-        compose.onNodeWithText(Locale.ENGLISH.displayName).performClick()
+        compose.runOnIdle {
+            language = poem.editions.indexOfFirst { Locale.forLanguageTag(it.language).language == "en" }
+        }
         compose.onNodeWithText("Light\n\nLight for Ali and the traveller").performFirstLinkClick()
         compose.onNodeWithText("Named in both editions.").assertIsDisplayed()
         compose

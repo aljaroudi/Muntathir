@@ -50,6 +50,7 @@ import com.aljaroudi.muntathir.data.library.ContentLibraries
 import com.aljaroudi.muntathir.search.SmartSearch
 import com.aljaroudi.muntathir.ui.components.EmptyState
 import com.aljaroudi.muntathir.ui.components.LoadingState
+import com.aljaroudi.muntathir.ui.components.PinnedSearchLayout
 import com.aljaroudi.muntathir.ui.components.ScreenScaffold
 import com.aljaroudi.muntathir.ui.components.SearchField
 import com.aljaroudi.muntathir.ui.components.SectionHeader
@@ -217,87 +218,88 @@ fun SupplicationsScreen(
         },
     ) { padding ->
         LibraryGate(viewModel.library, supplications = true, padding = padding) {
-            LazyColumn(Modifier.fillMaxSize().testTag("supplications-list"), contentPadding = padding) {
-                item(key = "search") {
-                    SearchField(
-                        query = query,
-                        onQuery = viewModel::search,
-                        onSubmit = viewModel::submit,
-                        placeholder = stringResource(R.string.search_supplications),
-                        onFocusChange = { focused = it },
-                    )
-                }
-                if (focused && query.isBlank()) {
-                    recentSearches(recent, {
-                        viewModel.search(it)
-                        viewModel.submit()
-                    }, viewModel::removeRecent, viewModel::clearRecent)
-                }
-                if (query.isBlank()) {
-                    item(key = "saved") {
-                        ListItem(
-                            headlineContent = { Text(stringResource(R.string.saved)) },
-                            leadingContent = { Icon(Icons.Outlined.BookmarkBorder, null) },
-                            modifier =
-                                Modifier
-                                    .clickable { onOpen(HadithSavedRoute(supplications = true)) }
-                                    .testTag("supplication-saved"),
-                        )
+            PinnedSearchLayout(padding, header = {
+                SearchField(
+                    query = query,
+                    onQuery = viewModel::search,
+                    onSubmit = viewModel::submit,
+                    placeholder = stringResource(R.string.search_supplications),
+                    onFocusChange = { focused = it },
+                )
+            }) { insets ->
+                LazyColumn(Modifier.fillMaxSize().testTag("supplications-list"), contentPadding = insets) {
+                    if (focused && query.isBlank()) {
+                        recentSearches(recent, {
+                            viewModel.search(it)
+                            viewModel.submit()
+                        }, viewModel::removeRecent, viewModel::clearRecent)
                     }
-                }
-                when (val current = state) {
-                    SupplicationsState.Loading -> {
-                        item(key = "loading") { LoadingState(stringResource(R.string.loading_hadith)) }
-                    }
-
-                    SupplicationsState.NeedsUpdate -> {
-                        item(key = "update") { EmptyState(stringResource(R.string.this_download_needs_an_update)) }
-                    }
-
-                    SupplicationsState.Failed -> {
-                        item(key = "failed") {
-                            EmptyState(
-                                stringResource(R.string.unable_to_load_supplications),
-                                onAction = viewModel::retry,
+                    if (query.isBlank()) {
+                        item(key = "saved") {
+                            ListItem(
+                                headlineContent = { Text(stringResource(R.string.saved)) },
+                                leadingContent = { Icon(Icons.Outlined.BookmarkBorder, null) },
+                                modifier =
+                                    Modifier
+                                        .clickable { onOpen(HadithSavedRoute(supplications = true)) }
+                                        .testTag("supplication-saved"),
                             )
                         }
                     }
+                    when (val current = state) {
+                        SupplicationsState.Loading -> {
+                            item(key = "loading") { LoadingState(stringResource(R.string.loading_hadith)) }
+                        }
 
-                    is SupplicationsState.Loaded -> {
-                        if (current.prayers.isEmpty()) {
-                            item(key = "empty") {
+                        SupplicationsState.NeedsUpdate -> {
+                            item(key = "update") { EmptyState(stringResource(R.string.this_download_needs_an_update)) }
+                        }
+
+                        SupplicationsState.Failed -> {
+                            item(key = "failed") {
                                 EmptyState(
-                                    stringResource(R.string.no_supplications_found),
-                                    Modifier.testTag("supplications-empty"),
+                                    stringResource(R.string.unable_to_load_supplications),
+                                    onAction = viewModel::retry,
                                 )
                             }
                         }
-                        for (collection in if (submitted.isEmpty()) {
-                            Hadith.SUPPLICATION_COLLECTION_IDS
-                        } else {
-                            listOf(
-                                "results",
-                            )
-                        }) {
-                            val prayers =
-                                if (submitted.isEmpty()) {
-                                    current.prayers.filter {
-                                        it.collectionID ==
-                                            collection
-                                    }
-                                } else {
-                                    current.prayers
+
+                        is SupplicationsState.Loaded -> {
+                            if (current.prayers.isEmpty()) {
+                                item(key = "empty") {
+                                    EmptyState(
+                                        stringResource(R.string.no_supplications_found),
+                                        Modifier.testTag("supplications-empty"),
+                                    )
                                 }
-                            if (prayers.isEmpty()) continue
-                            if (submitted.isEmpty()) {
-                                item(
-                                    key = "header-$collection",
-                                ) { SectionHeader(prayers.first().chapter.bookTitle(locale)) }
                             }
-                            items(prayers, key = { "prayer-${it.id}" }) { prayer ->
-                                SupplicationRow(prayer, query) {
-                                    viewModel.record()
-                                    onOpen(HadithDetailRoute(prayer.id, query.trim(), supplication = true))
+                            for (collection in if (submitted.isEmpty()) {
+                                Hadith.SUPPLICATION_COLLECTION_IDS
+                            } else {
+                                listOf(
+                                    "results",
+                                )
+                            }) {
+                                val prayers =
+                                    if (submitted.isEmpty()) {
+                                        current.prayers.filter {
+                                            it.collectionID ==
+                                                collection
+                                        }
+                                    } else {
+                                        current.prayers
+                                    }
+                                if (prayers.isEmpty()) continue
+                                if (submitted.isEmpty()) {
+                                    item(
+                                        key = "header-$collection",
+                                    ) { SectionHeader(prayers.first().chapter.bookTitle(locale)) }
+                                }
+                                items(prayers, key = { "prayer-${it.id}" }) { prayer ->
+                                    SupplicationRow(prayer, query) {
+                                        viewModel.record()
+                                        onOpen(HadithDetailRoute(prayer.id, query.trim(), supplication = true))
+                                    }
                                 }
                             }
                         }

@@ -25,6 +25,7 @@ import com.aljaroudi.muntathir.core.figures.FigureLibrary
 import com.aljaroudi.muntathir.data.FigureLoad
 import com.aljaroudi.muntathir.ui.components.EmptyState
 import com.aljaroudi.muntathir.ui.components.InlineProgress
+import com.aljaroudi.muntathir.ui.components.PinnedSearchLayout
 import com.aljaroudi.muntathir.ui.components.ScreenScaffold
 import com.aljaroudi.muntathir.ui.components.SearchField
 import com.aljaroudi.muntathir.ui.components.currentLocale
@@ -49,40 +50,41 @@ fun FiguresScreen(
     ScreenScaffold(R.string.figures, onBack = onBack) { padding ->
         FigureGate(load, padding) { library ->
             val sections = remote ?: remember(library, query, locale) { library.browserSections(query, locale) }
-            LazyColumn(Modifier.fillMaxSize().testTag("figures-list"), contentPadding = padding) {
-                item(key = "search") {
-                    SearchField(
-                        query = query,
-                        onQuery = viewModel::search,
-                        onSubmit = viewModel::submit,
-                        placeholder = stringResource(R.string.search),
-                        onFocusChange = { focused = it },
-                    )
-                }
-                if (focused && query.isBlank()) {
-                    recentSearches(recent, {
-                        viewModel.search(it)
-                        viewModel.submit()
-                    }, viewModel::removeRecent, viewModel::clearRecent)
-                }
-                if (sections.isEmpty()) {
-                    item(key = "empty") { EmptyState(stringResource(R.string.no_figures_found)) }
-                }
-                sections.forEachIndexed { index, section ->
-                    // Swift sections have no titles; a divider separates the groups.
-                    if (index > 0) {
-                        item(key = "divider-${section.id}") { HorizontalDivider(Modifier.padding(vertical = 8.dp)) }
+            PinnedSearchLayout(padding, header = {
+                SearchField(
+                    query = query,
+                    onQuery = viewModel::search,
+                    onSubmit = viewModel::submit,
+                    placeholder = stringResource(R.string.search),
+                    onFocusChange = { focused = it },
+                )
+            }) { insets ->
+                LazyColumn(Modifier.fillMaxSize().testTag("figures-list"), contentPadding = insets) {
+                    if (focused && query.isBlank()) {
+                        recentSearches(recent, {
+                            viewModel.search(it)
+                            viewModel.submit()
+                        }, viewModel::removeRecent, viewModel::clearRecent)
                     }
-                    items(section.figures, key = { "figure-${it.id}" }) { figure ->
-                        ListItem(
-                            headlineContent = { Text(figure.title(locale)) },
-                            modifier =
-                                Modifier
-                                    .clickable {
-                                        viewModel.record()
-                                        open(FigureProfileRoute(figure.id))
-                                    }.testTag("figure-${figure.id}"),
-                        )
+                    if (sections.isEmpty()) {
+                        item(key = "empty") { EmptyState(stringResource(R.string.no_figures_found)) }
+                    }
+                    sections.forEachIndexed { index, section ->
+                        // Swift sections have no titles; a divider separates the groups.
+                        if (index > 0) {
+                            item(key = "divider-${section.id}") { HorizontalDivider(Modifier.padding(vertical = 8.dp)) }
+                        }
+                        items(section.figures, key = { "figure-${it.id}" }) { figure ->
+                            ListItem(
+                                headlineContent = { Text(figure.title(locale)) },
+                                modifier =
+                                    Modifier
+                                        .clickable {
+                                            viewModel.record()
+                                            open(FigureProfileRoute(figure.id))
+                                        }.testTag("figure-${figure.id}"),
+                            )
+                        }
                     }
                 }
             }

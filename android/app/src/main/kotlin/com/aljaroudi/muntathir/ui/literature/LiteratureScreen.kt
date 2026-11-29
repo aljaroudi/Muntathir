@@ -7,18 +7,25 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -41,6 +48,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.ParagraphStyle
@@ -115,7 +123,16 @@ fun LiteratureScreen(
     }
     val poems = collection?.getOrNull()
     val poem = poems?.firstOrNull { it.id == id }
-    ScreenScaffold(poem?.title ?: stringResource(R.string.literature), onBack = onBack) { padding ->
+    var language by rememberSaveable(poem?.id, edition) {
+        mutableIntStateOf(edition.takeIf { poem != null && it in poem.editions.indices } ?: 0)
+    }
+    ScreenScaffold(
+        poem?.title ?: stringResource(R.string.literature),
+        onBack = onBack,
+        actions = {
+            if (poem != null && poem.editions.size > 1) PoemLanguageMenu(poem, language) { language = it }
+        },
+    ) { padding ->
         Box(Modifier.padding(padding).padding(horizontal = 16.dp)) {
             when {
                 collection == null -> {
@@ -130,7 +147,7 @@ fun LiteratureScreen(
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
                         val store: FigureLibraryViewModel = hiltViewModel()
                         val state by store.library.collectAsStateWithLifecycle()
-                        PoemReader(poem, state.library, edition) { open(FigureProfileRoute(it)) }
+                        PoemReader(poem, state.library, language) { open(FigureProfileRoute(it)) }
                     }
                 }
 
@@ -154,49 +171,49 @@ fun LiteratureScreen(
                             val shown = poems.filter { terms.isEmpty() || it.id in titles || it.id in lines }
                             Poem.byAuthor(shown) { byline(it, locale) }
                         }
-                    LazyColumn {
-                        item {
-                            SearchField(
-                                query = query,
-                                onQuery = { query = it },
-                                onSubmit = {},
-                                placeholder = stringResource(R.string.search_literature),
-                            )
-                        }
-                        if (groups.isEmpty()) {
-                            item { Text(stringResource(R.string.no_results), Modifier.padding(16.dp)) }
-                        }
-                        groups.forEach { (byline, group) ->
-                            item(key = "author-$byline") { SectionHeader(byline) }
-                            group.forEach { entry ->
-                                if (terms.isEmpty() || entry.id in titles) {
-                                    item(key = entry.id) {
+                    Column {
+                        SearchField(
+                            query = query,
+                            onQuery = { query = it },
+                            onSubmit = {},
+                            placeholder = stringResource(R.string.search_literature),
+                        )
+                        LazyColumn(Modifier.weight(1f)) {
+                            if (groups.isEmpty()) {
+                                item { Text(stringResource(R.string.no_results), Modifier.padding(16.dp)) }
+                            }
+                            groups.forEach { (byline, group) ->
+                                item(key = "author-$byline") { SectionHeader(byline) }
+                                group.forEach { entry ->
+                                    if (terms.isEmpty() || entry.id in titles) {
+                                        item(key = entry.id) {
+                                            ListItem(
+                                                headlineContent = { Text(entry.title) },
+                                                modifier = Modifier.clickable { open(PoemRoute(entry.id)) },
+                                            )
+                                        }
+                                    }
+                                    items(
+                                        lines[entry.id].orEmpty(),
+                                        key = { "${entry.id}/${it.edition}/${it.line}" },
+                                    ) { match ->
+                                        val language =
+                                            Locale
+                                                .forLanguageTag(
+                                                    entry.editions[match.edition].language,
+                                                ).displayName
                                         ListItem(
-                                            headlineContent = { Text(entry.title) },
-                                            modifier = Modifier.clickable { open(PoemRoute(entry.id)) },
+                                            headlineContent = { Text(entry.title + " · " + language) },
+                                            supportingContent = {
+                                                Text(
+                                                    SearchMatch
+                                                        .preview(SearchMatch.text(match.text, query), compact = true)
+                                                        .toAnnotatedString(),
+                                                )
+                                            },
+                                            modifier = Modifier.clickable { open(PoemRoute(entry.id, match.edition)) },
                                         )
                                     }
-                                }
-                                items(
-                                    lines[entry.id].orEmpty(),
-                                    key = { "${entry.id}/${it.edition}/${it.line}" },
-                                ) { match ->
-                                    val language =
-                                        Locale
-                                            .forLanguageTag(
-                                                entry.editions[match.edition].language,
-                                            ).displayName
-                                    ListItem(
-                                        headlineContent = { Text(entry.title + " · " + language) },
-                                        supportingContent = {
-                                            Text(
-                                                SearchMatch
-                                                    .preview(SearchMatch.text(match.text, query), compact = true)
-                                                    .toAnnotatedString(),
-                                            )
-                                        },
-                                        modifier = Modifier.clickable { open(PoemRoute(entry.id, match.edition)) },
-                                    )
                                 }
                             }
                         }
@@ -207,20 +224,46 @@ fun LiteratureScreen(
     }
 }
 
+/** The poem's editions, by language, under a Translations button. */
+@Composable
+private fun PoemLanguageMenu(
+    poem: Poem,
+    selected: Int,
+    onSelect: (Int) -> Unit,
+) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        IconButton(onClick = { open = true }, Modifier.testTag("poem-language")) {
+            Icon(Icons.Outlined.Translate, stringResource(R.string.translations))
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            poem.editions.forEachIndexed { index, item ->
+                DropdownMenuItem(
+                    text = { Text(Locale.forLanguageTag(item.language).displayName) },
+                    leadingIcon = {
+                        if (index == selected) Icon(Icons.Outlined.Check, null) else Spacer(Modifier.size(24.dp))
+                    },
+                    onClick = {
+                        open = false
+                        onSelect(index)
+                    },
+                    modifier = Modifier.testTag("poem-language-$index"),
+                )
+            }
+        }
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun PoemReader(
     poem: Poem,
     figures: FigureLibrary? = null,
-    initialEdition: Int = 0,
+    language: Int = 0,
     profile: (String) -> Unit,
 ) {
-    var language by rememberSaveable(poem.id, initialEdition) {
-        mutableIntStateOf(initialEdition.takeIf { it in poem.editions.indices } ?: 0)
-    }
-    var languagesOpen by remember { mutableStateOf(false) }
     var selected by remember(language, poem.id) { mutableStateOf<Int?>(null) }
-    val edition = poem.editions[language]
+    val edition = poem.editions.getOrElse(language) { poem.editions.first() }
     Column(
         Modifier
             .widthIn(max = 560.dp)
@@ -236,21 +279,6 @@ internal fun PoemReader(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Content),
             )
-        }
-        if (poem.editions.size > 1) {
-            Box {
-                TextButton(onClick = { languagesOpen = true }) {
-                    Text(Locale.forLanguageTag(edition.language).displayName)
-                }
-                DropdownMenu(expanded = languagesOpen, onDismissRequest = { languagesOpen = false }) {
-                    poem.editions.forEachIndexed { index, item ->
-                        DropdownMenuItem(text = { Text(Locale.forLanguageTag(item.language).displayName) }, onClick = {
-                            language = index
-                            languagesOpen = false
-                        })
-                    }
-                }
-            }
         }
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             var layout by remember { mutableStateOf<TextLayoutResult?>(null) }

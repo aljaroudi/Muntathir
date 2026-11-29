@@ -65,18 +65,7 @@
           "text": "\n\n"
         },
         {
-          "text": "وينه؟ أنا ",
-          "speakerID": "ruqayya-bint-al-husayn"
-        },
-        {
-          "text": "رقية",
-          "noteIDs": [
-            "ruqayya"
-          ],
-          "speakerID": "ruqayya-bint-al-husayn"
-        },
-        {
-          "text": " و",
+          "text": "وينه؟ أنا رقية و",
           "speakerID": "ruqayya-bint-al-husayn"
         },
         {
@@ -105,42 +94,38 @@
           "text": "\n\n"
         },
         {
-          "text": "رقيه عمّه حبيبچ الـ طوّل غيابه\nرقيه عمّه اجالچ بليل الخرابة\nرقيه عمّه شيل الغطه عن ",
-          "speakerID": "zaynab-bint-ali"
+          "text": "رقيه عمّة حبيبچ الـ طوّل غيابه\nرقيه عمّة اجالچ بليل الخرابة\nرقيه عمّه شيل الغطه عن ",
+          "speakerID": "zaynab-bint-ali",
+          "addresseeID": "ruqayya-bint-al-husayn"
         },
         {
           "text": "الطشت",
           "noteIDs": [
             "tasht"
           ],
-          "speakerID": "zaynab-bint-ali"
+          "speakerID": "zaynab-bint-ali",
+          "addresseeID": "ruqayya-bint-al-husayn"
         },
         {
           "text": "\nشوفي ",
-          "speakerID": "zaynab-bint-ali"
+          "speakerID": "zaynab-bint-ali",
+          "addresseeID": "ruqayya-bint-al-husayn"
         },
         {
           "text": "الأبو",
           "noteIDs": [
             "dede6fbe-f190-4cb1-92d8-691a23e990d9"
           ],
-          "speakerID": "zaynab-bint-ali"
+          "speakerID": "zaynab-bint-ali",
+          "addresseeID": "ruqayya-bint-al-husayn"
         },
         {
           "text": " شيبه صبح بالدّم خضابه",
-          "speakerID": "zaynab-bint-ali"
+          "speakerID": "zaynab-bint-ali",
+          "addresseeID": "ruqayya-bint-al-husayn"
         },
         {
-          "text": "\n\nهذا حسين يالناشدتي وينه\nهذا حسين راسه "
-        },
-        {
-          "text": "گاطعينه",
-          "noteIDs": [
-            "qati"
-          ]
-        },
-        {
-          "text": "\nهذا حسين واصوابه ابجبينه"
+          "text": "\n\nهذا حسين يالناشدتي وينه\nهذا حسين راسه قاطعينه\nهذا حسين واصوابه ابجبينه"
         }
       ],
       "notes": {
@@ -152,20 +137,9 @@
           "kind": "meaning",
           "body": "أجي لك."
         },
-        "ruqayya": {
-          "kind": "person",
-          "body": "رقية. تسأل عن الحسين.",
-          "personIDs": [
-            "ruqayya-bint-al-husayn"
-          ]
-        },
         "tasht": {
           "kind": "meaning",
           "body": "الطست."
-        },
-        "qati": {
-          "kind": "meaning",
-          "body": "قاطعينه."
         },
         "1280c9ae-74a4-4846-86e5-7d834687323d": {
           "kind": "person",

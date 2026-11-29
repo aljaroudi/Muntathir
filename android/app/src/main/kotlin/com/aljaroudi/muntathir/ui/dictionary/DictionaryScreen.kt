@@ -12,11 +12,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -28,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -37,6 +41,7 @@ import com.aljaroudi.muntathir.R
 import com.aljaroudi.muntathir.core.rulings.RulingsStatus
 import com.aljaroudi.muntathir.core.text.StyledText
 import com.aljaroudi.muntathir.ui.components.ScreenScaffold
+import com.aljaroudi.muntathir.ui.components.SearchField
 import com.aljaroudi.muntathir.ui.downloads.AssetDownloadButton
 import com.aljaroudi.muntathir.ui.downloads.AssetDownloadProgress
 import com.aljaroudi.muntathir.ui.quran.ConfirmationPrompt
@@ -192,15 +197,22 @@ fun DictionaryScreen(
             } else {
                 ({ root = null })
             },
+        actions = {
+            val selected = root
+            if (selected != null) {
+                val bookmarked = selected in bookmarks
+                IconButton(onClick = { library.bookmark(selected) }, Modifier.testTag("dictionary-bookmark")) {
+                    Icon(
+                        if (bookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
+                        stringResource(if (bookmarked) R.string.remove_bookmark else R.string.bookmark),
+                    )
+                }
+            }
+        },
     ) { padding ->
         LazyColumn(Modifier.fillMaxSize().padding(padding).padding(horizontal = 16.dp)) {
             val selected = root
             if (selected != null) {
-                item {
-                    TextButton(onClick = { library.bookmark(selected) }) {
-                        Text(stringResource(if (selected in bookmarks) R.string.remove_bookmark else R.string.bookmark))
-                    }
-                }
                 if (alternatives.isNotEmpty()) {
                     item {
                         Text(
@@ -265,13 +277,12 @@ fun DictionaryScreen(
 
                     else -> {
                         item {
-                            OutlinedTextField(
-                                query,
-                                { query = it },
-                                label = { Text(stringResource(R.string.word_or_phrase)) },
-                                singleLine = true,
+                            SearchField(
+                                query = query,
+                                onQuery = { query = it },
+                                onSubmit = { visit(query, false) },
+                                placeholder = stringResource(R.string.word_or_phrase),
                             )
-                            Button(onClick = { visit(query, false) }) { Text(stringResource(R.string.search)) }
                         }
                         if (submitted.isNotBlank() && state.status == RulingsStatus.Ready) {
                             item { Text(submitted, style = MaterialTheme.typography.titleMedium) }
