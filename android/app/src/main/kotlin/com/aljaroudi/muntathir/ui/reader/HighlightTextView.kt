@@ -64,6 +64,17 @@ class HighlightTextView(
     private var shapesKey: Triple<Int, Int, Float>? = null
     private val highlightPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
 
+    /**
+     * Reader text always shows in full, so it never scrolls its own content. Selectable text has a movement
+     * method that keeps the cursor in view: in a lazy list Compose can lay the view out at height 0 before its
+     * real size, and the TextView then scrolls a line down and stays there, drawing its text out of bounds
+     * (blank passages while flinging).
+     */
+    override fun scrollTo(
+        x: Int,
+        y: Int,
+    ) = super.scrollTo(0, 0)
+
     private val taps =
         GestureDetector(
             context,
