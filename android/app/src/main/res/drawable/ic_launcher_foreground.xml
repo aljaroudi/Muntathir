@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- From apple/AppIcon.icon/Assets/Muntathir-Icon.svg, scaled to the adaptive-icon safe zone. -->
+<!-- From apple/AppIcon.icon/Assets/Muntathir-Icon.svg. The iPhone icon scales the glyph 1.25×; launchers show the
+     middle 72 of 108 dp, so 1.25 × 72/108 ≈ 0.8333 gives the same glyph size in the visible icon. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
@@ -8,8 +9,8 @@
     <group
         android:pivotX="512"
         android:pivotY="512"
-        android:scaleX="0.9"
-        android:scaleY="0.9">
+        android:scaleX="0.8333"
+        android:scaleY="0.8333">
         <path
             android:pathData="M344,272C344,390 422,440 480,494C490,503 490,521 480,530C422,584 344,634 344,752M680,272C680,390 602,440 544,494C534,503 534,521 544,530C602,584 680,634 680,752"
             android:strokeWidth="32"

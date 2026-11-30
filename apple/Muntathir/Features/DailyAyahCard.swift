@@ -77,39 +77,100 @@ struct AyahShareArtwork: View {
         ShareArtwork(reference: VerseShareContent(ayah: ayah, translation: translation, locale: locale).imageReference) {
             ShareHighlightText(text: AttributedString(ayah.text), highlights: highlights, block: "arabic")
                 .readingText(arabic: true, adjustable: false)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
                 .fixedSize(horizontal: false, vertical: true)
                 .environment(\.layoutDirection, .rightToLeft)
-                .padding()
             if let translation, let text = ayah.translations[translation.id] {
+                ShareRule()
                 ShareHighlightText(text: AttributedString(text), highlights: highlights, block: translation.id)
-                    .multilineTextAlignment(.leading)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(ShareArtworkColors.secondary)
+                    .frame(maxWidth: .infinity)
+                    .fixedSize(horizontal: false, vertical: true)
                     .environment(\.layoutDirection, Locale(identifier: translation.language).language.characterDirection == .rightToLeft ? .rightToLeft : .leftToRight)
             }
         }
     }
 }
 
+/// The shared image palette; Android's `ShareArtworkColors` uses the same values.
+enum ShareArtworkColors {
+    static let paper = Color(red: 0xFA / 255, green: 0xF6 / 255, blue: 0xEC / 255)
+    static let ink = Color(red: 0x1F / 255, green: 0x2A / 255, blue: 0x26 / 255)
+    static let secondary = Color(red: 0x4A / 255, green: 0x55 / 255, blue: 0x4F / 255)
+    static let tertiary = Color(red: 0x6B / 255, green: 0x74 / 255, blue: 0x6F / 255)
+    static let hairline = Color(red: 0xD9 / 255, green: 0xD2 / 255, blue: 0xC0 / 255)
+    static let accent = Color(red: 0x0D / 255, green: 0x66 / 255, blue: 0x4F / 255)
+}
+
+/// The short accent line between the Arabic and its translation.
+struct ShareRule: View {
+    var body: some View {
+        Rectangle().fill(ShareArtworkColors.accent).frame(width: 28, height: 1)
+    }
+}
+
+/// A flat paper card at least 4:3, with the text centered above a reference and app footer.
 struct ShareArtwork<Content: View>: View {
     let reference: String
     @ViewBuilder let content: Content
 
     var body: some View {
-        VStack(spacing: 28) {
-            content
-            Text(reference).font(.subheadline.monospacedDigit())
-            Divider().overlay(Color.accentColor.opacity(0.2))
-            Text("Muntathir").font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
+        VStack(spacing: 0) {
+            Spacer(minLength: 0)
+            VStack(spacing: 24) { content }
+                .foregroundStyle(ShareArtworkColors.ink)
+            Spacer(minLength: 40)
+            ShareFooter(reference: reference)
         }
-        .padding(40)
-        .frame(width: 540)
-        .background { AyahBackground() }
+        .padding(.horizontal, 40)
+        .padding(.top, 48)
+        .padding(.bottom, 28)
+        .frame(width: ShareImageRenderer.width)
+        .frame(minHeight: ShareImageRenderer.minimumHeight)
+        .background(ShareArtworkColors.paper)
+    }
+}
+
+private struct ShareFooter: View {
+    let reference: String
+
+    var body: some View {
+        HStack(alignment: .center, spacing: 16) {
+            Text(reference)
+                .font(.footnote.monospacedDigit())
+                .foregroundStyle(ShareArtworkColors.tertiary)
+                .lineLimit(2)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            HStack(spacing: 8) {
+                Image("ShareMark")
+                    .resizable()
+                    .frame(width: 28, height: 28)
+                    .clipShape(.rect(cornerRadius: 7))
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("Muntathir")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(ShareArtworkColors.accent)
+                    // The left-to-right mark keeps ".com" after the Arabic name.
+                    Text(verbatim: "\u{200E}منتظر.com")
+                        .font(.caption2)
+                        .foregroundStyle(ShareArtworkColors.tertiary)
+                }
+            }
+            .fixedSize()
+        }
+        .padding(.top, 14)
+        .overlay(alignment: .top) {
+            Rectangle().fill(ShareArtworkColors.hairline).frame(height: 1)
+        }
     }
 }
 
 @MainActor enum ShareImageRenderer {
     static let width: CGFloat = 540
+    /// 4:3, so short verses get some air without a mostly empty card.
+    static let minimumHeight: CGFloat = 405
     static let maximumHeight: CGFloat = 960
 
     private static func prepared(_ artwork: some View, locale: Locale) -> some View {

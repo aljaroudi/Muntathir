@@ -29,9 +29,10 @@ import kotlinx.coroutines.android.awaitFrame
 import kotlinx.coroutines.withContext
 import java.io.File
 
-/** Swift `ShareImageRenderer` limits: 540 dp at 2× (1080 px wide), at most 1920 px tall. */
+/** Swift `ShareImageRenderer` limits: 540 dp at 2× (1080 px wide), 4:3 or taller, at most 1920 px tall. */
 object ShareImageSpec {
     const val WIDTH_DP = 540
+    const val MIN_HEIGHT_DP = 405
     const val SCALE = 2f
     const val MAX_HEIGHT_PX = 1920
 }
