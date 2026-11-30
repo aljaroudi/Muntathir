@@ -25,8 +25,10 @@
       "id": "otherInfallibles",
       "figure_ids": [
         "zaynab-bint-ali",
+        "muhsin-ibn-ali",
         "abbas-ibn-ali",
         "ali-al-akbar",
+        "abdullah-al-radi",
         "fatima-al-masuma"
       ]
     },
@@ -35,7 +37,8 @@
       "figure_ids": [
         "prophet-ibrahim",
         "prophet-isa",
-        "prophet-musa"
+        "prophet-musa",
+        "prophet-nuh"
       ]
     },
     {
@@ -53,8 +56,14 @@
         "hamza-ibn-abd-al-muttalib",
         "umm-kulthum-bint-ali",
         "umm-al-banin",
+        "muhammad-ibn-al-hanafiyya",
+        "ruqayya-bint-ali",
+        "jafar-ibn-ali",
+        "uthman-ibn-ali",
+        "abdullah-ibn-ali",
         "ruqayya-bint-al-husayn",
         "sukayna-bint-al-husayn",
+        "fatima-bint-al-husayn",
         "qasim-ibn-al-hasan",
         "qasim-ibn-al-kadhim",
         "muslim-ibn-aqil"
@@ -2362,6 +2371,34 @@
       "verified": true
     },
     {
+      "id": "prophet-nuh",
+      "display_names": {
+        "ar": "رسول الله نوح",
+        "en": "Prophet Nuh"
+      },
+      "names": {
+        "ar": {
+          "title": [
+            "رسول الله"
+          ],
+          "laqab": [
+            "شيخ الأنبياء"
+          ],
+          "name": "نوح"
+        },
+        "en": {
+          "name": "Noah"
+        }
+      },
+      "birth_dates": [],
+      "death_dates": [],
+      "birth_place": {
+        "en": "Mesopotamia",
+        "ar": "بلاد الرافدين"
+      },
+      "verified": true
+    },
+    {
       "id": "abu-bakr",
       "display_names": {
         "ar": "أبو بكر",
@@ -2658,6 +2695,317 @@
         "ar": "صفين"
       },
       "verified": true
+    },
+    {
+      "id": "muhsin-ibn-ali",
+      "display_names": {
+        "ar": "المحسن بن علي",
+        "en": "Al-Muhsin ibn Ali"
+      },
+      "names": {
+        "ar": {
+          "name": "المحسن",
+          "full_name": "المحسن بن علي"
+        }
+      },
+      "birth_dates": [],
+      "death_dates": [
+        {
+          "calendar": "hijri",
+          "era": "AH",
+          "precision": "exact",
+          "start": {
+            "year": 11
+          },
+          "original": "11/632",
+          "status": "accepted"
+        }
+      ],
+      "death_place": {
+        "ar": "المدينة المنورة",
+        "en": "Medina"
+      },
+      "verified": true
+    },
+    {
+      "id": "abdullah-al-radi",
+      "display_names": {
+        "ar": "عبد الله الرضيع",
+        "en": "Abdullah al-Radi'"
+      },
+      "names": {
+        "ar": {
+          "name": "عبد الله",
+          "full_name": "عبد الله بن الحسين",
+          "laqab": [
+            "الرضيع",
+            "علي الأصغر"
+          ]
+        },
+        "en": {
+          "laqab": [
+            "Ali al-Asghar"
+          ]
+        }
+      },
+      "birth_dates": [],
+      "death_dates": [
+        {
+          "calendar": "hijri",
+          "era": "AH",
+          "precision": "exact",
+          "start": {
+            "year": 61,
+            "month": 1,
+            "day": 10
+          },
+          "original": "يوم عاشوراء سنة 61 هـ",
+          "status": "accepted"
+        }
+      ],
+      "verified": true,
+      "death_place": {
+        "en": "Karbala",
+        "ar": "كربلاء"
+      }
+    },
+    {
+      "id": "muhammad-ibn-al-hanafiyya",
+      "display_names": {
+        "ar": "محمد بن الحنفية",
+        "en": "Muhammad ibn al-Hanafiyya"
+      },
+      "names": {
+        "ar": {
+          "name": "محمد",
+          "full_name": "محمد بن علي",
+          "laqab": [
+            "ابن الحنفية"
+          ]
+        }
+      },
+      "birth_dates": [
+        {
+          "calendar": "hijri",
+          "era": "AH",
+          "precision": "exact",
+          "start": {
+            "year": 16
+          },
+          "original": "16/637-8",
+          "status": "accepted"
+        }
+      ],
+      "death_dates": [
+        {
+          "calendar": "hijri",
+          "era": "AH",
+          "precision": "exact",
+          "start": {
+            "year": 81
+          },
+          "original": "81/700-1",
+          "status": "accepted"
+        }
+      ],
+      "verified": true,
+      "birth_place": {
+        "en": "Medina",
+        "ar": "المدينة"
+      }
+    },
+    {
+      "id": "ruqayya-bint-ali",
+      "display_names": {
+        "ar": "رقية بنت علي",
+        "en": "Ruqayya bint Ali"
+      },
+      "names": {
+        "ar": {
+          "name": "رقية",
+          "full_name": "رقية بنت علي"
+        }
+      },
+      "birth_dates": [],
+      "death_dates": [],
+      "verified": true
+    },
+    {
+      "id": "jafar-ibn-ali",
+      "display_names": {
+        "ar": "جعفر بن علي",
+        "en": "Ja'far ibn Ali"
+      },
+      "names": {
+        "ar": {
+          "name": "جعفر",
+          "full_name": "جعفر بن علي"
+        }
+      },
+      "birth_dates": [],
+      "death_dates": [
+        {
+          "calendar": "hijri",
+          "era": "AH",
+          "precision": "exact",
+          "start": {
+            "year": 61,
+            "month": 1,
+            "day": 10
+          },
+          "original": "Day of Ashura, 61/680",
+          "status": "accepted"
+        }
+      ],
+      "verified": true,
+      "birth_place": {
+        "en": "Medina",
+        "ar": "المدينة"
+      },
+      "death_place": {
+        "en": "Karbala",
+        "ar": "كربلاء"
+      }
+    },
+    {
+      "id": "uthman-ibn-ali",
+      "display_names": {
+        "ar": "عثمان بن علي",
+        "en": "Uthman ibn Ali"
+      },
+      "names": {
+        "ar": {
+          "name": "عثمان",
+          "full_name": "عثمان بن علي"
+        }
+      },
+      "birth_dates": [
+        {
+          "calendar": "hijri",
+          "era": "AH",
+          "precision": "exact",
+          "start": {
+            "year": 39
+          },
+          "original": "39/659-60",
+          "status": "accepted"
+        }
+      ],
+      "death_dates": [
+        {
+          "calendar": "hijri",
+          "era": "AH",
+          "precision": "exact",
+          "start": {
+            "year": 61
+          },
+          "original": "61/680",
+          "status": "accepted"
+        }
+      ],
+      "verified": true,
+      "death_place": {
+        "en": "Karbala",
+        "ar": "كربلاء"
+      }
+    },
+    {
+      "id": "abdullah-ibn-ali",
+      "display_names": {
+        "ar": "عبد الله بن علي",
+        "en": "Abdullah ibn Ali"
+      },
+      "names": {
+        "ar": {
+          "name": "عبد الله",
+          "full_name": "عبد الله بن علي"
+        }
+      },
+      "birth_dates": [
+        {
+          "calendar": "hijri",
+          "era": "AH",
+          "precision": "exact",
+          "start": {
+            "year": 35
+          },
+          "original": "35/655-6",
+          "status": "accepted"
+        }
+      ],
+      "death_dates": [
+        {
+          "calendar": "hijri",
+          "era": "AH",
+          "precision": "exact",
+          "start": {
+            "year": 61
+          },
+          "original": "61/680",
+          "status": "accepted"
+        }
+      ],
+      "verified": true,
+      "death_place": {
+        "en": "Karbala",
+        "ar": "كربلاء"
+      }
+    },
+    {
+      "id": "fatima-bint-al-husayn",
+      "display_names": {
+        "ar": "فاطمة بنت الحسين",
+        "en": "Fatima bint al-Husayn"
+      },
+      "names": {
+        "ar": {
+          "name": "فاطمة",
+          "full_name": "فاطمة بنت الحسين"
+        }
+      },
+      "birth_dates": [
+        {
+          "calendar": "hijri",
+          "era": "AH",
+          "precision": "approximate",
+          "start": {
+            "year": 51
+          },
+          "original": "Around 51/671",
+          "status": "accepted",
+          "citations": [
+            {
+              "source_id": "wikishia-fatima-husayn",
+              "locator": "Infobox",
+              "quote": "Birth Around 51 /671"
+            }
+          ]
+        }
+      ],
+      "death_dates": [
+        {
+          "calendar": "hijri",
+          "era": "AH",
+          "precision": "approximate",
+          "start": {
+            "year": 117
+          },
+          "original": "Around 117/735-6",
+          "status": "accepted",
+          "citations": [
+            {
+              "source_id": "wikishia-fatima-husayn",
+              "locator": "Infobox",
+              "quote": "Demise Around 117 /735-6"
+            }
+          ]
+        }
+      ],
+      "verified": true,
+      "birth_place": {
+        "en": "Medina",
+        "ar": "المدينة"
+      }
     }
   ],
   "parentages": [
@@ -3031,6 +3379,166 @@
           "locator": "Table"
         }
       ]
+    },
+    {
+      "id": "parentage-muhsin",
+      "child_id": "muhsin-ibn-ali",
+      "father_id": "ali-ibn-abi-talib",
+      "mother_id": "fatima-al-zahra",
+      "kind": "biological",
+      "status": "accepted",
+      "citations": [
+        {
+          "source_id": "wikishia-muhsin",
+          "locator": "Introduction",
+          "quote": "is the fifth child of Imam Ali (a) and Lady Fatima (a)."
+        },
+        {
+          "source_id": "wikishia-ali",
+          "locator": "Children",
+          "quote": "Al-Shaykh al-Mufid has narrated that Ali (a) had 27 children. He also mentions that some Shi'a scholars have mentioned an additional child to the children of Fatima (a) whom the Prophet (s) had named al-Muhsin (mentioned above), Including him, 'Ali (a) had 28 children"
+        }
+      ],
+      "union_id": "union-ali-fatima"
+    },
+    {
+      "id": "parentage-abdullah-radi",
+      "child_id": "abdullah-al-radi",
+      "father_id": "husayn-ibn-ali",
+      "mother_id": null,
+      "kind": "biological",
+      "status": "accepted",
+      "citations": [
+        {
+          "source_id": "wikishia-abdullah-radi",
+          "locator": "Birth and Lineage",
+          "quote": "Abd Allah is the youngest son of Imam al-Husayn (a). His mother was Rabab bt. Imru' al-Qays."
+        }
+      ],
+      "notes": {
+        "en": "Mother was Rabab bt. Imru' al-Qays; she is not in this dataset.",
+        "ar": "أمه الرباب بنت امرئ القيس، وليست في هذه البيانات."
+      }
+    },
+    {
+      "id": "parentage-hanafiyya",
+      "child_id": "muhammad-ibn-al-hanafiyya",
+      "father_id": "ali-ibn-abi-talib",
+      "mother_id": null,
+      "kind": "biological",
+      "status": "accepted",
+      "citations": [
+        {
+          "source_id": "wikishia-hanafiyya",
+          "locator": "Lead",
+          "quote": "the son of Ali b. Abi Talib (a) and Khawla al-Hanafiyya (the daughter of Ja'far b. Qays)"
+        },
+        {
+          "source_id": "wikishia-ali",
+          "locator": "Children",
+          "quote": "Muhammad whose mother was Khawla bt. Qays b. al-Hanafiyya"
+        }
+      ],
+      "notes": {
+        "en": "Mother was Khawla al-Hanafiyya; she is not in this dataset.",
+        "ar": "أمه خولة الحنفية، وليست في هذه البيانات."
+      }
+    },
+    {
+      "id": "parentage-ruqayya-ali",
+      "child_id": "ruqayya-bint-ali",
+      "father_id": "ali-ibn-abi-talib",
+      "mother_id": null,
+      "kind": "biological",
+      "status": "accepted",
+      "citations": [
+        {
+          "source_id": "wikishia-ruqayya-ali",
+          "locator": "Lead",
+          "quote": "(alive in 61/680-1), was the daughter of Imam 'Ali (a)."
+        },
+        {
+          "source_id": "wikishia-ali",
+          "locator": "Children",
+          "quote": "'Umar and Ruqayya were twins and their mother was Umm Habib bt. al-Rabi'a"
+        },
+        {
+          "source_id": "wikishia-ruqayya-ali",
+          "locator": "Infobox",
+          "quote": "Mother Sahba bt. Rabi'a"
+        }
+      ],
+      "notes": {
+        "en": "Mother was Umm Habib bt. Rabi'a, called al-Sahba' on her page; she is not in this dataset.",
+        "ar": "أمها أم حبيب بنت ربيعة، وتسميها صفحتها الصهباء، وليست في هذه البيانات."
+      }
+    },
+    {
+      "id": "parentage-jafar-ibn-ali",
+      "child_id": "jafar-ibn-ali",
+      "father_id": "ali-ibn-abi-talib",
+      "mother_id": "umm-al-banin",
+      "kind": "biological",
+      "status": "accepted",
+      "citations": [
+        {
+          "source_id": "wikishia-jafar-ali",
+          "locator": "Lead",
+          "quote": "was son of Imam Ali (a) and Umm al-Banin."
+        }
+      ],
+      "union_id": "union-ali-umm-al-banin"
+    },
+    {
+      "id": "parentage-uthman-ibn-ali",
+      "child_id": "uthman-ibn-ali",
+      "father_id": "ali-ibn-abi-talib",
+      "mother_id": "umm-al-banin",
+      "kind": "biological",
+      "status": "accepted",
+      "citations": [
+        {
+          "source_id": "wikishia-uthman-ali",
+          "locator": "Lead",
+          "quote": "was son of Imam Ali (a) and Fatima bt. Hizam, known as Umm al-Banin. He was the brother of 'Abbas b. 'Ali (a) and martyred in Karbala."
+        }
+      ],
+      "union_id": "union-ali-umm-al-banin"
+    },
+    {
+      "id": "parentage-abdullah-ibn-ali",
+      "child_id": "abdullah-ibn-ali",
+      "father_id": "ali-ibn-abi-talib",
+      "mother_id": "umm-al-banin",
+      "kind": "biological",
+      "status": "accepted",
+      "citations": [
+        {
+          "source_id": "wikishia-abdullah-ali",
+          "locator": "Lead",
+          "quote": "was the son of Imam Ali (a) and Fatima bt. Hizam (known as Umm al-Banin)"
+        }
+      ],
+      "union_id": "union-ali-umm-al-banin"
+    },
+    {
+      "id": "parentage-fatima-husayn",
+      "child_id": "fatima-bint-al-husayn",
+      "father_id": "husayn-ibn-ali",
+      "mother_id": null,
+      "kind": "biological",
+      "status": "accepted",
+      "citations": [
+        {
+          "source_id": "wikishia-fatima-husayn",
+          "locator": "Lead",
+          "quote": "was the eldest daughter of Imam al-Husayn (a) and her mother was Umm Ishaq."
+        }
+      ],
+      "notes": {
+        "en": "Mother was Umm Ishaq bt. Talha; she is not in this dataset.",
+        "ar": "أمها أم إسحاق بنت طلحة، وليست في هذه البيانات."
+      }
     }
   ],
   "unions": [
@@ -3355,6 +3863,12 @@
       "notes": "WikiShia"
     },
     {
+      "id": "wikishia-nuh",
+      "title": "Prophet Nuh (a)",
+      "url": "https://en.wikishia.net/view/Nuh_(a)",
+      "notes": "WikiShia"
+    },
+    {
       "id": "wikishia-qasim-kadhim",
       "title": "القاسم بن موسى بن جعفر",
       "url": "https://ar.wikishia.net/view/%D8%A7%D9%84%D9%82%D8%A7%D8%B3%D9%85_%D8%A8%D9%86_%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85_%D8%A7%D9%84%D9%83%D8%A7%D8%B8%D9%85",
@@ -3382,6 +3896,54 @@
       "id": "wikishia-kadhim",
       "title": "Imam Musa b. Ja'far al-Kazim (a)",
       "url": "https://en.wikishia.net/view/Imam_Musa_b._Ja%27far_al-Kazim_(a)"
+    },
+    {
+      "id": "wikishia-muhsin",
+      "title": "Al-Muhsin b. al-Imam Ali (a)",
+      "url": "https://en.wikishia.net/view/Al-Muhsin_b._al-Imam_Ali_%28a%29",
+      "notes": "WikiShia"
+    },
+    {
+      "id": "wikishia-abdullah-radi",
+      "title": "Abd Allah b. al-Imam al-Husayn (a)",
+      "url": "https://en.wikishia.net/view/Abd_Allah_b._al-Imam_al-Husayn_%28a%29",
+      "notes": "WikiShia"
+    },
+    {
+      "id": "wikishia-hanafiyya",
+      "title": "Muhammad b. al-Hanafiyya",
+      "url": "https://en.wikishia.net/view/Muhammad_b._al-Hanafiyya",
+      "notes": "WikiShia"
+    },
+    {
+      "id": "wikishia-ruqayya-ali",
+      "title": "Ruqayya bt. al-Imam Ali (a)",
+      "url": "https://en.wikishia.net/view/Ruqayya_bt._al-Imam_Ali_%28a%29",
+      "notes": "WikiShia"
+    },
+    {
+      "id": "wikishia-jafar-ali",
+      "title": "Ja'far b. al-Imam Ali (a)",
+      "url": "https://en.wikishia.net/view/Ja%27far_b._al-Imam_Ali_%28a%29",
+      "notes": "WikiShia"
+    },
+    {
+      "id": "wikishia-uthman-ali",
+      "title": "Uthman b. al-Imam Ali (a)",
+      "url": "https://en.wikishia.net/view/Uthman_b._al-Imam_Ali_%28a%29",
+      "notes": "WikiShia"
+    },
+    {
+      "id": "wikishia-abdullah-ali",
+      "title": "Abd Allah b. al-Imam Ali (a)",
+      "url": "https://en.wikishia.net/view/%27Abd_Allah_b._al-Imam_%27Ali_%28a%29",
+      "notes": "WikiShia"
+    },
+    {
+      "id": "wikishia-fatima-husayn",
+      "title": "Fatima bt. al-Imam al-Husayn (a)",
+      "url": "https://en.wikishia.net/view/Fatima_bt._al-Imam_al-Husayn_%28a%29",
+      "notes": "WikiShia"
     }
   ]
 }

@@ -1,0 +1,290 @@
+{
+  "id": "sultan-al-qulub",
+  "title": "سلطان القلوب",
+  "authors": [
+    "مهدي جناح الكاظمي"
+  ],
+  "people": [
+    {
+      "id": "fatima-al-zahra",
+      "figureID": "fatima-al-zahra"
+    },
+    {
+      "id": "husayn-ibn-ali",
+      "figureID": "husayn-ibn-ali"
+    },
+    {
+      "id": "zaynab-bint-ali",
+      "figureID": "zaynab-bint-ali"
+    },
+    {
+      "id": "abbas-ibn-ali",
+      "figureID": "abbas-ibn-ali"
+    },
+    {
+      "id": "ali-ibn-abi-talib",
+      "figureID": "ali-ibn-abi-talib"
+    },
+    {
+      "id": "jun",
+      "name": "جون"
+    },
+    {
+      "id": "abis-ibn-shabib",
+      "name": "عابس بن شبيب"
+    },
+    {
+      "id": "habib-ibn-muzahir",
+      "name": "حبيب بن مظاهر"
+    }
+  ],
+  "editions": [
+    {
+      "language": "ar",
+      "source": "لمهدي جناح الكاظمي، إصدار تزوروني؛ عن قناة محبي باسم الكربلائي. حُذف تشكيل بند الفصحى. لم أجد نسخة مكتوبة ثانية. في بند أخير منشور آخر «چان» و«بكفوفه» لا «جان» و«جفوفه».",
+      "translator": "",
+      "description": "الحسين سلطان القلوب، وزينب تفتي بشق الرؤوس.",
+      "runs": [
+        {
+          "text": "يا "
+        },
+        {
+          "text": "فاطمة",
+          "noteIDs": [
+            "fatima"
+          ]
+        },
+        {
+          "text": " قومي إلى "
+        },
+        {
+          "text": "الطفوفِ",
+          "noteIDs": [
+            "tuffuf"
+          ]
+        },
+        {
+          "text": "\nهذا "
+        },
+        {
+          "text": "حسين",
+          "noteIDs": [
+            "husayn"
+          ]
+        },
+        {
+          "text": " طعمة السيوفي\nالأرضُ تبكي والسماء واويلاه\nهذا حسين بدماء واويلاه\n\n"
+        },
+        {
+          "text": "حسين",
+          "noteIDs": [
+            "sultan"
+          ]
+        },
+        {
+          "text": "  يا سلطان والقلوب\nعرشك يبقى أيها الحبيب\nيا كعبة العشاق يا عجيب\nطاف بك البكاء والنحيب\nيا طعمة السيوف والحراب\nيا منهل الحكمة والصواب\nسال دم منك على التراب\nظُلمًا فأدمى مهجة الكتاب\nونحن لا نخشى من "
+        },
+        {
+          "text": "الحتوف",
+          "noteIDs": [
+            "151a48aa-1ccc-4262-be50-9bccfb9bab09"
+          ]
+        },
+        {
+          "text": "\nفكيف لا نلطم بالسيوف\nليشرب السيف من النزيف\nكما ارتوى من دمك الشريف\n\nلا تسل يا لائما\nعن شق رأس العاشقين\nأصدرت فتواه "
+        },
+        {
+          "text": "زينب",
+          "noteIDs": [
+            "8fd935d8-af1b-4430-bc0b-5b5648bed01c"
+          ]
+        },
+        {
+          "text": "\nمذ رأت رأس "
+        },
+        {
+          "text": "الحسين",
+          "noteIDs": [
+            "c9dc8ff3-3b25-40ae-a826-0b73094fc80d"
+          ]
+        },
+        {
+          "text": "\n\nنشق بالسيف لنا رؤوسًا\nولل"
+        },
+        {
+          "text": "حسين",
+          "noteIDs": [
+            "c636f5d5-ae5b-4004-a676-d599393ff6bf"
+          ]
+        },
+        {
+          "text": " نمنح النفوسَ\nونبذل الرخيص والنفيسَ\nمن الجراحِ نصنع الشموسَ\n\nنخضب الرؤوس لا نبالي\nبمن يقول أننا نغالي\n"
+        },
+        {
+          "text": "حسين",
+          "noteIDs": [
+            "fc483cdb-1917-4a24-a636-ac75c7d62ade"
+          ]
+        },
+        {
+          "text": "نا مُعلم الرجال\nفي كربلا مقطع الأوصال\n\nتعانق السيف مع الجراح\nمرددا حي على الفلاح\nهذا "
+        },
+        {
+          "text": "حسين",
+          "noteIDs": [
+            "a92c9749-bde6-48b3-8994-197e8cf0cb1b"
+          ]
+        },
+        {
+          "text": " حكمة النواح\nمقطع الأعضاء بالسفاح\n\nلون تشوف مثلي جان تحسدني\n"
+        },
+        {
+          "text": "جون",
+          "noteIDs": [
+            "00bd932f-c548-4766-b4bf-94d869fe7f83"
+          ]
+        },
+        {
+          "text": " يهوس و"
+        },
+        {
+          "text": "عابس",
+          "noteIDs": [
+            "2f1e5738-decf-4d38-a121-5d962712c0f2"
+          ]
+        },
+        {
+          "text": " يطبرني\nاذا جرحي نزف "
+        },
+        {
+          "text": "زينب",
+          "noteIDs": [
+            "dd30fa1f-43af-435f-96c8-10eea052d460"
+          ]
+        },
+        {
+          "text": " تضمدني\nو"
+        },
+        {
+          "text": "العباس",
+          "noteIDs": [
+            "3f77601a-afe3-4fa6-9b13-d2ec7a9576f5"
+          ]
+        },
+        {
+          "text": " بجفوفه يشجعني\nو"
+        },
+        {
+          "text": "حبيب",
+          "noteIDs": [
+            "a7ccb684-17e0-4f69-b50c-093bc5e1dd1e"
+          ]
+        },
+        {
+          "text": " بدفتره حاضر يسجلني"
+        }
+      ],
+      "notes": {
+        "fatima": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "fatima-al-zahra"
+          ]
+        },
+        "tuffuf": {
+          "kind": "meaning",
+          "body": "أرض كربلاء"
+        },
+        "husayn": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        },
+        "sultan": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        },
+        "151a48aa-1ccc-4262-be50-9bccfb9bab09": {
+          "kind": "meaning",
+          "body": "جمع حتف، وهو الموت والهلاك"
+        },
+        "8fd935d8-af1b-4430-bc0b-5b5648bed01c": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "zaynab-bint-ali"
+          ]
+        },
+        "c9dc8ff3-3b25-40ae-a826-0b73094fc80d": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        },
+        "c636f5d5-ae5b-4004-a676-d599393ff6bf": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        },
+        "fc483cdb-1917-4a24-a636-ac75c7d62ade": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        },
+        "a92c9749-bde6-48b3-8994-197e8cf0cb1b": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        },
+        "a7ccb684-17e0-4f69-b50c-093bc5e1dd1e": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "habib-ibn-muzahir"
+          ]
+        },
+        "3f77601a-afe3-4fa6-9b13-d2ec7a9576f5": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "abbas-ibn-ali"
+          ]
+        },
+        "dd30fa1f-43af-435f-96c8-10eea052d460": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "zaynab-bint-ali"
+          ]
+        },
+        "2f1e5738-decf-4d38-a121-5d962712c0f2": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "abis-ibn-shabib"
+          ]
+        },
+        "00bd932f-c548-4766-b4bf-94d869fe7f83": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "jun"
+          ]
+        }
+      }
+    }
+  ]
+}

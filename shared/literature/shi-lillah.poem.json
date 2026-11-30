@@ -2,6 +2,9 @@
   "id": "shi-lillah",
   "title": "شي لله يا أبا الحسن",
   "authors": [],
+  "subjectIDs": [
+    "ali-ibn-abi-talib"
+  ],
   "people": [
     {
       "id": "ali-ibn-abi-talib",
@@ -129,7 +132,7 @@
         },
         "khala": {
           "kind": "meaning",
-          "body": "الخلائق. في البحرين: خلايگ."
+          "body": "الخلائق"
         },
         "haydar": {
           "kind": "person",
@@ -154,7 +157,7 @@
         },
         "marhab": {
           "kind": "person",
-          "body": "مرحب اليهودي، قتله علي في خيبر.",
+          "body": "مرحب اليهودي، قتله الإمام علي في خيبر",
           "personIDs": [
             "marhab"
           ]

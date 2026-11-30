@@ -9,10 +9,33 @@ struct LiteratureView: View {
     @AppStorage("showArabicDiacritics") private var showMarks = true
     @Environment(\.locale) private var locale
 
-    private struct Matches {
+    private nonisolated struct Matches: Sendable {
+        /// The search these matches answer; nil until the first search finishes.
+        var query: String?
         var terms: [String] = []
         var titles: Set<String> = []
         var lines: [String: [Poem.LineMatch]] = [:]
+        /// The poems that show, sectioned by author, so rendering doesn't filter and group.
+        var groups: [(byline: String, poems: [Poem])] = []
+
+        /// Searches off the main actor; returns nil if cancelled part-way.
+        @concurrent static func find(_ query: String, in poems: [Poem]) async -> Matches? {
+            var found = Matches(query: query, terms: QuranSearchText.queryTerms(query))
+            for poem in poems {
+                if Task.isCancelled {
+                    return nil
+                }
+                if poem.titleMatches(found.terms) {
+                    found.titles.insert(poem.id)
+                }
+                let lines = poem.lineMatches(found.terms)
+                if !lines.isEmpty {
+                    found.lines[poem.id] = lines
+                }
+            }
+            found.groups = Poem.byAuthor(poems.filter(found.shows))
+            return found
+        }
 
         func shows(_ poem: Poem) -> Bool {
             terms.isEmpty || titles.contains(poem.id) || lines[poem.id] != nil
@@ -41,17 +64,18 @@ struct LiteratureView: View {
             }
         }
         .navigationTitle("Literature")
-        .onChange(of: Filter(query: query, loaded: poems != nil), initial: true) { refreshMatches() }
+        .task(id: Filter(query: query, loaded: poems != nil)) { await refreshMatches() }
         .task {
             do { poems = try await Poem.collection() }
             catch { failed = true }
         }
     }
 
-    private func list(_ poems: [Poem], selection: Binding<FigureRoute?>) -> some View {
-        let groups = Poem.byAuthor(poems.filter(matches.shows))
+    private func list(_: [Poem], selection: Binding<FigureRoute?>) -> some View {
+        let groups = matches.groups
         return AdaptiveList(selection: selection) {
-            if groups.isEmpty {
+            // Wait for the search to catch up with the field, so typing never flashes "no results".
+            if groups.isEmpty, matches.query == query {
                 ContentUnavailableView.search(text: query)
             }
             ForEach(groups, id: \.byline) { group in
@@ -84,19 +108,16 @@ struct LiteratureView: View {
         }
     }
 
-    private func refreshMatches() {
-        let terms = QuranSearchText.queryTerms(query)
-        var found = Matches(terms: terms)
-        for poem in poems ?? [] {
-            if poem.titleMatches(terms) {
-                found.titles.insert(poem.id)
-            }
-            let lines = poem.lineMatches(terms)
-            if !lines.isEmpty {
-                found.lines[poem.id] = lines
-            }
+    /// Clearing the field answers at once; typing waits for a pause, and the previous results stay up meanwhile.
+    private func refreshMatches() async {
+        guard let poems else { return }
+        let search = query
+        if !search.isEmpty {
+            do { try await Task.sleep(for: .milliseconds(150)) } catch { return }
         }
-        matches = found
+        if let found = await Matches.find(search, in: poems) {
+            matches = found
+        }
     }
 }
 

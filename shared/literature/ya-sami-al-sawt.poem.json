@@ -36,7 +36,16 @@
           ]
         },
         {
-          "text": "\nاول محمد وابن عمه "
+          "text": "\nأول "
+        },
+        {
+          "text": "محمد",
+          "noteIDs": [
+            "1e39f397-c5e2-46c9-91f8-b42bf0b18228"
+          ]
+        },
+        {
+          "text": " وابن عمه "
         },
         {
           "text": "علي",
@@ -45,16 +54,79 @@
           ]
         },
         {
-          "text": "\n\nياسامع الصوت صل على الرسول\nوعلى ابو الحسنين علي زوج "
+          "text": "\n\nياسامع الصوت صل على "
+        },
+        {
+          "text": "الرسول",
+          "noteIDs": [
+            "6948ae7a-4f02-40e1-b0bd-38245ab7e274"
+          ]
+        },
+        {
+          "text": "\nوعلى "
+        },
+        {
+          "text": "أبو الحسنين علي",
+          "noteIDs": [
+            "3d795c23-d67a-4b28-b863-a74154acadff"
+          ]
+        },
+        {
+          "text": " زوج "
         },
         {
           "text": "البتول",
           "noteIDs": [
-            "fatima"
+            "558994a0-0d10-456b-afe8-c78977e8c634"
           ]
         },
         {
-          "text": "\nوان كان ما تعرف تغرد وتقول\nكثر صلاتك على الهادي النبي\n\nصلوا على أحمد ختام المرسلين\nوعلى ابن عمه وآله الطاهرين\nيعود علينا وكل الحاضرين\nنحتفل كل عام ميلاد النبي\n\nعرج نبينا "
+          "text": "\nوان كان ما تعرف تغرد وتقول\nكثر صلاتك على "
+        },
+        {
+          "text": "الهادي النبي",
+          "noteIDs": [
+            "60aea750-8cb0-4573-96d3-7ed46d672256"
+          ]
+        },
+        {
+          "text": "\n\nصلوا على "
+        },
+        {
+          "text": "أحمد",
+          "noteIDs": [
+            "d930069e-bf90-446a-a7f3-82c013277e40"
+          ]
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "ختام المرسلين",
+          "noteIDs": [
+            "34ed036c-c62f-47fa-bab5-ba78bee5c7ae"
+          ]
+        },
+        {
+          "text": "\nوعلى "
+        },
+        {
+          "text": "ابن عمه",
+          "noteIDs": [
+            "f3aa93f0-f240-44bc-a59a-db41638e4973"
+          ]
+        },
+        {
+          "text": " وآله الطاهرين\nيعود علينا وكل الحاضرين\nنحتفل كل عام ميلاد "
+        },
+        {
+          "text": "النبي",
+          "noteIDs": [
+            "aea78bcd-f243-4bd1-94ce-016bdb374c29"
+          ]
+        },
+        {
+          "text": "\n\nعرج نبينا "
         },
         {
           "text": "لعد",
@@ -63,7 +135,34 @@
           ]
         },
         {
-          "text": " سابع سما\nشاهد الجنات واهلها منعمة\nشاهد النيران بأهلها مضرمه\nتحرق الي ظلموا علي وآل النبي\n\nعرّج الهادي على هدوة الليل\nسافر و"
+          "text": " سابع سما\nشاهد الجنات وأهلها منعمة\nشاهد النيران بأهلها مضرمة\nتحرق الي ظلموا "
+        },
+        {
+          "text": "علي",
+          "noteIDs": [
+            "d27786f2-893d-4876-b032-d3e2a7e44753"
+          ]
+        },
+        {
+          "text": " وآل "
+        },
+        {
+          "text": "النبي",
+          "noteIDs": [
+            "32ed0781-2533-4826-b922-93b6bc154558"
+          ]
+        },
+        {
+          "text": "\n\nعرّج "
+        },
+        {
+          "text": "الهادي",
+          "noteIDs": [
+            "1f0cdbba-9fd7-4fc8-9fc5-8e7ed42447a5"
+          ]
+        },
+        {
+          "text": " على هدوة الليل\nسافر و"
         },
         {
           "text": "جبريل",
@@ -72,7 +171,7 @@
           ]
         },
         {
-          "text": " اله هادي ودليل\nداست اقدامه على بساط الجليل\nللصوت نادى أهلا بالنبي\n\nشاهدله واحد يصلي ويبتهل\nيشبه "
+          "text": " إله هادي ودليل\nداست أقدامه على بساط الجليل\nللصوت نادى أهلا بالنبي\n\nشاهد له واحد يصلي ويبتهل\nيشبه "
         },
         {
           "text": "الكرار",
@@ -81,7 +180,70 @@
           ]
         },
         {
-          "text": " علي خير العمل\nناشد لجبريل من هذا البطل\nصوت الوحي قال ابن عم النبي\n\nبالنبي وآله تباهي أمته\nلسبع السماوات الهادي سفرته\nيطلب المحمود من الله طلبته\nاعظم هدية "
+          "text": " "
+        },
+        {
+          "text": "علي",
+          "noteIDs": [
+            "fe499d38-a243-43cf-be0a-b0b5973a3b79"
+          ]
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "خير العمل",
+          "noteIDs": [
+            "8dadc6b5-f42c-4e0c-82f1-d2603c6e59b8"
+          ]
+        },
+        {
+          "text": "\nناشد ل"
+        },
+        {
+          "text": "جبريل",
+          "noteIDs": [
+            "5d6757ff-0ac0-4da2-aca2-0ece740714dc"
+          ]
+        },
+        {
+          "text": " من هذا البطل\n"
+        },
+        {
+          "text": "صوت الوحي",
+          "noteIDs": [
+            "c4a04a0d-96ee-42dd-a3fd-950cb2b86c69"
+          ]
+        },
+        {
+          "text": " قال "
+        },
+        {
+          "text": "ابن عم النبي",
+          "noteIDs": [
+            "bddf8fbc-d533-41d7-ac9f-fd957297af88"
+          ]
+        },
+        {
+          "text": "\n\nب"
+        },
+        {
+          "text": "النبي",
+          "noteIDs": [
+            "c4720dc3-70e2-4356-a98c-152698e1f253"
+          ]
+        },
+        {
+          "text": " وآله تباهي أمته\nلسبع السماوات الهادي سفرته\nيطلب "
+        },
+        {
+          "text": "المحمود",
+          "noteIDs": [
+            "232f5193-a833-4ead-9d90-c9d0e9793740"
+          ]
+        },
+        {
+          "text": " من الله طلبته\nأعظم هدية "
         },
         {
           "text": "الزهراء",
@@ -108,10 +270,6 @@
             "ali-ibn-abi-talib"
           ]
         },
-        "fatima": {
-          "kind": "meaning",
-          "body": "البتول: فاطمة الزهراء."
-        },
         "jibril": {
           "kind": "person",
           "body": "جبريل، دلّ النبي في المعراج.",
@@ -121,21 +279,154 @@
         },
         "karrar": {
           "kind": "person",
-          "body": "الكرار: علي.",
+          "body": "",
           "personIDs": [
             "ali-ibn-abi-talib"
           ]
         },
         "zahra": {
           "kind": "person",
-          "body": "فاطمة الزهراء.",
+          "body": "",
           "personIDs": [
             "fatima-al-zahra"
           ]
         },
         "laad": {
           "kind": "meaning",
-          "body": "إلى، بعد. «لعد سابع سما»: إلى السماء السابعة."
+          "body": "إلى عند"
+        },
+        "1e39f397-c5e2-46c9-91f8-b42bf0b18228": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "prophet-muhammad"
+          ]
+        },
+        "6948ae7a-4f02-40e1-b0bd-38245ab7e274": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "prophet-muhammad"
+          ]
+        },
+        "3d795c23-d67a-4b28-b863-a74154acadff": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
+        },
+        "558994a0-0d10-456b-afe8-c78977e8c634": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "fatima-al-zahra"
+          ]
+        },
+        "60aea750-8cb0-4573-96d3-7ed46d672256": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "prophet-muhammad"
+          ]
+        },
+        "d930069e-bf90-446a-a7f3-82c013277e40": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "prophet-muhammad"
+          ]
+        },
+        "34ed036c-c62f-47fa-bab5-ba78bee5c7ae": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "prophet-muhammad"
+          ]
+        },
+        "f3aa93f0-f240-44bc-a59a-db41638e4973": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
+        },
+        "aea78bcd-f243-4bd1-94ce-016bdb374c29": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "prophet-muhammad"
+          ]
+        },
+        "d27786f2-893d-4876-b032-d3e2a7e44753": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
+        },
+        "32ed0781-2533-4826-b922-93b6bc154558": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "prophet-muhammad"
+          ]
+        },
+        "1f0cdbba-9fd7-4fc8-9fc5-8e7ed42447a5": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "prophet-muhammad"
+          ]
+        },
+        "8dadc6b5-f42c-4e0c-82f1-d2603c6e59b8": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
+        },
+        "fe499d38-a243-43cf-be0a-b0b5973a3b79": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
+        },
+        "5d6757ff-0ac0-4da2-aca2-0ece740714dc": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "jibril"
+          ]
+        },
+        "c4a04a0d-96ee-42dd-a3fd-950cb2b86c69": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "jibril"
+          ]
+        },
+        "bddf8fbc-d533-41d7-ac9f-fd957297af88": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
+        },
+        "c4720dc3-70e2-4356-a98c-152698e1f253": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "prophet-muhammad"
+          ]
+        },
+        "232f5193-a833-4ead-9d90-c9d0e9793740": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "prophet-muhammad"
+          ]
         }
       }
     }
