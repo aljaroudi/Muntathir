@@ -36,9 +36,36 @@ struct FigureProfile: View {
         let parents = library.parents[id, default: []]
         let primary = parents.filter(\.isDefault)
         let siblings = library.siblings(of: id, account: primary.count == 1 ? primary.first : nil)
+        let title = figure.title(locale)
+        let fullName = figure.names(.full, locale: locale).first { !$0.isEmpty && $0 != title }
+        let birthplace = figure.birthPlace.flatMap { Figure.localized($0, locale) }
+        let deathplace = figure.deathPlace.flatMap { Figure.localized($0, locale) }
         List {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(verbatim: title).font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
+                if let fullName {
+                    Text(verbatim: fullName).font(.title3).foregroundStyle(.secondary)
+                }
+            }
+            .padding(.vertical, 8)
+            .listRowBackground(Color.clear)
+            Section {
+                lifeEvent("Birth", dates: figure.birthDates, place: birthplace)
+                lifeEvent("Death", dates: figure.deathDates, place: deathplace)
+                if let age = figure.age {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Estimated age").font(.subheadline).foregroundStyle(.secondary)
+                        Text(verbatim: formattedAge(age))
+                    }
+                    .accessibilityIdentifier("figure-age")
+                }
+            }
+            NavigationLink(value: FigureRoute.tree(id)) {
+                Label("Family tree", systemImage: "person.3")
+            }
+            .accessibilityIdentifier("figure-family-tree")
             ForEach(Figure.NameKind.allCases.filter { $0 != .personal }, id: \.self) { kind in
-                let names = Array(Set(figure.names(kind, locale: locale))).sorted()
+                let names = Array(Set(figure.names(kind, locale: locale).filter { kind != .full || ($0 != title && $0 != fullName) })).sorted()
                 let hasMoreLaqabs = kind == .laqab && names.count > 3
                 if !names.isEmpty {
                     Section(kind.label) {
@@ -58,20 +85,6 @@ struct FigureProfile: View {
                         }
                     }
                 }
-            }
-            if let place = figure.birthPlace.flatMap({ Figure.localized($0, locale) }) {
-                Section("Place of birth") { Text(verbatim: place) }
-            }
-            dateSection("Birth dates", dates: figure.birthDates)
-            if let place = figure.deathPlace.flatMap({ Figure.localized($0, locale) }) {
-                Section("Place of death") { Text(verbatim: place) }
-            }
-            dateSection("Death dates", dates: figure.deathDates)
-            if let age = figure.age {
-                LabeledContent("Estimated age") {
-                    Text(verbatim: formattedAge(age))
-                }
-                .accessibilityIdentifier("figure-age")
             }
             if let notes = figure.notes.flatMap({ Figure.localized($0, locale) }) {
                 Section("Notes") { Text(verbatim: notes) }
@@ -135,7 +148,7 @@ struct FigureProfile: View {
             }
         }
         .accessibilityIdentifier("figure-profile-\(id)")
-        .navigationTitle(figure.title(locale))
+        .navigationTitle("Figures")
         .inlineNavigationTitle()
     }
 
@@ -157,7 +170,10 @@ struct FigureProfile: View {
                 FigureDestination(id: id)
             } label: {
                 if let role {
-                    LabeledContent(role) { Text(verbatim: person.title(locale)) }
+                    VStack(alignment: .leading) {
+                        Text(role).font(.subheadline).foregroundStyle(.secondary)
+                        Text(verbatim: person.title(locale))
+                    }
                 } else {
                     Text(verbatim: person.title(locale))
                 }
@@ -167,14 +183,17 @@ struct FigureProfile: View {
     }
 
     @ViewBuilder
-    private func dateSection(_ label: LocalizedStringKey, dates: [FigureDate]) -> some View {
-        if !dates.isEmpty {
-            Section(label) { dateRows(dates) }
+    private func lifeEvent(_ label: LocalizedStringKey, dates: [FigureDate], place: String?) -> some View {
+        if !dates.isEmpty || place != nil {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(label).font(.headline)
+                ForEach(Array(dates.enumerated()), id: \.offset) { _, date in FigureDateView(date: date) }
+                if let place {
+                    Text(verbatim: place).foregroundStyle(.secondary)
+                }
+            }
+            .padding(.vertical, 4)
         }
-    }
-
-    private func dateRows(_ dates: [FigureDate]) -> some View {
-        ForEach(dates, id: \.self) { date in FigureDateView(date: date) }
     }
 }
 

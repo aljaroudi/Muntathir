@@ -45,6 +45,7 @@
     <string name="back_to_original_figure">بازگشت به شخصیت نخست</string>
     <string name="beads_counted">تسبیح‌های شمرده‌شده</string>
     <string name="bell">زنگ</string>
+    <string name="birth">تولد</string>
     <string name="birth_dates">تاریخ‌های تولد</string>
     <string name="blue">آبی</string>
     <string name="bookmark">افزودن نشانک</string>
@@ -89,6 +90,7 @@
     <string name="current_weather_with_the_weekday_and_date">آب‌وهوای کنونی همراه با روز هفته و تاریخ.</string>
     <string name="daily_ayah">آیهٔ روز</string>
     <string name="day_adjustment">تنظیم روز</string>
+    <string name="death">درگذشت</string>
     <string name="death_dates">تاریخ‌های درگذشت</string>
     <string name="decrease_text_size">کوچک کردن متن</string>
     <string name="delete_highlight">حذف برجسته‌سازی</string>
@@ -431,4 +433,5 @@
     <string name="person">شخص</string>
     <string name="word_meaning">معنی واژه</string>
     <string name="search_literature">جستجو در ادبیات</string>
+    <string name="mother_name">مادر: %1$s</string>
 </resources>

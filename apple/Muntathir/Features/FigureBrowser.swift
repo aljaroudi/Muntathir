@@ -63,7 +63,7 @@ struct FigureBrowser: View {
                         Section {
                             ForEach(section.figures) { person in
                                 AdaptiveLink(route: .profile(person.id), search: (submitted, .figures)) {
-                                    Text(verbatim: person.title(locale))
+                                    FigureBrowserLabel(figure: person)
                                 }
                                 .accessibilityIdentifier("figure-\(person.id)")
                             }
@@ -251,7 +251,7 @@ private struct ObservanceFigurePicker: View {
             case let .success(library):
                 List(figureIDs.compactMap { library.byID[$0] }) { figure in
                     NavigationLink(value: FigureRoute.profile(figure.id)) {
-                        Text(verbatim: figure.title(locale))
+                        FigureBrowserLabel(figure: figure)
                     }
                     .accessibilityIdentifier("figure-\(figure.id)")
                 }
@@ -265,5 +265,23 @@ private struct ObservanceFigurePicker: View {
         .task {
             library = await FigureStore.shared.load()
         }
+    }
+}
+
+private struct FigureBrowserLabel: View {
+    @Environment(\.locale) private var locale
+    let figure: Figure
+
+    var body: some View {
+        let title = figure.title(locale)
+        let subtitle = (figure.names(.full, locale: locale) + figure.names(.kunya, locale: locale))
+            .first { !$0.isEmpty && $0 != title }
+        VStack(alignment: .leading, spacing: 3) {
+            Text(verbatim: title).font(.headline)
+            if let subtitle {
+                Text(verbatim: subtitle).font(.subheadline).foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 3)
     }
 }

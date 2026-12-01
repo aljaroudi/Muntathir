@@ -2,11 +2,14 @@ package com.aljaroudi.muntathir.ui.figures
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.Card
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -19,6 +22,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aljaroudi.muntathir.R
@@ -31,6 +37,7 @@ import com.aljaroudi.muntathir.ui.components.ScreenScaffold
 import com.aljaroudi.muntathir.ui.components.SectionHeader
 import com.aljaroudi.muntathir.ui.components.currentLocale
 import com.aljaroudi.muntathir.ui.navigation.FigureProfileRoute
+import com.aljaroudi.muntathir.ui.navigation.FigureTreeRoute
 import com.aljaroudi.muntathir.ui.navigation.Route
 import java.util.Locale
 
@@ -70,8 +77,7 @@ fun FigureProfileScreen(
     val load by viewModel.library.collectAsStateWithLifecycle()
     val locale = currentLocale()
     val figure = load.library?.byID?.get(route.id)
-    // Like iOS, the profile has no family tree for now (hard to read with several spouses).
-    ScreenScaffold(figure?.title(locale) ?: stringResource(R.string.figures), onBack = onBack) { padding ->
+    ScreenScaffold(R.string.figures, onBack = onBack) { padding ->
         FigureGate(load, padding) { library ->
             if (figure == null) {
                 FiguresUnavailable(padding)
@@ -79,7 +85,10 @@ fun FigureProfileScreen(
             }
             var laqabsExpanded by rememberSaveable(figure.id) { mutableStateOf(false) }
             LazyColumn(Modifier.fillMaxSize().testTag("figure-profile-${figure.id}"), contentPadding = padding) {
-                profile(figure, library, locale, laqabsExpanded, { laqabsExpanded = !laqabsExpanded }) {
+                profile(figure, library, locale, { open(FigureTreeRoute(figure.id)) }, laqabsExpanded, {
+                    laqabsExpanded =
+                        !laqabsExpanded
+                }) {
                     open(FigureProfileRoute(it))
                 }
             }
@@ -91,14 +100,58 @@ private fun LazyListScope.profile(
     figure: Figure,
     library: FigureLibrary,
     locale: Locale,
+    onTree: () -> Unit,
     laqabsExpanded: Boolean,
     onToggleLaqabs: () -> Unit,
     onOpen: (String) -> Unit,
 ) {
     val id = figure.id
+    val title = figure.title(locale)
+    val fullName = figure.names(Figure.NameKind.Full, locale).firstOrNull { it.isNotBlank() && it != title }
+    item(key = "identity") {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
+            fullName?.let {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+    val birthplace = figure.birthPlace?.let { Figure.localized(it, locale) }
+    val deathplace = figure.deathPlace?.let { Figure.localized(it, locale) }
+    if (birthplace != null || deathplace != null || figure.birthDates.isNotEmpty() || figure.deathDates.isNotEmpty()) {
+        item(key = "life") {
+            Card(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    LifeEvent(R.string.birth, figure.birthDates, birthplace, locale)
+                    LifeEvent(R.string.death, figure.deathDates, deathplace, locale)
+                    figure.age?.let { age ->
+                        Column(Modifier.testTag("figure-age")) {
+                            Text(stringResource(R.string.estimated_age), style = MaterialTheme.typography.labelLarge)
+                            Text(formattedAge(age, locale))
+                        }
+                    }
+                }
+            }
+        }
+    }
+    item(key = "tree") {
+        TextButton(onClick = onTree, modifier = Modifier.padding(horizontal = 8.dp).testTag("figure-family-tree")) {
+            Text(stringResource(R.string.family_tree))
+        }
+    }
     for (kind in Figure.NameKind.entries) {
         if (kind == Figure.NameKind.Personal) continue
-        val names = figure.names(kind, locale).distinct().sorted()
+        val names =
+            figure
+                .names(kind, locale)
+                .filter {
+                    kind != Figure.NameKind.Full || (it != fullName && it != title)
+                }.distinct()
+                .sorted()
         if (names.isEmpty()) continue
         val hasMore = kind == Figure.NameKind.Laqab && names.size > LAQABS_SHOWN
         header("names-${kind.key}", kind.label)
@@ -111,19 +164,6 @@ private fun LazyListScope.profile(
                     Text(stringResource(if (laqabsExpanded) R.string.show_fewer_laqabs else R.string.show_more_laqabs))
                 }
             }
-        }
-    }
-    place("birth-place", R.string.place_of_birth, figure.birthPlace, locale)
-    dates("birth-dates", R.string.birth_dates, figure.birthDates, locale)
-    place("death-place", R.string.place_of_death, figure.deathPlace, locale)
-    dates("death-dates", R.string.death_dates, figure.deathDates, locale)
-    figure.age?.let { age ->
-        item(key = "age") {
-            ListItem(
-                headlineContent = { Text(stringResource(R.string.estimated_age)) },
-                trailingContent = { Text(formattedAge(age, locale), style = MaterialTheme.typography.bodyLarge) },
-                modifier = Modifier.testTag("figure-age"),
-            )
         }
     }
     figure.notes?.let { Figure.localized(it, locale) }?.let { notes ->
@@ -210,27 +250,17 @@ private fun LazyListScope.header(
     @StringRes title: Int,
 ) = item(key = "header-$key") { SectionHeader(stringResource(title)) }
 
-private fun LazyListScope.place(
-    key: String,
-    @StringRes title: Int,
-    places: Map<String, String>?,
-    locale: Locale,
-) {
-    val place = places?.let { Figure.localized(it, locale) } ?: return
-    header(key, title)
-    item(key = "$key-text") { ListItem(headlineContent = { Text(place) }) }
-}
-
-private fun LazyListScope.dates(
-    key: String,
-    @StringRes title: Int,
+@Composable
+private fun LifeEvent(
+    @StringRes label: Int,
     dates: List<FigureDate>,
+    place: String?,
     locale: Locale,
 ) {
-    if (dates.isEmpty()) return
-    header(key, title)
-    // Equal claims (ignoring evidence) are one row, like Swift's `ForEach(id: \.self)`.
-    dates.distinct().forEachIndexed { index, date ->
-        item(key = "$key-$index") { ListItem(headlineContent = { FigureDateText(date, locale) }) }
+    if (dates.isEmpty() && place == null) return
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(stringResource(label), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+        dates.distinct().forEach { FigureDateText(it, locale) }
+        place?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
 }

@@ -44,6 +44,7 @@
     <string name="back_to_original_figure">Kembali ke tokoh asal</string>
     <string name="beads_counted">Biji tasbih dikira</string>
     <string name="bell">Loceng</string>
+    <string name="birth">Kelahiran</string>
     <string name="birth_dates">Tarikh lahir</string>
     <string name="blue">Biru</string>
     <string name="bookmark">Tambah Penanda Buku</string>
@@ -88,6 +89,7 @@
     <string name="current_weather_with_the_weekday_and_date">Cuaca semasa bersama hari dan tarikh.</string>
     <string name="daily_ayah">Ayat harian</string>
     <string name="day_adjustment">Pelarasan hari</string>
+    <string name="death">Kematian</string>
     <string name="death_dates">Tarikh wafat</string>
     <string name="decrease_text_size">Kecilkan teks</string>
     <string name="delete_highlight">Padam sorotan</string>
@@ -430,4 +432,5 @@
     <string name="person">Individu</string>
     <string name="word_meaning">Makna perkataan</string>
     <string name="search_literature">Cari kesusasteraan</string>
+    <string name="mother_name">Ibu: %1$s</string>
 </resources>

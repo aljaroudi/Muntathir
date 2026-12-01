@@ -45,6 +45,7 @@
     <string name="back_to_original_figure">İlk kişiye dön</string>
     <string name="beads_counted">Sayılan tespih taneleri</string>
     <string name="bell">Çan</string>
+    <string name="birth">Doğum</string>
     <string name="birth_dates">Doğum tarihleri</string>
     <string name="blue">Mavi</string>
     <string name="bookmark">Yer İmi Ekle</string>
@@ -89,6 +90,7 @@
     <string name="current_weather_with_the_weekday_and_date">Haftanın günü ve tarihle birlikte güncel hava durumu.</string>
     <string name="daily_ayah">Günün ayeti</string>
     <string name="day_adjustment">Gün ayarı</string>
+    <string name="death">Vefat</string>
     <string name="death_dates">Ölüm tarihleri</string>
     <string name="decrease_text_size">Metni küçült</string>
     <string name="delete_highlight">Vurguyu sil</string>
@@ -431,4 +433,5 @@
     <string name="person">Kişi</string>
     <string name="word_meaning">Sözcük anlamı</string>
     <string name="search_literature">Edebiyatta ara</string>
+    <string name="mother_name">Anne: %1$s</string>
 </resources>

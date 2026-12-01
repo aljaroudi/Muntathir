@@ -44,6 +44,7 @@
     <string name="back_to_original_figure">返回最初人物</string>
     <string name="beads_counted">已计数念珠</string>
     <string name="bell">铃声</string>
+    <string name="birth">出生</string>
     <string name="birth_dates">出生日期</string>
     <string name="blue">蓝色</string>
     <string name="bookmark">添加书签</string>
@@ -88,6 +89,7 @@
     <string name="current_weather_with_the_weekday_and_date">当前天气以及星期和日期。</string>
     <string name="daily_ayah">每日经文</string>
     <string name="day_adjustment">天数调整</string>
+    <string name="death">逝世</string>
     <string name="death_dates">去世日期</string>
     <string name="decrease_text_size">缩小文字</string>
     <string name="delete_highlight">删除高亮</string>
@@ -430,4 +432,5 @@
     <string name="person">人物</string>
     <string name="word_meaning">词义</string>
     <string name="search_literature">搜索文学</string>
+    <string name="mother_name">母亲：%1$s</string>
 </resources>

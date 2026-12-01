@@ -47,6 +47,7 @@
     <string name="back_to_original_figure">К исходной личности</string>
     <string name="beads_counted">Посчитано бусин</string>
     <string name="bell">Колокол</string>
+    <string name="birth">Рождение</string>
     <string name="birth_dates">Даты рождения</string>
     <string name="blue">Синий</string>
     <string name="bookmark">Добавить закладку</string>
@@ -91,6 +92,7 @@
     <string name="current_weather_with_the_weekday_and_date">Текущая погода, день недели и дата.</string>
     <string name="daily_ayah">Аят дня</string>
     <string name="day_adjustment">Поправка в днях</string>
+    <string name="death">Смерть</string>
     <string name="death_dates">Даты смерти</string>
     <string name="decrease_text_size">Уменьшить текст</string>
     <string name="delete_highlight">Удалить выделение</string>
@@ -433,4 +435,5 @@
     <string name="person">Человек</string>
     <string name="word_meaning">Значение слова</string>
     <string name="search_literature">Поиск по литературе</string>
+    <string name="mother_name">Мать: %1$s</string>
 </resources>

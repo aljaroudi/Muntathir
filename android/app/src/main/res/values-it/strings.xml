@@ -45,6 +45,7 @@
     <string name="back_to_original_figure">Torna alla figura iniziale</string>
     <string name="beads_counted">Grani contati</string>
     <string name="bell">Campana</string>
+    <string name="birth">Nascita</string>
     <string name="birth_dates">Date di nascita</string>
     <string name="blue">Blu</string>
     <string name="bookmark">Aggiungi segnalibro</string>
@@ -89,6 +90,7 @@
     <string name="current_weather_with_the_weekday_and_date">Meteo attuale con giorno della settimana e data.</string>
     <string name="daily_ayah">Versetto del giorno</string>
     <string name="day_adjustment">Regolazione dei giorni</string>
+    <string name="death">Morte</string>
     <string name="death_dates">Date di morte</string>
     <string name="decrease_text_size">Riduci il testo</string>
     <string name="delete_highlight">Elimina evidenziazione</string>
@@ -431,4 +433,5 @@
     <string name="person">Persona</string>
     <string name="word_meaning">Significato della parola</string>
     <string name="search_literature">Cerca nella letteratura</string>
+    <string name="mother_name">Madre: %1$s</string>
 </resources>

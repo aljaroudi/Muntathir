@@ -20,12 +20,18 @@ final class FiguresUITests: XCTestCase {
         let showMore = app.buttons[more]
         let showFewer = app.buttons[fewer]
         let fourthLaqab = app.staticTexts["كَريم أهل البيت"]
+        for _ in 0 ..< 10 where !showMore.isHittable {
+            app.swipeUp()
+        }
         XCTAssertTrue(showMore.waitForExistence(timeout: 5))
         XCTAssertFalse(fourthLaqab.exists)
         showMore.tap()
         XCTAssertTrue(showFewer.waitForExistence(timeout: 5))
         XCTAssertTrue(fourthLaqab.exists)
         showFewer.tap()
+        for _ in 0 ..< 10 where !showMore.isHittable {
+            app.swipeUp()
+        }
         XCTAssertTrue(showMore.waitForExistence(timeout: 5))
         XCTAssertFalse(fourthLaqab.exists)
 
@@ -33,6 +39,9 @@ final class FiguresUITests: XCTestCase {
         XCTAssertTrue(showFewer.waitForExistence(timeout: 5))
         app.navigationBars.buttons.firstMatch.tap()
         app.buttons["figure-husayn-ibn-ali"].tap()
+        for _ in 0 ..< 10 where !showMore.isHittable {
+            app.swipeUp()
+        }
         XCTAssertTrue(showMore.waitForExistence(timeout: 5))
     }
 
@@ -54,7 +63,16 @@ final class FiguresUITests: XCTestCase {
         XCTAssertTrue(prophet.waitForExistence(timeout: 10))
         prophet.tap()
         XCTAssertTrue(app.descendants(matching: .any)["figure-profile-prophet-muhammad"].firstMatch.waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["figure-family-tree"].exists)
+        let tree = app.buttons["figure-family-tree"]
+        for _ in 0 ..< 12 where !tree.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertTrue(tree.isHittable)
+        tree.tap()
+        let treeFather = app.buttons["family-node-abdullah-ibn-abd-al-muttalib"]
+        XCTAssertTrue(treeFather.waitForExistence(timeout: 5))
+        treeFather.tap()
+        app.navigationBars.buttons.firstMatch.tap()
         let father = app.buttons["figure-relative-abdullah-ibn-abd-al-muttalib"]
         for _ in 0 ..< 15 where !father.isHittable {
             app.swipeUp()
@@ -68,6 +86,48 @@ final class FiguresUITests: XCTestCase {
         }
         XCTAssertTrue(header.isHittable)
         XCTAssertTrue(app.buttons["figure-relative-abu-talib"].exists)
+    }
+
+    @MainActor func testExpandGenerationsAndOpenProfile() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        try launchWithFigures(app)
+        app.openTool("figures")
+        let person = app.buttons["figure-ali-zayn-al-abidin"]
+        for _ in 0 ..< 4 where !person.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertTrue(person.waitForExistence(timeout: 10))
+        person.tap()
+        let tree = app.buttons["figure-family-tree"]
+        for _ in 0 ..< 4 where !tree.isHittable {
+            app.swipeUp()
+        }
+        tree.tap()
+        let father = app.buttons["family-node-husayn-ibn-ali"]
+        XCTAssertTrue(father.waitForExistence(timeout: 5))
+        for id in ["fatima-al-zahra", "ali-zayn-al-abidin", "muhammad-al-baqir", "jafar-al-sadiq"] {
+            XCTAssertTrue(app.buttons["family-node-\(id)"].exists)
+        }
+        let preview = XCTAttachment(screenshot: app.screenshot())
+        preview.name = "Five generations"
+        preview.lifetime = .keepAlways
+        add(preview)
+        let grandmother = app.buttons["family-node-fatima-al-zahra"]
+        grandmother.tap()
+        app.buttons["Parents"].tap()
+        XCTAssertTrue(app.buttons["family-node-prophet-muhammad"].waitForExistence(timeout: 5))
+        app.buttons["Children"].tap()
+        XCTAssertTrue(app.buttons["family-node-hasan-ibn-ali"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["family-node-jafar-al-sadiq"].exists)
+        let expanded = XCTAttachment(screenshot: app.screenshot())
+        expanded.name = "Expanded family branches"
+        expanded.lifetime = .keepAlways
+        add(expanded)
+        app.buttons["Back to original figure"].tap()
+        father.tap()
+        app.buttons["View profile"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["figure-profile-husayn-ibn-ali"].firstMatch.waitForExistence(timeout: 5))
     }
 
     @MainActor func testCalendarProfileAndMarriagePicker() throws {

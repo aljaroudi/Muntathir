@@ -49,6 +49,7 @@
     <string name="back_to_original_figure">العودة إلى الشخصية الأولى</string>
     <string name="beads_counted">التسبيحات المسجلة</string>
     <string name="bell">جرس</string>
+    <string name="birth">الميلاد</string>
     <string name="birth_dates">تواريخ الميلاد</string>
     <string name="blue">أزرق</string>
     <string name="bookmark">إضافة إشارة مرجعية</string>
@@ -93,6 +94,7 @@
     <string name="current_weather_with_the_weekday_and_date">الطقس الحالي مع اليوم والتاريخ.</string>
     <string name="daily_ayah">آية اليوم</string>
     <string name="day_adjustment">تعديل الأيام</string>
+    <string name="death">الوفاة</string>
     <string name="death_dates">تواريخ الوفاة</string>
     <string name="decrease_text_size">تصغير النص</string>
     <string name="delete_highlight">حذف التظليل</string>
@@ -439,4 +441,5 @@
     <string name="about">عن</string>
     <string name="person">شخص</string>
     <string name="word_meaning">معنى الكلمة</string>
+    <string name="mother_name">الأم: %1$s</string>
 </resources>

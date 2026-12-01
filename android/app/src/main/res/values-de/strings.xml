@@ -45,6 +45,7 @@
     <string name="back_to_original_figure">Zur ersten Person zurück</string>
     <string name="beads_counted">Gezählte Perlen</string>
     <string name="bell">Glocke</string>
+    <string name="birth">Geburt</string>
     <string name="birth_dates">Geburtsdaten</string>
     <string name="blue">Blau</string>
     <string name="bookmark">Lesezeichen setzen</string>
@@ -89,6 +90,7 @@
     <string name="current_weather_with_the_weekday_and_date">Aktuelles Wetter mit Wochentag und Datum.</string>
     <string name="daily_ayah">Vers des Tages</string>
     <string name="day_adjustment">Tagesanpassung</string>
+    <string name="death">Tod</string>
     <string name="death_dates">Sterbedaten</string>
     <string name="decrease_text_size">Text verkleinern</string>
     <string name="delete_highlight">Markierung löschen</string>
@@ -431,4 +433,5 @@
     <string name="person">Person</string>
     <string name="word_meaning">Wortbedeutung</string>
     <string name="search_literature">Literatur durchsuchen</string>
+    <string name="mother_name">Mutter: %1$s</string>
 </resources>

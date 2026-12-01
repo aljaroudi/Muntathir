@@ -1,183 +1,278 @@
 import SwiftUI
 
+/// A generation is relative to the entry profile. A relative can occur on more
+/// than one tier when two lines of a family meet at different generations.
+private struct TreePerson: Hashable, Identifiable {
+    let person: String
+    let tier: Int
+    var id: Self {
+        self
+    }
+}
+
+private struct TreeFamily: Hashable {
+    let parents: [String]
+    let tier: Int
+}
+
+private struct FamilyChart {
+    var rows: [Int: [String]] = [:]
+    var families: [TreeFamily] = []
+    var children: [TreeFamily: [String]] = [:]
+
+    mutating func add(_ person: TreePerson) {
+        if !rows[person.tier, default: []].contains(person.person) {
+            rows[person.tier, default: []].append(person.person)
+        }
+    }
+
+    mutating func add(parents: [String], tier: Int, child: String? = nil) {
+        guard !parents.isEmpty else { return }
+        let family = TreeFamily(parents: parents.sorted(), tier: tier)
+        if !families.contains(family) {
+            families.append(family)
+        }
+        for parent in parents {
+            add(TreePerson(person: parent, tier: tier))
+        }
+        if let child {
+            add(TreePerson(person: child, tier: tier + 1))
+            if !children[family, default: []].contains(child) {
+                children[family, default: []].append(child)
+            }
+        }
+    }
+
+    /// Align each generation to its visible parent families. A narrow descendant
+    /// branch then stays under its parents as collateral branches grow beside it.
+    var rowOffsets: [Int: CGFloat] {
+        var offsets: [Int: CGFloat] = [:]
+        for tier in rows.keys.sorted() {
+            guard let parents = rows[tier - 1], let people = rows[tier] else { continue }
+            var shifts: [CGFloat] = []
+            for family in families where family.tier == tier - 1 {
+                let from = family.parents.compactMap { parents.firstIndex(of: $0) }
+                let to = children[family, default: []].compactMap { people.firstIndex(of: $0) }
+                guard !from.isEmpty, !to.isEmpty else { continue }
+                let parentCenter = CGFloat(from.reduce(0, +)) / CGFloat(from.count)
+                let childCenter = CGFloat(to.reduce(0, +)) / CGFloat(to.count)
+                shifts.append(parentCenter - childCenter)
+            }
+            offsets[tier] = offsets[tier - 1, default: 0] + (shifts.sorted().dropFirst(shifts.count / 2).first ?? 0)
+        }
+        let minimum = min(offsets.values.min() ?? 0, 0)
+        return rows.mapValues { _ in CGFloat.zero }.merging(offsets) { _, new in new }.mapValues { $0 - minimum }
+    }
+}
+
 struct FigureFamilyTree: View {
     @Environment(\.locale) private var locale
-    @Environment(\.dynamicTypeSize) private var typeSize
-    @State private var focusID: String?
+    @ScaledMetric(relativeTo: .body) private var cardWidth = 126.0
+    @State private var selected: TreePerson
+    @State private var ancestors: [TreePerson]
+    @State private var descendants: [TreePerson]
+    @State private var spouses: [TreePerson] = []
     @State private var choices: [String: String] = [:]
 
     let originalID: String
     let library: FigureLibrary
 
-    private var id: String {
-        focusID ?? originalID
+    init(originalID: String, library: FigureLibrary) {
+        self.originalID = originalID
+        self.library = library
+        let origin = TreePerson(person: originalID, tier: 0)
+        _selected = State(initialValue: origin)
+        let reports = library.parents[originalID, default: []].filter(\.isDefault)
+        let parents = reports.count == 1 ? reports[0].parentIDs : []
+        _ancestors = State(initialValue: [origin] + parents.map { TreePerson(person: $0, tier: -1) })
+        let children = library.childGroups(of: originalID).flatMap(\.self)
+        _descendants = State(initialValue: [origin] + children.compactMap {
+            library.childGroups(of: $0.childId).isEmpty ? nil : TreePerson(person: $0.childId, tier: 1)
+        })
+    }
+
+    private var chart: FamilyChart {
+        var result = FamilyChart()
+        result.add(TreePerson(person: originalID, tier: 0))
+        // Only follow requests reachable from the entry figure under the selected accounts.
+        var visited: Set<TreePerson> = []
+        var queue = [TreePerson(person: originalID, tier: 0)]
+        while let node = queue.popLast() {
+            guard visited.insert(node).inserted else { continue }
+            if ancestors.contains(node) {
+                let reports = library.parents[node.person, default: []].filter(\.isDefault)
+                if let report = reports.count == 1 ? reports.first : reports.first(where: { $0.id == choices[node.person] }) {
+                    result.add(parents: report.parentIDs, tier: node.tier - 1, child: node.person)
+                    queue += report.parentIDs.map { TreePerson(person: $0, tier: node.tier - 1) }
+                }
+            }
+            if descendants.contains(node) {
+                for claim in library.childGroups(of: node.person, choices: choices).joined() {
+                    result.add(parents: claim.parentIDs, tier: node.tier, child: claim.childId)
+                    queue.append(TreePerson(person: claim.childId, tier: node.tier + 1))
+                    queue += claim.parentIDs.map { TreePerson(person: $0, tier: node.tier) }
+                }
+            }
+            if spouses.contains(node) {
+                for union in library.partners[node.person, default: []] where union.status == .accepted {
+                    result.add(parents: union.partnerIds, tier: node.tier)
+                    queue += union.partnerIds.map { TreePerson(person: $0, tier: node.tier) }
+                }
+            }
+        }
+        return result
     }
 
     var body: some View {
-        let accounts = library.parents[id, default: []].filter(\.isDefault)
-        let account = accounts.count == 1 ? accounts.first : accounts.first { $0.id == choices[id] }
-        let siblings = library.siblings(of: id, account: account)
-        let partners = library.partners[id, default: []].filter { $0.status == .accepted }
-        let children = library.childGroups(of: id, choices: choices)
-        ScrollView(typeSize.isAccessibilitySize ? .vertical : [.horizontal, .vertical]) {
-            VStack(spacing: 24) {
-                if accounts.count > 1 {
-                    Menu("Choose a parentage report") {
-                        ForEach(accounts) { report in
-                            Button(reportLabel(report)) { choices[id] = report.id }
-                        }
-                    }
-                }
-                if let account {
-                    group("Parents") {
-                        if let father = account.fatherId {
-                            node(father, key: "father", role: "Father")
-                        }
-                        if let mother = account.motherId {
-                            node(mother, key: "mother", role: "Mother")
-                        }
-                    }
-                }
-                let middle = typeSize.isAccessibilitySize
-                    ? AnyLayout(VStackLayout(spacing: 16))
-                    : AnyLayout(HStackLayout(alignment: .center, spacing: 24))
-                middle {
-                    ForEach(FigureLibrary.SiblingDegree.allCases, id: \.self) { degree in
-                        if let relatives = siblings[degree] {
-                            VStack {
-                                Text(degree.label).font(.caption)
-                                ForEach(relatives) { person in
-                                    node(person.id, key: "sibling-\(person.id)")
+        let graph = chart
+        let offsets = graph.rowOffsets
+        ScrollViewReader { scroll in
+            GeometryReader { viewport in
+                ScrollView([.horizontal, .vertical]) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        ForEach(graph.rows.keys.sorted(), id: \.self) { tier in
+                            HStack(alignment: .center, spacing: 18) {
+                                ForEach(graph.rows[tier, default: []], id: \.self) { id in
+                                    node(TreePerson(person: id, tier: tier))
                                 }
                             }
-                        }
-                    }
-                    node(id, key: "focus")
-                    if !partners.isEmpty {
-                        VStack {
-                            Text("Spouses").font(.caption)
-                            ForEach(partners) { union in
-                                node(union.partnerIds.first { $0 != id }, key: "partner-\(union.id)")
+                            .padding(.leading, offsets[tier, default: 0] * (cardWidth + 34))
+                            let count = graph.families.filter { $0.tier == tier }.count
+                            if count > 0 {
+                                Color.clear.frame(height: 32 + CGFloat(count) * 14)
                             }
                         }
                     }
+                    .padding(24)
+                    .backgroundPreferenceValue(TreeBounds.self) { anchors in
+                        GeometryReader { proxy in
+                            connections(graph, anchors: anchors, proxy: proxy)
+                                .stroke(.secondary, style: StrokeStyle(lineWidth: 1.4, lineCap: .round, lineJoin: .round))
+                        }.accessibilityHidden(true).allowsHitTesting(false)
+                    }
+                    .frame(minWidth: viewport.size.width, minHeight: viewport.size.height)
                 }
-                ForEach(children, id: \.firstID) { claims in
-                    if let first = claims.first {
-                        VStack(spacing: 8) {
-                            if let other = first.otherParent(of: id), let person = library.byID[other] {
-                                Text("Children with \(person.title(locale))").font(.caption).foregroundStyle(.secondary)
-                            }
-                            let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout()) : AnyLayout(HStackLayout())
-                            layout {
-                                ForEach(claims) { claim in
-                                    node(claim.childId, key: "child-\(claim.id)")
-                                }
-                            }
-                        }
-                    }
-                }
+                .onAppear { scroll.scrollTo(selected, anchor: .center) }
             }
-            .padding(24)
-            .backgroundPreferenceValue(FigureNodeAnchors.self) { anchors in
-                if !typeSize.isAccessibilitySize {
-                    GeometryReader { proxy in
-                        Path { path in
-                            guard let focus = anchors["focus"].map({ proxy[$0] }) else { return }
-                            for (key, anchor) in anchors where key != "focus" {
-                                let card = proxy[anchor]
-                                let isSide = key.hasPrefix("sibling-") || key.hasPrefix("partner-")
-                                if isSide {
-                                    let onLeft = card.midX < focus.midX
-                                    path.move(to: CGPoint(x: onLeft ? focus.minX : focus.maxX, y: focus.midY))
-                                    path.addLine(to: CGPoint(x: onLeft ? card.maxX : card.minX, y: card.midY))
-                                } else {
-                                    let above = card.midY < focus.midY
-                                    let start = CGPoint(x: focus.midX, y: above ? focus.minY : focus.maxY)
-                                    let end = CGPoint(x: card.midX, y: above ? card.maxY : card.minY)
-                                    let branchY = above ? start.y - 12 : start.y + 12
-                                    path.move(to: start)
-                                    path.addLine(to: CGPoint(x: start.x, y: branchY))
-                                    path.addLine(to: CGPoint(x: end.x, y: branchY))
-                                    path.addLine(to: end)
-                                }
-                            }
-                        }
-                        .stroke(.secondary.opacity(0.5), lineWidth: 1)
-                        .accessibilityHidden(true)
-                        .allowsHitTesting(false)
-                    }
-                }
-            }
+            .safeAreaInset(edge: .bottom) { controls(scroll) }
         }
         .navigationTitle("Family tree")
         .inlineNavigationTitle()
-        .safeAreaInset(edge: .bottom) {
-            VStack(spacing: 8) {
-                NavigationLink("View profile", value: FigureRoute.profile(id))
-                if id != originalID {
-                    Button("Back to original figure") { focusID = nil }
+    }
+
+    private func node(_ node: TreePerson) -> some View {
+        let active = node == selected
+        let reports = library.parents[node.person, default: []].filter(\.isDefault)
+        let report = reports.count == 1 ? reports.first : reports.first { $0.id == choices[node.person] }
+        let mother = report?.motherId.flatMap { library.byID[$0]?.title(locale) }
+        return Button { selected = node } label: {
+            VStack(spacing: 4) {
+                Text(verbatim: library.byID[node.person]?.title(locale) ?? node.person)
+                    .font(.subheadline.weight(active ? .bold : .semibold))
+                if let mother {
+                    Text("Mother: \(mother)").font(.caption2).foregroundStyle(.secondary)
                 }
             }
-            .padding(12)
-            .frame(maxWidth: .infinity)
-            .background(.bar)
+            .multilineTextAlignment(.center)
+            .frame(width: cardWidth, alignment: .center)
+            .padding(.horizontal, 8).frame(minHeight: 44).padding(.vertical, 5)
+            .background(active ? Color.accentColor.opacity(0.18) : Color.secondary.opacity(0.08), in: .rect(cornerRadius: 10))
+            .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(active ? Color.accentColor : Color.secondary.opacity(0.3)) }
         }
+        .buttonStyle(.plain).accessibilityAddTraits(active ? .isSelected : [])
+        .accessibilityIdentifier("family-node-\(node.person)")
+        .anchorPreference(key: TreeBounds.self, value: .bounds) { [node: $0] }.id(node)
     }
 
-    private func reportLabel(_ report: FigureParentage) -> String {
-        [report.fatherId, report.motherId].compactMap { id in
-            id.flatMap { library.byID[$0]?.title(locale) }
-        }.joined(separator: " / ")
-    }
-
-    private func group(_ label: LocalizedStringKey, @ViewBuilder content: () -> some View) -> some View {
-        VStack(spacing: 8) {
-            Text(label).font(.caption)
-            let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout()) : AnyLayout(HStackLayout())
-            layout { content() }
-        }
-    }
-
-    private func node(_ personID: String?, key: String, role: LocalizedStringKey? = nil) -> some View {
-        VStack(spacing: 4) {
-            if let role {
-                Text(role).font(.caption).foregroundStyle(.secondary)
-            }
-            if let personID, let person = library.byID[personID] {
-                if personID == id {
-                    Text(verbatim: person.title(locale)).font(.headline)
-                        .accessibilityAddTraits(.isHeader)
-                } else {
-                    Button {
-                        focusID = personID
-                    } label: {
-                        Text(verbatim: person.title(locale))
+    private func controls(_ scroll: ScrollViewProxy) -> some View {
+        let reports = library.parents[selected.person, default: []].filter(\.isDefault)
+        return VStack(spacing: 5) {
+            Text(verbatim: library.byID[selected.person]?.title(locale) ?? selected.person).font(.headline)
+            HStack {
+                if !reports.isEmpty {
+                    if reports.count > 1 {
+                        Menu("Choose a parentage report") {
+                            ForEach(reports) { report in
+                                Button(report.parentIDs.compactMap { library.byID[$0]?.title(locale) }.joined(separator: " / ")) {
+                                    choices[selected.person] = report.id
+                                    expand(&ancestors, scroll: scroll)
+                                }
+                            }
+                        }
+                    } else {
+                        Button("Parents") { expand(&ancestors, scroll: scroll) }.disabled(ancestors.contains(selected))
                     }
-                    .accessibilityIdentifier("family-node-\(personID)")
+                }
+                if !library.childGroups(of: selected.person, choices: choices).isEmpty {
+                    Button("Children") { expand(&descendants, scroll: scroll) }.disabled(descendants.contains(selected))
+                }
+                if library.partners[selected.person, default: []].contains(where: { $0.status == .accepted }) {
+                    Button("Spouses") { expand(&spouses, scroll: scroll) }.disabled(spouses.contains(selected))
+                }
+            }.buttonStyle(.bordered)
+            HStack {
+                NavigationLink("View profile", value: FigureRoute.profile(selected.person))
+                if selected.person != originalID {
+                    Button("Back to original figure") {
+                        selected = TreePerson(person: originalID, tier: 0)
+                        scroll.scrollTo(selected, anchor: .center)
+                    }
+                }
+            }.font(.subheadline)
+        }
+        .padding(10).frame(maxWidth: .infinity).background(.bar)
+    }
+
+    private func expand(_ nodes: inout [TreePerson], scroll: ScrollViewProxy) {
+        if !nodes.contains(selected) {
+            nodes.append(selected)
+        }
+        Task { @MainActor in
+            await Task.yield()
+            scroll.scrollTo(selected, anchor: .center)
+        }
+    }
+
+    private func connections(_ graph: FamilyChart, anchors: [TreePerson: Anchor<CGRect>], proxy: GeometryProxy) -> Path {
+        var path = Path()
+        for tier in graph.rows.keys.sorted() {
+            let families = graph.families.filter { $0.tier == tier }
+            let bounds = graph.rows[tier, default: []].compactMap { anchors[TreePerson(person: $0, tier: tier)].map { proxy[$0] } }
+            guard let bottom = bounds.map(\.maxY).max() else { continue }
+            for (index, family) in families.enumerated() {
+                let parents = family.parents.compactMap { anchors[TreePerson(person: $0, tier: tier)].map { proxy[$0] } }
+                guard let first = parents.first, let last = parents.last else { continue }
+                let unionY = bottom + 8 + CGFloat(index) * 7
+                let junction = CGPoint(x: (first.midX + last.midX) / 2, y: unionY)
+                for parent in parents {
+                    path.move(to: CGPoint(x: parent.midX, y: parent.maxY))
+                    path.addLine(to: CGPoint(x: parent.midX, y: unionY))
+                    path.addLine(to: junction)
+                }
+                let children = graph.children[family, default: []].compactMap {
+                    anchors[TreePerson(person: $0, tier: tier + 1)].map { proxy[$0] }
+                }
+                guard !children.isEmpty else { continue }
+                let rail = bottom + 21 + CGFloat(families.count + index) * 7
+                path.move(to: junction)
+                path.addLine(to: CGPoint(x: junction.x, y: rail))
+                for child in children {
+                    path.move(to: CGPoint(x: junction.x, y: rail))
+                    path.addLine(to: CGPoint(x: child.midX, y: rail))
+                    path.addLine(to: CGPoint(x: child.midX, y: child.minY))
                 }
             }
         }
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: 200, minHeight: 44)
-        .padding(.horizontal, 12)
-        .padding(.vertical, 4)
-        .background(.background, in: .rect(cornerRadius: 12))
-        .overlay {
-            RoundedRectangle(cornerRadius: 12)
-                .strokeBorder(personID == id ? Color.accentColor : Color.secondary.opacity(0.3))
-                .allowsHitTesting(false)
-        }
-        .anchorPreference(key: FigureNodeAnchors.self, value: .bounds) { [key: $0] }
+        return path
     }
 }
 
-private struct FigureNodeAnchors: PreferenceKey {
-    static var defaultValue: [String: Anchor<CGRect>] {
+private struct TreeBounds: PreferenceKey {
+    static var defaultValue: [TreePerson: Anchor<CGRect>] {
         [:]
     }
 
-    static func reduce(value: inout [String: Anchor<CGRect>], nextValue: () -> [String: Anchor<CGRect>]) {
+    static func reduce(value: inout [TreePerson: Anchor<CGRect>], nextValue: () -> [TreePerson: Anchor<CGRect>]) {
         value.merge(nextValue(), uniquingKeysWith: { _, new in new })
     }
 }

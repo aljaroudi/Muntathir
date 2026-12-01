@@ -108,7 +108,7 @@ struct FigureLibraryTests {
                 "musa-al-kadhim", "ali-al-ridha", "muhammad-al-jawad", "ali-al-hadi", "hasan-al-askari", "muhammad-al-mahdi",
             ],
             ["zaynab-bint-ali", "muhsin-ibn-ali", "abbas-ibn-ali", "ali-al-akbar", "abdullah-al-radi", "fatima-al-masuma"],
-            ["prophet-ibrahim", "prophet-isa", "prophet-musa"],
+            ["prophet-ibrahim", "prophet-isa", "prophet-musa", "prophet-nuh"],
             [
                 "abd-al-muttalib", "abdullah-ibn-abd-al-muttalib", "amina-bint-wahb", "abu-talib",
                 "khadija-bint-khuwaylid", "hamza-ibn-abd-al-muttalib", "umm-kulthum-bint-ali", "umm-al-banin",

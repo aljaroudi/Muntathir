@@ -8,6 +8,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -21,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aljaroudi.muntathir.R
+import com.aljaroudi.muntathir.core.figures.Figure
 import com.aljaroudi.muntathir.core.figures.FigureLibrary
 import com.aljaroudi.muntathir.data.FigureLoad
 import com.aljaroudi.muntathir.ui.components.EmptyState
@@ -33,6 +35,7 @@ import com.aljaroudi.muntathir.ui.navigation.FigurePickerRoute
 import com.aljaroudi.muntathir.ui.navigation.FigureProfileRoute
 import com.aljaroudi.muntathir.ui.navigation.Route
 import com.aljaroudi.muntathir.ui.quran.recentSearches
+import java.util.Locale
 
 /** Swift `FigureBrowser` (list pane): a section per browser group, with search and recent searches. */
 @Composable
@@ -75,8 +78,9 @@ fun FiguresScreen(
                             item(key = "divider-${section.id}") { HorizontalDivider(Modifier.padding(vertical = 8.dp)) }
                         }
                         items(section.figures, key = { "figure-${it.id}" }) { figure ->
-                            ListItem(
-                                headlineContent = { Text(figure.title(locale)) },
+                            FigureRow(
+                                figure,
+                                locale,
                                 modifier =
                                     Modifier
                                         .clickable {
@@ -106,8 +110,9 @@ fun FigurePickerScreen(
         FigureGate(load, padding) { library ->
             LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {
                 items(route.ids.mapNotNull { library.byID[it] }, key = { it.id }) { figure ->
-                    ListItem(
-                        headlineContent = { Text(figure.title(locale)) },
+                    FigureRow(
+                        figure,
+                        locale,
                         modifier =
                             Modifier
                                 .clickable { open(FigureProfileRoute(figure.id)) }
@@ -136,4 +141,21 @@ internal fun FigureGate(
 @Composable
 internal fun FiguresUnavailable(padding: PaddingValues) {
     EmptyState(stringResource(R.string.figures_unavailable), Modifier.padding(padding))
+}
+
+@Composable
+private fun FigureRow(
+    figure: Figure,
+    locale: Locale,
+    modifier: Modifier,
+) {
+    val title = figure.title(locale)
+    val subtitle =
+        (figure.names(Figure.NameKind.Full, locale) + figure.names(Figure.NameKind.Kunya, locale))
+            .firstOrNull { it.isNotBlank() && it != title }
+    ListItem(
+        headlineContent = { Text(title, style = MaterialTheme.typography.titleMedium) },
+        supportingContent = subtitle?.let { { Text(it) } },
+        modifier = modifier,
+    )
 }

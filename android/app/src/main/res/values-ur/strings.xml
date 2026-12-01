@@ -45,6 +45,7 @@
     <string name="back_to_original_figure">ابتدائی شخصیت پر واپس جائیں</string>
     <string name="beads_counted">گنی گئی تسبیحات</string>
     <string name="bell">گھنٹی</string>
+    <string name="birth">ولادت</string>
     <string name="birth_dates">تواریخِ پیدائش</string>
     <string name="blue">نیلا</string>
     <string name="bookmark">بک مارک شامل کریں</string>
@@ -89,6 +90,7 @@
     <string name="current_weather_with_the_weekday_and_date">ہفتے کے دن اور تاریخ کے ساتھ موجودہ موسم۔</string>
     <string name="daily_ayah">روزانہ آیت</string>
     <string name="day_adjustment">دنوں کی تصحیح</string>
+    <string name="death">وفات</string>
     <string name="death_dates">تواریخِ وفات</string>
     <string name="decrease_text_size">متن چھوٹا کریں</string>
     <string name="delete_highlight">نمایاں حصہ حذف کریں</string>
@@ -431,4 +433,5 @@
     <string name="person">شخص</string>
     <string name="word_meaning">لفظ کا مطلب</string>
     <string name="search_literature">ادب میں تلاش کریں</string>
+    <string name="mother_name">والدہ: %1$s</string>
 </resources>

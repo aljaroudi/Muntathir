@@ -44,6 +44,7 @@
     <string name="back_to_original_figure">最初の人物に戻る</string>
     <string name="beads_counted">数えた珠</string>
     <string name="bell">ベル</string>
+    <string name="birth">誕生</string>
     <string name="birth_dates">生年月日</string>
     <string name="blue">青</string>
     <string name="bookmark">ブックマークに追加</string>
@@ -88,6 +89,7 @@
     <string name="current_weather_with_the_weekday_and_date">曜日と日付を含む現在の天気。</string>
     <string name="daily_ayah">今日の聖句</string>
     <string name="day_adjustment">日数の調整</string>
+    <string name="death">死去</string>
     <string name="death_dates">没年月日</string>
     <string name="decrease_text_size">文字を小さくする</string>
     <string name="delete_highlight">ハイライトを削除</string>
@@ -430,4 +432,5 @@
     <string name="person">人物</string>
     <string name="word_meaning">語の意味</string>
     <string name="search_literature">文学を検索</string>
+    <string name="mother_name">母：%1$s</string>
 </resources>

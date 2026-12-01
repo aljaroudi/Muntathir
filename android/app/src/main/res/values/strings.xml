@@ -45,6 +45,7 @@
     <string name="back_to_original_figure">Back to original figure</string>
     <string name="beads_counted">Beads counted</string>
     <string name="bell">Bell</string>
+    <string name="birth">Birth</string>
     <string name="birth_dates">Birth dates</string>
     <string name="blue">Blue</string>
     <string name="bookmark">Bookmark</string>
@@ -89,6 +90,7 @@
     <string name="current_weather_with_the_weekday_and_date">Current weather with the weekday and date.</string>
     <string name="daily_ayah">Daily ayah</string>
     <string name="day_adjustment">Day adjustment</string>
+    <string name="death">Death</string>
     <string name="death_dates">Death dates</string>
     <string name="decrease_text_size">Decrease text size</string>
     <string name="delete_highlight">Delete highlight</string>
@@ -435,4 +437,5 @@
     <string name="about">About</string>
     <string name="person">Person</string>
     <string name="word_meaning">Word meaning</string>
+    <string name="mother_name">Mother: %1$s</string>
 </resources>

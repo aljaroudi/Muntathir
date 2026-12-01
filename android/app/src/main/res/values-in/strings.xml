@@ -44,6 +44,7 @@
     <string name="back_to_original_figure">Kembali ke tokoh awal</string>
     <string name="beads_counted">Butir tasbih dihitung</string>
     <string name="bell">Lonceng</string>
+    <string name="birth">Kelahiran</string>
     <string name="birth_dates">Tanggal lahir</string>
     <string name="blue">Biru</string>
     <string name="bookmark">Tambahkan Penanda</string>
@@ -88,6 +89,7 @@
     <string name="current_weather_with_the_weekday_and_date">Cuaca saat ini beserta hari dan tanggal.</string>
     <string name="daily_ayah">Ayat harian</string>
     <string name="day_adjustment">Penyesuaian hari</string>
+    <string name="death">Wafat</string>
     <string name="death_dates">Tanggal wafat</string>
     <string name="decrease_text_size">Perkecil teks</string>
     <string name="delete_highlight">Hapus sorotan</string>
@@ -430,4 +432,5 @@
     <string name="person">Orang</string>
     <string name="word_meaning">Arti kata</string>
     <string name="search_literature">Cari sastra</string>
+    <string name="mother_name">Ibu: %1$s</string>
 </resources>
