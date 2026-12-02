@@ -95,6 +95,46 @@
       <div class="sheet"></div>
       <p class="foot">Esc to close</p>
     </dialog>
+    <dialog id="figureEditor" aria-labelledby="figureTitle">
+      <form method="dialog">
+        <header class="details-head">
+          <h2 id="figureTitle">Edit figure</h2>
+          <span class="hint" id="figureHint"></span>
+        </header>
+        <p class="error" role="alert" hidden></p>
+        <fieldset class="group">
+          <legend>Figure <small>shared/figures/figures.json</small></legend>
+          <label class="field"
+            ><span class="name">ID</span
+            ><input
+              name="id"
+              spellcheck="false"
+              autocomplete="off"
+              pattern="[a-z0-9]+(-[a-z0-9]+)*"
+              required
+            /><span class="help">Permanent once saved</span></label
+          >
+          <label class="field"
+            ><span class="name">Browser group</span
+            ><select name="group"></select
+          ></label>
+          <label class="field check"
+            ><input type="checkbox" name="verified" /><span class="name">Verified</span
+            ><span class="help"
+              >Reviewed; only verified figures show in the apps and pickers</span
+            ></label
+          >
+          <p class="field wide help" id="figureDates"></p>
+        </fieldset>
+        <div class="languages"></div>
+        <footer>
+          <button type="button" id="figureAddLanguage">Add language…</button>
+          <span class="spacer"></span>
+          <button type="button" id="figureCancel">Cancel</button>
+          <button type="submit" class="primary">Save figure</button>
+        </footer>
+      </form>
+    </dialog>
     <input id="file" hidden type="file" accept=".json" />
     <script type="module" src="./main.ts"></script>
   </body>

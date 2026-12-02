@@ -37,6 +37,7 @@ import {
   restorePrevious,
 } from "./files.ts";
 import { speakerCommands } from "./speakers.ts";
+import { figureCommands } from "./figure-editor.ts";
 import { focusSubjects } from "./subjects.ts";
 import { showCheatsheet } from "./cheatsheet.ts";
 import { status } from "./status.ts";
@@ -239,6 +240,7 @@ export function commands(): Command[] {
       },
     },
     ...speakerCommands(),
+    ...figureCommands(),
     {
       id: "file.quickOpen",
       label: "Open poem…",

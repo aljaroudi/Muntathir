@@ -1,4 +1,4 @@
-import { Compartment, Prec } from "@codemirror/state";
+import { Compartment, Prec, StateEffect, StateField } from "@codemirror/state";
 import { edition, app, draft, choices, aliases, range, active, all } from "./state.ts";
 import {
   EditorView,
@@ -70,6 +70,9 @@ export class SpeakerLabel extends WidgetType {
   ) {
     super();
   }
+  override get estimatedHeight() {
+    return 30;
+  }
   override eq(other: SpeakerLabel) {
     return other.text === this.text && other.className === this.className;
   }
@@ -90,7 +93,14 @@ export function speakerLabel(personID: string, addresseeID?: string) {
   return "In the voice of " + name + (to ? ", addressing " + to : "");
 }
 
-export const speakerDecorations = EditorView.decorations.compute([voices], (state) => {
+/** Redraws speaker labels after a Figure's name changes. */
+export const renameFigures = StateEffect.define<null>();
+const figureNames = StateField.define({
+  create: () => 0,
+  update: (n, tr) => (tr.effects.some((e) => e.is(renameFigures)) ? n + 1 : n),
+});
+
+export const speakerDecorations = EditorView.decorations.compute([voices, figureNames], (state) => {
   const ranges = state.field(voices).flatMap((v) => {
     const className = speakerClass(v.personID);
     const lines = [];
@@ -127,6 +137,7 @@ export function makeState() {
   return documentState(edition(), [
     direction.of(attributes()),
     decorations,
+    figureNames,
     speakerDecorations,
     EditorView.lineWrapping,
     drawSelection(),

@@ -3,6 +3,7 @@ import index from "./client/index.html";
 import { define, type DefineRequest } from "./define.ts";
 import { identify, type IdentifyRequest } from "./identify.ts";
 import { fileName, validate } from "./poem.ts";
+import { figureID, formatFigures, upsertFigure, type FigureEdit } from "./figures.ts";
 
 const root = `${import.meta.dir}/../../..`;
 // Every *.poem.json here ships in the iOS, macOS and Android apps.
@@ -59,7 +60,8 @@ const server = Bun.serve({
   development: false,
   routes: {
     "/": index,
-    "/figures.json": figuresFile,
+    // Read on each request: the figure editor rewrites the file.
+    "/figures.json": () => new Response(Bun.file(figuresFile.name!)),
     "/api/poems": async () => Response.json(await listPoems()),
     "/api/poems/:id": {
       async GET(req) {
@@ -78,6 +80,22 @@ const server = Bun.serve({
           if (poem.id !== id) return problem("The poem ID must match its file name.");
           await Bun.write(poemFile(id), JSON.stringify(poem, null, 2) + "\n");
           return Response.json({ saved: `shared/literature/${id}${suffix}` });
+        } catch (e) {
+          return problem(message(e));
+        }
+      },
+    },
+    "/api/figures/:id": {
+      async PUT(req) {
+        const { id } = req.params;
+        if (!figureID.test(id))
+          return problem("Use lowercase letters, digits and hyphens for the ID.");
+        try {
+          const edit = (await req.json()) as FigureEdit;
+          if (edit.person?.id !== id) return problem("The figure ID must match the address.");
+          const data = upsertFigure(await figuresFile.json(), edit);
+          await Bun.write(figuresFile, formatFigures(data));
+          return Response.json({ saved: data.people.find((p) => p.id === id) });
         } catch (e) {
           return problem(message(e));
         }

@@ -7,7 +7,7 @@ import schema from "../../../shared/literature/poem.schema.json";
 const matchesSchema = new Ajv2020({ allErrors: false }).compile(schema);
 
 /** The first schema error, said where it is: "editions/0/notes/x: must have required property 'body'". */
-function schemaError(errors: ErrorObject[] | null | undefined) {
+export function schemaError(errors: ErrorObject[] | null | undefined) {
   const e = errors?.[0];
   if (!e) return "Invalid poem.";
   return (e.instancePath.slice(1) || "poem") + ": " + e.message;

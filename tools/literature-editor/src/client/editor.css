@@ -177,7 +177,8 @@ main {
   font-size: 0.78rem;
   color: var(--muted);
 }
-#details .group {
+#details .group,
+#figureEditor .group {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
   gap: 0.7rem 1rem;
@@ -187,7 +188,8 @@ main {
   border-top: 1px solid var(--line);
   min-width: 0;
 }
-#details legend {
+#details legend,
+#figureEditor legend {
   float: left;
   grid-column: 1 / -1;
   width: 100%;
@@ -199,35 +201,43 @@ main {
   text-transform: uppercase;
   color: var(--accent);
 }
-#details legend small {
+#details legend small,
+#figureEditor legend small {
   margin-inline-start: 0.4rem;
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
   color: var(--muted);
 }
-#details .field {
+#details .field,
+#figureEditor .field {
   display: grid;
   align-content: start;
   gap: 0.25rem;
   min-width: 0;
 }
-#details .field.wide {
+#details .field.wide,
+#figureEditor .field.wide {
   grid-column: 1 / -1;
 }
 #details .field[hidden] {
   display: none;
 }
-#details .name {
+#details .name,
+#figureEditor .name {
   font-size: 0.82rem;
   font-weight: 600;
 }
-#details .help {
+#details .help,
+#figureEditor .help {
   font-size: 0.75rem;
   color: var(--muted);
 }
 #details input,
 #details textarea,
+#figureEditor input:not([type="checkbox"]),
+#figureEditor textarea,
+#figureEditor select,
 #details .people {
   width: 100%;
   border: 1px solid var(--line);
@@ -749,6 +759,68 @@ dialog::backdrop {
   color: var(--muted);
 }
 
+/* Figure editor */
+#figureEditor {
+  width: min(48rem, 94vw);
+  max-height: 88vh;
+}
+#figureEditor form {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.1rem 1.3rem 1rem;
+}
+#figureEditor .languages {
+  display: grid;
+  gap: 0.9rem;
+}
+#figureEditor .field.check {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 0.4rem;
+}
+#figureEditor .field.check .help {
+  grid-column: 1 / -1;
+}
+#figureEditor input[readonly] {
+  color: var(--muted);
+}
+#figureEditor p.field {
+  margin: 0;
+}
+#figureEditor .error {
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.45rem;
+  color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 10%, transparent);
+}
+#figureEditor footer {
+  position: sticky;
+  bottom: -1rem;
+  display: flex;
+  gap: 0.5rem;
+  padding-block: 0.7rem 0.2rem;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+#figureEditor .spacer {
+  flex: 1;
+}
+#figureEditor button {
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  padding: 0.4rem 0.8rem;
+  color: var(--text);
+  background: var(--sunken);
+  font: inherit;
+  cursor: pointer;
+}
+#figureEditor button.primary {
+  border-color: var(--accent);
+  color: var(--surface);
+  background: var(--accent);
+}
+
 @media (max-width: 900px) {
   main,
   body.no-library main {
@@ -774,7 +846,8 @@ dialog::backdrop {
   border-inline-start-color: color-mix(in srgb, var(--husayn) 55%, transparent);
 }
 .speaker {
-  margin-block: 0.6rem 0.1rem;
+  /* Padding, not margin: CodeMirror measures block widgets without their margins. */
+  padding-block: 0.6rem 0.1rem;
   padding-inline-start: calc(0.8rem + 2px);
   font:
     500 0.8rem/1.4 system-ui,

@@ -1,5 +1,6 @@
 import { cheatsheet, el, input, authors, description, reciters, details, k } from "./dom.ts";
-import { app, edition, type Figure } from "./state.ts";
+import { app, edition } from "./state.ts";
+import { figureEditorOpen, loadFigures as fetchFigures } from "./figure-editor.ts";
 import { matches } from "./keys.ts";
 import { palette, dispatch, quickOpen } from "./commands.ts";
 import { credits, metadata, toggleDetails } from "./editions.ts";
@@ -20,9 +21,7 @@ import { parseReciters, newPoem } from "../poem.ts";
 
 async function loadFigures() {
   try {
-    const { people } = await (await fetch("/figures.json")).json();
-    app.figures = (people as Figure[]).filter((p) => p.verified);
-    app.verified = new Set(app.figures.map((p) => p.id));
+    await fetchFigures();
   } catch {
     queueMicrotask(() => status("Figures unavailable. You can still write and save a draft."));
   }
@@ -31,7 +30,7 @@ async function loadFigures() {
 cheatsheet.addEventListener("close", () => app.view.focus());
 
 document.addEventListener("keydown", (e) => {
-  if (e.isComposing) return;
+  if (e.isComposing || figureEditorOpen()) return;
   if (matches("Mod-k", e)) {
     e.preventDefault();
     if (palette.isOpen) palette.close();

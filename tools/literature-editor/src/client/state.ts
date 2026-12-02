@@ -17,16 +17,26 @@ export type DocumentFile =
 export type LibraryPoem = { id: string; title: string; authors: string[] };
 export type Figure = {
   id: string;
-  verified: boolean;
+  verified?: boolean;
   display_names: Record<string, string>;
   names?: Record<string, Record<string, string | string[]>>;
+  birth_dates?: unknown[];
+  death_dates?: unknown[];
+  birth_place?: Record<string, string>;
+  death_place?: Record<string, string>;
+  notes?: Record<string, string>;
+  [key: string]: unknown;
 };
+export type FigureGroup = { id: string; figure_ids: string[] };
 
 /** The open poem and the editing session around it. */
 export const app = {
   /** Verified Figures. */
   figures: [] as Figure[],
   verified: new Set<string>(),
+  /** Every Figure in figures.json, verified or not, for the figure editor. */
+  allFigures: [] as Figure[],
+  groups: [] as FigureGroup[],
   poem: undefined as unknown as Poem,
   index: 0,
   view: undefined as unknown as EditorView,
