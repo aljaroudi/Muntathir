@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prayer postures · Muntathir</title>
+<link rel="stylesheet" href="preview.css">
+<script type="module" src="./node_modules/@google/model-viewer/dist/model-viewer.min.js"></script>
+<main>
+  <header><h1>Prayer postures</h1><label>Daily prayer <select id="prayer"></select></label></header>
+  <model-viewer src="prayer-native.glb" animation-name="One rakʿah" alt="A clothed person demonstrating Jaʿfari prayer postures"
+    camera-controls camera-orbit="32deg 80deg 3.8m" camera-target="0m .86m .42m"
+    min-camera-orbit="auto 10deg 0.55m" max-camera-orbit="auto 90deg 5m"
+    field-of-view="33deg" shadow-intensity=".7" interaction-prompt="none"></model-viewer>
+  <section aria-live="polite" aria-atomic="true">
+    <small id="count"></small><h2 id="pose">Loading model…</h2><p id="cue"></p><p id="words" dir="rtl" lang="ar"></p>
+  </section>
+  <nav aria-label="Movement controls">
+    <button id="previous" disabled>Previous</button><button id="play" disabled>Play</button><button id="next" disabled>Next</button>
+  </nav>
+  <footer><a href="prototype.html">Compare posture prototype</a> · <a href="https://www.sistani.org/english/book/26890/8502/">Prayer reference</a></footer>
+</main>
+<script type="module" src="preview.js"></script>
+</html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pose review · Muntathir</title>
+<link rel="stylesheet" href="preview.css">
+<script type="module" src="./node_modules/@google/model-viewer/dist/model-viewer.min.js"></script>
+<main>
+  <header><h1>Pose review</h1></header>
+  <label>Figure <select id="figure"><option value="prototype.glb">Native rig</option><option value="prayer.glb">Original figure</option></select></label>
+  <label>View <select id="angle"><option value="0">Front</option><option value="90">Side</option></select></label>
+  <model-viewer animation-name="Pose review" src="prototype.glb" alt="Prayer posture comparison" camera-controls camera-orbit="0deg 85deg 3.3m" camera-target="0m .72m 0m" field-of-view="33deg" shadow-intensity=".7" interaction-prompt="none"></model-viewer>
+  <nav aria-label="Poses"><button data-time="0">Sitting</button><button data-time="3">Standing</button><button data-time="5.2">Takbīr</button></nav>
+  <button id="play" disabled>Play</button>
+  <footer><a href="./">Prayer lesson</a></footer>
+</main>
+<script type="module" src="prototype.js"></script>
+</html>

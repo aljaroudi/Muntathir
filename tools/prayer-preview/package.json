@@ -1,0 +1,7 @@
+{
+  "name": "prayer-preview",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": { "start": "python3 -m http.server 8073 --bind 127.0.0.1" },
+  "dependencies": { "@google/model-viewer": "4.4.0" }
+}
