@@ -23,6 +23,9 @@ def arguments(text):
 
 def main():
     catalog = json.loads((APPLE / "Muntathir/Localizable.xcstrings").read_text())["strings"]
+    lessons = json.loads((APPLE / "Muntathir/Resources/PrayerLessons.json").read_text())
+    lesson_labels = {step["label"] for steps in lessons.values() for step in steps}
+    assert lesson_labels <= catalog.keys(), f"Missing prayer steps: {lesson_labels - catalog.keys()}"
     manual_keys = sorted(key for key, entry in catalog.items() if entry.get("extractionState") == "manual")
     if manual_keys:
         raise SystemExit("Manual localization entries:\n" + "\n".join(repr(key) for key in manual_keys))

@@ -1,7 +1,7 @@
 import Foundation
 
 enum AppTool: String, Codable, CaseIterable, Identifiable, Sendable {
-    case calendar, events, quran, hadith, supplications, sermons, literature, dictionary, rulings, figures, tasbih, rakaat, prayerProgress, qibla
+    case calendar, events, quran, hadith, supplications, sermons, literature, dictionary, rulings, figures, tasbih, rakaat, learnPrayer, prayerProgress, qibla
 
     var id: String {
         rawValue
@@ -20,6 +20,7 @@ enum AppTool: String, Codable, CaseIterable, Identifiable, Sendable {
         case .literature: "Literature"
         case .figures: "Figures"
         case .tasbih: "Tasbih"
+        case .learnPrayer: "Learn to Pray"
         case .rakaat: "Rakaat Tracker"
         case .prayerProgress: "Activity"
         case .qibla: "Qibla"
@@ -39,6 +40,7 @@ enum AppTool: String, Codable, CaseIterable, Identifiable, Sendable {
         case .literature: "text.book.closed"
         case .figures: "person.2"
         case .tasbih: "circle.dotted"
+        case .learnPrayer: "figure.mind.and.body"
         case .rakaat: "camera.metering.center.weighted"
         case .prayerProgress: "chart.bar.fill"
         case .qibla: "location.north.circle"
@@ -90,7 +92,7 @@ enum AppTool: String, Codable, CaseIterable, Identifiable, Sendable {
         ToolGroup(id: "library", title: "Library", tools: [.quran, .hadith, .supplications, .sermons, .literature, .dictionary]),
         ToolGroup(id: "rulings", title: "Rulings", tools: [.rulings]),
         ToolGroup(id: "calendar", title: "Calendar", tools: [.calendar, .events, .figures]),
-        ToolGroup(id: "practice", title: "Practice", tools: [.qibla, .rakaat, .tasbih, .prayerProgress]),
+        ToolGroup(id: "practice", title: "Practice", tools: [.learnPrayer, .qibla, .rakaat, .tasbih, .prayerProgress]),
     ].map { ToolGroup(id: $0.id, title: $0.title, tools: $0.tools.filter(\.isAvailable)) }
 
     static func normalized(_ identifiers: [String]) -> [AppTool] {

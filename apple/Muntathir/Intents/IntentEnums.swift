@@ -17,6 +17,7 @@ extension AppTool: AppEnum {
         .rulings: DisplayRepresentation(title: "Rulings", image: .init(systemName: "text.page")),
         .figures: DisplayRepresentation(title: "Figures", image: .init(systemName: "person.2")),
         .tasbih: DisplayRepresentation(title: "Tasbih", image: .init(systemName: "circle.dotted")),
+        .learnPrayer: DisplayRepresentation(title: "Learn to Pray", image: .init(systemName: "figure.mind.and.body")),
         .rakaat: DisplayRepresentation(title: "Rakaat Tracker", image: .init(systemName: "camera.metering.center.weighted")),
         .prayerProgress: DisplayRepresentation(title: "Activity", image: .init(systemName: "chart.bar.fill")),
         .qibla: DisplayRepresentation(title: "Qibla", image: .init(systemName: "location.north.circle")),
