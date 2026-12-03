@@ -22,7 +22,7 @@ for (const [name,n] of Object.entries(prayers)) {
 }
 
 const {readFileSync} = await import('node:fs');
-const bundled = JSON.parse(readFileSync(new URL('../../apple/Muntathir/Resources/PrayerLessons.json', import.meta.url)));
+const bundled = JSON.parse(readFileSync(new URL('../../apple/AssetPacks/PrayerGuide/PrayerLessons.json', import.meta.url)));
 for (const name of Object.keys(prayers)) {
   const source = lesson(name);
   const native = bundled[name.toLowerCase()];

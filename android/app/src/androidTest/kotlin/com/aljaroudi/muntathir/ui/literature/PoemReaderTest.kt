@@ -51,15 +51,11 @@ class PoemReaderTest {
     @Test
     fun openEditionLinksWithLargeTextAndHiddenMarks() {
         val figures =
-            InstrumentationRegistry
-                .getInstrumentation()
-                .targetContext.assets
-                .open("figures/figures.json")
-                .bufferedReader()
-                .use {
-                    com.aljaroudi.muntathir.core.figures
-                        .FigureLibrary(it.readText(), emptyList())
-                }
+            com.aljaroudi.muntathir.core.figures.FigureLibrary(
+                com.aljaroudi.muntathir.data.FigureStore
+                    .read(InstrumentationRegistry.getInstrumentation().targetContext.assets),
+                emptyList(),
+            )
         var figure: String? = null
         // The edition picker lives in the screen's app bar; the reader shows whichever edition it's given.
         var language by mutableIntStateOf(0)

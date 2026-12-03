@@ -8,4 +8,4 @@ const guides = Object.fromEntries(Object.keys(prayers).map(name => [
     phrases: words.split('**').map((text, i) => ({text, recommended: i % 2 === 0})).filter(p => p.text),
   })),
 ]));
-writeFileSync(new URL('../../apple/Muntathir/Resources/PrayerLessons.json', import.meta.url), JSON.stringify(guides));
+writeFileSync(new URL('../../apple/AssetPacks/PrayerGuide/PrayerLessons.json', import.meta.url), JSON.stringify(guides));

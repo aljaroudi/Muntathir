@@ -1,6 +1,8 @@
 package com.aljaroudi.muntathir.data
 
 import android.content.Context
+import android.content.res.AssetManager
+import com.aljaroudi.muntathir.BuildConfig
 import com.aljaroudi.muntathir.core.calendar.EventLibrary
 import com.aljaroudi.muntathir.core.figures.FigureLibrary
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -27,7 +29,10 @@ sealed interface FigureLoad {
 /** The library when it's loaded, else `null`. */
 val FigureLoad.library: FigureLibrary? get() = (this as? FigureLoad.Loaded)?.library
 
-/** Swift `FigureStore`: the bundled `figures/figures.json`, parsed once off the main thread on first use. */
+/**
+ * Swift `FigureStore`: `Figures/figures.json` from the install-time `figures` asset pack, parsed once off the
+ * main thread on first use. Install-time packs are merged into the app's assets, so no download is involved.
+ */
 @Singleton
 class FigureStore
     @Inject
@@ -40,7 +45,7 @@ class FigureStore
             flow {
                 val loaded =
                     try {
-                        val text = context.assets.open(ASSET).use { it.readBytes().decodeToString() }
+                        val text = read(context.assets)
                         FigureLoad.Loaded(FigureLibrary(text, events.events))
                     } catch (_: Exception) {
                         // Unreadable, malformed or invalid data (Swift `FigureLibrary.Failure`, `DecodingError`).
@@ -50,7 +55,21 @@ class FigureStore
             }.flowOn(Dispatchers.IO)
                 .stateIn(scope, SharingStarted.Lazily, FigureLoad.Loading)
 
-        private companion object {
-            const val ASSET = "figures/figures.json"
+        companion object {
+            private const val ASSET = "Figures/figures.json"
+
+            /** Debug builds' base copy, for checkouts whose `figures` pack hasn't been staged by `just android-packs`. */
+            private const val DEBUG_ASSET = "figures-debug/figures.json"
+
+            fun read(assets: AssetManager): String {
+                val stream =
+                    try {
+                        assets.open(ASSET)
+                    } catch (error: java.io.IOException) {
+                        if (!BuildConfig.DEBUG) throw error
+                        assets.open(DEBUG_ASSET)
+                    }
+                return stream.use { it.readBytes().decodeToString() }
+            }
         }
     }

@@ -78,7 +78,7 @@ class PackagingTests(unittest.TestCase):
             self.assertEqual(copied.read_bytes(), b'database')
 
     def test_android_packs_match_repository_modules(self):
-        for pack_id in ('hadith', 'supplications'):
+        for pack_id in ('hadith', 'supplications', 'figures'):
             name, delivery = assets.ANDROID_PACKS[pack_id]
             script = (assets.ROOT / 'android/packs' / name / 'build.gradle.kts').read_text()
             self.assertIn(f'deliveryType = "{delivery}"', script)

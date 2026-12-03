@@ -60,11 +60,22 @@ struct FigureLibraryTests {
         #expect(throws: FigureLibrary.Failure.invalidRelationships) { try FigureLibrary(data: invalid, verifiedOnly: false) }
     }
 
-    @Test func bundledStoreLoadsWithoutNetwork() async throws {
-        let library = try await FigureStore().load().get()
+    @Test func packReaderLoadsWithoutNetwork() async throws {
+        let reader = FigureReader()
+        try await reader.install(#require(Bundle(for: BundleToken.self).url(forResource: "figures", withExtension: "json")))
+        let library = try #require(await reader.library)
         #expect(!library.people.isEmpty)
         #expect(library.people.allSatisfy { $0.verified == true })
         #expect(library.byID["abbas-ibn-ali"]?.deathPlace?["en"] == "Karbala")
+    }
+
+    @Test func packReaderRejectsUnreadableFigures() async throws {
+        let url = URL.temporaryDirectory.appending(path: "figures-\(UUID().uuidString).json")
+        try Data("{\"people\": 1}".utf8).write(to: url)
+        defer { try? FileManager.default.removeItem(at: url) }
+        let reader = FigureReader()
+        await #expect(throws: HadithDatabaseError.incompatible) { try await reader.install(url) }
+        #expect(await reader.library == nil)
     }
 
     @Test func unverifiedPeopleAndTheirRelationshipsAreExcluded() throws {

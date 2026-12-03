@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import bpy
 from pxr import Sdf, Usd, UsdSkel, UsdUtils
 
-destination = Path(__file__).resolve().parents[2] / "apple/Muntathir/Resources/PrayerFigure.usdz"
+destination = Path(__file__).resolve().parents[2] / "apple/AssetPacks/PrayerGuide/PrayerFigure.usdz"
 assert bpy.data.objects.get("MakeHuman default"), "Build the native lesson scene before exporting."
 with TemporaryDirectory() as directory:
     layer = Path(directory) / "PrayerFigure.usdc"

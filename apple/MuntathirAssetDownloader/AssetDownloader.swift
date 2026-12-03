@@ -5,6 +5,6 @@ import StoreKit
 @main
 struct AssetDownloader: StoreDownloaderExtension {
     func shouldDownload(_ assetPack: AssetPack) -> Bool {
-        ["hadith", "supplications", "quran-translations"].contains(assetPack.id)
+        ["hadith", "supplications", "figures", "prayer-guide", "quran-translations"].contains(assetPack.id)
     }
 }

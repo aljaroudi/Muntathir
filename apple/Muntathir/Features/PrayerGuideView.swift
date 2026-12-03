@@ -16,51 +16,86 @@ struct PrayerGuideStep: Decodable {
 }
 
 struct PrayerGuideView: View {
-    private static let lessons: [String: [PrayerGuideStep]] = {
-        guard let url = Bundle.main.url(forResource: "PrayerLessons", withExtension: "json"),
-              let data = try? Data(contentsOf: url),
-              let lessons = try? JSONDecoder().decode([String: [PrayerGuideStep]].self, from: data)
-        else { return [:] }
-        return lessons
-    }()
+    private let assets = AssetPackUpdates.shared.prayerGuide
+    @State private var content: PrayerGuideContent?
 
     var body: some View {
-        List(PrayerName.allCases.filter(\.isPrayer)) { prayer in
-            if let steps = Self.lessons[prayer.rawValue], !steps.isEmpty {
-                NavigationLink {
-                    PrayerLessonView(prayer: prayer, steps: steps)
-                } label: {
-                    Label(prayer.title, systemImage: prayer.symbol)
+        Group {
+            if assets.state == .ready, let content {
+                List(PrayerName.allCases.filter(\.isPrayer)) { prayer in
+                    if let steps = content.lessons[prayer.rawValue], !steps.isEmpty {
+                        NavigationLink {
+                            PrayerLessonView(prayer: prayer, steps: steps, content: content)
+                        } label: {
+                            Label(prayer.title, systemImage: prayer.symbol)
+                        }
+                    }
                 }
+            } else {
+                download
             }
         }
         .navigationTitle("Learn to Pray")
-        .overlay {
-            if Self.lessons.isEmpty {
-                ContentUnavailableView("Lesson unavailable", systemImage: "book.closed")
+        .task(id: assets.revision) { content = await assets.reader.content }
+        .task { await assets.refresh() }
+        .task { await assets.monitor() }
+    }
+
+    private var download: some View {
+        ContentUnavailableView {
+            Label("Learn to Pray", systemImage: AppTool.learnPrayer.symbol)
+        } description: {
+            switch assets.state {
+            case .failed: Text("Unable to download. Please try again.")
+            case .incompatible: Text("This download needs an update.")
+            case .checking, .downloading, .ready: EmptyView()
+            default: Text("Download the lessons, recitations and 3D guide.")
+            }
+        } actions: {
+            if assets.state == .downloading {
+                AssetDownloadProgress(progress: assets.progress, preparing: assets.progress == nil)
+                    .frame(maxWidth: 300)
+            } else if assets.busy || assets.state == .checking || assets.state == .ready {
+                ProgressView()
+            } else {
+                AssetDownloadButton(pack: "prayer-guide", retry: assets.state == .failed || assets.state == .incompatible) {
+                    Task { await assets.download() }
+                }
+                .accessibilityIdentifier("prayer-guide-download")
             }
         }
     }
 }
 
-private final class PrayerSpeech {
-    private static let clips: [String: String] = {
-        guard let url = Bundle.main.url(forResource: "PrayerAudio", withExtension: "json"),
-              let data = try? Data(contentsOf: url),
-              let clips = try? JSONDecoder().decode([String: String].self, from: data)
-        else { return [:] }
-        return clips
-    }()
+/// Settings → Downloads row for the `prayer-guide` pack, which installs with the app and can be removed.
+struct PrayerGuideDownloadRow: View {
+    private let assets = AssetPackUpdates.shared.prayerGuide
 
+    var body: some View {
+        switch assets.state {
+        case .checking: ProgressView()
+        case .downloading: ProgressView(value: assets.progress?.fractionCompleted)
+        case .ready:
+            LabeledContent { AssetSizeText(bytes: assets.installedBytes) } label: { Text("Learn to Pray") }
+                .removeDownloadControl("Remove download", id: "downloads-remove-prayer-guide") { Task { await assets.remove() } }
+        default:
+            LabeledContent {
+                AssetDownloadButton(pack: "prayer-guide", retry: assets.state == .failed || assets.state == .incompatible) {
+                    Task { await assets.download() }
+                }
+            } label: { Text("Learn to Pray") }
+        }
+    }
+}
+
+private final class PrayerSpeech {
     private var player: AVAudioPlayer?
     var isPlaying: Bool {
         player?.isPlaying == true
     }
 
-    func play(step: String) -> Bool {
-        guard let clip = Self.clips[step],
-              let url = Bundle.main.url(forResource: "prayer-" + clip, withExtension: "m4a")
-        else { return false }
+    func play(_ url: URL?) -> Bool {
+        guard let url else { return false }
         do {
             #if os(iOS)
                 let session = AVAudioSession.sharedInstance()
@@ -102,6 +137,7 @@ private final class PrayerSpeech {
 private struct PrayerLessonView: View {
     let prayer: PrayerName
     let steps: [PrayerGuideStep]
+    let content: PrayerGuideContent
     @State private var index = 0
     @State private var poseTime = 0.0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -131,7 +167,7 @@ private struct PrayerLessonView: View {
     var body: some View {
         GeometryReader { geometry in
             VStack(spacing: 0) {
-                PrayerFigureView(time: poseTime)
+                PrayerFigureView(url: content.figureURL, time: poseTime)
                     .frame(height: geometry.size.height * 0.46)
                 Divider()
                 ScrollView {
@@ -244,7 +280,7 @@ private struct PrayerLessonView: View {
             if step.from == step.to && spoken.isEmpty {
                 try await animate(from: step.to, to: step.to, duration: 1)
             }
-            while !spoken.isEmpty && !speech.play(step: step.label) {
+            while !spoken.isEmpty && !speech.play(content.clipURL(for: step.label)) {
                 playing = false
                 missingVoice = true
                 repeat {

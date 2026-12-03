@@ -11,6 +11,8 @@ from urllib.request import Request, urlopen
 
 root = Path(__file__).resolve().parents[2]
 resources = root / "apple/Muntathir/Resources"
+# Lessons and recitations ship in the `prayer-guide` asset pack.
+guide = root / "apple/AssetPacks/PrayerGuide"
 key = os.getenv("GEMINI_API_KEY")
 if not key:
     key = next(line.partition("=")[2].strip().strip("\"'") for line in
@@ -25,7 +27,7 @@ labels = {"Qunūt": "qunut", "Opening takbīr": "takbir", "Takbīr": "takbir", "
 with sqlite3.connect(resources / "Quran/quran.db") as db:
     fatihah = "\n".join(row[0] for row in db.execute("select text from quran where sura=1 order by aya"))
 clips = {}
-for steps in json.loads((resources / "PrayerLessons.json").read_text()).values():
+for steps in json.loads((guide / "PrayerLessons.json").read_text()).values():
     for step in steps:
         label = step["label"]
         if label in labels:
@@ -35,7 +37,7 @@ for steps in json.loads((resources / "PrayerLessons.json").read_text()).values()
             assert not step["phrases"]
 
 for name, words in clips.items():
-    dest = resources / f"prayer-{name}.m4a"
+    dest = guide / f"prayer-{name}.m4a"
     if dest.exists():
         continue
     payload = {"contents": [{"parts": [{"text": words}]}],
@@ -63,4 +65,4 @@ for name, words in clips.items():
     temp.replace(dest)
     print(name, dest.stat().st_size, "bytes", flush=True)
 
-(resources / "PrayerAudio.json").write_text(json.dumps(labels, ensure_ascii=False, indent=2) + "\n")
+(guide / "PrayerAudio.json").write_text(json.dumps(labels, ensure_ascii=False, indent=2) + "\n")

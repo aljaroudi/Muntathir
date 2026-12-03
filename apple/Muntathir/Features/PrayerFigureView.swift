@@ -2,6 +2,7 @@ import RealityKit
 import SwiftUI
 
 struct PrayerFigureView: View {
+    let url: URL
     let time: Double
     @State private var controller: AnimationPlaybackController?
     @State private var failed = false
@@ -20,7 +21,7 @@ struct PrayerFigureView: View {
             light.look(at: .zero, from: [-2, 4, 4], relativeTo: nil)
             content.add(light)
             do {
-                let figure = try await Entity(named: "PrayerFigure")
+                let figure = try await Entity(contentsOf: url)
                 content.add(figure)
                 guard let owner = animatedEntity(figure), let clip = owner.availableAnimations.first else {
                     failed = true

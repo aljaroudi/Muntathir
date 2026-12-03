@@ -1,0 +1,22 @@
+{
+  "assetPackID": "figures",
+  "downloadPolicy": {
+    "essential": {
+      "installationEventTypes": [
+        "firstInstallation",
+        "subsequentUpdate"
+      ]
+    }
+  },
+  "fileSelectors": [
+    {
+      "fileSource": "shared/figures/figures.json",
+      "fileDestination": "Figures/figures.json"
+    }
+  ],
+  "platforms": [
+    "iOS",
+    "macOS"
+  ],
+  "sourceRoot": "../../.."
+}

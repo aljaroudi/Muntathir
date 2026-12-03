@@ -99,6 +99,19 @@ struct AppleAssetPackBackend: AssetPackBackend {
 
     #if DEBUG
         private static let rulingsFixture = Result { try RulingsFixture().url }
+
+        /// UI tests read these packs from the source checkout, which the simulator can reach on the host.
+        private static let checkoutPacks: [String: URL] = {
+            let apple = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            return ["figures": apple.appending(path: "../shared/figures/figures.json").standardizedFileURL,
+                    "prayer-guide": apple.appending(path: "AssetPacks/PrayerGuide")]
+        }()
+
+        /// Whether UI tests use the source checkout's copy of this pack (`--ui-testing-no-prayer-guide` hides it).
+        private var usesCheckoutPack: Bool {
+            let arguments = ProcessInfo.processInfo.arguments
+            return Self.checkoutPacks[identifier] != nil && arguments.contains("--ui-testing") && !arguments.contains("--marketing-capture")
+        }
     #endif
 
     @concurrent func localURL() async throws -> URL? {
@@ -111,12 +124,19 @@ struct AppleAssetPackBackend: AssetPackBackend {
                 let marker = fixture.appending(path: "Removed")
                 return FileManager.default.fileExists(atPath: marker.path) ? nil : try HadithUITestFixture.url()
             }
-            // Capture builds stage Hadith/Supplications only; AssetPackManager traps without a managed pack.
+            // Capture builds stage Hadith, Supplications, Figures and the prayer guide at their pack paths;
+            // AssetPackManager traps without a managed pack.
             if ProcessInfo.processInfo.arguments.contains("--ui-testing"),
                ProcessInfo.processInfo.arguments.contains("--marketing-capture")
             {
-                return Bundle.main.url(forResource: identifier, withExtension: "db",
-                                       subdirectory: identifier == "supplications" ? "Supplications" : "Hadith")
+                guard let staged = Bundle.main.resourceURL?.appending(path: resourcePath) else { return nil }
+                return FileManager.default.fileExists(atPath: staged.path) ? staged : nil
+            }
+            if usesCheckoutPack, let source = Self.checkoutPacks[identifier] {
+                guard !(identifier == "prayer-guide" && ProcessInfo.processInfo.arguments.contains("--ui-testing-no-prayer-guide")) else {
+                    return nil
+                }
+                return FileManager.default.fileExists(atPath: source.path) ? source : nil
             }
             if ProcessInfo.processInfo.arguments.contains("--ui-testing"),
                (identifier == Self.packID && ProcessInfo.processInfo.arguments.contains("--ui-testing-hadith-fixture")) ||
@@ -139,7 +159,7 @@ struct AppleAssetPackBackend: AssetPackBackend {
     func isDownloading() async -> Bool {
         #if DEBUG
             let arguments = ProcessInfo.processInfo.arguments
-            if identifier == "rulings-v2", arguments.contains("--ui-testing") {
+            if identifier == "rulings-v2" && arguments.contains("--ui-testing") || usesCheckoutPack {
                 return false
             }
             if arguments.contains("--ui-testing"),
@@ -233,7 +253,7 @@ struct AppleAssetPackBackend: AssetPackBackend {
         #if DEBUG
             // Capture/test databases have no hosted download events or hosting entitlements.
             let arguments = ProcessInfo.processInfo.arguments
-            if identifier == "rulings-v2", arguments.contains("--ui-testing") {
+            if identifier == "rulings-v2" && arguments.contains("--ui-testing") || usesCheckoutPack {
                 return AsyncStream { $0.finish() }
             }
             if arguments.contains("--ui-testing"),

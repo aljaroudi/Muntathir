@@ -140,7 +140,7 @@ extension LibraryPackStore where Reader == RulingsReader {
         return library
     }
 
-    /// Copies a pack next to the library so the final swap is an atomic rename on the same volume.
+    /// Copies a pack (a file or a folder) next to the library so the final swap is a rename on the same volume.
     @concurrent private nonisolated static func stage(_ source: URL, beside destination: URL) async throws -> URL {
         let fm = FileManager.default
         var directory = destination.deletingLastPathComponent()
@@ -148,7 +148,8 @@ extension LibraryPackStore where Reader == RulingsReader {
         var values = URLResourceValues()
         values.isExcludedFromBackup = true
         try directory.setResourceValues(values)
-        let staged = directory.appending(path: "staging-\(UUID().uuidString).db")
+        let staged = directory.appending(path: "staging-\(UUID().uuidString)")
+            .appendingPathExtension(destination.pathExtension)
         do {
             try fm.copyItem(at: source, to: staged)
         } catch {
@@ -158,19 +159,27 @@ extension LibraryPackStore where Reader == RulingsReader {
         return staged
     }
 
+    /// Folder packs (the prayer guide) have no file size of their own.
+    private nonisolated static func size(ofDirectory url: URL) -> Int64 {
+        let files = FileManager.default.enumerator(at: url, includingPropertiesForKeys: [.fileSizeKey])
+        return files?.reduce(into: Int64(0)) { total, item in
+            total += Int64((try? (item as? URL)?.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0)
+        } ?? 0
+    }
+
     func refresh() async {
         guard !busy else { pendingRefresh = true; return }
         busy = true
         do {
             if let url = try await currentURL() {
-                let values = try url.resourceValues(forKeys: [.fileSizeKey, .contentModificationDateKey, .fileResourceIdentifierKey])
+                let values = try url.resourceValues(forKeys: [.fileSizeKey, .contentModificationDateKey, .fileResourceIdentifierKey, .isDirectoryKey])
                 let current = "\(url.path)|\(values.fileSize ?? 0)|\(values.contentModificationDate?.timeIntervalSince1970 ?? 0)|\(String(describing: values.fileResourceIdentifier))"
                 if current != signature {
                     try await reader.install(url)
                     signature = current
                     revision += 1
                 }
-                installedBytes = Int64(values.fileSize ?? 0)
+                installedBytes = values.isDirectory == true ? Self.size(ofDirectory: url) : Int64(values.fileSize ?? 0)
                 state = .ready
             } else {
                 try await reader.install(nil)
