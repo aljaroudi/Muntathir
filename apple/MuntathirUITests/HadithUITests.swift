@@ -225,7 +225,7 @@ final class HadithUITests: XCTestCase {
             app.swipeUp()
         }
         XCTAssertTrue(english.waitForExistence(timeout: 5))
-        app.buttons["hadith-actions"].tap()
+        app.hadithActions.tap()
         app.buttons["hadith-translation-picker"].tap()
         app.descendants(matching: .any)["hadith-translation-english"].firstMatch.tap()
         expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: english)
@@ -235,7 +235,7 @@ final class HadithUITests: XCTestCase {
         row.tap()
         XCTAssertTrue(app.descendants(matching: .any)["hadith-full-arabic"].waitForExistence(timeout: 5))
         XCTAssertFalse(english.exists)
-        app.buttons["hadith-actions"].tap()
+        app.hadithActions.tap()
         app.buttons["hadith-translation-picker"].tap()
         app.descendants(matching: .any)["hadith-translation-english"].firstMatch.tap()
         if !english.exists {
@@ -260,7 +260,7 @@ extension HadithUITests {
         let row = app.buttons["hadith-result-51"]
         XCTAssertTrue(row.waitForExistence(timeout: 10))
         row.tap()
-        XCTAssertTrue(app.buttons["hadith-actions"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.hadithActions.waitForExistence(timeout: 10))
         let text = app.textViews["hadith-full-arabic"]
         XCTAssertTrue(text.waitForExistence(timeout: 5))
         text.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.1)).press(forDuration: 1.2)
@@ -285,11 +285,11 @@ extension HadithUITests {
         app.launch()
         XCTAssertTrue(app.buttons["Today"].firstMatch.isSelected)
         app.openTool("hadith")
-        XCTAssertTrue(app.buttons["hadith-actions"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.hadithActions.waitForExistence(timeout: 15))
         let arabic = app.descendants(matching: .any)["hadith-full-arabic"].firstMatch
         XCTAssertTrue(arabic.waitForExistence(timeout: 5))
         XCTAssertEqual(arabic.frame.minY, before, accuracy: 30)
-        app.buttons["hadith-actions"].tap()
+        app.hadithActions.tap()
         XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Edit highlight")).firstMatch.exists)
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.5)).tap()
         app.navigationBars.buttons.element(boundBy: 0).tap()
@@ -315,8 +315,8 @@ extension HadithUITests {
         app.openFirstHadithChapter()
         XCTAssertTrue(app.buttons["hadith-result-1"].waitForExistence(timeout: 10))
         app.buttons["hadith-result-1"].tap()
-        XCTAssertTrue(app.buttons["hadith-actions"].waitForExistence(timeout: 10))
-        app.buttons["hadith-actions"].tap()
+        XCTAssertTrue(app.hadithActions.waitForExistence(timeout: 10))
+        app.hadithActions.tap()
         XCTAssertFalse(app.buttons["Share as image"].exists)
         XCTAssertTrue(app.buttons["Share"].isEnabled)
         XCTAssertTrue(app.buttons["Copy text"].isEnabled)
@@ -324,12 +324,13 @@ extension HadithUITests {
         XCTAssertTrue(app.buttons["Close"].firstMatch.waitForExistence(timeout: 10))
         app.buttons["Close"].firstMatch.tap()
         app.navigationBars.buttons["BackButton"].tap()
+        XCTAssertTrue(app.searchFields.firstMatch.waitForExistence(timeout: 5))
         app.searchFields.firstMatch.tap()
         app.searchFields.firstMatch.typeText("105\n")
         let short = app.buttons["hadith-result-105"]
         XCTAssertTrue(short.waitForExistence(timeout: 10))
         short.tap()
-        app.buttons["hadith-actions"].tap()
+        app.hadithActions.tap()
         XCTAssertTrue(app.buttons["Share as image"].isEnabled)
     }
 }
@@ -352,13 +353,13 @@ extension HadithUITests {
         let visible = row.frame.intersection(viewport)
         XCTAssertFalse(visible.isEmpty)
         app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: visible.midX, dy: visible.midY)).tap()
-        XCTAssertTrue(app.buttons["hadith-actions"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.hadithActions.waitForExistence(timeout: 10))
         XCTAssertTrue(app.descendants(matching: .any)["hadith-full-arabic"].exists)
         let image = XCTAttachment(screenshot: app.screenshot())
         image.name = "Arabic Hadith large text"
         image.lifetime = .keepAlways
         add(image)
-        app.buttons["hadith-actions"].tap()
+        app.hadithActions.tap()
         XCTAssertTrue(app.buttons["نسخ النص"].waitForExistence(timeout: 5))
     }
 }
@@ -391,7 +392,7 @@ extension HadithUITests {
         app.buttons["hadith-book-bukhari"].tap()
         app.openFirstHadithChapter()
         app.buttons["hadith-result-1"].tap()
-        XCTAssertTrue(app.buttons["hadith-actions"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.hadithActions.waitForExistence(timeout: 10))
         app.swipeUp()
         app.swipeUp()
         let text = app.textViews["hadith-full-arabic"]
@@ -498,10 +499,10 @@ extension HadithUITests {
         app.searchFields.firstMatch.typeText(" ١ \n")
         let result = app.buttons["hadith-result-1"]
         XCTAssertTrue(result.waitForExistence(timeout: 10), app.debugDescription)
-        XCTAssertFalse(app.buttons["hadith-actions"].exists)
+        XCTAssertFalse(app.hadithActions.exists)
         XCTAssertFalse(chapter.exists)
         result.tap()
-        XCTAssertTrue(app.buttons["hadith-actions"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.hadithActions.waitForExistence(timeout: 10))
     }
 }
 

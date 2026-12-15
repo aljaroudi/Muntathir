@@ -13,28 +13,65 @@ struct TodayPageTests {
         #expect(geometry.columns(in: 658, minimumWidth: 321) == nil)
     }
 
-    @Test func asymmetricFoldMargins() throws {
-        var geometry = TodayPageGeometry(division: CGRect(x: 420, y: 0, width: 20, height: 900),
-                                         leadingMargin: 12, trailingMargin: 28, active: true)
+    @Test func foldColumns() throws {
+        // A reserved region's frame already includes its margins.
+        var geometry = TodayPageGeometry(division: CGRect(x: 420, y: 0, width: 60, height: 900), active: true)
         let columns = try #require(geometry.columns(in: 1000, minimumWidth: 320))
-        #expect(columns.leadingWidth == 408)
-        #expect(columns.trailingOrigin == 468)
-        #expect(columns.trailingWidth == 532)
+        #expect(columns.leadingWidth == 420)
+        #expect(columns.trailingOrigin == 480)
+        #expect(columns.trailingWidth == 520)
         geometry.active = false
         let inactive = try #require(geometry.columns(in: 1000, minimumWidth: 320))
-        #expect(inactive.leadingWidth == 421)
-        #expect(inactive.trailingOrigin == 439)
+        #expect(inactive.leadingWidth == 441)
+        #expect(inactive.trailingOrigin == 459)
         geometry.division = .zero
         #expect(geometry.columns(in: 1000, minimumWidth: 320)?.leadingWidth == 491)
+        // The fold decides the split even below the usual minimum, as on an open iPhone Duo.
         geometry.division = CGRect(x: 250, y: 0, width: 20, height: 900)
         geometry.active = true
+        #expect(geometry.columns(in: 1000, minimumWidth: 320)?.leadingWidth == 250)
+        geometry.division = CGRect(x: 298, y: 0, width: 40, height: 900)
+        #expect(geometry.columns(in: 637, minimumWidth: 320)?.trailingWidth == 299)
+        geometry.division = CGRect(x: 200, y: 0, width: 20, height: 900)
         #expect(geometry.columns(in: 1000, minimumWidth: 320) == nil)
+    }
+
+    @Test func clearSideOfFold() {
+        var geometry = TodayPageGeometry(division: CGRect(x: 320, y: 0, width: 40, height: 900), active: true)
+        #expect(geometry.clearSide(in: 680, content: 100 ... 580) == 0 ... 320)
+        geometry.division.origin.x = 300
+        #expect(geometry.clearSide(in: 680, content: 100 ... 580) == 340 ... 680)
+        // Content clear of the fold, or an inactive fold, stays put.
+        #expect(geometry.clearSide(in: 680, content: 400 ... 600) == nil)
+        geometry.active = false
+        #expect(geometry.clearSide(in: 680, content: 100 ... 580) == nil)
+    }
+
+    @Test func mushafPageLayout() {
+        let minimum = QuranPageLayout.minimumLineHeight
+        let portrait = QuranPageLayout(size: CGSize(width: 361, height: 600), lineCount: 15, minimumLineHeight: minimum, fold: HorizontalFold())
+        #expect(portrait.lineHeight == 40)
+        #expect(portrait.textWidth == 361)
+        #expect(!portrait.scrolls)
+        // Short slots keep readable lines and scroll; wide slots keep a page's proportions.
+        let landscape = QuranPageLayout(size: CGSize(width: 800, height: 280), lineCount: 15, minimumLineHeight: minimum, fold: HorizontalFold())
+        #expect(landscape.lineHeight == minimum)
+        #expect(landscape.scrolls)
+        #expect(landscape.textWidth < 800)
+        // An active tabletop fold gets a gap between rows instead of a line.
+        let fold = HorizontalFold(span: 290 ... 330, active: true)
+        let tabletop = QuranPageLayout(size: CGSize(width: 400, height: 640), lineCount: 15, minimumLineHeight: minimum, fold: fold)
+        let above = CGFloat(tabletop.gapAfterLine ?? 0)
+        #expect(above > 0)
+        #expect(above * tabletop.lineHeight <= 290)
+        #expect(above * tabletop.lineHeight + tabletop.gap == 330)
+        #expect(tabletop.textHeight <= 640)
+        #expect(!tabletop.scrolls)
     }
 
     @MainActor @Test(arguments: [LayoutDirection.leftToRight, .rightToLeft])
     func masonryPlacementAndRTL(direction: LayoutDirection) throws {
-        let geometry = TodayPageGeometry(division: CGRect(x: 360, y: 0, width: 20, height: 900),
-                                         leadingMargin: 20, trailingMargin: 20, active: true)
+        let geometry = TodayPageGeometry(division: CGRect(x: 360, y: 0, width: 20, height: 900), active: true)
         let content = TodayColumnsLayout(minimumColumnWidth: 320, geometry: geometry) {
             Color.red.frame(height: 80)
             Color.blue.frame(height: 30).layoutValue(key: TodayColumnKey.self, value: 1)

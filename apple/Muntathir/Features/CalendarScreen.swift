@@ -6,6 +6,8 @@ struct CalendarScreen: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
+    /// About one month header tall, so it grows with Dynamic Type.
+    @ScaledMetric(relativeTo: .headline) private var monthHeaderHeight: CGFloat = 44
     @State private var now: Date
     @State private var selectedYear: Int?
     @State private var pickerMonth: HijriMonth?
@@ -38,7 +40,8 @@ struct CalendarScreen: View {
             .groupedListStyle()
             // Scrolling to a Section aligns its first row with the top of the content area; this
             // margin keeps the (non-sticky) month header visible above it instead of under the bar.
-            .safeAreaPadding(.top, 44)
+            // Headers aren't scroll targets in a List, so the jump can't aim at the header itself.
+            .safeAreaPadding(.top, monthHeaderHeight)
             .task(id: year) {
                 // `task` reruns whenever the List reappears (tab switch, popping a profile);
                 // only position each year once so the user's scroll position isn't thrown away.
@@ -71,7 +74,7 @@ struct CalendarScreen: View {
             }
             .toolbar {
                 ToolbarItem(placement: .trailingBar) {
-                    Button("Today") {
+                    Button("Today", systemImage: "calendar.badge.clock") {
                         if year == currentMonth.year {
                             scrollToStart(year: currentMonth.year, engine: engine, proxy: proxy, animated: true)
                         }

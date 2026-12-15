@@ -30,4 +30,21 @@ extension View {
     func readingColumn() -> some View {
         frame(maxWidth: 640).frame(maxWidth: .infinity)
     }
+
+    /// `readingColumn()` for a `List`: narrows the rows, not the list, so the whole width still scrolls
+    /// and the scroll indicator stays at the edge.
+    func readingListColumn() -> some View {
+        modifier(ReadingListColumn())
+    }
+}
+
+private struct ReadingListColumn: ViewModifier {
+    @State private var width: CGFloat = 0
+
+    func body(content: Content) -> some View {
+        content
+            // Extra safe area adds to the list's own margins, so compact widths get none and look as before.
+            .safeAreaPadding(.horizontal, max(0, (width - 680) / 2))
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+    }
 }

@@ -57,7 +57,11 @@ struct ReleaseNotesPrompt: ViewModifier {
         .sheet(isPresented: $showing, onDismiss: { seen = ReleaseNote.installed }) {
             NavigationStack {
                 ReleaseNotesList(entries: ReleaseNote.history)
-                    .toolbar { Button("Done") { showing = false }.accessibilityIdentifier("dismiss-release-notes") }
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button("Done") { showing = false }.accessibilityIdentifier("dismiss-release-notes")
+                        }
+                    }
             }
         }
     }

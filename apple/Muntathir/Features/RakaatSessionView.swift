@@ -6,6 +6,8 @@
     struct RakaatSessionView: View {
         @Environment(\.dismiss) private var dismiss
         @Environment(\.accessibilityReduceMotion) private var reduceMotion
+        /// Compact in landscape on iPhone, where the count and its actions need tighter spacing.
+        @Environment(\.verticalSizeClass) private var verticalSizeClass
         @Environment(\.scenePhase) private var scenePhase
         @Environment(\.openURL) private var openURL
         @State private var camera = RakaatCamera()
@@ -191,52 +193,12 @@
                 .ignoresSafeArea()
                 .accessibilityHidden(true)
 
-                VStack(spacing: 20) {
-                    if let failure = update?.failure {
-                        Label(failure == .tooDark ? LocalizedStringKey("Too dark to count reliably") : LocalizedStringKey("Unable to calibrate"), systemImage: "exclamationmark.triangle")
-                            .font(.title2.bold())
-                        Text(failure == .tooDark ? LocalizedStringKey("Increase the light and keep the camera uncovered, then try again.") : LocalizedStringKey("Keep the phone still in steady light, then try again."))
-                        Button("Try again") { Task { await returnToSelection() } }
-                            .buttonStyle(.bordered)
-                    } else if denied || failed {
-                        Label("Camera unavailable", systemImage: "camera")
-                            .font(.title2.bold())
-                        if denied {
-                            Text("Allow camera access in Settings to count sujood.")
-                            Button("Open Settings") {
-                                if let url = URL(string: UIApplication.openSettingsURLString) {
-                                    openURL(url)
-                                }
-                            }
-                            .buttonStyle(.bordered)
-                        } else {
-                            Text("Camera capture ended. Start a new session to try again.")
-                        }
-                    } else if preparing {
-                        ProgressView().tint(.white)
-                        Text("Keep the camera uncovered in steady light while it calibrates.")
-                            .font(.body)
-                    } else {
-                        if let prayer {
-                            Text(prayer.title)
-                                .font(.largeTitle.scaled(by: 1.25).bold())
-                                .shadow(color: .black.opacity(0.6), radius: 8)
-                        }
-                        count
-                            .shadow(color: .black.opacity(0.6), radius: 8)
-                            .padding(24)
-                            .background { sujoodRing }
-                        if update?.complete == true {
-                            ViewThatFits {
-                                HStack(spacing: 12) { completionActions }
-                                VStack(spacing: 12) { completionActions }
-                            }
-                        }
-                    }
+                // Short screens (iPhone SE in landscape) and accessibility sizes scroll instead of clipping.
+                ViewThatFits(in: .vertical) {
+                    sessionContent
+                    ScrollView { sessionContent }
                 }
-                .multilineTextAlignment(.center)
-                .foregroundStyle(.white)
-                .padding(32)
+                .clearOfFold()
             }
             .safeAreaInset(edge: .top) {
                 if preparing {
@@ -248,6 +210,55 @@
             }
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("rakaat-prayer-screen")
+        }
+
+        private var sessionContent: some View {
+            VStack(spacing: verticalSizeClass == .compact ? 8 : 20) {
+                if let failure = update?.failure {
+                    Label(failure == .tooDark ? LocalizedStringKey("Too dark to count reliably") : LocalizedStringKey("Unable to calibrate"), systemImage: "exclamationmark.triangle")
+                        .font(.title2.bold())
+                    Text(failure == .tooDark ? LocalizedStringKey("Increase the light and keep the camera uncovered, then try again.") : LocalizedStringKey("Keep the phone still in steady light, then try again."))
+                    Button("Try again") { Task { await returnToSelection() } }
+                        .buttonStyle(.bordered)
+                } else if denied || failed {
+                    Label("Camera unavailable", systemImage: "camera")
+                        .font(.title2.bold())
+                    if denied {
+                        Text("Allow camera access in Settings to count sujood.")
+                        Button("Open Settings") {
+                            if let url = URL(string: UIApplication.openSettingsURLString) {
+                                openURL(url)
+                            }
+                        }
+                        .buttonStyle(.bordered)
+                    } else {
+                        Text("Camera capture ended. Start a new session to try again.")
+                    }
+                } else if preparing {
+                    ProgressView().tint(.white)
+                    Text("Keep the camera uncovered in steady light while it calibrates.")
+                        .font(.body)
+                } else {
+                    if let prayer {
+                        Text(prayer.title)
+                            .font(.largeTitle.scaled(by: 1.25).bold())
+                            .shadow(color: .black.opacity(0.6), radius: 8)
+                    }
+                    count
+                        .shadow(color: .black.opacity(0.6), radius: 8)
+                        .padding(24)
+                        .background { sujoodRing }
+                    if update?.complete == true {
+                        ViewThatFits {
+                            HStack(spacing: 12) { completionActions }
+                            VStack(spacing: 12) { completionActions }
+                        }
+                    }
+                }
+            }
+            .multilineTextAlignment(.center)
+            .foregroundStyle(.white)
+            .padding(verticalSizeClass == .compact ? 16 : 32)
         }
 
         private func continueWith(_ next: PrayerName) {

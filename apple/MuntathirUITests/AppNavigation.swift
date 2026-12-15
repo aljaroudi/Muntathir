@@ -1,6 +1,11 @@
 import XCTest
 
 extension XCUIApplication {
+    /// A narration's actions: the system overflow menu from iOS 27, or the reader's own menu before it.
+    @MainActor var hadithActions: XCUIElement {
+        buttons.matching(NSPredicate(format: "identifier IN %@", ["hadith-actions", "TopOverflowBarButtonItem"])).firstMatch
+    }
+
     /// With a tab sidebar (iPad, unfolded Duo), tabs and tools are sidebar rows and there is no Tools tab.
     /// The floating tab bar shows `ToggleSideBar`; the open sidebar shows `ToggleSidebar`.
     @MainActor var usesTabSidebar: Bool {

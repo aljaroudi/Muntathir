@@ -75,7 +75,10 @@ private struct RulingsBrowser: View {
     }
 
     var body: some View {
-        AdaptiveSplit(restorationKey: "rulings", defaultSelection: firstSection, scope: authority) { selection in
+        // Sections in the sidebar, the selected section's sub-sections and questions beside them, and the answer in the detail.
+        AdaptiveSplit(restorationKey: "rulings", scope: authority, placeholder: ("Rulings", "text.page"),
+                      threeColumn: true, defaultContent: firstSection)
+        { selection in
             browser(selection: selection)
         }
     }
@@ -343,10 +346,11 @@ private struct RulingsSectionView: View {
     @State private var children: [RulingsSection] = []
 
     var body: some View {
-        List {
+        AdaptiveList {
             ForEach(children) { child in
-                NavigationLink(child.title, value: FigureRoute.rulings(.section(authority: authority, language: language.id, id: child.id,
-                                                                                title: child.title)))
+                AdaptiveLink(route: .rulings(.section(authority: authority, language: language.id, id: child.id, title: child.title))) {
+                    Text(child.title)
+                }
             }
             if children.isEmpty || !results.questions.isEmpty {
                 RulingsResults(reader: reader, authorityName: authorityName, language: language, questions: results.questions,
@@ -421,6 +425,7 @@ private struct RulingsDetailView: View {
                 }
                 details
             }
+            .readingListColumn()
             .task(id: rulings.id) {
                 if let found = try? await reader.footnotes(for: rulings.id), !Task.isCancelled {
                     notes = found
@@ -444,17 +449,20 @@ private struct RulingsDetailView: View {
             translationTarget = await MachineTranslation.supportedTarget(from: Locale.Language(identifier: language.id))
         }
         .toolbar {
-            Menu {
-                ReadingSizeMenu(isPresented: $textSizePresented)
-                ArabicDiacriticsToggle()
-            } label: {
-                Label("Reading options", systemImage: "textformat")
+            ToolbarItemGroup(placement: .trailingBar) {
+                Menu {
+                    ReadingSizeMenu(isPresented: $textSizePresented)
+                    ArabicDiacriticsToggle()
+                } label: {
+                    Label("Reading options", systemImage: "textformat")
+                }
+                .accessibilityIdentifier("reading-options")
+                .readingSizePresentation(isPresented: $textSizePresented, compact: sizeClass != .regular)
+                BookmarkButton(source: rulings.id.siteID, isHadith: false, excerpt: rulings.preview,
+                               reference: authorityName, ruling: rulings.id, failed: $bookmarkFailed)
+                    .appTip(.bookmarks)
             }
-            .accessibilityIdentifier("reading-options")
-            .readingSizePresentation(isPresented: $textSizePresented, compact: sizeClass != .regular)
-            BookmarkButton(source: rulings.id.siteID, isHadith: false, excerpt: rulings.preview,
-                           reference: authorityName, ruling: rulings.id, failed: $bookmarkFailed)
-                .appTip(.bookmarks)
+            .primaryVisibility()
         }
         .alert("Unable to save bookmark", isPresented: $bookmarkFailed) {
             Button("OK", role: .cancel) {}

@@ -18,6 +18,14 @@ enum FigureRoute: Hashable, Codable {
     case supplication(id: Int, query: String)
     case supplicationsSaved
     case rulings(RulingsRoute)
+    case dictionaryRoot(String)
+    case hadithNarration(id: Int, query: String, orderedFallback: Bool)
+    case hadithSaved
+    case hadithIntroduction(id: Int)
+    /// A book's contents, selected in the sidebar of the Hadith split.
+    case hadithBook(String)
+    /// A search across every Hadith book, the split's "All Books".
+    case hadithSearch(query: String)
     /// A route opened from search results, which records the search once its screen appears.
     indirect case opened(FigureRoute, search: String, area: SearchHistory.Area)
 }
@@ -44,7 +52,14 @@ struct FigureBrowser: View {
     }
 
     var body: some View {
-        AdaptiveSplit(restorationKey: "figures", defaultSelection: firstFigure) { selection in
+        // A family tree spreads sideways, so it takes the whole width like the Mushaf.
+        AdaptiveSplit(restorationKey: "figures", defaultSelection: firstFigure, detailFillsWidth: { route in
+            if case .tree = route {
+                true
+            } else {
+                false
+            }
+        }) { selection in
             browser(selection: selection)
         }
     }
@@ -192,6 +207,30 @@ struct FigureRouteView: View {
             }
         case let .rulings(route):
             RulingsRouteView(route: route)
+        case let .dictionaryRoot(root):
+            DictionaryEntryView(root: root)
+        case let .hadithNarration(id, query, orderedFallback):
+            if let hadithAssets {
+                HadithDetailView(initialID: id, reader: hadithAssets.reader, query: query, orderedFallback: orderedFallback)
+            }
+        case .hadithSaved:
+            if let hadithAssets {
+                HadithSavedView(reader: hadithAssets.reader)
+            }
+        case let .hadithIntroduction(id):
+            if let hadithAssets {
+                HadithIntroductionDestination(id: id, reader: hadithAssets.reader)
+            }
+        case let .hadithBook(id):
+            if let hadithAssets {
+                HadithBookDestination(id: id, reader: hadithAssets.reader)
+            }
+        case let .hadithSearch(query):
+            if let hadithAssets {
+                // Searches beside the library, so it leaves the library's books out and doesn't replace its session.
+                HadithView(reader: hadithAssets.reader, initialRequest: HadithRequest(query: query), showsLibrary: false)
+                    .environment(\.hadithSession, nil)
+            }
         case let .opened(route, search, area):
             FigureRouteView(route: route, hadithAssets: hadithAssets, supplicationAssets: supplicationAssets)
                 .recordSearchOnOpen(search, area: area)

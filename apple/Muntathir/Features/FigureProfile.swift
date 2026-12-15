@@ -148,6 +148,7 @@ struct FigureProfile: View {
             }
         }
         .accessibilityIdentifier("figure-profile-\(id)")
+        .readingListColumn()
         .navigationTitle("Figures")
         .inlineNavigationTitle()
     }

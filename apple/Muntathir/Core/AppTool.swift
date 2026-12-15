@@ -69,12 +69,17 @@ enum AppTool: String, Codable, CaseIterable, Identifiable, Sendable {
         #endif
     }
 
-    /// Tools that show their list beside the open item when the tab sidebar is available.
+    /// Tools that show their list beside the open item at regular width.
     var isSplitCapable: Bool {
         switch self {
-        case .quran, .supplications, .sermons, .literature, .figures, .rulings: true
+        case .quran, .hadith, .supplications, .sermons, .literature, .figures, .rulings, .dictionary: true
         default: false
         }
+    }
+
+    /// Restores what's open from its own session, so its split selection isn't handed to a stack.
+    var restoresOwnSession: Bool {
+        self == .hadith
     }
 
     static var available: [AppTool] {

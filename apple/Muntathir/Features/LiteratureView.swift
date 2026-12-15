@@ -49,21 +49,27 @@ struct LiteratureView: View {
 
     var body: some View {
         Group {
-            if failed {
-                ContentUnavailableView("Literature unavailable", systemImage: "exclamationmark.triangle")
-            } else if let poems {
-                if poems.isEmpty {
-                    ContentUnavailableView("No poems yet", systemImage: "text.book.closed")
-                } else {
-                    AdaptiveSplit(restorationKey: "literature", defaultSelection: poems.first.map { .poem($0.id) }) { selection in
-                        list(poems, selection: selection)
-                    }
+            if let poems, !poems.isEmpty, !failed {
+                AdaptiveSplit(restorationKey: "literature", defaultSelection: poems.first.map { .poem($0.id) }) { selection in
+                    list(poems, selection: selection)
+                        // On the list itself, so the split's list column has a title.
+                        .navigationTitle("Literature")
                 }
             } else {
-                ProgressView()
+                // Placeholders get the stack and title the split would otherwise give them.
+                Group {
+                    if failed {
+                        ContentUnavailableView("Literature unavailable", systemImage: "exclamationmark.triangle")
+                    } else if poems != nil {
+                        ContentUnavailableView("No poems yet", systemImage: "text.book.closed")
+                    } else {
+                        ProgressView()
+                    }
+                }
+                .navigationTitle("Literature")
+                .splitFallbackStack()
             }
         }
-        .navigationTitle("Literature")
         .task(id: Filter(query: query, loaded: poems != nil)) { await refreshMatches() }
         .task {
             do { poems = try await Poem.collection() }
@@ -393,6 +399,7 @@ struct PoemReader: View {
                 .foregroundStyle(.secondary)
             }
         }
+        .readingListColumn()
         .readingBackground()
         .navigationTitle(poem.title)
         .task { figures = try? await FigureStore.shared.load().get() }

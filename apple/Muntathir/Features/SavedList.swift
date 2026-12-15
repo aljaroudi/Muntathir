@@ -12,6 +12,18 @@ struct SavedList<Destination: View>: View {
     @Environment(\.calendar) private var calendar
     @Environment(\.timeZone) private var timeZone
     @AppStorage("savedGroupByDate") private var byDate = false
+    @Environment(\.splitState) private var splitState
+
+    /// On macOS a split puts every column's search field in the one window toolbar, and AppKit aborts on a second one,
+    /// so Saved beside a list that searches has none of its own.
+    private var hasOwnSearch: Bool {
+        #if os(macOS)
+            splitState == nil
+        #else
+            true
+        #endif
+    }
+
     @State private var showingBookmarks = false
     @State private var query = ""
     @State private var submitted = ""
@@ -89,9 +101,8 @@ struct SavedList<Destination: View>: View {
         }
         .groupedListStyle()
         .navigationTitle("Saved")
-        .searchable(text: $query, placement: .alwaysVisible, prompt: (bookmarksOnly || showingBookmarks) ? "Search bookmarks" : "Search highlights")
-        .searchHistory($query, area: .saved)
-        .submitsSearch($query, submitted: $submitted)
+        .modifier(SavedSearchField(enabled: hasOwnSearch, query: $query, submitted: $submitted,
+                                   prompt: (bookmarksOnly || showingBookmarks) ? "Search bookmarks" : "Search highlights"))
         .onChange(
             of: SectionInputs(
                 highlights: highlights,
@@ -109,7 +120,7 @@ struct SavedList<Destination: View>: View {
         .autocorrectionDisabled()
         .scrollDismissesKeyboard(.interactively)
         .toolbar {
-            Menu("Grouping", systemImage: "ellipsis.circle") {
+            Menu("Grouping", systemImage: "line.3.horizontal.decrease.circle") {
                 Picker("Grouping", selection: $byDate) {
                     Text("Group by Source").tag(false)
                     Text("Group by Date").tag(true)
@@ -168,6 +179,24 @@ struct SavedList<Destination: View>: View {
                     try store.delete(bookmark)
                 } catch { failed = true }
             }
+        }
+    }
+}
+
+private struct SavedSearchField: ViewModifier {
+    let enabled: Bool
+    @Binding var query: String
+    @Binding var submitted: String
+    let prompt: LocalizedStringKey
+
+    func body(content: Content) -> some View {
+        if enabled {
+            content
+                .searchable(text: $query, placement: .alwaysVisible, prompt: prompt)
+                .searchHistory($query, area: .saved)
+                .submitsSearch($query, submitted: $submitted)
+        } else {
+            content
         }
     }
 }

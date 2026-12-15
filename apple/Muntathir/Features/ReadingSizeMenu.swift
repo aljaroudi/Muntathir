@@ -57,24 +57,26 @@ struct ReadingSizeControls: View {
 }
 
 extension View {
-    func readingSizePresentation(isPresented: Binding<Bool>, compact: Bool) -> some View {
-        modifier(ReadingSizePresentation(isPresented: isPresented, compact: compact))
+    /// `compact` is no longer used: the system turns the popover into a sheet wherever a size class is compact.
+    func readingSizePresentation(isPresented: Binding<Bool>, compact _: Bool = false) -> some View {
+        modifier(ReadingSizePresentation(isPresented: isPresented))
     }
 }
 
 private struct ReadingSizePresentation: ViewModifier {
     @Binding var isPresented: Bool
-    let compact: Bool
 
     func body(content: Content) -> some View {
-        if !compact {
-            content.popover(isPresented: $isPresented) { panel }
-        } else {
-            content.sheet(isPresented: $isPresented) {
+        // A popover the system adapts, so a wide iPhone in landscape or an unfolded iPhone Duo gets the right one.
+        content.popover(isPresented: $isPresented) {
+            // Scrolls only when it doesn't fit, as in a short sheet at the largest text sizes.
+            ViewThatFits(in: .vertical) {
+                panel
                 ScrollView { panel }
-                    .presentationDetents([.medium, .large])
-                    .presentationDragIndicator(.visible)
             }
+            .presentationCompactAdaptation(.sheet)
+            .presentationDetents([.medium, .large])
+            .presentationDragIndicator(.visible)
         }
     }
 

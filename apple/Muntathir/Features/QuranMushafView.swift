@@ -17,31 +17,47 @@ struct QuranMushafView: View {
     @State private var current: Int?
     @State private var visiblePage: QuranPage?
     @State private var reportedInitialPage = false
+    /// The page holding `initialVerse`.
+    @State private var initialPage: Int?
 
     var body: some View {
         Group {
             if initialized {
                 GeometryReader { viewport in
                     let height = isSearching ? (readingViewport?.height ?? viewport.size.height) : viewport.size.height
+                    // Landscape windows and an unfolded iPhone Duo show facing pages, like a printed mushaf,
+                    // when each page is wide enough and tall enough for its 15 lines to stay readable without scrolling.
+                    let spreads = (TodayPageGeometry.read(viewport).division.width > 0 || viewport.size.width > viewport.size.height)
+                        && viewport.size.width >= minimumPageWidth * 2
+                        && (height - Self.pageChrome) / QuranPageLayout.lines >= minimumLineHeight
+                    let shown = spreads ? current.map(Self.spreadStart) : current
                     ScrollView(.horizontal) {
                         LazyHStack(spacing: 0) {
                             // Reverse page order without reversing the scroll position's coordinate system.
-                            ForEach((1 ... QuranPage.count).reversed(), id: \.self) { number in
-                                QuranPageView(number: number, reader: reader, revision: translationStore.revision, surahs: surahs, highlight: highlight, active: number == current) { page in
-                                    if number == current {
-                                        visiblePage = page
-                                        reportPosition(page)
-                                    }
-                                } select: { positionChanged($0.surah, $0.number) }
-                                    .environment(\.layoutDirection, .rightToLeft)
-                                    .frame(width: viewport.size.width, height: height)
-                                    .id(number)
+                            if spreads {
+                                ForEach(Self.spreadStarts, id: \.self) { number in
+                                    spread(number, shown: shown)
+                                        .frame(width: viewport.size.width, height: height)
+                                        .id(number)
+                                }
+                            } else {
+                                ForEach((1 ... QuranPage.count).reversed(), id: \.self) { number in
+                                    page(number, active: number == shown, shown: shown, inSpread: false)
+                                        .frame(width: viewport.size.width, height: height)
+                                        .id(number)
+                                }
                             }
                         }
                         .scrollTargetLayout()
                     }
                     .scrollTargetBehavior(.viewAligned(limitBehavior: .alwaysByOne))
-                    .scrollPosition(id: $current, anchor: .center)
+                    // Spreads scroll by their first page, so the place is kept when the window changes shape.
+                    .scrollPosition(id: Binding { shown } set: { page in
+                        if page != shown {
+                            initialPage = nil
+                        }
+                        current = page
+                    }, anchor: .center)
                     .scrollIndicators(.hidden)
                     // Observe drags on the pager so a child gesture cannot consume the page turn.
                     .trackReading(.quranReading, enabled: visiblePage != nil && !isSearching)
@@ -92,6 +108,7 @@ struct QuranMushafView: View {
                 }
                 try Task.checkCancellation()
                 current = page
+                initialPage = page
                 initialized = true
             } catch {
                 guard !Task.isCancelled else { return }
@@ -101,7 +118,57 @@ struct QuranMushafView: View {
         }
     }
 
-    private func reportPosition(_ page: QuranPage) {
+    /// Below this, facing pages are too narrow to read, so the window shows one page at a time.
+    private let minimumPageWidth: CGFloat = 320
+    @ScaledMetric(relativeTo: .body) private var minimumLineHeight = QuranPageLayout.minimumLineHeight
+    /// The page's footer and vertical padding around its lines.
+    private static let pageChrome: CGFloat = 56
+
+    private static let spreadStarts = Array(stride(from: 1, through: QuranPage.count, by: 2).reversed())
+
+    /// The odd page on the right of the spread that holds `page`.
+    private static func spreadStart(_ page: Int) -> Int {
+        page - 1 + page % 2
+    }
+
+    /// Odd pages sit on the right, facing the next page on the left.
+    @ViewBuilder private func spread(_ number: Int, shown: Int?) -> some View {
+        let left = page(number + 1, active: false, shown: shown, inSpread: true)
+        let right = page(number, active: number == shown, shown: shown, inSpread: true)
+        if #available(iOS 27.1, macOS 27.1, *) {
+            // A split arrangement keeps both pages clear of the fold and evens them out as the device folds.
+            ArrangementView {
+                left.splitArrangementLayoutRatio(0.5)
+            } secondary: {
+                right
+            }
+            .arrangementViewStyle(.split.axes(.horizontal))
+        } else {
+            HStack(spacing: 0) {
+                left
+                right
+            }
+        }
+    }
+
+    private func page(_ number: Int, active: Bool, shown: Int?, inSpread: Bool) -> some View {
+        QuranPageView(number: number, reader: reader, revision: translationStore.revision, surahs: surahs, highlight: highlight, active: active) { page in
+            if number == shown {
+                visiblePage = page
+                reportPosition(page, inSpread: inSpread)
+            } else if inSpread, number - 1 == shown, number == initialPage {
+                // The verse that opened the reader is on the facing page.
+                reportPosition(page, inSpread: inSpread)
+            }
+        } select: { positionChanged($0.surah, $0.number) }
+            .environment(\.layoutDirection, .rightToLeft)
+    }
+
+    private func reportPosition(_ page: QuranPage, inSpread: Bool) {
+        // Until the person turns the page, the facing page reports the verse that opened the reader.
+        if inSpread, page.number == Self.spreadStart(page.number), initialPage == page.number + 1 {
+            return
+        }
         if !reportedInitialPage {
             reportedInitialPage = true
             if let verse = page.verses.values.first(where: { $0.surah == surah.id && $0.number == initialVerse }) {

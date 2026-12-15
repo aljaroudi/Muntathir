@@ -4,6 +4,8 @@ struct SupplicationsView: View {
     let reader: HadithReader
     @Environment(\.locale) private var locale
     @Environment(\.hadithAssets) private var assets
+    @Environment(\.splitState) private var splitState
+    @State private var showingDownloads = false
     @AppStorage("supplicationTranslation.v2") private var translation = "auto"
     @State private var languages: [String] = []
     @State private var query = ""
@@ -28,6 +30,16 @@ struct SupplicationsView: View {
         AdaptiveSplit(restorationKey: "supplications", defaultSelection: firstPrayer) { selection in
             list(selection: selection)
         }
+        .sheet(isPresented: $showingDownloads) {
+            NavigationStack {
+                DownloadsSettingsView()
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button("Done", systemImage: "checkmark") { showingDownloads = false }
+                        }
+                    }
+            }
+        }
     }
 
     private var firstPrayer: FigureRoute? {
@@ -51,7 +63,12 @@ struct SupplicationsView: View {
                 ContentUnavailableView {
                     Label("This download needs an update.", systemImage: "arrow.down.circle")
                 } actions: {
-                    NavigationLink("Downloads") { DownloadsSettingsView() }
+                    if splitState == nil {
+                        NavigationLink("Downloads") { DownloadsSettingsView() }
+                    } else {
+                        // The list column has no stack of its own, so a push would replace the supplication beside it.
+                        Button("Downloads") { showingDownloads = true }
+                    }
                 }
             } else if failed {
                 ContentUnavailableView {
@@ -114,12 +131,17 @@ struct SupplicationsView: View {
         .autocorrectionDisabled()
         .scrollDismissesKeyboard(.interactively)
         .toolbar {
-            Menu {
-                TranslationPicker(supplicationLanguages: languages)
-            } label: {
-                Label("Reading options", systemImage: "textformat")
+            // The supplication beside the list has the same picker in its own menu.
+            if splitState?.detailHasReadingOptions != true {
+                ToolbarItem(placement: .trailingBar) {
+                    Menu {
+                        TranslationPicker(supplicationLanguages: languages)
+                    } label: {
+                        Label("Reading options", systemImage: "textformat")
+                    }
+                    .accessibilityIdentifier("supplication-reading-options")
+                }
             }
-            .accessibilityIdentifier("supplication-reading-options")
         }
         .task(id: Search(query: submitted, online: !submitted.isEmpty, retry: retry, translation: translation, locale: locale.identifier)) {
             loading = true

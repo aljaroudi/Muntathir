@@ -19,13 +19,23 @@ struct DictionaryView: View {
 
     var body: some View {
         Group {
-            if assets.state == .ready {
-                results
-            } else {
+            if assets.state != .ready {
                 download
+                    .navigationTitle(title)
+                    .modifier(DictionaryFallbackStack(enabled: showsSearch))
+            } else if showsSearch {
+                // Only the tool splits; lookups pushed into its detail or shown in a sheet inherit the split state.
+                AdaptiveSplit(restorationKey: "dictionary", defaultSelection: firstRoot, scope: submitted,
+                              restoresSelection: false, placeholder: ("Arabic Dictionary", "character.book.closed"))
+                { selection in
+                    results(selection: selection)
+                        .navigationTitle(title)
+                }
+            } else {
+                results(selection: .constant(nil))
+                    .navigationTitle(title)
             }
         }
-        .navigationTitle(showsSearch ? Text("Arabic Dictionary") : Text(verbatim: initialQuery))
         .onAppear {
             guard !started else { return }
             started = true
@@ -37,7 +47,19 @@ struct DictionaryView: View {
         .task { await assets.monitor() }
     }
 
-    private var results: some View {
+    private var title: Text {
+        showsSearch ? Text("Arabic Dictionary") : Text(verbatim: initialQuery)
+    }
+
+    /// The root a split view opens beside the list: the first bookmark, or the first result once a search finishes.
+    private var firstRoot: FigureRoute? {
+        let root = submitted.isEmpty
+            ? DictionaryBookmarks.decode(bookmarksData).first
+            : (searched == submitted ? roots.first ?? suggestion : nil)
+        return root.map { .dictionaryRoot($0) }
+    }
+
+    private func results(selection: Binding<FigureRoute?>) -> some View {
         let words = submitted.split(whereSeparator: \.isWhitespace).map(String.init)
         let bookmarks = DictionaryBookmarks.decode(bookmarksData)
         return Group {
@@ -46,7 +68,7 @@ struct DictionaryView: View {
             if !showsSearch, searched == submitted, words.count == 1, let first = roots.first {
                 DictionaryEntryView(root: first, alternatives: Array(roots.dropFirst()))
             } else {
-                list(words: words, bookmarks: bookmarks)
+                list(words: words, bookmarks: bookmarks, selection: selection)
             }
         }
         .modifier(DictionarySearchField(enabled: showsSearch, query: $query, submitted: $submitted))
@@ -72,8 +94,8 @@ struct DictionaryView: View {
         }
     }
 
-    private func list(words: [String], bookmarks: [String]) -> some View {
-        List {
+    private func list(words: [String], bookmarks: [String], selection: Binding<FigureRoute?>) -> some View {
+        AdaptiveList(selection: selection) {
             if submitted.isEmpty {
                 if !bookmarks.isEmpty {
                     Section("Bookmarks") {
@@ -144,11 +166,16 @@ struct DictionaryView: View {
         }
     }
 
-    private func rootLink(_ root: String) -> some View {
-        NavigationLink {
-            DictionaryEntryView(root: root)
-        } label: {
-            Text(root).readingText(arabic: true, hadith: true, adjustable: false)
+    @ViewBuilder private func rootLink(_ root: String) -> some View {
+        let label = Text(root).readingText(arabic: true, hadith: true, adjustable: false)
+        if showsSearch {
+            AdaptiveLink(route: .dictionaryRoot(root)) { label }
+        } else {
+            NavigationLink {
+                DictionaryEntryView(root: root)
+            } label: {
+                label
+            }
         }
     }
 
@@ -165,6 +192,19 @@ struct DictionaryView: View {
     private struct Request: Equatable {
         let query: String
         let revision: Int
+    }
+}
+
+/// Gives the tool's download screen the stack a split view would otherwise provide; lookups already sit in one.
+private struct DictionaryFallbackStack: ViewModifier {
+    let enabled: Bool
+
+    func body(content: Content) -> some View {
+        if enabled {
+            content.splitFallbackStack()
+        } else {
+            content
+        }
     }
 }
 
@@ -235,14 +275,20 @@ struct DictionaryEntryView: View {
             }
         }
         .navigationTitle(root)
+        .readingListColumn()
         .toolbar {
-            Button(saved ? "Remove Bookmark" : "Bookmark", systemImage: saved ? "bookmark.fill" : "bookmark") {
-                let next = saved ? bookmarks.filter { $0 != root } : [root] + bookmarks
-                bookmarksData = (try? JSONEncoder().encode(next)) ?? bookmarksData
+            ToolbarItem(placement: .trailingBar) {
+                Button {
+                    let next = saved ? bookmarks.filter { $0 != root } : [root] + bookmarks
+                    bookmarksData = (try? JSONEncoder().encode(next)) ?? bookmarksData
+                } label: {
+                    Label(saved ? "Remove Bookmark" as LocalizedStringKey : "Bookmark", systemImage: saved ? "bookmark.fill" : "bookmark")
+                }
             }
+            .primaryVisibility()
         }
         // Looking up text inside an entry searches on this stack instead of opening another sheet.
-        .environment(\.lookupSelection) { lookup = Lookup(text: $0) }
+        .environment(\.lookupSelection, LookupSelectionAction { lookup = Lookup(text: $0) })
         .navigationDestination(item: $lookup) { DictionaryView(initialQuery: $0.text, showsSearch: false) }
         .task(id: "\(root)|\(assets.revision)") {
             failed = false
@@ -348,8 +394,26 @@ struct DictionarySelectableText: View {
     }
 }
 
+/// Looks up selected text in the dictionary. Wrapped in an always-equal struct so storing it in the environment
+/// doesn't invalidate every reader on each host update; hosts' closures only capture stable `@State` setters.
+struct LookupSelectionAction: Equatable {
+    private let action: (String) -> Void
+
+    init(_ action: @escaping (String) -> Void) {
+        self.action = action
+    }
+
+    func callAsFunction(_ text: String) {
+        action(text)
+    }
+
+    static func == (_: Self, _: Self) -> Bool {
+        true
+    }
+}
+
 extension EnvironmentValues {
-    @Entry var lookupSelection: (String) -> Void = { _ in }
+    @Entry var lookupSelection = LookupSelectionAction { _ in }
 }
 
 struct DictionaryLookupHost: ViewModifier {
@@ -361,7 +425,7 @@ struct DictionaryLookupHost: ViewModifier {
     @State private var selection: Selection?
 
     func body(content: Content) -> some View {
-        content.environment(\.lookupSelection) { selection = Selection(text: $0) }
+        content.environment(\.lookupSelection, LookupSelectionAction { selection = Selection(text: $0) })
             .sheet(item: $selection) { item in
                 NavigationStack {
                     DictionaryView(initialQuery: item.text, showsSearch: false)
@@ -370,7 +434,10 @@ struct DictionaryLookupHost: ViewModifier {
                         }
                 }
                 .presentationDetents([.medium, .large])
-                .frame(minWidth: 300, minHeight: 360)
+                #if os(macOS)
+                    // A Mac sheet sizes to its content, which starts empty; iOS sizes it with the detents.
+                    .frame(minWidth: 300, minHeight: 360)
+                #endif
             }
     }
 }

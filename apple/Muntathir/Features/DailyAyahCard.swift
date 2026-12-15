@@ -273,6 +273,11 @@ struct SharedAyah: Identifiable {
         }
 
         func updateUIViewController(_: UIActivityViewController, context _: Context) {}
+
+        /// Fills a sheet; a popover proposes no size, so it gets the activity sheet's usual one.
+        func sizeThatFits(_ proposal: ProposedViewSize, uiViewController _: UIActivityViewController, context _: Context) -> CGSize? {
+            CGSize(width: proposal.width ?? 375, height: proposal.height ?? 540)
+        }
     }
 #endif
 

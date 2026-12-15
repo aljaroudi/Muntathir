@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Prayer • Motion study</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f7f6ef;
+      color: #173e38;
+      font: 15px system-ui;
+      margin: 0 auto;
+      padding: 24px 12px;
+      max-width: 1080px;
+    }
+    header,
+    nav,
+    section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    h1 {
+      font: normal clamp(24px, 4vw, 42px) Georgia;
+      margin: 0 0 12px;
+    }
+    button,
+    select,
+    a {
+      font: inherit;
+      border: 1px solid #cedad2;
+      border-radius: 20px;
+      background: white;
+      padding: 8px 14px;
+      color: inherit;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    button[aria-pressed="true"],
+    #play {
+      background: #15584d;
+      color: white;
+    }
+    article {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      background: #edece2;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    h2 {
+      font: 600 14px system-ui;
+      margin: 14px 0 0;
+    }
+    canvas {
+      width: 100%;
+      display: block;
+    }
+    nav {
+      margin: 14px 0;
+      flex-wrap: wrap;
+    }
+    input {
+      flex: 1;
+      min-width: 70px;
+      accent-color: #15584d;
+    }
+    #steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    #steps button {
+      font-size: 13px;
+      padding: 8px 2px;
+    }
+    #sheet {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    #sheet article {
+      border-radius: 8px;
+    }
+    #sheet h2 {
+      font-size: 12px;
+    }
+    @media (max-width: 640px) {
+      #steps,
+      #sheet {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      button,
+      a,
+      select {
+        font-size: 13px;
+        padding: 7px;
+      }
+      h2 {
+        font-size: 12px;
+      }
+      body {
+        padding: 14px 8px;
+      }
+    }
+  </style>
+  <header>
+    <h1>Prayer in motion</h1>
+    <a href="?sheet">Frame sheet</a>
+  </header>
+  <main>
+    <section>
+      <article>
+        <h2>A · Sculpted 3D</h2>
+        <canvas></canvas>
+      </article>
+      <article>
+        <h2>B · Illustrated 2D</h2>
+        <canvas></canvas>
+      </article>
+      <article hidden>
+        <h2>Original</h2>
+        <canvas></canvas>
+      </article>
+    </section>
+    <nav>
+      <button id="play">Play</button
+      ><input
+        type="range"
+        aria-label="Lesson frame"
+        min="0"
+        max="290"
+        value="0"
+      /><output></output
+      ><select aria-label="Speed">
+        <option value="1">1×</option>
+        <option value=".5">½×</option>
+        <option value=".25">¼×</option></select
+      ><button id="ref" aria-pressed="false">Original</button>
+    </nav>
+    <div id="steps"></div>
+    <p></p>
+  </main>
+  <div id="sheet"></div>
+  <script type="importmap">
+    { "imports": { "three": "./node_modules/three/build/three.module.js" } }
+  </script>
+  <script type="module" src="comparison-prototype.js"></script>
+</html>

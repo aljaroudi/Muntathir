@@ -240,7 +240,7 @@ private struct SermonReader: View {
                         .disabled(hits.isEmpty)
                     Button { move(1) } label: { Label("Next match", systemImage: "chevron.down") }
                         .disabled(hits.isEmpty)
-                    Button("Done") { finding = false; query = "" }
+                    Button("Done", systemImage: "checkmark") { finding = false; query = "" }
                 }
                 .labelStyle(.iconOnly)
                 .padding()
@@ -306,7 +306,7 @@ private struct SermonReader: View {
         .navigationTitle(sermon.title)
         .inlineNavigationTitle()
         .toolbar {
-            ToolbarItem(placement: .trailingBar) {
+            ToolbarItemGroup(placement: .trailingBar) {
                 Menu {
                     Picker(selection: $selection) {
                         Text(verbatim: "العربية").tag(String?.none)
@@ -330,8 +330,6 @@ private struct SermonReader: View {
                         .labelStyle(.iconOnly)
                 }
                 .accessibilityIdentifier("sermon-edition")
-            }
-            ToolbarItem(placement: .trailingBar) {
                 Menu {
                     Button("Find in sermon", systemImage: "magnifyingglass") { finding = true }
                     ReadingSizeMenu(isPresented: $textSizePresented)

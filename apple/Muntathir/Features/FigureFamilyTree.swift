@@ -73,6 +73,8 @@ struct FigureFamilyTree: View {
     @State private var descendants: [TreePerson]
     @State private var spouses: [TreePerson] = []
     @State private var choices: [String: String] = [:]
+    @State private var fold = TodayPageGeometry()
+    @State private var viewportWidth: CGFloat = 0
 
     let originalID: String
     let library: FigureLibrary
@@ -152,12 +154,29 @@ struct FigureFamilyTree: View {
                     }
                     .frame(minWidth: viewport.size.width, minHeight: viewport.size.height)
                 }
-                .onAppear { scroll.scrollTo(selected, anchor: .center) }
+                .onGeometryChange(for: TodayPageGeometry.self) { TodayPageGeometry.read($0) } action: { fold = $0 }
+                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { viewportWidth = $0 }
+                .onAppear { centre(scroll) }
+                .onChange(of: fold) { centre(scroll) }
             }
-            .safeAreaInset(edge: .bottom) { controls(scroll) }
+            .toolbar { controls(scroll) }
         }
         .navigationTitle("Family tree")
+        // The selected person stays named while the actions sit in the toolbar.
+        .navigationSubtitle(library.byID[selected.person]?.title(locale) ?? selected.person)
         .inlineNavigationTitle()
+    }
+
+    /// Scrolls the selected person to the middle, or to the middle of the larger side of an active fold.
+    private func centre(_ scroll: ScrollViewProxy) {
+        let card = cardWidth + 16
+        guard viewportWidth > card, let side = fold.clearSide(in: viewportWidth, content: 0 ... viewportWidth) else {
+            scroll.scrollTo(selected, anchor: .center)
+            return
+        }
+        // The anchor is a point in both the card and the viewport, so solve for where the card's centre lands.
+        let middle = (side.lowerBound + side.upperBound) / 2
+        scroll.scrollTo(selected, anchor: UnitPoint(x: (middle - card / 2) / (viewportWidth - card), y: 0.5))
     }
 
     private func node(_ node: TreePerson) -> some View {
@@ -184,43 +203,57 @@ struct FigureFamilyTree: View {
         .anchorPreference(key: TreeBounds.self, value: .bounds) { [node: $0] }.id(node)
     }
 
-    private func controls(_ scroll: ScrollViewProxy) -> some View {
+    /// Toolbar items rather than a custom bar, so they move to the side bar on iPhone Duo and overflow when cramped.
+    @ToolbarContentBuilder
+    private func controls(_ scroll: ScrollViewProxy) -> some ToolbarContent {
         let reports = library.parents[selected.person, default: []].filter(\.isDefault)
-        return VStack(spacing: 5) {
-            Text(verbatim: library.byID[selected.person]?.title(locale) ?? selected.person).font(.headline)
-            HStack {
-                if !reports.isEmpty {
-                    if reports.count > 1 {
-                        Menu("Choose a parentage report") {
-                            ForEach(reports) { report in
-                                Button(report.parentIDs.compactMap { library.byID[$0]?.title(locale) }.joined(separator: " / ")) {
-                                    choices[selected.person] = report.id
-                                    expand(&ancestors, scroll: scroll)
-                                }
+        ToolbarItemGroup(placement: Self.controlsPlacement) {
+            if !reports.isEmpty {
+                if reports.count > 1 {
+                    Menu {
+                        ForEach(reports) { report in
+                            Button(report.parentIDs.compactMap { library.byID[$0]?.title(locale) }.joined(separator: " / ")) {
+                                choices[selected.person] = report.id
+                                expand(&ancestors, scroll: scroll)
                             }
                         }
-                    } else {
-                        Button("Parents") { expand(&ancestors, scroll: scroll) }.disabled(ancestors.contains(selected))
+                    } label: {
+                        Label("Choose a parentage report", systemImage: "arrow.triangle.branch")
                     }
+                } else {
+                    Button("Parents", systemImage: "arrow.up") { expand(&ancestors, scroll: scroll) }
+                        .disabled(ancestors.contains(selected))
                 }
-                if !library.childGroups(of: selected.person, choices: choices).isEmpty {
-                    Button("Children") { expand(&descendants, scroll: scroll) }.disabled(descendants.contains(selected))
-                }
-                if library.partners[selected.person, default: []].contains(where: { $0.status == .accepted }) {
-                    Button("Spouses") { expand(&spouses, scroll: scroll) }.disabled(spouses.contains(selected))
-                }
-            }.buttonStyle(.bordered)
-            HStack {
-                NavigationLink("View profile", value: FigureRoute.profile(selected.person))
-                if selected.person != originalID {
-                    Button("Back to original figure") {
-                        selected = TreePerson(person: originalID, tier: 0)
-                        scroll.scrollTo(selected, anchor: .center)
-                    }
-                }
-            }.font(.subheadline)
+            }
+            if !library.childGroups(of: selected.person, choices: choices).isEmpty {
+                Button("Children", systemImage: "arrow.down") { expand(&descendants, scroll: scroll) }
+                    .disabled(descendants.contains(selected))
+            }
+            if library.partners[selected.person, default: []].contains(where: { $0.status == .accepted }) {
+                Button("Spouses", systemImage: "heart") { expand(&spouses, scroll: scroll) }
+                    .disabled(spouses.contains(selected))
+            }
         }
-        .padding(10).frame(maxWidth: .infinity).background(.bar)
+        ToolbarSpacer(.flexible, placement: Self.controlsPlacement)
+        ToolbarItemGroup(placement: Self.controlsPlacement) {
+            NavigationLink(value: FigureRoute.profile(selected.person)) {
+                Label("View profile", systemImage: "person.crop.circle")
+            }
+            if selected.person != originalID {
+                Button("Back to original figure", systemImage: "arrow.uturn.backward") {
+                    selected = TreePerson(person: originalID, tier: 0)
+                    centre(scroll)
+                }
+            }
+        }
+    }
+
+    private static var controlsPlacement: ToolbarItemPlacement {
+        #if os(iOS)
+            .bottomBar
+        #else
+            .automatic
+        #endif
     }
 
     private func expand(_ nodes: inout [TreePerson], scroll: ScrollViewProxy) {
@@ -229,7 +262,7 @@ struct FigureFamilyTree: View {
         }
         Task { @MainActor in
             await Task.yield()
-            scroll.scrollTo(selected, anchor: .center)
+            centre(scroll)
         }
     }
 

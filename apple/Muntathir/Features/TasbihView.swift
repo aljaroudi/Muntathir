@@ -18,12 +18,20 @@ struct TasbihView: View {
 
     var body: some View {
         GeometryReader { geometry in
-            beadView
-                .frame(height: max(320, geometry.size.height))
+            // Fill the space without running under the bars; only very short windows scroll the beads.
+            if geometry.size.height >= Self.minimumHeight {
+                beadView
+            } else {
+                ScrollView {
+                    beadView
+                        .frame(width: geometry.size.width, height: Self.minimumHeight)
+                }
+            }
         }
         .padding(24)
         .frame(maxWidth: 560)
-        .frame(maxWidth: .infinity)
+        // The count sits over the beads, so the whole string moves beside a fold rather than splitting.
+        .clearOfFold()
         .background(Color.groupedBackground)
         .navigationTitle("Tasbih")
         .inlineNavigationTitle()
@@ -56,6 +64,9 @@ struct TasbihView: View {
             reset()
         }
     }
+
+    /// Room for the count, the phrase, and a pull of the beads; iPhone SE in landscape still fits.
+    private static let minimumHeight: CGFloat = 240
 
     private var beadView: some View {
         ZStack {

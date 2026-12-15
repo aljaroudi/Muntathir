@@ -8,7 +8,8 @@ struct ActivityProgressView: View {
     @Environment(\.locale) private var locale
 
     private var cardColumns: [GridItem] {
-        typeSize.isAccessibilitySize ? [GridItem(.flexible())] : [GridItem(.adaptive(minimum: 150), alignment: .top)]
+        // Two even columns rather than as many as fit, so the cards pair up instead of leaving a ragged row.
+        Array(repeating: GridItem(.flexible(), alignment: .top), count: typeSize.isAccessibilitySize ? 1 : 2)
     }
 
     private var totals: [ProgressActivityKind: Double] {
@@ -43,7 +44,7 @@ struct ActivityProgressView: View {
             }
             .padding()
             .frame(maxWidth: 700)
-            .frame(maxWidth: .infinity)
+            .clearOfFold()
         }
         .background(Color.groupedBackground)
         .navigationTitle("Activity")

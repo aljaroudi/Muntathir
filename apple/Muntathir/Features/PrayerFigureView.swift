@@ -4,6 +4,42 @@ import SwiftUI
 struct PrayerFigureView: View {
     let url: URL
     let time: Double
+    /// The bundled illustration follows the lesson clock, including recitation holds.
+    private static let postures = Bundle.main.url(forResource: "PrayerPostures", withExtension: "pdf")
+        .flatMap { CGPDFDocument($0 as CFURL) }
+    @State private var zoom = 1.0
+    @GestureState private var pinch = 1.0
+
+    var body: some View {
+        if let document = Self.postures, document.numberOfPages > 0,
+           let page = document.page(at: min(document.numberOfPages, max(1, Int((time * 24).rounded()) + 1)))
+        {
+            Canvas { context, size in
+                let side = min(size.width, size.height) * min(3.5, max(1, zoom * pinch))
+                let rect = CGRect(x: (size.width - side) / 2, y: (size.height - side) / 2, width: side, height: side)
+                context.withCGContext { cg in
+                    cg.translateBy(x: 0, y: size.height)
+                    cg.scaleBy(x: 1, y: -1)
+                    cg.concatenate(page.getDrawingTransform(.mediaBox, rect: rect, rotate: 0, preserveAspectRatio: true))
+                    cg.drawPDFPage(page)
+                }
+            }
+            .contentShape(Rectangle())
+            .gesture(MagnifyGesture().updating($pinch) { value, state, _ in
+                state = value.magnification
+            }.onEnded { zoom = min(3.5, max(1, zoom * $0.magnification)) })
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text("Prayer posture"))
+            .accessibilityIdentifier("prayer-figure-ready")
+        } else {
+            LegacyPrayerFigure(url: url, time: time)
+        }
+    }
+}
+
+private struct LegacyPrayerFigure: View {
+    let url: URL
+    let time: Double
     @State private var controller: AnimationPlaybackController?
     @State private var failed = false
     @State private var yaw = 0.55

@@ -6,7 +6,6 @@ struct TodayView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.locale) private var locale
     @Environment(\.verticalSizeClass) private var verticalSizeClass
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.dynamicTypeSize) private var typeSize
 
     @State private var weather: CurrentWeatherStore = {
@@ -33,6 +32,8 @@ struct TodayView: View {
     @State private var dailyAyah: Ayah?
     @Environment(\.scenePhase) private var scenePhase
     @State private var skyTitleHeight: CGFloat = 52
+    @State private var skyTitleWidth: CGFloat = 0
+    @ScaledMetric(relativeTo: .body) private var minimumColumnWidth: CGFloat = 320
     @State private var refreshedAt = Date.now
     @ScaledMetric(relativeTo: .body) private var prayerSymbolWidth: CGFloat = 28
     @ScaledMetric(relativeTo: .body) private var prayerCardWidth: CGFloat = 84
@@ -161,17 +162,22 @@ struct TodayView: View {
                 if sun != nil {
                     // Reserve sky, not a card: the sun stays visible while the prayer list scrolls.
                     VStack(spacing: 0) {
+                        // Aligned with the page's content, which widens once it has two columns.
+                        let twoColumns = TodayPage<EmptyView>.usesColumns(width: skyTitleWidth, minimumColumnWidth: minimumColumnWidth,
+                                                                          folded: false, typeSize: typeSize)
                         Text(title(now, engine: engine))
-                            .font(.largeTitle.bold())
+                            .font(verticalSizeClass == .compact ? .title.bold() : .largeTitle.bold())
                             .foregroundStyle(.white)
                             .shadow(color: .black.opacity(0.45), radius: 4, y: 1)
-                            .frame(maxWidth: horizontalSizeClass == .regular && !typeSize.isAccessibilitySize ? 1120 : 760,
-                                   alignment: .leading)
+                            .frame(maxWidth: TodayPage<EmptyView>.maximumWidth(twoColumns: twoColumns), alignment: .leading)
                             .padding(.horizontal, 16)
-                            .padding(.vertical, 6)
+                            .padding(.vertical, verticalSizeClass == .compact ? 2 : 6)
                             .frame(maxWidth: .infinity, alignment: .center)
                             .accessibilityAddTraits(.isHeader)
-                            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { skyTitleHeight = $0 }
+                            .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
+                                skyTitleHeight = size.height
+                                skyTitleWidth = size.width
+                            }
                         Color.clear.frame(height: skyHeight)
                             .accessibilityHidden(true)
                     }
@@ -323,8 +329,9 @@ struct TodayView: View {
         return referenceDate ?? max(date, refreshedAt)
     }
 
+    /// iPhone landscape keeps a thin band of sky so the cards, not the header, fill the short screen.
     private var skyHeight: CGFloat {
-        verticalSizeClass == .compact ? 96 : 148
+        verticalSizeClass == .compact ? 56 : 148
     }
 
     private func title(_ date: Date, engine: CalendarEngine) -> String {

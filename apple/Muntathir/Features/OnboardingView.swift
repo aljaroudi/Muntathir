@@ -17,7 +17,7 @@ struct OnboardingView: View {
                 }
                 .frame(maxWidth: 560, alignment: .leading)
                 .padding(24)
-                .frame(maxWidth: .infinity)
+                .clearOfFold()
             }
             .background(Color.groupedBackground)
             .navigationTitle("Set up Muntathir")

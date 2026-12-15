@@ -144,6 +144,7 @@ private struct PrayerLessonView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiate
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var playing = false
     @State private var finished = false
     @State private var speech = PrayerSpeech()
@@ -164,102 +165,120 @@ private struct PrayerLessonView: View {
         }
     }
 
-    var body: some View {
-        GeometryReader { geometry in
-            VStack(spacing: 0) {
-                PrayerFigureView(url: content.figureURL, time: poseTime)
-                    .frame(height: geometry.size.height * 0.46)
-                Divider()
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 14) {
-                        Text(LocalizedStringKey(step.label))
-                            .font(.subheadline.weight(.medium))
-                            .foregroundStyle(step.recommended ? Color.secondary : .primary)
-                            .underline(differentiate && step.recommended)
-                            .accessibilityValue(step.recommended ? Text("Recommended") : Text("Obligatory"))
-                        if !spoken.isEmpty {
-                            Text(recitation)
-                                .font(.title.weight(.medium))
-                                .lineSpacing(6)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .environment(\.layoutDirection, .rightToLeft)
-                                .accessibilityRepresentation {
-                                    VStack {
-                                        ForEach(spoken.indices, id: \.self) { i in
-                                            Text(verbatim: spoken[i].text)
-                                                .accessibilityValue(spoken[i].recommended ? Text("Recommended") : Text("Obligatory"))
-                                        }
-                                    }
+    /// The figure beside or above the step it demonstrates, whichever suits the window's shape and any fold.
+    @ViewBuilder private var lesson: some View {
+        if #available(iOS 27.1, macOS 27.1, *) {
+            ArrangementView {
+                figure
+                    .splitArrangementLayoutRatio(minHorizontal: 0.35, idealHorizontal: 0.5, maxHorizontal: 0.6,
+                                                 minVertical: 0.3, idealVertical: 0.46, maxVertical: 0.6)
+            } secondary: {
+                stepText
+            }
+            .arrangementViewStyle(.split)
+        } else {
+            GeometryReader { geometry in
+                let wide = geometry.size.width > geometry.size.height
+                // One layout value keeps the figure's identity, so it doesn't reload on rotation.
+                let layout = wide ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
+                // A short window keeps more room for the step under the bars.
+                let share = verticalSizeClass == .compact ? 0.4 : 0.46
+                layout {
+                    figure
+                        .frame(width: wide ? geometry.size.width * share : nil,
+                               height: wide ? nil : geometry.size.height * share)
+                    Divider()
+                    stepText
+                }
+                .frame(maxWidth: wide ? nil : 640)
+                .frame(maxWidth: .infinity)
+            }
+        }
+    }
+
+    private var figure: some View {
+        PrayerFigureView(url: content.figureURL, time: poseTime)
+    }
+
+    private var stepText: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                Text(LocalizedStringKey(step.label))
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(step.recommended ? Color.secondary : .primary)
+                    .underline(differentiate && step.recommended)
+                    .accessibilityValue(step.recommended ? Text("Recommended") : Text("Obligatory"))
+                if !spoken.isEmpty {
+                    Text(recitation)
+                        .font(.title.weight(.medium))
+                        .lineSpacing(6)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .environment(\.layoutDirection, .rightToLeft)
+                        .accessibilityRepresentation {
+                            VStack {
+                                ForEach(spoken.indices, id: \.self) { i in
+                                    Text(verbatim: spoken[i].text)
+                                        .accessibilityValue(spoken[i].recommended ? Text("Recommended") : Text("Obligatory"))
                                 }
+                            }
                         }
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding()
                 }
-                .id(index)
-                .frame(maxHeight: .infinity)
             }
-            .frame(maxWidth: 640)
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding()
+            .readingColumn()
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            VStack(spacing: 8) {
-                HStack {
-                    Button("Back") { move(to: index - 1) }
-                        .disabled(index == 0)
-                        .accessibilityIdentifier("prayer-step-back")
-                    Spacer()
-                    Button {
-                        if finished {
-                            move(to: 0)
-                        }
-                        playing.toggle()
-                    } label: {
-                        Image(systemName: playing ? "pause.fill" : "play.fill")
-                            .frame(width: 44, height: 44)
-                            .background(.tint.opacity(0.14), in: Circle())
-                    }
-                    .accessibilityLabel(playing ? Text("Pause") : Text("Play"))
-                    .accessibilityIdentifier("prayer-playback")
-                    Spacer()
-                    Button {
-                        if index == steps.count - 1 {
-                            dismiss()
-                        } else {
-                            move(to: index + 1)
-                        }
-                    } label: {
-                        Text(index == steps.count - 1 ? "Done" : "Next")
-                    }
-                }
-                .controlSize(.large)
-                Text("Rakʿah \(step.round) of \(steps.last?.round ?? 1)")
-                    .monospacedDigit().font(.footnote).foregroundStyle(.secondary)
+        .id(index)
+        .frame(maxHeight: .infinity)
+    }
+
+    @ViewBuilder private var controls: some View {
+        Button("Back", systemImage: "chevron.backward") { move(to: index - 1) }
+            .disabled(index == 0)
+            .accessibilityIdentifier("prayer-step-back")
+        Button(playing ? "Pause" as LocalizedStringKey : "Play", systemImage: playing ? "pause.fill" : "play.fill") {
+            if finished {
+                move(to: 0)
             }
-            .padding(.horizontal).padding(.vertical, 8)
-            .frame(maxWidth: 640)
-            .frame(maxWidth: .infinity)
-            .background(.bar)
+            playing.toggle()
         }
-        .task(id: index) { await playStep() }
-        .onChange(of: playing) { _, active in
-            if active {
-                speech.resume()
+        .accessibilityIdentifier("prayer-playback")
+        let last = index == steps.count - 1
+        Button(last ? "Done" as LocalizedStringKey : "Next", systemImage: last ? "checkmark" : "chevron.forward") {
+            if last {
+                dismiss()
             } else {
-                speech.pause()
+                move(to: index + 1)
             }
         }
-        .onChange(of: scenePhase) { _, phase in
-            if phase != .active {
+        .accessibilityIdentifier("prayer-step-next")
+    }
+
+    var body: some View {
+        lesson
+            .task(id: index) { await playStep() }
+            .onChange(of: playing) { _, active in
+                if active {
+                    speech.resume()
+                } else {
+                    speech.pause()
+                }
+            }
+            .onChange(of: scenePhase) { _, phase in
+                if phase != .active {
+                    playing = false
+                }
+            }
+            .onDisappear {
                 playing = false
+                speech.stop()
             }
-        }
-        .onDisappear {
-            playing = false
-            speech.stop()
-        }
-        .alert("Arabic voice unavailable", isPresented: $missingVoice) {}
-        .navigationTitle(prayer.title)
+            .alert("Arabic voice unavailable", isPresented: $missingVoice) {}
+            // Controls stay under the step they drive, clear of the fold, or join the vertical bar.
+            .bottomControls(status: Text("Rakʿah \(step.round) of \(steps.last?.round ?? 1)")) { controls }
+            // The lesson is a task, so its controls stay in the vertical bar before the tab bar does.
+            .prefersToolbarItems()
+            .navigationTitle(prayer.title)
         #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
         #endif

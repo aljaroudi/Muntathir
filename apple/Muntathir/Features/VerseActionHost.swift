@@ -32,10 +32,15 @@ struct VerseActionHost<Content: View>: View {
 
 struct VerseActionPresentation: ViewModifier {
     @Bindable var actions: VerseActionState
+    /// Where the share popover points; a whole page points at its middle rather than its edges.
+    var anchor: PopoverAttachmentAnchor = .rect(.bounds)
 
     func body(content: Content) -> some View {
         content
-            .sheet(item: $actions.sharedImage) { AyahShareSheet(image: $0.image) }
+            // A popover beside the verse where there's room; a sheet, as before, on iPhone.
+            .popover(item: $actions.sharedImage, attachmentAnchor: anchor) {
+                AyahShareSheet(image: $0.image).presentationCompactAdaptation(.sheet)
+            }
             .alert("Text copied", isPresented: $actions.copied) { Button("OK", role: .cancel) {} }
             .alert("Unable to save bookmark", isPresented: $actions.bookmarkFailed) { Button("OK", role: .cancel) {} }
             message: { Text("Please try again.") }

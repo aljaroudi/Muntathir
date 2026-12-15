@@ -9,6 +9,8 @@
         @State private var session = QiblaLocationSession()
         @State private var visible = false
         @State private var aligned = false
+        /// Moves the fix and its heading ring beside an active fold, to the centre of the larger side.
+        @State private var foldOffset: CGFloat = 0
 
         private var alignment: QiblaAlignment? {
             guard let location = session.location, let heading = session.heading else { return nil }
@@ -25,7 +27,7 @@
         var body: some View {
             Group {
                 if let location = session.location {
-                    QiblaMap(location: location, aligned: aligned, onOrientationChange: session.orientHeading)
+                    QiblaMap(location: location, aligned: aligned, focusOffset: foldOffset, onOrientationChange: session.orientHeading)
                         .accessibilityLabel(Text("Current location and direction to the Kaaba"))
                         .accessibilityIdentifier("qibla-map-ready")
                         .overlay {
@@ -43,11 +45,17 @@
                                         .accessibilityIdentifier("qibla-heading-indicator")
                                 }
                                 .shadow(color: .black.opacity(0.6), radius: 3)
+                                .offset(x: foldOffset)
                                 .allowsHitTesting(false)
                             }
                         }
                         .environment(\.layoutDirection, .leftToRight)
                         .ignoresSafeArea()
+                        .onGeometryChange(for: CGFloat.self) { proxy in
+                            let width = proxy.size.width
+                            let side = TodayPageGeometry.read(proxy).clearSide(in: width, content: width / 2 - 38 ... width / 2 + 38)
+                            return side.map { ($0.lowerBound + $0.upperBound - width) / 2 } ?? 0
+                        } action: { foldOffset = $0 }
                         .overlay(alignment: .bottom) {
                             alignmentBadge
                                 .padding(.horizontal, 24)
@@ -155,6 +163,8 @@
         static let kaaba = CLLocationCoordinate2D(latitude: 21.4225241, longitude: 39.8261818)
         let location: CLLocation
         var aligned = false
+        /// How far right of centre the fix sits.
+        var focusOffset: CGFloat = 0
         var onOrientationChange: (UIInterfaceOrientation) -> Void = { _ in }
 
         func makeCoordinator() -> Coordinator {
@@ -179,6 +189,7 @@
 
         func updateUIView(_ map: QiblaMapView, context: Context) {
             context.coordinator.aligned = aligned
+            map.focusOffset = focusOffset
             map.tintColor = aligned ? .systemGreen : .systemTeal
             for overlay in map.overlays {
                 if let renderer = map.renderer(for: overlay) as? MKPolylineRenderer {
@@ -243,6 +254,13 @@
         private var lastOrientation: UIInterfaceOrientation?
         private var focus: CLLocationCoordinate2D?
         private var lastSize: CGSize = .zero
+        var focusOffset: CGFloat = 0 {
+            didSet {
+                if focusOffset != oldValue {
+                    updateRegion()
+                }
+            }
+        }
 
         func centerOnFix(_ coordinate: CLLocationCoordinate2D) {
             focus = coordinate
@@ -264,6 +282,10 @@
             guard let focus, bounds.width > 0, bounds.height > 0 else { return }
             setRegion(MKCoordinateRegion(center: focus, latitudinalMeters: 150 * bounds.height / bounds.width,
                                          longitudinalMeters: 150), animated: false)
+            if focusOffset != 0 {
+                // Shift the map so the fix lands under the offset heading ring.
+                setCenter(convert(CGPoint(x: bounds.midX - focusOffset, y: bounds.midY), toCoordinateFrom: self), animated: false)
+            }
         }
     }
 #endif

@@ -75,6 +75,11 @@ struct MuntathirApp: App {
                 guard scenePhase == .active else { return }
                 await model.refreshInBackground()
             }
+            #if os(macOS)
+            // Keeps a mushaf page's 15 lines readable and the Tasbih beads unsqueezed; WindowGroup's
+            // automatic resizability already honours the content's minimum size.
+            .frame(minWidth: 720, minHeight: 560)
+            #endif
             #if os(macOS) && DEBUG
             .background {
                 if let size = Self.captureWindowSize {

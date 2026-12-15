@@ -4,6 +4,8 @@ struct QuranView: View {
     private let reader = QuranReader.shared
     @State private var query = Self.initialQuery
     @State private var submittedQuery = Self.initialQuery
+    @AppStorage("quranReadingMode") private var mode: QuranReadingMode = .verses
+    @Environment(\.splitState) private var splitState
 
     private static var initialQuery: String {
         #if DEBUG
@@ -18,8 +20,19 @@ struct QuranView: View {
     }
 
     var body: some View {
-        AdaptiveSplit(restorationKey: "quran", defaultSelection: .quran(.surah(1))) { selection in
+        AdaptiveSplit(restorationKey: "quran", defaultSelection: .quran(.surah(1)), detailFillsWidth: readsMushaf) { selection in
             list(selection: selection)
+        }
+    }
+
+    /// Mushaf pages take the whole width, so a wide window or an unfolded iPhone Duo can show facing pages.
+    private func readsMushaf(_ route: FigureRoute) -> Bool {
+        guard mode == .mushaf else { return false }
+        switch route {
+        case .quran(.surah), .quran(.verse), .opened(.quran(.surah), _, _), .opened(.quran(.verse), _, _):
+            return true
+        default:
+            return false
         }
     }
 
@@ -33,13 +46,16 @@ struct QuranView: View {
             .intentSearch(.quran) { query = $0; submittedQuery = $0 }
             .autocorrectionDisabled()
             .toolbar {
-                ToolbarItem(placement: .trailingBar) {
-                    Menu {
-                        QuranTranslationPicker()
-                    } label: {
-                        Label("Reading options", systemImage: "textformat")
-                    }.accessibilityIdentifier("quran-reading-options")
-                        .appTip(.translations)
+                // The reader beside the list has the same picker in its own menu.
+                if splitState?.detailHasReadingOptions != true {
+                    ToolbarItem(placement: .trailingBar) {
+                        Menu {
+                            QuranTranslationPicker()
+                        } label: {
+                            Label("Reading options", systemImage: "textformat")
+                        }.accessibilityIdentifier("quran-reading-options")
+                            .appTip(.translations)
+                    }
                 }
             }
     }
