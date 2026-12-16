@@ -277,7 +277,7 @@ struct TodayView: View {
             .font(.title3.weight(.medium))
             .monospacedDigit()
             .fixedSize(horizontal: true, vertical: false)
-            // SwiftUI's date Text can override the selected city's zone with the environment zone.
+            // SwiftUI's date Text can override the device location's zone with the environment zone.
             .accessibilityLabel(Text(verbatim: date.formatted(style.hour().minute())))
     }
 
@@ -466,7 +466,7 @@ struct UpcomingEventCard: View {
             // Separate suites so the layout choice doesn't leak into the other previews.
             let defaults = UserDefaults(suiteName: horizontal ? "Muntathir.SkyPreview.horizontal" : "Muntathir.SkyPreview")!
             let model = AppModel(defaults: defaults, cloud: nil)
-            model.select(SavedLocation(latitude: 21.4225, longitude: 39.8262, name: "Mecca", countryCode: "SA", timeZoneID: "Asia/Riyadh"))
+            model.applyLive(SavedLocation(latitude: 21.4225, longitude: 39.8262, countryCode: "SA", timeZoneID: "Asia/Riyadh"))
             model.update { $0.horizontalPrayerTimes = horizontal }
             _model = State(initialValue: model)
         }
@@ -496,11 +496,10 @@ struct UpcomingEventCard: View {
 #endif
 
 /// Today's empty prayer card: asks for the device location in place, so prayer times appear without
-/// leaving Today, and offers city search for people who keep location access off.
+/// leaving Today.
 private struct LocationPrompt: View {
     var message: LocalizedStringKey
     @Environment(AppModel.self) private var model
-    @State private var locating = false
 
     var body: some View {
         let service = model.locationService
@@ -510,34 +509,18 @@ private struct LocationPrompt: View {
             Text(message)
         } actions: {
             Button {
-                locating = true
                 service.locate()
             } label: {
-                if locating, service.isLocating {
+                if service.isLocating {
                     ProgressView()
                 } else {
                     Label("Use device location", systemImage: "location")
                 }
             }
             .buttonStyle(.borderedProminent)
-            .disabled(locating && service.isLocating)
+            .disabled(service.isLocating)
             .accessibilityIdentifier("use-device-location")
-            NavigationLink {
-                LocationPicker()
-            } label: {
-                Label("Search for a city", systemImage: "magnifyingglass")
-            }
-            .accessibilityIdentifier("search-for-a-city")
-            if locating, let message = service.message {
-                Text(message)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
-        }
-        .onChange(of: service.current) { _, location in
-            guard locating, let location else { return }
-            locating = false
-            model.applyLive(location)
+            LocationFeedback(service: service)
         }
     }
 }

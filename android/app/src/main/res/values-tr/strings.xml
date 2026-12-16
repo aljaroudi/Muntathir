@@ -68,8 +68,6 @@
     <string name="children_with_x">%s ile çocukları</string>
     <string name="chime">Çan melodisi</string>
     <string name="choose_a_language">Dil seçin</string>
-    <string name="choose_a_location">Konum seç</string>
-    <string name="choose_a_location_in_muntathir">Muntathir’de konum seç</string>
     <string name="choose_a_parentage_report">Bir soy rivayeti seç</string>
     <string name="choose_a_translation_to_read_alongside_arabic">Arapça metnin yanında okumak için bir çeviri seçin.</string>
     <string name="choose_prayer">Namazı seçin</string>
@@ -82,7 +80,7 @@
     <string name="confirmed_month">Onaylanan ay</string>
     <string name="continue_text">Devam et</string>
     <string name="copy_text">Metni kopyala</string>
-    <string name="could_not_find_your_location_search_for_a_city_i">Konumunuz bulunamadı. Bunun yerine bir şehir arayın.</string>
+    <string name="could_not_find_your_location_try_again">Konumunuz bulunamadı. Tekrar deneyin.</string>
     <string name="could_not_get_a_precise_current_location_try_aga">Geçerli tam konum alınamadı. Açık havada tekrar deneyin.</string>
     <string name="count_complete">Sayım tamamlandı</string>
     <string name="count_one_bead">Bir tane say</string>
@@ -96,7 +94,6 @@
     <string name="delete_highlight">Vurguyu sil</string>
     <string name="delete_this_highlight">Bu vurgu silinsin mi?</string>
     <string name="device_direction">Aygıt yönü</string>
-    <string name="device_location">Aygıt konumu</string>
     <string name="dhuhr">Öğle</string>
     <string name="dhuhr_prayer">Öğle namazı</string>
     <string name="discard_changes">Değişiklikleri sil</string>
@@ -191,8 +188,8 @@
     <string name="loading_quran">Kur’an yükleniyor…</string>
     <string name="local_naked_eye">Yerel çıplak gözle gözlem</string>
     <string name="location">Konum</string>
-    <string name="location_access_is_disabled_search_for_a_city_in">Konum erişimi kapalı. Bunun yerine bir şehir arayın.</string>
     <string name="simplified">Sadeleştirilmiş</string>
+    <string name="location_access_is_disabled_allow_it_in_settings">Konum erişimi kapalı. Namaz vakitlerini hesaplamak için Ayarlar\'dan izin verin.</string>
     <string name="maghrib">Akşam</string>
     <string name="maghrib_prayer">Akşam namazı</string>
     <string name="manual_month_correction">Elle ay düzeltmesi</string>
@@ -226,7 +223,6 @@
     <string name="no_figures_found">Kişi bulunamadı</string>
     <string name="no_highlights_yet">Henüz vurgu yok</string>
     <string name="no_observances_today">Bugün dinî gün yok</string>
-    <string name="no_places_found">Yer bulunamadı.</string>
     <string name="no_recorded_prayers_yet">Henüz kaydedilmiş namaz yok.</string>
     <string name="no_supplications_found">Dua bulunamadı</string>
     <string name="none">Yok</string>
@@ -255,7 +251,6 @@
     <string name="pink">Pembe</string>
     <string name="place_of_birth">Doğum yeri</string>
     <string name="place_of_death">Vefat yeri</string>
-    <string name="place_search_is_unavailable_try_again_when_onlin">Yer araması kullanılamıyor. İnternete bağlandığınızda tekrar deneyin.</string>
     <string name="place_the_phone_screen_up_with_the_front_camera">Telefonu ekranı yukarı bakacak şekilde, ön kamera secde sırasında ağzınızın bulunduğu yerin hemen gerisinde kalacak ve yüzünüz kamerayı örtecek biçimde yerleştirin.</string>
     <string name="please_try_again">Lütfen tekrar deneyin.</string>
     <string name="prayer">Namaz</string>
@@ -266,7 +261,6 @@
     <string name="prayer_reminders">Namaz hatırlatmaları</string>
     <string name="prayer_times">Namaz vakitleri</string>
     <string name="prayer_times_for_your_location">Konumunuz için namaz vakitleri</string>
-    <string name="prayer_times_for_your_saved_location">Kayıtlı konumunuz için namaz vakitleri.</string>
     <string name="prayer_times_unavailable_f2c66b">Namaz vakitleri kullanılamıyor</string>
     <string name="prayer_times_unavailable_for_this_location_and_d">Bu konum ve tarih için namaz vakitleri kullanılamıyor.</string>
     <string name="prayers">Namazlar</string>
@@ -310,14 +304,12 @@
     <string name="search_hadith">Hadislerde ara</string>
     <string name="search_all_books">Tüm kitaplarda ara</string>
     <string name="search_bookmarks">Yer imlerinde ara</string>
-    <string name="search_for_a_city">Şehir ara</string>
     <string name="search_highlights">Vurgularda ara</string>
     <string name="search_supplications">Dualarda ara</string>
     <string name="search_unavailable">Arama kullanılamıyor</string>
     <string name="searching">Aranıyor…</string>
     <string name="select_text_to_highlight_it">Vurgulamak için metni seçin.</string>
     <string name="select_text_to_highlight_it_use_the_passage_acti">Vurgulamak için metni seçin. Yer imi eklemek için metin bölümünün işlemlerini kullanın.</string>
-    <string name="selected_location">Seçilen konum</string>
     <string name="sermons_unavailable">Hutbelere erişilemiyor</string>
     <string name="set_location_in_app">Konumu uygulamada ayarla</string>
     <string name="set_up_muntathir">Muntathir’i kur</string>
@@ -363,7 +355,6 @@
     <string name="this_download_needs_an_update">Bu indirmenin güncellenmesi gerekiyor.</string>
     <string name="this_evening">Bu akşam</string>
     <string name="this_location_needs_to_be_updated_to_calculate_p">Namaz vakitlerini hesaplamak için bu konum güncellenmelidir.</string>
-    <string name="this_place_has_no_time_zone_choose_a_nearby_city">Bu yerin saat dilimi yok. Yakındaki bir şehri seçin.</string>
     <string name="tilt_left">Sola eğin</string>
     <string name="tilt_right">Sağa eğin</string>
     <string name="time_sensitive">Zamana Duyarlı</string>
@@ -400,6 +391,7 @@
     <string name="unable_to_update">Güncellenemedi</string>
     <string name="upcoming_prayer">Yaklaşan namaz</string>
     <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">Kaydetmek için ayet veya rivayetin işlem menüsündeki yer imi seçeneğini kullanın.</string>
+    <string name="update_location">Konumu güncelle</string>
     <string name="use_bookmark_to_save_a_passage">Bir metin bölümünü kaydetmek için yer imi kullanın.</string>
     <string name="use_device_location">Aygıt konumunu kullan</string>
     <string name="verse_x">Ayet %s</string>

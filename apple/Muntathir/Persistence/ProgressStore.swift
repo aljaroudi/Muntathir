@@ -54,7 +54,7 @@ import SwiftUI
                     for (kind, amount) in [(ProgressActivityKind.quranReading, 2700.0), (.hadithReading, 1200), (.supplicationReading, 420), (.tasbih, 1234)] {
                         store.saveActivity(ProgressActivity(kind: kind, amount: amount))
                     }
-                    let location = SavedLocation(latitude: 21.4225, longitude: 39.8262, name: "Mecca", countryCode: "SA", timeZoneID: "Asia/Riyadh")
+                    let location = SavedLocation(latitude: 21.4225, longitude: 39.8262, countryCode: "SA", timeZoneID: "Asia/Riyadh")
                     for (index, prayer) in PrayerProgress.prayers.enumerated() {
                         for offset in 0 ... index {
                             let day = Calendar(identifier: .gregorian).date(byAdding: .day, value: -offset, to: .now)!

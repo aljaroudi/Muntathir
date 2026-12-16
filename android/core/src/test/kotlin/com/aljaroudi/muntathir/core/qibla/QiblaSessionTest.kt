@@ -24,10 +24,16 @@ class QiblaSessionTest {
 
     @Test
     fun rejectsPoorAccuracy() {
-        for (accuracy in listOf(-1.0, 20.001, Double.NaN, Double.POSITIVE_INFINITY)) {
+        for (accuracy in listOf(-1.0, 50.001, Double.NaN, Double.POSITIVE_INFINITY)) {
             assertFalse(QiblaSession.accepts(fix(accuracy), since = now, now = now), "$accuracy")
         }
-        for (accuracy in listOf(0.0, 20.0)) assertTrue(QiblaSession.accepts(fix(accuracy), since = now, now = now))
+        for (accuracy in listOf(
+            0.0,
+            20.0,
+            50.0,
+        )) {
+            assertTrue(QiblaSession.accepts(fix(accuracy), since = now, now = now))
+        }
     }
 
     @Test

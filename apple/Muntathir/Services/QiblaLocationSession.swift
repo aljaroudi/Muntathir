@@ -35,7 +35,7 @@
         static func accepts(_ location: CLLocation, since start: Date, now: Date) -> Bool {
             CLLocationCoordinate2DIsValid(location.coordinate)
                 && location.horizontalAccuracy.isFinite
-                && (0 ... 20).contains(location.horizontalAccuracy)
+                && (0 ... 50).contains(location.horizontalAccuracy)
                 && location.timestamp >= start
                 && (0 ... 15).contains(now.timeIntervalSince(location.timestamp))
         }

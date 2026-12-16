@@ -108,7 +108,7 @@ private fun PrayerContent(
                     WidgetText(context.getString(R.string.prayer_times), 15f, font = WidgetFont.Strong)
                     Spacer(GlanceModifier.height(4.dp))
                     WidgetText(
-                        context.getString(R.string.choose_a_location_in_muntathir),
+                        context.getString(R.string.enable_location_in_muntathir),
                         13f,
                         font = WidgetFont.Secondary,
                         maxLines = 3,

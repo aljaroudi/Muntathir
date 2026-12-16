@@ -91,7 +91,7 @@ struct SettingsPageLabel: View {
     var body: some View {
         Group {
             if page == .location {
-                // Shows the current location, which is also how a pick on that page confirms itself.
+                // Shows the current location, if available.
                 LocationSettingLabel(isSelected: isSelected)
             } else {
                 Label(page.title, systemImage: page.symbol)
@@ -114,7 +114,7 @@ struct SettingsPageView: View {
             }
             .navigationTitle("General")
         case .location:
-            LocationPicker()
+            LocationSettings()
         case .prayers:
             Form {
                 PrayerCalculationSection()

@@ -23,7 +23,7 @@ Spec paths are relative to `apple/Muntathir/` unless noted. Read the listed Swif
 | Rulings | `Core/RulingsReader.swift`, `Services/RulingsAssetStore.swift`, `Features/RulingsView.swift` | On-demand pack, list-detail |
 | Smart search | `Services/SemanticSearch.swift`, `Features/MeaningSearchResults.swift`, `Core/SearchHistory.swift`, `Core/SearchRelevance.swift` | Same API and response validation |
 | Figures | `Core/FigureLibrary.swift`, `Features/Figure*.swift`, repo `shared/figures/` | List-detail; no family tree (matches iOS) |
-| Qibla | `Features/QiblaView.swift`, `Services/QiblaLocationSession.swift`, `Core/QiblaAlignment.swift` | Maps Compose hybrid. Rotation-vector heading + `GeomagneticField`. ≤20 m / ≤15 s fix. 60° haptic ramp, 5° lock, 8° release. |
+| Qibla | `Features/QiblaView.swift`, `Services/QiblaLocationSession.swift`, `Core/QiblaAlignment.swift` | Maps Compose hybrid. Rotation-vector heading + `GeomagneticField`. ≤50 m / ≤15 s fix. 60° haptic ramp, 5° lock, 8° release. |
 | Rakaat | `Core/Rakaat*.swift`, `Services/RakaatCamera.swift`, `Features/Rakaat*.swift` | CameraX `ImageAnalysis`, front camera, low res, ~10 fps, keep-latest |
 | Tasbih | `Core/TasbihSession.swift`, `Features/TasbihView.swift`, `TasbihBeadScene.swift` | Canvas bead strand. 40 dp pull, 34/33/33, haptics, accessibility action, reduced motion. |
 | Activity | `Core/PrayerProgress.swift`, `Core/ProgressActivity.swift`, `Persistence/ProgressStore.swift`, `Features/ProgressView.swift`, `ReadingActivity.swift` | Room. Max-not-sum merge. Timers pause in background or after 5 idle min. |

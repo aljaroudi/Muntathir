@@ -155,12 +155,10 @@ final class MuntathirUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.buttons["Today"].firstMatch.waitForExistence(timeout: 10))
         XCTAssertTrue(app.buttons["use-device-location"].firstMatch.exists)
-        app.buttons["search-for-a-city"].firstMatch.tap()
-        XCTAssertTrue(app.searchFields["Search for a city"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["Use device location"].exists)
+        XCTAssertFalse(app.buttons["search-for-a-city"].exists)
     }
 
-    @MainActor func testSettingsLocationOpensCityPicker() {
+    @MainActor func testSettingsLocationOffersAutomaticUpdates() {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
@@ -171,7 +169,7 @@ final class MuntathirUITests: XCTestCase {
             app.swipeUp()
         }
         location.tap()
-        XCTAssertTrue(app.searchFields["Search for a city"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.switches["automatic-location"].firstMatch.waitForExistence(timeout: 5))
     }
 
     @MainActor private func capture(_ name: String, in app: XCUIApplication) {

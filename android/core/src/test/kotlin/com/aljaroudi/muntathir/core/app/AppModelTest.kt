@@ -117,6 +117,17 @@ class AppModelTest {
         }
 
     @Test
+    fun foregroundRefreshRequiresMovementOrZoneChange() {
+        val device = DeviceState(onboardingCompleted = true, liveLocation = riyadh)
+        assertFalse(DeviceState().canRefreshLocation)
+        assertTrue(device.copy(liveLocation = null).shouldRefreshLocation(riyadh, 0.0))
+        assertFalse(device.shouldRefreshLocation(riyadh, 5.0))
+        assertTrue(device.shouldRefreshLocation(riyadh, 5.01))
+        assertTrue(device.shouldRefreshLocation(london, 0.1))
+        assertFalse(device.copy(automaticallyUpdateLocation = false).shouldRefreshLocation(london, 100.0))
+    }
+
+    @Test
     fun liveLocationStaysOnDevice() =
         runBlocking<Unit> {
             val storage = MemoryStorage()
@@ -130,6 +141,11 @@ class AppModelTest {
             assertEquals(1, storage.device.onboardingStep)
             model.completeOnboarding()
             assertEquals(DeviceState(onboardingCompleted = true, liveLocation = riyadh), storage.device)
+            assertTrue(model.state.value.device.automaticallyUpdateLocation)
+            model.setAutomaticLocation(false)
+            val restored = AppModel.load(storage, systemZone = ZoneOffset.UTC)
+            assertFalse(restored.state.value.device.automaticallyUpdateLocation)
+            assertEquals(riyadh, restored.state.value.location)
             // An invalid stored fix is dropped on load.
             storage.device = storage.device.copy(liveLocation = riyadh.copy(latitude = 99.0))
             assertEquals(

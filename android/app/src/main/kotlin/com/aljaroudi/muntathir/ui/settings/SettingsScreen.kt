@@ -207,7 +207,7 @@ fun SettingsScreen(
                     stringResource(R.string.location),
                     links.onLocation,
                     "settings-location",
-                    state.location?.let { Formats.place(it, locale) } ?: stringResource(R.string.not_selected),
+                    stringResource(if (state.location == null) R.string.not_selected else R.string.current_location),
                 )
             }
 
@@ -376,7 +376,7 @@ fun LinkRow(
 }
 
 @Composable
-private fun SwitchRow(
+internal fun SwitchRow(
     title: String,
     checked: Boolean,
     enabled: Boolean = true,

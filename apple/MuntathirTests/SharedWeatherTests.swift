@@ -4,7 +4,7 @@ import Testing
 
 @MainActor struct SharedWeatherTests {
     // Unique per test, since concurrent refreshes for the same location share one request.
-    private let location = SavedLocation(latitude: 21.42, longitude: 39.82, name: UUID().uuidString, countryCode: "SA", timeZoneID: "Asia/Riyadh")
+    private let location = SavedLocation(latitude: Double.random(in: 21.42 ... 21.43), longitude: 39.82, countryCode: "SA", timeZoneID: "Asia/Riyadh")
     private let now = Date(timeIntervalSince1970: 1_790_000_000)
 
     private func reading(at date: Date) -> WeatherReading {
@@ -38,7 +38,7 @@ import Testing
             throw URLError(.notConnectedToInternet)
         }
         #expect(expired == nil)
-        let other = SavedLocation(latitude: 51.5, longitude: 0, name: "London", countryCode: "GB", timeZoneID: "Europe/London")
+        let other = SavedLocation(latitude: 51.5, longitude: 0, countryCode: "GB", timeZoneID: "Europe/London")
         #expect(SharedWeatherStore.read(for: other, at: now, from: defaults) == nil)
     }
 

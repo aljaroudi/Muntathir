@@ -1,4 +1,3 @@
-import MapKit
 import SwiftUI
 import UserNotifications
 
@@ -34,7 +33,7 @@ struct LocationSettingLabel: View {
     var isSelected = false
 
     var body: some View {
-        let value = model.location?.name ?? String(localized: "Not selected")
+        let value = model.location == nil ? String(localized: "Not selected") : String(localized: "Current location")
         if isSelected {
             // Let List supply the selection foreground for both pieces of text.
             let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout())
@@ -226,76 +225,51 @@ struct SettingsSyncFooter: View {
     }
 }
 
-struct LocationPicker: View {
+struct LocationSettings: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.dismiss) private var dismissAction
-    @Environment(\.isSplitDetailRoot) private var isSplitDetailRoot
-    @State private var query = ""
-    @State private var usingDeviceLocation = false
-    var body: some View {
-        List {
-            Button("Use device location", systemImage: "location") {
-                usingDeviceLocation = true
-                model.locationService.locate()
-            }
-            if let current = model.locationService.current {
-                Button {
-                    model.applyLive(current)
-                    close()
-                } label: {
-                    Label(current.name, systemImage: "location.fill")
-                }
-            }
-            if model.locationService.isBusy {
-                ProgressView()
-            }
-            if let message = usingDeviceLocation ? model.locationService.message : model.locationService.searchMessage {
-                Text(message).foregroundStyle(.secondary)
-            }
-            ForEach(model.locationService.results, id: \.self) { item in
-                Button {
-                    if let location = model.locationService.saved(item) {
-                        SearchHistory.shared.record(query, in: .locations)
-                        usingDeviceLocation = false
-                        model.select(location)
-                        close()
-                    }
-                } label: {
-                    VStack(alignment: .leading) {
-                        Text(
-                            item.name ?? String(localized: "Selected location")
-                        )
-                        Text(
-                            item.addressRepresentations?.fullAddress(
-                                includingRegion: true,
-                                singleLine: true
-                            ) ?? ""
-                        ).font(.caption).foregroundStyle(Color.primary)
-                    }
-                }
-            }
-        }
-        .onChange(of: model.locationService.current) { _, location in
-            guard usingDeviceLocation, let location else { return }
-            model.applyLive(location)
-            close()
-        }
-        .navigationTitle("Choose a location").searchable(
-            text: $query,
-            placement: .alwaysVisible,
-            prompt: "Search for a city"
-        )
-        .searchHistory($query, area: .locations)
-        .onChange(of: query) { usingDeviceLocation = false }
-        .task(id: query) {
-            await model.locationService.search(query)
-        }
-    }
 
-    /// Returns to the previous screen; as a settings page it stays, and the list row shows the new location.
-    private func close() {
-        if !isSplitDetailRoot {
-            dismissAction()
+    var body: some View {
+        @Bindable var model = model
+        let service = model.locationService
+        List {
+            Section {
+                Button {
+                    service.locate()
+                } label: {
+                    if model.location == nil {
+                        Label("Use device location", systemImage: "location")
+                    } else {
+                        Label("Update location", systemImage: "location")
+                    }
+                }
+                .disabled(service.isLocating)
+                if service.isLocating {
+                    ProgressView()
+                }
+                LocationFeedback(service: service)
+            }
+            Section {
+                Toggle("Automatically update location", isOn: $model.automaticallyUpdateLocation)
+                    .accessibilityIdentifier("automatic-location")
+            } footer: {
+                Text("Checks for changes when you open the app.")
+            }
+        }
+        .navigationTitle("Current location")
+    }
+}
+
+struct LocationFeedback: View {
+    let service: LocationService
+
+    var body: some View {
+        if let message = service.message {
+            Text(message).font(.footnote).foregroundStyle(.secondary)
+            #if os(iOS)
+                if service.accessDenied, let url = URL(string: UIApplication.openSettingsURLString) {
+                    Link("Open Settings", destination: url)
+                }
+            #endif
         }
     }
 }

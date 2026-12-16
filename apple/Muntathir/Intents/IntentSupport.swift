@@ -12,7 +12,7 @@ enum MuntathirIntentError: Error, CustomLocalizedStringResourceConvertible {
 
     var localizedStringResource: LocalizedStringResource {
         switch self {
-        case .noLocation: "Choose a location in Muntathir to see prayer times."
+        case .noLocation: "Enable location in Muntathir to see prayer times."
         case .hadithMissing: "Hadith isn't downloaded yet. Open Muntathir to download it."
         case .supplicationsMissing: "Supplications aren't downloaded yet. Open Muntathir to download them."
         case .rulingsMissing: "Rulings aren't downloaded yet. Open Muntathir to download them."

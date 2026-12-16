@@ -4861,6 +4861,16 @@
         }
       }
     },
+    "Automatically update location" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحديث الموقع تلقائيًا"
+          }
+        }
+      }
+    },
     "Available tabs" : {
       "localizations" : {
         "ar" : {
@@ -7509,6 +7519,16 @@
         }
       }
     },
+    "Checks for changes when you open the app." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتحقق من تغيّر الموقع عند فتح التطبيق."
+          }
+        }
+      }
+    },
     "Children" : {
       "localizations" : {
         "ar" : {
@@ -7860,272 +7880,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "選擇書籍"
-          }
-        }
-      }
-    },
-    "Choose a location" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اختر موقعًا"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Standort wählen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elegir ubicación"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "انتخاب مکان"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choisir un lieu"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilih lokasi"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scegli posizione"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "場所を選択"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilih lokasi"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выбрать местоположение"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Konum seç"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "مقام منتخب کریں"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "选择位置"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "選擇位置"
-          }
-        }
-      }
-    },
-    "Choose a location in Muntathir" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اختر موقعًا في منتظِر"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Standort in Muntathir wählen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elegir ubicación en Muntathir"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "انتخاب مکان در منتظر"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choisir un lieu dans Muntathir"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilih lokasi di Muntathir"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scegli posizione in Muntathir"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Muntathirで場所を選択"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilih lokasi dalam Muntathir"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выбрать местоположение в Muntathir"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Muntathir’de konum seç"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "منتظر میں مقام منتخب کریں"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在 Muntathir 中选择位置"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在 Muntathir 中選擇位置"
-          }
-        }
-      }
-    },
-    "Choose a location in Muntathir to see prayer times." : {
-      "comment" : "Text displayed when the user hasn't selected a location in Muntathir to see prayer times.",
-      "isCommentAutoGenerated" : true,
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اختر موقعًا في «منتظر» لعرض أوقات الصلاة."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wähle in Muntathir einen Ort, um die Gebetszeiten zu sehen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige una ubicación en Muntathir para ver los horarios de oración."
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "برای دیدن اوقات نماز، در منتظر یک مکان انتخاب کنید."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choisissez un lieu dans Muntathir pour voir les horaires de prière."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilih lokasi di Muntathir untuk melihat waktu salat."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scegli una posizione in Muntathir per vedere gli orari di preghiera."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "礼拝時刻を表示するには、Muntathirで場所を選択してください。"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilih lokasi dalam Muntathir untuk melihat waktu solat."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выберите местоположение в Muntathir, чтобы увидеть время намаза."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Namaz vakitlerini görmek için Muntathir'de bir konum seçin."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "نماز کے اوقات دیکھنے کے لیے Muntathir میں کوئی مقام منتخب کریں۔"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在Muntathir中选择一个位置以查看礼拜时间。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在Muntathir中選擇一個位置以查看禮拜時間。"
           }
         }
       }
@@ -9101,90 +8855,90 @@
         }
       }
     },
-    "Could not find your location. Search for a city instead." : {
+    "Could not find your location. Try again." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تعذّر العثور على موقعك. ابحث عن مدينة بدلًا من ذلك."
+            "value" : "تعذّر تحديد موقعك. حاول مرة أخرى."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dein Standort wurde nicht gefunden. Suche stattdessen nach einer Stadt."
+            "value" : "Dein Standort wurde nicht gefunden. Versuche es erneut."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se pudo encontrar tu ubicación. Busca una ciudad."
+            "value" : "No se pudo encontrar tu ubicación. Inténtalo de nuevo."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "مکان شما پیدا نشد. به‌جای آن شهری را جست‌وجو کنید."
+            "value" : "مکان شما پیدا نشد. دوباره تلاش کنید."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Position introuvable. Recherchez plutôt une ville."
+            "value" : "Impossible de trouver votre position. Réessayez."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lokasi Anda tidak ditemukan. Cari kota sebagai gantinya."
+            "value" : "Lokasi Anda tidak ditemukan. Coba lagi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossibile trovare la tua posizione. Cerca una città."
+            "value" : "Impossibile trovare la tua posizione. Riprova."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "現在地が見つかりませんでした。代わりに都市を検索してください。"
+            "value" : "現在地が見つかりませんでした。もう一度お試しください。"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lokasi anda tidak dapat ditemui. Cari bandar sebagai ganti."
+            "value" : "Lokasi anda tidak ditemui. Cuba lagi."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не удалось определить геопозицию. Попробуйте найти город."
+            "value" : "Не удалось определить местоположение. Повторите попытку."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Konumunuz bulunamadı. Bunun yerine bir şehir arayın."
+            "value" : "Konumunuz bulunamadı. Tekrar deneyin."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "آپ کا مقام نہیں ملا۔ اس کے بجائے شہر تلاش کریں۔"
+            "value" : "آپ کا مقام نہیں مل سکا۔ دوبارہ کوشش کریں۔"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无法找到您的位置。请改为搜索城市。"
+            "value" : "找不到你的位置。请重试。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "找不到您的位置。請改為搜尋城市。"
+            "value" : "找不到你的位置。請再試一次。"
           }
         }
       }
@@ -9449,6 +9203,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "計數一顆念珠"
+          }
+        }
+      }
+    },
+    "Current location" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الموقع الحالي"
           }
         }
       }
@@ -10420,94 +10184,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "裝置方向"
-          }
-        }
-      }
-    },
-    "Device location" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "موقع الجهاز"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gerätestandort"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ubicación del dispositivo"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "مکان دستگاه"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Position de l’appareil"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lokasi perangkat"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Posizione del dispositivo"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "デバイスの位置情報"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lokasi peranti"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Геопозиция устройства"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aygıt konumu"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "آلے کا مقام"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "设备位置"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "裝置位置"
           }
         }
       }
@@ -11654,6 +11330,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "編輯標記"
+          }
+        }
+      }
+    },
+    "Enable location in Muntathir" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فعّل الموقع في منتظر"
+          }
+        }
+      }
+    },
+    "Enable location in Muntathir to see prayer times." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فعّل الموقع في منتظر لعرض مواقيت الصلاة."
           }
         }
       }
@@ -21223,90 +20919,90 @@
         }
       }
     },
-    "Location access is disabled. Search for a city instead." : {
+    "Location access is disabled. Allow it in Settings." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الوصول إلى الموقع معطّل. ابحث عن مدينة بدلًا من ذلك."
+            "value" : "الوصول إلى الموقع معطّل. اسمح به في الإعدادات لحساب أوقات الصلاة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Standortzugriff deaktiviert. Suche stattdessen nach einer Stadt."
+            "value" : "Standortzugriff ist deaktiviert. Erlaube ihn in den Einstellungen, um Gebetszeiten zu berechnen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El acceso a la ubicación está desactivado. Busca una ciudad."
+            "value" : "El acceso a la ubicación está desactivado. Permítelo en Ajustes para calcular los horarios de oración."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "دسترسی به مکان غیرفعال است. به‌جای آن شهری را جست‌وجو کنید."
+            "value" : "دسترسی به مکان غیرفعال است. برای محاسبهٔ اوقات نماز آن را در تنظیمات مجاز کنید."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’accès à la position est désactivé. Recherchez plutôt une ville."
+            "value" : "L'accès à la position est désactivé. Autorisez-le dans les Paramètres pour calculer les heures de prière."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Akses lokasi dinonaktifkan. Cari kota sebagai gantinya."
+            "value" : "Akses lokasi dinonaktifkan. Izinkan di Setelan untuk menghitung waktu salat."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’accesso alla posizione è disabilitato. Cerca una città."
+            "value" : "L'accesso alla posizione è disattivato. Consentilo nelle Impostazioni per calcolare gli orari di preghiera."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "位置情報へのアクセスが無効です。代わりに都市を検索してください。"
+            "value" : "位置情報へのアクセスがオフです。礼拝時刻を計算するには設定で許可してください。"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Akses lokasi dinyahdayakan. Cari bandar sebagai ganti."
+            "value" : "Akses lokasi dinyahdayakan. Benarkan dalam Tetapan untuk mengira waktu solat."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Доступ к геопозиции отключён. Попробуйте найти город."
+            "value" : "Доступ к местоположению отключён. Разрешите его в настройках, чтобы рассчитать время молитв."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Konum erişimi kapalı. Bunun yerine bir şehir arayın."
+            "value" : "Konum erişimi kapalı. Namaz vakitlerini hesaplamak için Ayarlar'dan izin verin."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "مقام تک رسائی بند ہے۔ اس کے بجائے شہر تلاش کریں۔"
+            "value" : "مقام تک رسائی بند ہے۔ نماز کے اوقات کے لیے ترتیبات میں اجازت دیں۔"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "位置访问已停用。请改为搜索城市。"
+            "value" : "位置访问已关闭。请在设置中允许，以计算礼拜时间。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "位置取用已停用。請改為搜尋城市。"
+            "value" : "位置存取已關閉。請在設定中允許，以計算禮拜時間。"
           }
         }
       }
@@ -25023,94 +24719,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "今天沒有紀念日"
-          }
-        }
-      }
-    },
-    "No places found." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "لم يتم العثور على أماكن."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keine Orte gefunden."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se encontraron lugares."
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "مکانی پیدا نشد."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aucun lieu trouvé."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tempat tidak ditemukan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nessun luogo trovato."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "場所が見つかりません。"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tiada tempat ditemui."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Места не найдены."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yer bulunamadı."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "کوئی جگہ نہیں ملی۔"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "未找到地点。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "找不到地點。"
           }
         }
       }
@@ -29276,94 +28884,6 @@
         }
       }
     },
-    "Place search is unavailable. Try again when online." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "البحث عن الأماكن غير متاح. حاول مجددًا عند الاتصال بالإنترنت."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ortssuche nicht verfügbar. Versuche es mit Internetverbindung erneut."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La búsqueda de lugares no está disponible. Inténtalo cuando tengas conexión."
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "جست‌وجوی مکان در دسترس نیست. پس از اتصال به اینترنت دوباره تلاش کنید."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recherche de lieux indisponible. Réessayez avec une connexion Internet."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pencarian tempat tidak tersedia. Coba lagi saat terhubung ke internet."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La ricerca dei luoghi non è disponibile. Riprova quando sei online."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "場所の検索を利用できません。インターネットに接続してから再試行してください。"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Carian tempat tidak tersedia. Cuba lagi apabila dalam talian."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Поиск мест недоступен. Повторите попытку при подключении к сети."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yer araması kullanılamıyor. İnternete bağlandığınızda tekrar deneyin."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "جگہ کی تلاش دستیاب نہیں۔ آن لائن ہونے پر دوبارہ کوشش کریں۔"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "地点搜索不可用。请联网后重试。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "地點搜尋無法使用。請連線後再試。"
-          }
-        }
-      }
-    },
     "Place the phone screen-up, with the front camera just behind your mouth’s position during sujood, so your face covers it." : {
       "localizations" : {
         "ar" : {
@@ -30510,94 +30030,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "您所在位置的禮拜時間"
-          }
-        }
-      }
-    },
-    "Prayer times for your saved location." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "أوقات الصلاة لموقعك المحفوظ."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gebetszeiten für deinen gespeicherten Standort."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Horarios de oración para tu ubicación guardada."
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اوقات نماز برای مکان ذخیره‌شدهٔ شما."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Horaires de prière pour votre lieu enregistré."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Waktu salat untuk lokasi tersimpan Anda."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Orari di preghiera per la posizione salvata."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "保存した場所の礼拝時刻。"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Waktu solat untuk lokasi tersimpan anda."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Время намаза для сохранённого местоположения."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kayıtlı konumunuz için namaz vakitleri."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "آپ کے محفوظ مقام کے لیے نماز کے اوقات۔"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "您已保存位置的礼拜时间。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "您已儲存位置的禮拜時間。"
           }
         }
       }
@@ -36190,94 +35622,6 @@
         }
       }
     },
-    "Search for a city" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ابحث عن مدينة"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stadt suchen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buscar una ciudad"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "جست‌وجوی شهر"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rechercher une ville"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cari kota"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cerca una città"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "都市を検索"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cari bandar"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Найти город"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Şehir ara"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "شہر تلاش کریں"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "搜索城市"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "搜尋城市"
-          }
-        }
-      }
-    },
     "Search for a word to see its root and meanings." : {
       "comment" : "A description of the Arabic Dictionary.",
       "isCommentAutoGenerated" : true,
@@ -37162,94 +36506,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "選取文字以標示重點。透過段落操作加入書籤。"
-          }
-        }
-      }
-    },
-    "Selected location" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الموقع المحدّد"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gewählter Standort"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ubicación seleccionada"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "مکان انتخاب‌شده"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lieu sélectionné"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lokasi yang dipilih"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Posizione selezionata"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "選択した場所"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lokasi dipilih"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выбранное местоположение"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seçilen konum"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "منتخب مقام"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "所选位置"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "所選位置"
           }
         }
       }
@@ -43095,94 +42351,6 @@
         }
       }
     },
-    "This place has no time zone. Choose a nearby city." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "لا توجد منطقة زمنية لهذا المكان. اختر مدينة قريبة."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dieser Ort hat keine Zeitzone. Wähle eine nahe Stadt."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Este lugar no tiene zona horaria. Elige una ciudad cercana."
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "این مکان منطقهٔ زمانی ندارد. شهر نزدیکی را انتخاب کنید."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ce lieu n’a pas de fuseau horaire. Choisissez une ville voisine."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tempat ini tidak memiliki zona waktu. Pilih kota terdekat."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Questo luogo non ha un fuso orario. Scegli una città vicina."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "この場所にはタイムゾーンがありません。近くの都市を選択してください。"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tempat ini tiada zon waktu. Pilih bandar berdekatan."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "У этого места нет часового пояса. Выберите ближайший город."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bu yerin saat dilimi yok. Yakındaki bir şehri seçin."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اس جگہ کا ٹائم زون نہیں ہے۔ قریبی شہر منتخب کریں۔"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此地点没有时区。请选择附近的城市。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此地點沒有時區。請選擇附近的城市。"
-          }
-        }
-      }
-    },
     "This tool isn't available on this device." : {
       "comment" : "Error thrown when the requested tool isn't available on the device.",
       "isCommentAutoGenerated" : true,
@@ -47608,6 +46776,94 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "即將到來的禮拜"
+          }
+        }
+      }
+    },
+    "Update location" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحديث الموقع"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standort aktualisieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizar ubicación"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "به‌روزرسانی مکان"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mettre à jour la position"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perbarui lokasi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiorna posizione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "位置情報を更新"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kemas kini lokasi"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновить местоположение"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konumu güncelle"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مقام اپ ڈیٹ کریں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新位置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新位置"
           }
         }
       }

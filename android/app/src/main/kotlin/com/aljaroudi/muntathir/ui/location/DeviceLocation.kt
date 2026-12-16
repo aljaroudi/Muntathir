@@ -37,8 +37,6 @@ import com.aljaroudi.muntathir.R
 import com.aljaroudi.muntathir.core.app.AppModel
 import com.aljaroudi.muntathir.core.location.SavedLocation
 import com.aljaroudi.muntathir.location.DeviceLocator
-import com.aljaroudi.muntathir.ui.components.Formats
-import com.aljaroudi.muntathir.ui.components.currentLocale
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -61,6 +59,15 @@ class DeviceLocationViewModel
         val location: StateFlow<SavedLocation?> =
             model.state.map { it.location }.stateIn(viewModelScope, SharingStarted.Eagerly, model.state.value.location)
 
+        val automatic =
+            model.state
+                .map { it.device.automaticallyUpdateLocation }
+                .stateIn(viewModelScope, SharingStarted.Eagerly, model.state.value.device.automaticallyUpdateLocation)
+
+        fun setAutomatic(enabled: Boolean) {
+            viewModelScope.launch { model.setAutomaticLocation(enabled) }
+        }
+
         private val mutableStatus = MutableStateFlow(LocateStatus.Idle)
         val status: StateFlow<LocateStatus> = mutableStatus.asStateFlow()
 
@@ -79,10 +86,7 @@ class DeviceLocationViewModel
         }
     }
 
-/**
- * Swift `LocationPicker`, GPS only: asks for coarse location, takes one fix and stores it on this device.
- * Shows the current place, progress and the iOS failure messages (without the city-search fallback).
- */
+/** Requests coarse location once and stores the fix on this device. */
 @Composable
 fun DeviceLocationSection(
     viewModel: DeviceLocationViewModel,
@@ -129,10 +133,10 @@ fun DeviceLocationControls(
                 Modifier.padding(start = ButtonDefaults.IconSpacing),
             )
         }
-        location?.let { location ->
+        if (location != null) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                Text(Formats.place(location, currentLocale()), Modifier.testTag("location-name"))
+                Text(stringResource(R.string.current_location), Modifier.testTag("location-name"))
             }
         }
         when (status) {

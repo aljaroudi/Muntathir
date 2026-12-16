@@ -6,9 +6,6 @@
     <string name="move_down">Nach unten</string>
     <string name="decrease_x">%1$s verringern</string>
     <string name="increase_x">%1$s erhöhen</string>
-    <string name="update_location">Standort aktualisieren</string>
-    <string name="location_access_is_disabled_allow_it_in_settings">Standortzugriff ist deaktiviert. Erlaube ihn in den Einstellungen, um Gebetszeiten zu berechnen.</string>
-    <string name="could_not_find_your_location_try_again">Dein Standort wurde nicht gefunden. Versuche es erneut.</string>
     <string name="system_default">Systemstandard</string>
     <string name="exact_alarms">Minutengenaue Wecker</string>
     <string name="exact_alarms_footer">Ohne diese Berechtigung können Hinweise bis zu 10 Minuten zu spät kommen.</string>

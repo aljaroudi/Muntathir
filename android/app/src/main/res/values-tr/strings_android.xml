@@ -6,9 +6,6 @@
     <string name="move_down">Aşağı taşı</string>
     <string name="decrease_x">%1$s azalt</string>
     <string name="increase_x">%1$s artır</string>
-    <string name="update_location">Konumu güncelle</string>
-    <string name="location_access_is_disabled_allow_it_in_settings">Konum erişimi kapalı. Namaz vakitlerini hesaplamak için Ayarlar\'dan izin verin.</string>
-    <string name="could_not_find_your_location_try_again">Konumunuz bulunamadı. Tekrar deneyin.</string>
     <string name="system_default">Sistem varsayılanı</string>
     <string name="exact_alarms">Dakikası dakikasına alarmlar</string>
     <string name="exact_alarms_footer">Bu izin olmadan uyarılar 10 dakikaya kadar gecikebilir.</string>

@@ -92,18 +92,16 @@ struct ContentView: View {
             .task { await QuranTranslationStore.shared.monitor() }
             .task { await AssetPackUpdates.shared.run(.launch) }
             .task { await MuntathirShortcuts.refresh() }
-            .onChange(of: model.locationService.current) { _, location in
-                if model.liveLocation != nil, let location {
-                    model.applyLive(location)
-                }
-            }
-            .onChange(of: scenePhase) { _, phase in
+            .onChange(of: scenePhase, initial: true) { _, phase in
                 if phase == .background {
                     hadithSession.save()
                     hadithAssets.cancelIntegrityCheck()
                     supplicationAssets.cancelIntegrityCheck()
                 }
                 if phase == .active {
+                    if model.onboardingCompleted, model.automaticallyUpdateLocation, !ProcessInfo.processInfo.arguments.contains("--ui-testing") {
+                        model.locationService.locate(automatically: true)
+                    }
                     model.reschedule()
                     Task { await AssetPackUpdates.shared.run(.foreground) }
                 }

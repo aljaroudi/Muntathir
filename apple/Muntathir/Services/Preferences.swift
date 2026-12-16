@@ -1,9 +1,9 @@
+import CoreLocation
 import Foundation
 import Observation
 import WidgetKit
 
 struct Preferences: Codable, Equatable, Sendable {
-    var savedLocation: SavedLocation?
     var prayerMethod: PrayerMethod = .tehran
     var imsakMinutes = 10
     var enabledPrayers: Set<PrayerName> = [.fajr, .dhuhr, .maghrib]
@@ -29,7 +29,7 @@ struct Preferences: Codable, Equatable, Sendable {
 
     enum CodingKeys: String, CodingKey {
         case timeSensitiveNotifications, notificationSound, sunsetSound, otherTimesSound, calendarEventNotifications
-        case showFeelsLikeTemperature, horizontalPrayerTimes, savedLocation, prayerMethod, imsakMinutes, enabledPrayers, announcementNotifications, tabShortcuts, monthOffsets, hiddenPrayers
+        case showFeelsLikeTemperature, horizontalPrayerTimes, prayerMethod, imsakMinutes, enabledPrayers, announcementNotifications, tabShortcuts, monthOffsets, hiddenPrayers
     }
 
     init() {}
@@ -37,7 +37,6 @@ struct Preferences: Codable, Equatable, Sendable {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         showFeelsLikeTemperature = try c.decodeIfPresent(Bool.self, forKey: .showFeelsLikeTemperature) ?? false
         horizontalPrayerTimes = try c.decodeIfPresent(Bool.self, forKey: .horizontalPrayerTimes) ?? true
-        savedLocation = try c.decodeIfPresent(SavedLocation.self, forKey: .savedLocation)
         prayerMethod = try c.decodeIfPresent(PrayerMethod.self, forKey: .prayerMethod) ?? .tehran
         imsakMinutes = try min(120, max(0, c.decodeIfPresent(Int.self, forKey: .imsakMinutes) ?? 10))
         enabledPrayers = try c.decodeIfPresent(Set<PrayerName>.self, forKey: .enabledPrayers) ?? [.fajr, .dhuhr, .maghrib]
@@ -55,8 +54,7 @@ struct Preferences: Codable, Equatable, Sendable {
     }
 
     var isValid: Bool {
-        (savedLocation == nil || savedLocation!.isValid)
-            && monthOffsets.allSatisfy { $0.month.isValid && (-2 ... 2).contains($0.days) }
+        monthOffsets.allSatisfy { $0.month.isValid && (-2 ... 2).contains($0.days) }
             && Set(monthOffsets.map(\.month)).count == monthOffsets.count
     }
 }
@@ -66,11 +64,15 @@ struct Preferences: Codable, Equatable, Sendable {
     private(set) var onboardingStep: Int
     private(set) var preferences: Preferences
     private(set) var confirmations: [Announcement] = []
-    var liveLocation: SavedLocation?
+    private(set) var location: SavedLocation?
     var error: String?
     /// Observances only: the daily verse is read where it's shown, off the main actor, rather than at launch.
     let content = ContentLibrary(events: ContentLibrary.loadEvents())
     let locationService = LocationService()
+    var automaticallyUpdateLocation: Bool {
+        didSet { defaults.set(automaticallyUpdateLocation, forKey: "automaticallyUpdateLocation") }
+    }
+
     let notifications = NotificationService()
     private let feedClient: FeedClient?
     private let defaults: UserDefaults
@@ -80,9 +82,6 @@ struct Preferences: Codable, Equatable, Sendable {
     private var notificationTask: Task<Void, Never>?
     private var calendarRevision = 0
     private let key = "preferences.v1"
-    var location: SavedLocation? {
-        liveLocation ?? preferences.savedLocation
-    }
 
     var zone: TimeZone {
         location?.timeZone ?? .current
@@ -111,15 +110,19 @@ struct Preferences: Codable, Equatable, Sendable {
     @ObservationIgnored private var engineCache: (inputs: EngineInputs, engine: CalendarEngine)?
 
     init(defaults: UserDefaults = .standard, cloud: NSUbiquitousKeyValueStore? = .default, feedClient: FeedClient? = nil) {
+        automaticallyUpdateLocation = defaults.object(forKey: "automaticallyUpdateLocation") as? Bool ?? true
         self.defaults = defaults; self.cloud = cloud
         onboardingCompleted = defaults.bool(forKey: "onboardingCompleted")
         onboardingStep = min(Self.lastOnboardingStep, max(0, defaults.integer(forKey: "onboardingStep")))
         self.feedClient = feedClient
         let decoded = defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(Preferences.self, from: $0) }
         preferences = decoded?.isValid == true ? decoded! : Preferences()
-        liveLocation = defaults.data(forKey: "deviceLocation.v1")
+        location = defaults.data(forKey: "deviceLocation.v1")
             .flatMap { try? JSONDecoder().decode(SavedLocation.self, from: $0) }
             .flatMap { $0.isValid ? $0 : nil }
+        locationService.onFix = { [weak self] fix, automatic in
+            self?.applyLive(fix, automatic: automatic)
+        }
         if let feed = feedClient?.cachedFeed(), let location,
            let matching = try? feed.matching(location: location, sourceID: CalendarSource.middleEast),
            (try? CalendarEngine(timeZone: zone, offsets: preferences.monthOffsets, confirmed: matching.map(\.correction))) != nil
@@ -169,7 +172,7 @@ struct Preferences: Codable, Equatable, Sendable {
 
     func receiveSyncedPreferences(_ data: Data) {
         guard let incoming = try? JSONDecoder().decode(Preferences.self, from: data), incoming.isValid else { return }
-        guard (try? CalendarEngine(timeZone: (liveLocation ?? incoming.savedLocation)?.timeZone ?? .current,
+        guard (try? CalendarEngine(timeZone: location?.timeZone ?? .current,
                                    offsets: incoming.monthOffsets, confirmed: confirmations.map(\.correction))) != nil else { return }
         calendarRevision += 1
         preferences = incoming
@@ -185,7 +188,7 @@ struct Preferences: Codable, Equatable, Sendable {
         updated.tabShortcuts = AppTool.normalized(updated.tabShortcuts.map(\.rawValue))
         guard updated.isValid, let data = try? JSONEncoder().encode(updated) else { error = String(localized: "Invalid preferences."); return false }
         do {
-            _ = try CalendarEngine(timeZone: (liveLocation ?? updated.savedLocation)?.timeZone ?? .current,
+            _ = try CalendarEngine(timeZone: location?.timeZone ?? .current,
                                    offsets: updated.monthOffsets, confirmed: confirmations.map(\.correction))
         } catch { self.error = error.localizedDescription; return false }
         calendarRevision += 1
@@ -194,23 +197,23 @@ struct Preferences: Codable, Equatable, Sendable {
         return true
     }
 
-    func select(_ location: SavedLocation) {
+    func applyLive(_ location: SavedLocation, automatic: Bool = false) {
         guard location.isValid else { return }
-        let previous = liveLocation
-        liveLocation = nil
-        if update({ $0.savedLocation = location }) {
-            defaults.removeObject(forKey: "deviceLocation.v1")
-        } else {
-            liveLocation = previous
+        if automatic {
+            guard automaticallyUpdateLocation else { return }
+            if let previous = self.location, previous.timeZoneID == location.timeZoneID {
+                let from = CLLocation(latitude: previous.latitude, longitude: previous.longitude)
+                let to = CLLocation(latitude: location.latitude, longitude: location.longitude)
+                guard from.distance(from: to) > 5000 else { return }
+            }
         }
-    }
-
-    func applyLive(_ location: SavedLocation) {
-        guard location.isValid, let data = try? JSONEncoder().encode(location) else { return }
-        do { _ = try CalendarEngine(timeZone: location.timeZone, offsets: preferences.monthOffsets, confirmed: confirmations.map(\.correction)) }
+        guard let data = try? JSONEncoder().encode(location) else { return }
+        let matching = (try? feedClient?.cachedFeed()?.matching(location: location, sourceID: CalendarSource.middleEast)) ?? []
+        do { _ = try CalendarEngine(timeZone: location.timeZone, offsets: preferences.monthOffsets, confirmed: matching.map(\.correction)) }
         catch { self.error = error.localizedDescription; return }
         calendarRevision += 1
-        liveLocation = location
+        confirmations = matching
+        self.location = location
         defaults.set(data, forKey: "deviceLocation.v1")
         reschedule()
     }

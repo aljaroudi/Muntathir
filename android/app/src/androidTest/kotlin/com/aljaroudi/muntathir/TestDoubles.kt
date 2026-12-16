@@ -28,7 +28,7 @@ class FakeLocator(
 ) : DeviceLocator {
     override fun hasPermission() = true
 
-    override suspend fun locate() = fix
+    override suspend fun locate(allowGpsFallback: Boolean) = fix
 
     companion object {
         val MECCA = SavedLocation(21.4225, 39.8262, "Asia/Riyadh")

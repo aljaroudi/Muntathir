@@ -70,8 +70,6 @@
     <string name="children_with_x">Дети с %s</string>
     <string name="chime">Перезвон</string>
     <string name="choose_a_language">Выберите язык</string>
-    <string name="choose_a_location">Выбрать местоположение</string>
-    <string name="choose_a_location_in_muntathir">Выбрать местоположение в Muntathir</string>
     <string name="choose_a_parentage_report">Выбрать предание о происхождении</string>
     <string name="choose_a_translation_to_read_alongside_arabic">Выберите перевод для чтения вместе с арабским текстом.</string>
     <string name="choose_prayer">Выберите молитву</string>
@@ -84,7 +82,7 @@
     <string name="confirmed_month">Подтверждённый месяц</string>
     <string name="continue_text">Продолжить</string>
     <string name="copy_text">Скопировать текст</string>
-    <string name="could_not_find_your_location_search_for_a_city_i">Не удалось определить геопозицию. Попробуйте найти город.</string>
+    <string name="could_not_find_your_location_try_again">Не удалось определить местоположение. Повторите попытку.</string>
     <string name="could_not_get_a_precise_current_location_try_aga">Не удалось определить точную текущую геопозицию. Повторите попытку на улице.</string>
     <string name="count_complete">Подсчёт завершён</string>
     <string name="count_one_bead">Отсчитать одну бусину</string>
@@ -98,7 +96,6 @@
     <string name="delete_highlight">Удалить выделение</string>
     <string name="delete_this_highlight">Удалить это выделение?</string>
     <string name="device_direction">Направление устройства</string>
-    <string name="device_location">Геопозиция устройства</string>
     <string name="dhuhr">Зухр</string>
     <string name="dhuhr_prayer">Намаз зухр</string>
     <string name="discard_changes">Отменить изменения</string>
@@ -193,8 +190,8 @@
     <string name="loading_quran">Загрузка Корана…</string>
     <string name="local_naked_eye">Местное наблюдение невооружённым глазом</string>
     <string name="location">Местоположение</string>
-    <string name="location_access_is_disabled_search_for_a_city_in">Доступ к геопозиции отключён. Попробуйте найти город.</string>
     <string name="simplified">Упрощённый</string>
+    <string name="location_access_is_disabled_allow_it_in_settings">Доступ к местоположению отключён. Разрешите его в настройках, чтобы рассчитать время молитв.</string>
     <string name="maghrib">Магриб</string>
     <string name="maghrib_prayer">Намаз магриб</string>
     <string name="manual_month_correction">Ручная корректировка месяца</string>
@@ -228,7 +225,6 @@
     <string name="no_figures_found">Никого не найдено</string>
     <string name="no_highlights_yet">Выделений пока нет</string>
     <string name="no_observances_today">Сегодня нет памятных дат</string>
-    <string name="no_places_found">Места не найдены.</string>
     <string name="no_recorded_prayers_yet">Пока нет записанных молитв.</string>
     <string name="no_supplications_found">Мольбы не найдены</string>
     <string name="none">Нет</string>
@@ -257,7 +253,6 @@
     <string name="pink">Розовый</string>
     <string name="place_of_birth">Место рождения</string>
     <string name="place_of_death">Место смерти</string>
-    <string name="place_search_is_unavailable_try_again_when_onlin">Поиск мест недоступен. Повторите попытку при подключении к сети.</string>
     <string name="place_the_phone_screen_up_with_the_front_camera">Положите телефон экраном вверх так, чтобы передняя камера находилась чуть позади положения рта при земном поклоне и лицо закрывало её.</string>
     <string name="please_try_again">Повторите попытку.</string>
     <string name="prayer">Молитва</string>
@@ -268,7 +263,6 @@
     <string name="prayer_reminders">Напоминания о намазе</string>
     <string name="prayer_times">Время намаза</string>
     <string name="prayer_times_for_your_location">Время намаза для вашего местоположения</string>
-    <string name="prayer_times_for_your_saved_location">Время намаза для сохранённого местоположения.</string>
     <string name="prayer_times_unavailable_f2c66b">Время намаза недоступно</string>
     <string name="prayer_times_unavailable_for_this_location_and_d">Время намаза для этого места и даты недоступно.</string>
     <string name="prayers">Намазы</string>
@@ -312,14 +306,12 @@
     <string name="search_hadith">Поиск хадисов</string>
     <string name="search_all_books">Искать во всех книгах</string>
     <string name="search_bookmarks">Поиск закладок</string>
-    <string name="search_for_a_city">Найти город</string>
     <string name="search_highlights">Поиск выделений</string>
     <string name="search_supplications">Поиск мольб</string>
     <string name="search_unavailable">Поиск недоступен</string>
     <string name="searching">Поиск…</string>
     <string name="select_text_to_highlight_it">Выберите текст, чтобы выделить его.</string>
     <string name="select_text_to_highlight_it_use_the_passage_acti">Выделите текст, чтобы подсветить его. Добавьте закладку через меню действий отрывка.</string>
-    <string name="selected_location">Выбранное местоположение</string>
     <string name="sermons_unavailable">Проповеди недоступны</string>
     <string name="set_location_in_app">Указать местоположение в приложении</string>
     <string name="set_up_muntathir">Настроить Muntathir</string>
@@ -365,7 +357,6 @@
     <string name="this_download_needs_an_update">Эту загрузку необходимо обновить.</string>
     <string name="this_evening">Сегодня вечером</string>
     <string name="this_location_needs_to_be_updated_to_calculate_p">Это местоположение нужно обновить для расчёта времени намаза.</string>
-    <string name="this_place_has_no_time_zone_choose_a_nearby_city">У этого места нет часового пояса. Выберите ближайший город.</string>
     <string name="tilt_left">Наклоните влево</string>
     <string name="tilt_right">Наклоните вправо</string>
     <string name="time_sensitive">Срочные уведомления</string>
@@ -402,6 +393,7 @@
     <string name="unable_to_update">Не удалось обновить</string>
     <string name="upcoming_prayer">Предстоящий намаз</string>
     <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">Чтобы сохранить аят или предание, добавьте закладку в меню действий.</string>
+    <string name="update_location">Обновить местоположение</string>
     <string name="use_bookmark_to_save_a_passage">Используйте закладку, чтобы сохранить отрывок.</string>
     <string name="use_device_location">Использовать геопозицию устройства</string>
     <string name="verse_x">Аят %s</string>

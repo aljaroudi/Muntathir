@@ -6,9 +6,6 @@
     <string name="move_down">Bajar</string>
     <string name="decrease_x">Reducir %1$s</string>
     <string name="increase_x">Aumentar %1$s</string>
-    <string name="update_location">Actualizar ubicación</string>
-    <string name="location_access_is_disabled_allow_it_in_settings">El acceso a la ubicación está desactivado. Permítelo en Ajustes para calcular los horarios de oración.</string>
-    <string name="could_not_find_your_location_try_again">No se pudo encontrar tu ubicación. Inténtalo de nuevo.</string>
     <string name="system_default">Predeterminado del sistema</string>
     <string name="exact_alarms">Alarmas al minuto</string>
     <string name="exact_alarms_footer">Sin este permiso, los avisos pueden llegar hasta 10 minutos tarde.</string>

@@ -4,7 +4,7 @@ import SwiftData
 import Testing
 
 struct PrayerProgressTests {
-    private let location = SavedLocation(latitude: 21.4225, longitude: 39.8262, name: "Mecca", countryCode: "SA", timeZoneID: "Asia/Riyadh")
+    private let location = SavedLocation(latitude: 21.4225, longitude: 39.8262, countryCode: "SA", timeZoneID: "Asia/Riyadh")
     private let day = Date(timeIntervalSince1970: 1_794_520_800)
 
     @Test func selection() {
@@ -77,7 +77,7 @@ struct PrayerProgressTests {
 
     @Test(arguments: [("2026-11-01T06:30:00Z", "2026-10-31"), ("2026-03-08T07:30:00Z", "2026-03-07")])
     func dstAndTravelKeepPrayerDay(instant: String, expectedDay: String) throws {
-        let newYork = SavedLocation(latitude: 40.7128, longitude: -74.006, name: "New York", countryCode: "US", timeZoneID: "America/New_York")
+        let newYork = SavedLocation(latitude: 40.7128, longitude: -74.006, countryCode: "US", timeZoneID: "America/New_York")
         let date = try #require(ISO8601DateFormatter().date(from: instant))
         let record = PrayerProgress.snapshot(prayer: .isha, at: date, location: newYork, method: .jafari)
         #expect(record.prayerDay == expectedDay)

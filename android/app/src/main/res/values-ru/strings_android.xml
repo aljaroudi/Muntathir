@@ -6,9 +6,6 @@
     <string name="move_down">Переместить вниз</string>
     <string name="decrease_x">Уменьшить: %1$s</string>
     <string name="increase_x">Увеличить: %1$s</string>
-    <string name="update_location">Обновить местоположение</string>
-    <string name="location_access_is_disabled_allow_it_in_settings">Доступ к местоположению отключён. Разрешите его в настройках, чтобы рассчитать время молитв.</string>
-    <string name="could_not_find_your_location_try_again">Не удалось определить местоположение. Повторите попытку.</string>
     <string name="system_default">Как в системе</string>
     <string name="exact_alarms">Будильники с точностью до минуты</string>
     <string name="exact_alarms_footer">Без этого разрешения напоминания могут приходить с опозданием до 10 минут.</string>

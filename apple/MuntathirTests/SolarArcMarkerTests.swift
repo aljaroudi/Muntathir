@@ -3,7 +3,7 @@ import Foundation
 import Testing
 
 struct SolarArcMarkerTests {
-    private let location = SavedLocation(latitude: 0, longitude: 0, name: "Equator", countryCode: "", timeZoneID: "GMT")
+    private let location = SavedLocation(latitude: 0, longitude: 0, countryCode: "", timeZoneID: "GMT")
 
     private func time(_ hour: Int) -> Date {
         Date(timeIntervalSince1970: 1_773_964_800).addingTimeInterval(Double(hour) * 3600) // 2026-03-20 UTC

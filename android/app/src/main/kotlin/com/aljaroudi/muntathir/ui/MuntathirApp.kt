@@ -76,10 +76,15 @@ class MainViewModel
         fun onBackground() = libraries.onBackground()
 
         private suspend fun followDevice() {
-            val current = model.state.value.device.liveLocation ?: return
+            val device = model.state.value.device
+            if (!device.canRefreshLocation) return
+            val current = device.liveLocation
             if (!locator.hasPermission()) return
-            val fix = locator.locate() ?: return
-            if (fix.timeZoneID != current.timeZoneID || distanceKm(fix, current) > MOVED_KM) model.applyLive(fix)
+            val fix = locator.locate(allowGpsFallback = false) ?: return
+            val latest = model.state.value.device
+            if (latest.liveLocation != current) return
+            val movedKm = current?.let { distanceKm(fix, it) } ?: 0.0
+            if (latest.shouldRefreshLocation(fix, movedKm)) model.applyLive(fix)
         }
 
         private fun distanceKm(
@@ -89,11 +94,6 @@ class MainViewModel
             val results = FloatArray(1)
             android.location.Location.distanceBetween(a.latitude, a.longitude, b.latitude, b.longitude, results)
             return results[0] / 1000.0
-        }
-
-        private companion object {
-            /** Prayer times shift by about a minute per 15–20 km; ignore jitter between fixes. */
-            const val MOVED_KM = 5.0
         }
     }
 

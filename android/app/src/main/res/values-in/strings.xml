@@ -67,8 +67,6 @@
     <string name="children_with_x">Anak bersama %s</string>
     <string name="chime">Lonceng lembut</string>
     <string name="choose_a_language">Pilih bahasa</string>
-    <string name="choose_a_location">Pilih lokasi</string>
-    <string name="choose_a_location_in_muntathir">Pilih lokasi di Muntathir</string>
     <string name="choose_a_parentage_report">Pilih riwayat nasab</string>
     <string name="choose_a_translation_to_read_alongside_arabic">Pilih terjemahan untuk dibaca bersama teks Arab.</string>
     <string name="choose_prayer">Pilih salat</string>
@@ -81,7 +79,7 @@
     <string name="confirmed_month">Bulan terkonfirmasi</string>
     <string name="continue_text">Lanjutkan</string>
     <string name="copy_text">Salin teks</string>
-    <string name="could_not_find_your_location_search_for_a_city_i">Lokasi Anda tidak ditemukan. Cari kota sebagai gantinya.</string>
+    <string name="could_not_find_your_location_try_again">Lokasi Anda tidak ditemukan. Coba lagi.</string>
     <string name="could_not_get_a_precise_current_location_try_aga">Tidak dapat memperoleh lokasi saat ini secara presisi. Coba lagi di luar ruangan.</string>
     <string name="count_complete">Hitungan selesai</string>
     <string name="count_one_bead">Hitung satu manik</string>
@@ -95,7 +93,6 @@
     <string name="delete_highlight">Hapus sorotan</string>
     <string name="delete_this_highlight">Hapus sorotan ini?</string>
     <string name="device_direction">Arah perangkat</string>
-    <string name="device_location">Lokasi perangkat</string>
     <string name="dhuhr">Zuhur</string>
     <string name="dhuhr_prayer">Salat Zuhur</string>
     <string name="discard_changes">Buang perubahan</string>
@@ -190,8 +187,8 @@
     <string name="loading_quran">Memuat Al-Qur’an…</string>
     <string name="local_naked_eye">Rukyat lokal dengan mata telanjang</string>
     <string name="location">Lokasi</string>
-    <string name="location_access_is_disabled_search_for_a_city_in">Akses lokasi dinonaktifkan. Cari kota sebagai gantinya.</string>
     <string name="simplified">Sederhana</string>
+    <string name="location_access_is_disabled_allow_it_in_settings">Akses lokasi dinonaktifkan. Izinkan di Setelan untuk menghitung waktu salat.</string>
     <string name="maghrib">Magrib</string>
     <string name="maghrib_prayer">Salat Magrib</string>
     <string name="manual_month_correction">Koreksi bulan manual</string>
@@ -225,7 +222,6 @@
     <string name="no_figures_found">Tidak ada tokoh ditemukan</string>
     <string name="no_highlights_yet">Belum ada sorotan</string>
     <string name="no_observances_today">Tidak ada peringatan hari ini</string>
-    <string name="no_places_found">Tempat tidak ditemukan.</string>
     <string name="no_recorded_prayers_yet">Belum ada salat yang tercatat.</string>
     <string name="no_supplications_found">Tidak ada doa ditemukan</string>
     <string name="none">Tidak ada</string>
@@ -254,7 +250,6 @@
     <string name="pink">Merah muda</string>
     <string name="place_of_birth">Tempat lahir</string>
     <string name="place_of_death">Tempat wafat</string>
-    <string name="place_search_is_unavailable_try_again_when_onlin">Pencarian tempat tidak tersedia. Coba lagi saat terhubung ke internet.</string>
     <string name="place_the_phone_screen_up_with_the_front_camera">Letakkan ponsel dengan layar menghadap ke atas, dengan kamera depan tepat di belakang posisi mulut saat sujud agar wajah menutupinya.</string>
     <string name="please_try_again">Silakan coba lagi.</string>
     <string name="prayer">Salat</string>
@@ -265,7 +260,6 @@
     <string name="prayer_reminders">Pengingat salat</string>
     <string name="prayer_times">Waktu salat</string>
     <string name="prayer_times_for_your_location">Waktu salat untuk lokasi Anda</string>
-    <string name="prayer_times_for_your_saved_location">Waktu salat untuk lokasi tersimpan Anda.</string>
     <string name="prayer_times_unavailable_f2c66b">Waktu salat tidak tersedia</string>
     <string name="prayer_times_unavailable_for_this_location_and_d">Waktu salat tidak tersedia untuk lokasi dan tanggal ini.</string>
     <string name="prayers">Salat</string>
@@ -309,14 +303,12 @@
     <string name="search_hadith">Cari hadis</string>
     <string name="search_all_books">Cari di semua kitab</string>
     <string name="search_bookmarks">Cari penanda</string>
-    <string name="search_for_a_city">Cari kota</string>
     <string name="search_highlights">Cari sorotan</string>
     <string name="search_supplications">Cari doa</string>
     <string name="search_unavailable">Pencarian tidak tersedia</string>
     <string name="searching">Mencari…</string>
     <string name="select_text_to_highlight_it">Pilih teks untuk menyorotnya.</string>
     <string name="select_text_to_highlight_it_use_the_passage_acti">Pilih teks untuk menyorotnya. Gunakan tindakan bagian teks untuk menambahkan markah.</string>
-    <string name="selected_location">Lokasi yang dipilih</string>
     <string name="sermons_unavailable">Khotbah tidak tersedia</string>
     <string name="set_location_in_app">Atur lokasi di aplikasi</string>
     <string name="set_up_muntathir">Siapkan Muntathir</string>
@@ -362,7 +354,6 @@
     <string name="this_download_needs_an_update">Unduhan ini perlu diperbarui.</string>
     <string name="this_evening">Malam ini</string>
     <string name="this_location_needs_to_be_updated_to_calculate_p">Lokasi ini perlu diperbarui untuk menghitung waktu salat.</string>
-    <string name="this_place_has_no_time_zone_choose_a_nearby_city">Tempat ini tidak memiliki zona waktu. Pilih kota terdekat.</string>
     <string name="tilt_left">Miringkan ke kiri</string>
     <string name="tilt_right">Miringkan ke kanan</string>
     <string name="time_sensitive">Peka waktu</string>
@@ -399,6 +390,7 @@
     <string name="unable_to_update">Tidak dapat memperbarui</string>
     <string name="upcoming_prayer">Salat mendatang</string>
     <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">Gunakan opsi penanda pada tindakan ayat atau riwayat untuk menyimpannya.</string>
+    <string name="update_location">Perbarui lokasi</string>
     <string name="use_bookmark_to_save_a_passage">Gunakan markah untuk menyimpan bagian teks.</string>
     <string name="use_device_location">Gunakan lokasi perangkat</string>
     <string name="verse_x">Ayat %s</string>

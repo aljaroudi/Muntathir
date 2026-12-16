@@ -38,6 +38,7 @@
     <string name="asr">Asr</string>
     <string name="asr_prayer">Asr prayer</string>
     <string name="auto">Auto</string>
+    <string name="automatically_update_location">Automatically update location</string>
     <string name="available_tabs">Available tabs</string>
     <string name="bce">BCE</string>
     <string name="bh">BH</string>
@@ -64,12 +65,11 @@
     <string name="chapter_note">Chapter note</string>
     <string name="checking_hadith_download">Checking Hadith download…</string>
     <string name="checking_supplications_download">Checking supplications download…</string>
+    <string name="checks_for_changes_when_you_open_the_app">Checks for changes when you open the app.</string>
     <string name="children">Children</string>
     <string name="children_with_x">Children with %s</string>
     <string name="chime">Chime</string>
     <string name="choose_a_language">Choose a language</string>
-    <string name="choose_a_location">Choose a location</string>
-    <string name="choose_a_location_in_muntathir">Choose a location in Muntathir</string>
     <string name="choose_a_parentage_report">Choose a parentage report</string>
     <string name="choose_a_translation_to_read_alongside_arabic">Choose a translation to read alongside Arabic.</string>
     <string name="choose_prayer">Choose prayer</string>
@@ -82,10 +82,11 @@
     <string name="confirmed_month">Confirmed month</string>
     <string name="continue_text">Continue</string>
     <string name="copy_text">Copy text</string>
-    <string name="could_not_find_your_location_search_for_a_city_i">Could not find your location. Search for a city instead.</string>
+    <string name="could_not_find_your_location_try_again">Could not find your location. Try again.</string>
     <string name="could_not_get_a_precise_current_location_try_aga">Could not get a precise current location. Try again outdoors.</string>
     <string name="count_complete">Count complete</string>
     <string name="count_one_bead">Count one bead</string>
+    <string name="current_location">Current location</string>
     <string name="current_location_and_direction_to_the_kaaba">Current location and direction to the Kaaba</string>
     <string name="current_weather_with_the_weekday_and_date">Current weather with the weekday and date.</string>
     <string name="daily_ayah">Daily ayah</string>
@@ -96,7 +97,6 @@
     <string name="delete_highlight">Delete highlight</string>
     <string name="delete_this_highlight">Delete this highlight?</string>
     <string name="device_direction">Device direction</string>
-    <string name="device_location">Device location</string>
     <string name="dhuhr">Dhuhr</string>
     <string name="dhuhr_prayer">Dhuhr prayer</string>
     <string name="discard_changes">Discard changes</string>
@@ -108,6 +108,8 @@
     <string name="downloads">Downloads</string>
     <string name="drag_colors_to_reorder_them_the_first_colors_app">Drag colors to reorder them. The first colors appear in the picker.</string>
     <string name="edit_highlight">Edit highlight</string>
+    <string name="enable_location_in_muntathir">Enable location in Muntathir</string>
+    <string name="enable_location_in_muntathir_to_see_prayer_times">Enable location in Muntathir to see prayer times.</string>
     <string name="enable_notifications">Enable notifications</string>
     <string name="enable_notifications_for_your_selected_prayers_y">Enable notifications for your selected prayers. You can adjust reminders in Settings.</string>
     <string name="english">English</string>
@@ -191,8 +193,8 @@
     <string name="loading_quran">Loading Quran…</string>
     <string name="local_naked_eye">Local naked eye</string>
     <string name="location">Location</string>
-    <string name="location_access_is_disabled_search_for_a_city_in">Location access is disabled. Search for a city instead.</string>
     <string name="simplified">Simplified</string>
+    <string name="location_access_is_disabled_allow_it_in_settings">Location access is disabled. Allow it in Settings.</string>
     <string name="maghrib">Maghrib</string>
     <string name="maghrib_prayer">Maghrib prayer</string>
     <string name="manual_month_correction">Manual month correction</string>
@@ -226,7 +228,6 @@
     <string name="no_figures_found">No figures found</string>
     <string name="no_highlights_yet">No highlights yet</string>
     <string name="no_observances_today">No observances today</string>
-    <string name="no_places_found">No places found.</string>
     <string name="no_recorded_prayers_yet">No recorded prayers yet.</string>
     <string name="no_supplications_found">No supplications found</string>
     <string name="none">None</string>
@@ -255,7 +256,6 @@
     <string name="pink">Pink</string>
     <string name="place_of_birth">Place of birth</string>
     <string name="place_of_death">Place of death</string>
-    <string name="place_search_is_unavailable_try_again_when_onlin">Place search is unavailable. Try again when online.</string>
     <string name="place_the_phone_screen_up_with_the_front_camera">Place the phone screen-up, with the front camera just behind your mouth’s position during sujood, so your face covers it.</string>
     <string name="please_try_again">Please try again.</string>
     <string name="prayer">Prayer</string>
@@ -266,7 +266,6 @@
     <string name="prayer_reminders">Prayer reminders</string>
     <string name="prayer_times">Prayer times</string>
     <string name="prayer_times_for_your_location">Prayer times for your location</string>
-    <string name="prayer_times_for_your_saved_location">Prayer times for your saved location.</string>
     <string name="prayer_times_unavailable_f2c66b">Prayer times unavailable</string>
     <string name="prayer_times_unavailable_for_this_location_and_d">Prayer times unavailable for this location and date.</string>
     <string name="prayers">Prayers</string>
@@ -310,14 +309,12 @@
     <string name="search_hadith">Search Hadith</string>
     <string name="search_all_books">Search all books</string>
     <string name="search_bookmarks">Search bookmarks</string>
-    <string name="search_for_a_city">Search for a city</string>
     <string name="search_highlights">Search highlights</string>
     <string name="search_supplications">Search supplications</string>
     <string name="search_unavailable">Search unavailable</string>
     <string name="searching">Searching…</string>
     <string name="select_text_to_highlight_it">Select text to highlight it.</string>
     <string name="select_text_to_highlight_it_use_the_passage_acti">Select text to highlight it. Use the passage actions to add a bookmark.</string>
-    <string name="selected_location">Selected location</string>
     <string name="sermons_unavailable">Sermons unavailable</string>
     <string name="set_location_in_app">Set location in app</string>
     <string name="set_up_muntathir">Set up Muntathir</string>
@@ -363,7 +360,6 @@
     <string name="this_download_needs_an_update">This download needs an update.</string>
     <string name="this_evening">This evening</string>
     <string name="this_location_needs_to_be_updated_to_calculate_p">This location needs to be updated to calculate prayer times.</string>
-    <string name="this_place_has_no_time_zone_choose_a_nearby_city">This place has no time zone. Choose a nearby city.</string>
     <string name="tilt_left">Tilt left</string>
     <string name="tilt_right">Tilt right</string>
     <string name="time_sensitive">Time Sensitive</string>
@@ -400,6 +396,7 @@
     <string name="unable_to_update">Unable to update</string>
     <string name="upcoming_prayer">Upcoming prayer</string>
     <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">Use Bookmark in a verse or narration’s actions to save it.</string>
+    <string name="update_location">Update location</string>
     <string name="use_bookmark_to_save_a_passage">Use Bookmark to save a passage.</string>
     <string name="use_device_location">Use device location</string>
     <string name="verse_x">Verse %s</string>

@@ -22,11 +22,11 @@ Sources: System (Foundation Umm al-Qura), Local naked eye (Middle East, default)
 
 ## Daily ayah
 
-The verse follows the corrected Hijri month and day. It advances at sunset in the selected location, or at midnight without one. Shared images are 1080 px wide, with height sized to fit the verse. They include the translation shown but not the translator's name.
+The verse follows the corrected Hijri month and day. It advances at sunset in the current location, or at midnight without one. Shared images are 1080 px wide, with height sized to fit the verse. They include the translation shown but not the translator's name.
 
 ## Qibla
 
-Qibla opens its own foreground location session. It needs Precise Location, an accuracy of 20 m or better, and a fix under 15 seconds old. It never saves coordinates. The heading glyph appears only when heading error is ≤ 10°. "Aligned" means within 5° and holds until the error passes 8°. Check permissions, heading, and imagery on a physical device. UI tests use debug-only location fixtures.
+Qibla opens its own foreground location session. It needs Precise Location, an accuracy of 50 m or better, and a fix under 15 seconds old. It never saves coordinates. The heading glyph appears only when heading error is ≤ 10°. "Aligned" means within 5° and holds until the error passes 8°. Check permissions, heading, and imagery on a physical device. UI tests use debug-only location fixtures.
 
 ## Personal data
 
@@ -34,4 +34,4 @@ Highlights (each with a color and an optional note) sync through SwiftData with 
 
 ## Onboarding
 
-Onboarding offers prayer reminders. Today asks for a city or device location after setup. Completion is stored per device and doesn't sync. Interrupted setup resumes at the same step, including after the app restarts for a language change.
+Onboarding offers prayer reminders. Today asks for device location after setup. Completion is stored per device and doesn't sync. Interrupted setup resumes at the same step, including after the app restarts for a language change.

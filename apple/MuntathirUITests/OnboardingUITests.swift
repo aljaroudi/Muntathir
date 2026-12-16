@@ -24,8 +24,7 @@ final class OnboardingUITests: XCTestCase {
         app.buttons["onboarding-finish"].tap()
         XCTAssertTrue(app.buttons["Today"].firstMatch.waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["use-device-location"].firstMatch.waitForExistence(timeout: 5))
-        app.buttons["search-for-a-city"].firstMatch.tap()
-        XCTAssertTrue(app.searchFields["Search for a city"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["search-for-a-city"].exists)
     }
 
     @MainActor func testBackInterruptionAndCompletion() {
@@ -70,7 +69,7 @@ final class OnboardingUITests: XCTestCase {
         XCTAssertTrue(app.buttons["اليوم"].firstMatch.waitForExistence(timeout: 5))
     }
 
-    @MainActor func testLocationDenialOnTodayKeepsCitySearchAvailable() {
+    @MainActor func testLocationDenialOnTodayOffersSettings() {
         let app = launch()
         app.buttons["onboarding-continue"].tap()
         app.buttons["onboarding-finish"].tap()
@@ -84,9 +83,9 @@ final class OnboardingUITests: XCTestCase {
         defer { removeUIInterruptionMonitor(monitor) }
         app.buttons["use-device-location"].firstMatch.tap()
         app.navigationBars.firstMatch.tap()
-        XCTAssertTrue(app.staticTexts["Location access is disabled. Search for a city instead."].waitForExistence(timeout: 10))
-        app.buttons["search-for-a-city"].firstMatch.tap()
-        XCTAssertTrue(app.searchFields["Search for a city"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Location access is disabled. Allow it in Settings."].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.descendants(matching: .any)["Open Settings"].firstMatch.exists)
+        XCTAssertFalse(app.buttons["search-for-a-city"].exists)
     }
 
     @MainActor func testNotificationDenialAllowsCompletion() {

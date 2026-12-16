@@ -67,8 +67,6 @@
     <string name="children_with_x">与%s的子女</string>
     <string name="chime">风铃</string>
     <string name="choose_a_language">选择语言</string>
-    <string name="choose_a_location">选择位置</string>
-    <string name="choose_a_location_in_muntathir">在 Muntathir 中选择位置</string>
     <string name="choose_a_parentage_report">选择亲子关系记载</string>
     <string name="choose_a_translation_to_read_alongside_arabic">选择与阿拉伯语原文一起阅读的译文。</string>
     <string name="choose_prayer">选择礼拜</string>
@@ -81,7 +79,7 @@
     <string name="confirmed_month">已确认月份</string>
     <string name="continue_text">继续</string>
     <string name="copy_text">复制文本</string>
-    <string name="could_not_find_your_location_search_for_a_city_i">无法找到您的位置。请改为搜索城市。</string>
+    <string name="could_not_find_your_location_try_again">找不到你的位置。请重试。</string>
     <string name="could_not_get_a_precise_current_location_try_aga">无法获取当前的精确位置。请到室外重试。</string>
     <string name="count_complete">计数完成</string>
     <string name="count_one_bead">计数一颗念珠</string>
@@ -95,7 +93,6 @@
     <string name="delete_highlight">删除高亮</string>
     <string name="delete_this_highlight">删除此高亮标记？</string>
     <string name="device_direction">设备方向</string>
-    <string name="device_location">设备位置</string>
     <string name="dhuhr">晌礼</string>
     <string name="dhuhr_prayer">晌礼拜功</string>
     <string name="discard_changes">放弃更改</string>
@@ -190,8 +187,8 @@
     <string name="loading_quran">正在加载《古兰经》…</string>
     <string name="local_naked_eye">本地肉眼观月</string>
     <string name="location">位置</string>
-    <string name="location_access_is_disabled_search_for_a_city_in">位置访问已停用。请改为搜索城市。</string>
     <string name="simplified">简明译文</string>
+    <string name="location_access_is_disabled_allow_it_in_settings">位置访问已关闭。请在设置中允许，以计算礼拜时间。</string>
     <string name="maghrib">昏礼</string>
     <string name="maghrib_prayer">昏礼拜功</string>
     <string name="manual_month_correction">手动月份修正</string>
@@ -225,7 +222,6 @@
     <string name="no_figures_found">未找到人物</string>
     <string name="no_highlights_yet">暂无高亮标记</string>
     <string name="no_observances_today">今天没有纪念日</string>
-    <string name="no_places_found">未找到地点。</string>
     <string name="no_recorded_prayers_yet">尚无礼拜记录。</string>
     <string name="no_supplications_found">未找到祈祷</string>
     <string name="none">无</string>
@@ -254,7 +250,6 @@
     <string name="pink">粉色</string>
     <string name="place_of_birth">出生地</string>
     <string name="place_of_death">逝世地</string>
-    <string name="place_search_is_unavailable_try_again_when_onlin">地点搜索不可用。请联网后重试。</string>
     <string name="place_the_phone_screen_up_with_the_front_camera">将手机屏幕朝上放置，让前置相机位于叩头时嘴部位置稍后方，以便脸部遮住相机。</string>
     <string name="please_try_again">请重试。</string>
     <string name="prayer">礼拜</string>
@@ -265,7 +260,6 @@
     <string name="prayer_reminders">礼拜提醒</string>
     <string name="prayer_times">礼拜时间</string>
     <string name="prayer_times_for_your_location">您所在位置的礼拜时间</string>
-    <string name="prayer_times_for_your_saved_location">您已保存位置的礼拜时间。</string>
     <string name="prayer_times_unavailable_f2c66b">礼拜时间不可用</string>
     <string name="prayer_times_unavailable_for_this_location_and_d">此位置和日期的礼拜时间不可用。</string>
     <string name="prayers">礼拜</string>
@@ -309,14 +303,12 @@
     <string name="search_hadith">搜索圣训</string>
     <string name="search_all_books">搜索所有书籍</string>
     <string name="search_bookmarks">搜索书签</string>
-    <string name="search_for_a_city">搜索城市</string>
     <string name="search_highlights">搜索高亮</string>
     <string name="search_supplications">搜索祈祷</string>
     <string name="search_unavailable">搜索不可用</string>
     <string name="searching">正在搜索…</string>
     <string name="select_text_to_highlight_it">选择文本以高亮显示。</string>
     <string name="select_text_to_highlight_it_use_the_passage_acti">选择文本以高亮显示。通过段落操作添加书签。</string>
-    <string name="selected_location">所选位置</string>
     <string name="sermons_unavailable">无法载入讲辞</string>
     <string name="set_location_in_app">在 App 中设置位置</string>
     <string name="set_up_muntathir">设置 Muntathir</string>
@@ -362,7 +354,6 @@
     <string name="this_download_needs_an_update">此下载内容需要更新。</string>
     <string name="this_evening">今晚</string>
     <string name="this_location_needs_to_be_updated_to_calculate_p">需要更新此位置才能计算礼拜时间。</string>
-    <string name="this_place_has_no_time_zone_choose_a_nearby_city">此地点没有时区。请选择附近的城市。</string>
     <string name="tilt_left">向左倾斜</string>
     <string name="tilt_right">向右倾斜</string>
     <string name="time_sensitive">时效性通知</string>
@@ -399,6 +390,7 @@
     <string name="unable_to_update">无法更新</string>
     <string name="upcoming_prayer">即将到来的礼拜</string>
     <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">使用经文或传述操作菜单中的书签选项来保存。</string>
+    <string name="update_location">更新位置</string>
     <string name="use_bookmark_to_save_a_passage">使用书签保存段落。</string>
     <string name="use_device_location">使用设备位置</string>
     <string name="verse_x">经文 %s</string>

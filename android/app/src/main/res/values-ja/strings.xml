@@ -67,8 +67,6 @@
     <string name="children_with_x">%sとの子</string>
     <string name="chime">チャイム</string>
     <string name="choose_a_language">言語を選択</string>
-    <string name="choose_a_location">場所を選択</string>
-    <string name="choose_a_location_in_muntathir">Muntathirで場所を選択</string>
     <string name="choose_a_parentage_report">親子関係の伝承を選ぶ</string>
     <string name="choose_a_translation_to_read_alongside_arabic">アラビア語と併せて読む翻訳を選びます。</string>
     <string name="choose_prayer">礼拝を選択</string>
@@ -81,7 +79,7 @@
     <string name="confirmed_month">確認済みの月</string>
     <string name="continue_text">続ける</string>
     <string name="copy_text">テキストをコピー</string>
-    <string name="could_not_find_your_location_search_for_a_city_i">現在地が見つかりませんでした。代わりに都市を検索してください。</string>
+    <string name="could_not_find_your_location_try_again">現在地が見つかりませんでした。もう一度お試しください。</string>
     <string name="could_not_get_a_precise_current_location_try_aga">現在の正確な位置を取得できませんでした。屋外でもう一度お試しください。</string>
     <string name="count_complete">カウント完了</string>
     <string name="count_one_bead">珠を1つ数える</string>
@@ -95,7 +93,6 @@
     <string name="delete_highlight">ハイライトを削除</string>
     <string name="delete_this_highlight">このハイライトを削除しますか？</string>
     <string name="device_direction">デバイスの向き</string>
-    <string name="device_location">デバイスの位置情報</string>
     <string name="dhuhr">ズフル</string>
     <string name="dhuhr_prayer">ズフルの礼拝</string>
     <string name="discard_changes">変更を破棄</string>
@@ -190,8 +187,8 @@
     <string name="loading_quran">クルアーンを読み込み中…</string>
     <string name="local_naked_eye">地域の肉眼観測</string>
     <string name="location">場所</string>
-    <string name="location_access_is_disabled_search_for_a_city_in">位置情報へのアクセスが無効です。代わりに都市を検索してください。</string>
     <string name="simplified">平易な訳</string>
+    <string name="location_access_is_disabled_allow_it_in_settings">位置情報へのアクセスがオフです。礼拝時刻を計算するには設定で許可してください。</string>
     <string name="maghrib">マグリブ</string>
     <string name="maghrib_prayer">マグリブの礼拝</string>
     <string name="manual_month_correction">月の手動補正</string>
@@ -225,7 +222,6 @@
     <string name="no_figures_found">人物が見つかりません</string>
     <string name="no_highlights_yet">ハイライトはまだありません</string>
     <string name="no_observances_today">今日の記念日はありません</string>
-    <string name="no_places_found">場所が見つかりません。</string>
     <string name="no_recorded_prayers_yet">まだ礼拝の記録がありません。</string>
     <string name="no_supplications_found">祈願が見つかりません</string>
     <string name="none">なし</string>
@@ -254,7 +250,6 @@
     <string name="pink">ピンク</string>
     <string name="place_of_birth">出生地</string>
     <string name="place_of_death">没地</string>
-    <string name="place_search_is_unavailable_try_again_when_onlin">場所の検索を利用できません。インターネットに接続してから再試行してください。</string>
     <string name="place_the_phone_screen_up_with_the_front_camera">画面を上にして電話を置き、サジダの際に口が来る位置の少し手前に前面カメラが来るようにして、顔でカメラを覆ってください。</string>
     <string name="please_try_again">もう一度お試しください。</string>
     <string name="prayer">礼拝</string>
@@ -265,7 +260,6 @@
     <string name="prayer_reminders">礼拝のリマインダー</string>
     <string name="prayer_times">礼拝時刻</string>
     <string name="prayer_times_for_your_location">現在地の礼拝時刻</string>
-    <string name="prayer_times_for_your_saved_location">保存した場所の礼拝時刻。</string>
     <string name="prayer_times_unavailable_f2c66b">礼拝時刻を利用できません</string>
     <string name="prayer_times_unavailable_for_this_location_and_d">この場所と日付の礼拝時刻を利用できません。</string>
     <string name="prayers">礼拝</string>
@@ -309,14 +303,12 @@
     <string name="search_hadith">ハディースを検索</string>
     <string name="search_all_books">すべての書籍を検索</string>
     <string name="search_bookmarks">ブックマークを検索</string>
-    <string name="search_for_a_city">都市を検索</string>
     <string name="search_highlights">ハイライトを検索</string>
     <string name="search_supplications">祈願を検索</string>
     <string name="search_unavailable">検索を利用できません</string>
     <string name="searching">検索中…</string>
     <string name="select_text_to_highlight_it">テキストを選択してハイライトします。</string>
     <string name="select_text_to_highlight_it_use_the_passage_acti">テキストを選択してハイライトできます。本文の操作からブックマークを追加できます。</string>
-    <string name="selected_location">選択した場所</string>
     <string name="sermons_unavailable">説教を読み込めません</string>
     <string name="set_location_in_app">Appで場所を設定</string>
     <string name="set_up_muntathir">Muntathirを設定</string>
@@ -362,7 +354,6 @@
     <string name="this_download_needs_an_update">このダウンロードには更新が必要です。</string>
     <string name="this_evening">今晩</string>
     <string name="this_location_needs_to_be_updated_to_calculate_p">礼拝時刻を計算するには、この場所を更新する必要があります。</string>
-    <string name="this_place_has_no_time_zone_choose_a_nearby_city">この場所にはタイムゾーンがありません。近くの都市を選択してください。</string>
     <string name="tilt_left">左に傾けてください</string>
     <string name="tilt_right">右に傾けてください</string>
     <string name="time_sensitive">即時通知</string>
@@ -399,6 +390,7 @@
     <string name="unable_to_update">更新できません</string>
     <string name="upcoming_prayer">まもなく始まる礼拝</string>
     <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">節や伝承の操作メニューからブックマークに追加して保存できます。</string>
+    <string name="update_location">位置情報を更新</string>
     <string name="use_bookmark_to_save_a_passage">ブックマークで本文を保存できます。</string>
     <string name="use_device_location">デバイスの位置情報を使用</string>
     <string name="verse_x">第%s節</string>

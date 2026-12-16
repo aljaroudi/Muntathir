@@ -157,7 +157,7 @@ struct PrayerTests {
         let name = "Tehran-Tehran"
         let url = try #require(Bundle(for: BundleMarker.self).url(forResource: name, withExtension: "json"))
         let fixture = try JSONDecoder().decode(Fixture.self, from: Data(contentsOf: url))
-        let location = SavedLocation(latitude: fixture.params.latitude, longitude: fixture.params.longitude, name: name, countryCode: "", timeZoneID: fixture.params.timezone)
+        let location = SavedLocation(latitude: fixture.params.latitude, longitude: fixture.params.longitude, countryCode: "", timeZoneID: fixture.params.timezone)
         let method: PrayerMethod = .tehran
         let dateParser = DateFormatter(); dateParser.locale = Locale(identifier: "en_US_POSIX"); dateParser.timeZone = location.timeZone; dateParser.dateFormat = "yyyy-MM-dd"
         let timeParser = DateFormatter(); timeParser.locale = Locale(identifier: "en_US_POSIX"); timeParser.timeZone = location.timeZone; timeParser.dateFormat = "yyyy-MM-dd h:mm a"
@@ -178,13 +178,13 @@ struct PrayerTests {
     }
 
     @Test func highLatitudeFailureIsHonest() throws {
-        let location = SavedLocation(latitude: 89, longitude: 0, name: "Polar", countryCode: "", timeZoneID: "GMT")
+        let location = SavedLocation(latitude: 89, longitude: 0, countryCode: "", timeZoneID: "GMT")
         let date = try #require(CivilDate(year: 2026, month: 6, day: 21).date(in: .gmt))
         #expect(PrayerCalculator.times(on: date, location: location, method: .tehran).isEmpty)
     }
 
     @Test func schedulesFuturePrayersOnly() throws {
-        let location = SavedLocation(latitude: 24.7, longitude: 46.7, name: "Riyadh", countryCode: "SA", timeZoneID: "Asia/Riyadh")
+        let location = SavedLocation(latitude: 24.7, longitude: 46.7, countryCode: "SA", timeZoneID: "Asia/Riyadh")
         var preferences = Preferences(); preferences.enabledPrayers = [.fajr, .maghrib]
         let now = try #require(CivilDate(year: 2026, month: 10, day: 17).date(in: location.timeZone))
         let plan = NotificationPlan.make(now: now, preferences: preferences, location: location)
@@ -205,7 +205,7 @@ struct FeedTests {
     }
 
     @Test func coverageAndSelectedSource() throws {
-        let location = SavedLocation(latitude: 24, longitude: 46, name: "Riyadh", countryCode: "SA", timeZoneID: "Asia/Riyadh")
+        let location = SavedLocation(latitude: 24, longitude: 46, countryCode: "SA", timeZoneID: "Asia/Riyadh")
         let polygon = Coverage(countries: [], polygons: [[.init(latitude: 20, longitude: 40), .init(latitude: 30, longitude: 40), .init(latitude: 30, longitude: 50), .init(latitude: 20, longitude: 50)]])
         #expect(polygon.contains(location))
         #expect(!Coverage(countries: ["IQ"], polygons: []).contains(location))
@@ -221,38 +221,49 @@ struct FeedTests {
 
     @Test func dateLinePolygon() {
         let coverage = Coverage(countries: [], polygons: [[.init(latitude: -10, longitude: 170), .init(latitude: 10, longitude: 170), .init(latitude: 10, longitude: -170), .init(latitude: -10, longitude: -170)]])
-        #expect(coverage.contains(.init(latitude: 0, longitude: 179, name: "Date line", countryCode: "", timeZoneID: "GMT")))
-        #expect(!coverage.contains(.init(latitude: 0, longitude: 0, name: "Greenwich", countryCode: "", timeZoneID: "GMT")))
+        #expect(coverage.contains(.init(latitude: 0, longitude: 179, countryCode: "", timeZoneID: "GMT")))
+        #expect(!coverage.contains(.init(latitude: 0, longitude: 0, countryCode: "", timeZoneID: "GMT")))
     }
 }
 
 @MainActor struct PreferenceTests {
-    @Test func persistsSavedChoicesAndDeviceLocalGPS() throws {
+    @Test func persistsDeviceLocationAndAutomaticUpdates() throws {
         let suite = "Muntathir.Tests.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let model = AppModel(defaults: defaults, cloud: nil)
-        let saved = SavedLocation(latitude: 24, longitude: 46, name: "Saved", countryCode: "SA", timeZoneID: "Asia/Riyadh")
-        model.select(saved)
-        model.applyLive(.init(latitude: 25, longitude: 47, name: "Live", countryCode: "SA", timeZoneID: "Asia/Riyadh"))
+        #expect(model.automaticallyUpdateLocation)
+        model.automaticallyUpdateLocation = false
+        model.applyLive(.init(latitude: 25, longitude: 47, countryCode: "SA", timeZoneID: "Asia/Riyadh"))
         model.update { $0.prayerMethod = .ummAlQura; $0.hiddenPrayers = [.asr, .isha] }
         let restored = AppModel(defaults: defaults, cloud: nil)
-        #expect(restored.location == model.liveLocation)
-        #expect(restored.liveLocation != nil)
-        #expect(restored.preferences.savedLocation == saved)
+        #expect(restored.location == model.location)
+        #expect(restored.location != nil)
+        #expect(!restored.automaticallyUpdateLocation)
         #expect(restored.preferences.prayerMethod == .ummAlQura)
         #expect(restored.preferences.enabledPrayers == [.fajr, .dhuhr, .maghrib])
         #expect(!restored.preferences.isVisible(.asr))
         #expect(!restored.preferences.isVisible(.isha))
-        restored.select(saved)
-        #expect(AppModel(defaults: defaults, cloud: nil).liveLocation == nil)
+        var fix = try #require(restored.location)
+        fix.latitude += 1
+        restored.applyLive(fix, automatic: true)
+        #expect(restored.location != fix)
+        restored.automaticallyUpdateLocation = true
+        restored.applyLive(fix, automatic: true)
+        #expect(restored.location == fix)
+        fix.latitude += 0.01
+        restored.applyLive(fix, automatic: true)
+        #expect(restored.location != fix)
+        fix.timeZoneID = "UTC"
+        restored.applyLive(fix, automatic: true)
+        #expect(restored.location == fix)
     }
 }
 
 struct PrayerBoundaryTests {
     @Test(arguments: [CivilDate(year: 2026, month: 1, day: 1), CivilDate(year: 2026, month: 6, day: 1)])
     func tehranMaghribIsAfterSunset(day: CivilDate) throws {
-        let location = SavedLocation(latitude: 24.7, longitude: 46.7, name: "Riyadh", countryCode: "SA", timeZoneID: "Asia/Riyadh")
+        let location = SavedLocation(latitude: 24.7, longitude: 46.7, countryCode: "SA", timeZoneID: "Asia/Riyadh")
         let date = try #require(day.date(in: location.timeZone))
         let shia = try #require(PrayerCalculator.times(on: date, location: location, method: .tehran).first { $0.name == .maghrib })
         let sunset = try #require(PrayerCalculator.times(on: date, location: location, method: .ummAlQura).first { $0.name == .maghrib })
@@ -260,7 +271,7 @@ struct PrayerBoundaryTests {
     }
 
     @Test func correctionsDoNotChangePrayerMath() throws {
-        let location = SavedLocation(latitude: 24.7, longitude: 46.7, name: "Riyadh", countryCode: "SA", timeZoneID: "Asia/Riyadh")
+        let location = SavedLocation(latitude: 24.7, longitude: 46.7, countryCode: "SA", timeZoneID: "Asia/Riyadh")
         let date = try #require(CivilDate(year: 2026, month: 3, day: 1).date(in: location.timeZone))
         let times = PrayerCalculator.times(on: date, location: location, method: .ummAlQura)
         let maghrib = try #require(times.first { $0.name == .maghrib })
@@ -271,7 +282,7 @@ struct PrayerBoundaryTests {
 
 struct MeccaPrayerTests {
     @Test(arguments: [PrayerMethod.jafari, .tehran]) func todayInMeccaHasEveryPrayer(method: PrayerMethod) throws {
-        let location = SavedLocation(latitude: 21.4225, longitude: 39.8262, name: "Mecca", countryCode: "SA", timeZoneID: "Asia/Riyadh")
+        let location = SavedLocation(latitude: 21.4225, longitude: 39.8262, countryCode: "SA", timeZoneID: "Asia/Riyadh")
         let date = try #require(CivilDate(year: 2026, month: 10, day: 17).date(in: location.timeZone))
         let prayers = PrayerCalculator.times(on: date, location: location, method: method)
         #expect(prayers.map(\.name) == PrayerName.allCases)
@@ -282,17 +293,19 @@ struct MeccaPrayerTests {
     }
 
     @Test func gpsWithoutPlaceNameStillCalculates() throws {
-        let location = SavedLocation(latitude: 21.4225, longitude: 39.8262, name: "", countryCode: "", timeZoneID: "Asia/Riyadh")
+        let location = SavedLocation(latitude: 21.4225, longitude: 39.8262, countryCode: "", timeZoneID: "Asia/Riyadh")
         let date = try #require(CivilDate(year: 2026, month: 10, day: 17).date(in: location.timeZone))
         #expect(PrayerCalculator.times(on: date, location: location, method: .tehran).count == 9)
     }
 }
 
 struct PreferenceMigrationTests {
-    @Test func oldSettingsKeepLocationAndDefaultToAllVisible() throws {
+    @Test func oldSettingsDiscardNamedLocationAndKeepPrayerMethod() throws {
         let json = #"{"savedLocation":{"latitude":21.4225,"longitude":39.8262,"name":"Mecca","countryCode":"SA","timeZoneID":"Asia/Riyadh"},"prayerMethod":"tehran"}"#
         let preferences = try JSONDecoder().decode(Preferences.self, from: Data(json.utf8))
-        #expect(preferences.savedLocation?.name == "Mecca")
+        #expect(preferences.prayerMethod == .tehran)
+        let encoded = try JSONEncoder().encode(preferences)
+        #expect(!String(decoding: encoded, as: UTF8.self).contains("savedLocation"))
         #expect(preferences.hiddenPrayers.isEmpty)
     }
 }
@@ -367,7 +380,7 @@ extension CalendarTests {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         let data = try Data(contentsOf: root.appendingPathComponent("web/public/calendar/corrections-v1.json"))
         let feed = try CorrectionsFeed.decode(data)
-        let location = SavedLocation(latitude: 21.4, longitude: 39.8, name: "Mecca", countryCode: "SA", timeZoneID: "Asia/Riyadh")
+        let location = SavedLocation(latitude: 21.4, longitude: 39.8, countryCode: "SA", timeZoneID: "Asia/Riyadh")
         let octoberStart = CivilDate(year: 2026, month: 10, day: 13)
         let novemberStart = CivilDate(year: 2026, month: 11, day: 12)
         for (source, starts) in [
@@ -386,7 +399,7 @@ extension CalendarTests {
     }
 
     @Test func knownSourcesApplyWorldwideAndRequireMatchingMethod() throws {
-        let location = SavedLocation(latitude: 51.5, longitude: -0.1, name: "London", countryCode: "GB", timeZoneID: "Europe/London")
+        let location = SavedLocation(latitude: 51.5, longitude: -0.1, countryCode: "GB", timeZoneID: "Europe/London")
         let coverage = Coverage(countries: ["SA"], polygons: [])
         let month = HijriMonth(year: 1448, month: 1)
         let base = try CalendarEngine(timeZone: location.timeZone)

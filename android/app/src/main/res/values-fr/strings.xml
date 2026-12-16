@@ -68,8 +68,6 @@
     <string name="children_with_x">Enfants avec %s</string>
     <string name="chime">Carillon</string>
     <string name="choose_a_language">Choisir une langue</string>
-    <string name="choose_a_location">Choisir un lieu</string>
-    <string name="choose_a_location_in_muntathir">Choisir un lieu dans Muntathir</string>
     <string name="choose_a_parentage_report">Choisir un récit de filiation</string>
     <string name="choose_a_translation_to_read_alongside_arabic">Choisissez une traduction à lire avec le texte arabe.</string>
     <string name="choose_prayer">Choisir la prière</string>
@@ -82,7 +80,7 @@
     <string name="confirmed_month">Mois confirmé</string>
     <string name="continue_text">Continuer</string>
     <string name="copy_text">Copier le texte</string>
-    <string name="could_not_find_your_location_search_for_a_city_i">Position introuvable. Recherchez plutôt une ville.</string>
+    <string name="could_not_find_your_location_try_again">Impossible de trouver votre position. Réessayez.</string>
     <string name="could_not_get_a_precise_current_location_try_aga">Impossible d’obtenir une position actuelle précise. Réessayez à l’extérieur.</string>
     <string name="count_complete">Comptage terminé</string>
     <string name="count_one_bead">Compter une perle</string>
@@ -96,7 +94,6 @@
     <string name="delete_highlight">Supprimer le surlignage</string>
     <string name="delete_this_highlight">Supprimer ce surlignage ?</string>
     <string name="device_direction">Direction de l’appareil</string>
-    <string name="device_location">Position de l’appareil</string>
     <string name="dhuhr">Dhuhr</string>
     <string name="dhuhr_prayer">Prière du Dhuhr</string>
     <string name="discard_changes">Abandonner les modifications</string>
@@ -191,8 +188,8 @@
     <string name="loading_quran">Chargement du Coran…</string>
     <string name="local_naked_eye">Observation locale à l’œil nu</string>
     <string name="location">Position</string>
-    <string name="location_access_is_disabled_search_for_a_city_in">L’accès à la position est désactivé. Recherchez plutôt une ville.</string>
     <string name="simplified">Simplifiée</string>
+    <string name="location_access_is_disabled_allow_it_in_settings">L\'accès à la position est désactivé. Autorisez-le dans les Paramètres pour calculer les heures de prière.</string>
     <string name="maghrib">Maghrib</string>
     <string name="maghrib_prayer">Prière du Maghrib</string>
     <string name="manual_month_correction">Correction manuelle du mois</string>
@@ -226,7 +223,6 @@
     <string name="no_figures_found">Aucune personne trouvée</string>
     <string name="no_highlights_yet">Aucun surlignage pour le moment</string>
     <string name="no_observances_today">Aucune commémoration aujourd’hui</string>
-    <string name="no_places_found">Aucun lieu trouvé.</string>
     <string name="no_recorded_prayers_yet">Aucune prière enregistrée pour le moment.</string>
     <string name="no_supplications_found">Aucune invocation trouvée</string>
     <string name="none">Aucune</string>
@@ -255,7 +251,6 @@
     <string name="pink">Rose</string>
     <string name="place_of_birth">Lieu de naissance</string>
     <string name="place_of_death">Lieu de décès</string>
-    <string name="place_search_is_unavailable_try_again_when_onlin">Recherche de lieux indisponible. Réessayez avec une connexion Internet.</string>
     <string name="place_the_phone_screen_up_with_the_front_camera">Posez le téléphone écran vers le haut, avec la caméra avant juste derrière la position de votre bouche lors de la prosternation, afin que votre visage la recouvre.</string>
     <string name="please_try_again">Veuillez réessayer.</string>
     <string name="prayer">Prière</string>
@@ -266,7 +261,6 @@
     <string name="prayer_reminders">Rappels de prière</string>
     <string name="prayer_times">Horaires de prière</string>
     <string name="prayer_times_for_your_location">Horaires de prière pour votre position</string>
-    <string name="prayer_times_for_your_saved_location">Horaires de prière pour votre lieu enregistré.</string>
     <string name="prayer_times_unavailable_f2c66b">Horaires de prière indisponibles</string>
     <string name="prayer_times_unavailable_for_this_location_and_d">Horaires de prière indisponibles pour ce lieu et cette date.</string>
     <string name="prayers">Prières</string>
@@ -310,14 +304,12 @@
     <string name="search_hadith">Rechercher des hadiths</string>
     <string name="search_all_books">Rechercher dans tous les livres</string>
     <string name="search_bookmarks">Rechercher des signets</string>
-    <string name="search_for_a_city">Rechercher une ville</string>
     <string name="search_highlights">Rechercher des surlignages</string>
     <string name="search_supplications">Rechercher des invocations</string>
     <string name="search_unavailable">Recherche indisponible</string>
     <string name="searching">Recherche…</string>
     <string name="select_text_to_highlight_it">Sélectionnez du texte pour le surligner.</string>
     <string name="select_text_to_highlight_it_use_the_passage_acti">Sélectionnez du texte pour le surligner. Utilisez les actions du passage pour ajouter un signet.</string>
-    <string name="selected_location">Lieu sélectionné</string>
     <string name="sermons_unavailable">Sermons indisponibles</string>
     <string name="set_location_in_app">Définir le lieu dans l’app</string>
     <string name="set_up_muntathir">Configurer Muntathir</string>
@@ -363,7 +355,6 @@
     <string name="this_download_needs_an_update">Ce téléchargement nécessite une mise à jour.</string>
     <string name="this_evening">Ce soir</string>
     <string name="this_location_needs_to_be_updated_to_calculate_p">Ce lieu doit être actualisé pour calculer les horaires de prière.</string>
-    <string name="this_place_has_no_time_zone_choose_a_nearby_city">Ce lieu n’a pas de fuseau horaire. Choisissez une ville voisine.</string>
     <string name="tilt_left">Inclinez à gauche</string>
     <string name="tilt_right">Inclinez à droite</string>
     <string name="time_sensitive">Notifications urgentes</string>
@@ -400,6 +391,7 @@
     <string name="unable_to_update">Impossible de mettre à jour</string>
     <string name="upcoming_prayer">Prière à venir</string>
     <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">Utilisez l’action de signet d’un verset ou d’un récit pour l’enregistrer.</string>
+    <string name="update_location">Mettre à jour la position</string>
     <string name="use_bookmark_to_save_a_passage">Utilisez un signet pour enregistrer un passage.</string>
     <string name="use_device_location">Utiliser la position de l’appareil</string>
     <string name="verse_x">Verset %s</string>

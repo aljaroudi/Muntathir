@@ -4,7 +4,7 @@ import SwiftUI
 import Testing
 
 struct WidgetPrayerTests {
-    let location = SavedLocation(latitude: 21.4225, longitude: 39.8262, name: "Mecca", countryCode: "SA", timeZoneID: "Asia/Riyadh")
+    let location = SavedLocation(latitude: 21.4225, longitude: 39.8262, countryCode: "SA", timeZoneID: "Asia/Riyadh")
     @Test func hiddenPrayersAndNextDayRollover() throws {
         let settings = WidgetPrayerSettings(location: location, method: .tehran, hiddenPrayers: [.asr, .isha])
         let day = try #require(CivilDate(year: 2026, month: 10, day: 18).date(in: location.timeZone))
@@ -67,7 +67,7 @@ struct WidgetPrayerTests {
 struct AdditionalPrayerTimesTests {
     @Test(arguments: [PrayerMethod.jafari, .tehran, .ummAlQura])
     func midnightUsesSunsetAndNextFajr(method: PrayerMethod) throws {
-        let location = SavedLocation(latitude: 21.4225, longitude: 39.8262, name: "Mecca", countryCode: "SA", timeZoneID: "Asia/Riyadh")
+        let location = SavedLocation(latitude: 21.4225, longitude: 39.8262, countryCode: "SA", timeZoneID: "Asia/Riyadh")
         let day = try #require(CivilDate(year: 2026, month: 10, day: 18).date(in: location.timeZone))
         let tomorrow = try #require(CivilDate(year: 2026, month: 10, day: 19).date(in: location.timeZone))
         let today = PrayerCalculator.times(on: day, location: location, method: method)
@@ -88,7 +88,7 @@ struct AdditionalPrayerTimesTests {
         var preferences = Preferences()
         preferences.hiddenPrayers = Set(PrayerName.allCases)
         #expect(PrayerName.allCases.filter { preferences.isVisible($0) } == [.fajr, .dhuhr, .maghrib])
-        let location = SavedLocation(latitude: 21.4225, longitude: 39.8262, name: "Mecca", countryCode: "SA", timeZoneID: "Asia/Riyadh")
+        let location = SavedLocation(latitude: 21.4225, longitude: 39.8262, countryCode: "SA", timeZoneID: "Asia/Riyadh")
         let widget = WidgetPrayerSettings(location: location, method: .tehran, hiddenPrayers: preferences.hiddenPrayers)
         #expect(widget.prayers(on: Date()).map(\.name) == [.fajr, .dhuhr, .maghrib])
     }
@@ -96,7 +96,7 @@ struct AdditionalPrayerTimesTests {
 
 struct CompactWidgetTests {
     @Test func upcomingPrayersAreLimitedAndRollIntoTomorrow() throws {
-        let location = SavedLocation(latitude: 21.4225, longitude: 39.8262, name: "Mecca", countryCode: "SA", timeZoneID: "Asia/Riyadh")
+        let location = SavedLocation(latitude: 21.4225, longitude: 39.8262, countryCode: "SA", timeZoneID: "Asia/Riyadh")
         let settings = WidgetPrayerSettings(location: location, method: .tehran,
                                             hiddenPrayers: [.sunrise, .asr, .sunset, .isha, .midnight])
         let date = try #require(CivilDate(year: 2026, month: 10, day: 18).date(in: location.timeZone)).addingTimeInterval(20 * 3600)
@@ -149,7 +149,7 @@ struct CalendarWidgetTests {
 
 struct LockScreenPrayerTests {
     @Test func exactPrayerBoundaryAdvancesToNextPrayer() throws {
-        let location = SavedLocation(latitude: 21.4225, longitude: 39.8262, name: "Mecca", countryCode: "SA", timeZoneID: "Asia/Riyadh")
+        let location = SavedLocation(latitude: 21.4225, longitude: 39.8262, countryCode: "SA", timeZoneID: "Asia/Riyadh")
         let settings = WidgetPrayerSettings(location: location, method: .tehran, hiddenPrayers: [.asr, .isha])
         let day = try #require(CivilDate(year: 2026, month: 10, day: 19).date(in: location.timeZone))
         let fajr = try #require(settings.prayers(on: day).first { $0.name == .fajr })

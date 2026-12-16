@@ -6,9 +6,6 @@
     <string name="move_down">下移</string>
     <string name="decrease_x">减少%1$s</string>
     <string name="increase_x">增加%1$s</string>
-    <string name="update_location">更新位置</string>
-    <string name="location_access_is_disabled_allow_it_in_settings">位置访问已关闭。请在设置中允许，以计算礼拜时间。</string>
-    <string name="could_not_find_your_location_try_again">找不到你的位置。请重试。</string>
     <string name="system_default">跟随系统</string>
     <string name="exact_alarms">准时闹钟</string>
     <string name="exact_alarms_footer">没有此权限时，提醒最多可能延迟 10 分钟。</string>

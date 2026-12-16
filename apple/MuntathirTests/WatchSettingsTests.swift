@@ -3,7 +3,7 @@ import Foundation
 import Testing
 
 struct WatchSettingsTests {
-    private let location = SavedLocation(latitude: 21.4225, longitude: 39.8262, name: "Mecca", countryCode: "SA", timeZoneID: "Asia/Riyadh")
+    private let location = SavedLocation(latitude: 21.4225, longitude: 39.8262, countryCode: "SA", timeZoneID: "Asia/Riyadh")
 
     @Test func settingsPersistAndInvalidTransfersKeepLastGoodSnapshot() throws {
         let suite = "Watch.\(UUID().uuidString)"
@@ -45,7 +45,7 @@ struct WatchSettingsTests {
 
     @Test func invalidLocationIsRejected() throws {
         var settings = WatchSettings(prayers: .init(location: location, method: .tehran, hiddenPrayers: []), calendar: .init())
-        settings.prayers.location = .init(latitude: 100, longitude: 39, name: "Invalid", countryCode: "SA", timeZoneID: "Asia/Riyadh")
+        settings.prayers.location = .init(latitude: 100, longitude: 39, countryCode: "SA", timeZoneID: "Asia/Riyadh")
         #expect(throws: (any Error).self) { try WatchSettings.decode(settings.encoded()) }
     }
 }

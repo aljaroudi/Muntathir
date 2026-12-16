@@ -52,9 +52,9 @@ struct OnboardingTests {
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let model = AppModel(defaults: defaults, cloud: nil)
-        model.applyLive(SavedLocation(latitude: 21.4225, longitude: 39.8262, name: "Device location", countryCode: "SA", timeZoneID: "Asia/Riyadh"))
+        model.applyLive(SavedLocation(latitude: 21.4225, longitude: 39.8262, countryCode: "SA", timeZoneID: "Asia/Riyadh"))
         let restored = AppModel(defaults: defaults, cloud: nil)
-        #expect(restored.liveLocation != nil)
+        #expect(restored.location != nil)
         #expect(restored.onboardingCompleted == false)
     }
 }

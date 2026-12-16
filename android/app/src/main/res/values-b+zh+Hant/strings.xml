@@ -67,8 +67,6 @@
     <string name="children_with_x">與%s的子女</string>
     <string name="chime">風鈴</string>
     <string name="choose_a_language">選擇語言</string>
-    <string name="choose_a_location">選擇位置</string>
-    <string name="choose_a_location_in_muntathir">在 Muntathir 中選擇位置</string>
     <string name="choose_a_parentage_report">選擇親子關係記載</string>
     <string name="choose_a_translation_to_read_alongside_arabic">選擇與阿拉伯語原文一起閱讀的譯文。</string>
     <string name="choose_prayer">選擇禮拜</string>
@@ -81,7 +79,7 @@
     <string name="confirmed_month">已確認月份</string>
     <string name="continue_text">繼續</string>
     <string name="copy_text">拷貝文字</string>
-    <string name="could_not_find_your_location_search_for_a_city_i">找不到您的位置。請改為搜尋城市。</string>
+    <string name="could_not_find_your_location_try_again">找不到你的位置。請再試一次。</string>
     <string name="could_not_get_a_precise_current_location_try_aga">無法取得目前的精確位置。請到室外重試。</string>
     <string name="count_complete">計數完成</string>
     <string name="count_one_bead">計數一顆念珠</string>
@@ -95,7 +93,6 @@
     <string name="delete_highlight">刪除標記</string>
     <string name="delete_this_highlight">刪除此標記？</string>
     <string name="device_direction">裝置方向</string>
-    <string name="device_location">裝置位置</string>
     <string name="dhuhr">晌禮</string>
     <string name="dhuhr_prayer">晌禮拜功</string>
     <string name="discard_changes">放棄更改</string>
@@ -190,8 +187,8 @@
     <string name="loading_quran">正在載入《古蘭經》…</string>
     <string name="local_naked_eye">本地肉眼觀月</string>
     <string name="location">位置</string>
-    <string name="location_access_is_disabled_search_for_a_city_in">位置取用已停用。請改為搜尋城市。</string>
     <string name="simplified">簡明譯文</string>
+    <string name="location_access_is_disabled_allow_it_in_settings">位置存取已關閉。請在設定中允許，以計算禮拜時間。</string>
     <string name="maghrib">昏禮</string>
     <string name="maghrib_prayer">昏禮拜功</string>
     <string name="manual_month_correction">手動月份修正</string>
@@ -225,7 +222,6 @@
     <string name="no_figures_found">找不到人物</string>
     <string name="no_highlights_yet">尚無標記</string>
     <string name="no_observances_today">今天沒有紀念日</string>
-    <string name="no_places_found">找不到地點。</string>
     <string name="no_recorded_prayers_yet">尚無禮拜記錄。</string>
     <string name="no_supplications_found">找不到祈禱</string>
     <string name="none">無</string>
@@ -254,7 +250,6 @@
     <string name="pink">粉紅色</string>
     <string name="place_of_birth">出生地</string>
     <string name="place_of_death">逝世地</string>
-    <string name="place_search_is_unavailable_try_again_when_onlin">地點搜尋無法使用。請連線後再試。</string>
     <string name="place_the_phone_screen_up_with_the_front_camera">將手機螢幕朝上放置，讓前置相機位於叩頭時嘴部位置稍後方，以便臉部遮住相機。</string>
     <string name="please_try_again">請再試一次。</string>
     <string name="prayer">禮拜</string>
@@ -265,7 +260,6 @@
     <string name="prayer_reminders">禮拜提醒</string>
     <string name="prayer_times">禮拜時間</string>
     <string name="prayer_times_for_your_location">您所在位置的禮拜時間</string>
-    <string name="prayer_times_for_your_saved_location">您已儲存位置的禮拜時間。</string>
     <string name="prayer_times_unavailable_f2c66b">禮拜時間無法使用</string>
     <string name="prayer_times_unavailable_for_this_location_and_d">此位置和日期的禮拜時間無法使用。</string>
     <string name="prayers">禮拜</string>
@@ -309,14 +303,12 @@
     <string name="search_hadith">搜尋聖訓</string>
     <string name="search_all_books">搜尋所有書籍</string>
     <string name="search_bookmarks">搜尋書籤</string>
-    <string name="search_for_a_city">搜尋城市</string>
     <string name="search_highlights">搜尋醒目標示</string>
     <string name="search_supplications">搜尋祈禱</string>
     <string name="search_unavailable">搜尋無法使用</string>
     <string name="searching">正在搜尋…</string>
     <string name="select_text_to_highlight_it">選取文字以醒目標示。</string>
     <string name="select_text_to_highlight_it_use_the_passage_acti">選取文字以標示重點。透過段落操作加入書籤。</string>
-    <string name="selected_location">所選位置</string>
     <string name="sermons_unavailable">無法載入講辭</string>
     <string name="set_location_in_app">在 App 中設定位置</string>
     <string name="set_up_muntathir">設定 Muntathir</string>
@@ -362,7 +354,6 @@
     <string name="this_download_needs_an_update">此下載項目需要更新。</string>
     <string name="this_evening">今晚</string>
     <string name="this_location_needs_to_be_updated_to_calculate_p">需要更新此位置才能計算禮拜時間。</string>
-    <string name="this_place_has_no_time_zone_choose_a_nearby_city">此地點沒有時區。請選擇附近的城市。</string>
     <string name="tilt_left">向左傾斜</string>
     <string name="tilt_right">向右傾斜</string>
     <string name="time_sensitive">即時通知</string>
@@ -399,6 +390,7 @@
     <string name="unable_to_update">無法更新</string>
     <string name="upcoming_prayer">即將到來的禮拜</string>
     <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">使用經文或傳述操作選單中的書籤選項來儲存。</string>
+    <string name="update_location">更新位置</string>
     <string name="use_bookmark_to_save_a_passage">使用書籤儲存段落。</string>
     <string name="use_device_location">使用裝置位置</string>
     <string name="verse_x">經文 %s</string>

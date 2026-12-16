@@ -42,6 +42,7 @@
     <string name="asr">العصر</string>
     <string name="asr_prayer">صلاة العصر</string>
     <string name="auto">تلقائي</string>
+    <string name="automatically_update_location">تحديث الموقع تلقائيًا</string>
     <string name="available_tabs">علامات التبويب المتاحة</string>
     <string name="bce">ق. م</string>
     <string name="bh">ق. هـ</string>
@@ -68,12 +69,11 @@
     <string name="chapter_note">هامش الفصل</string>
     <string name="checking_hadith_download">جارٍ التحقق من تنزيل الحديث…</string>
     <string name="checking_supplications_download">جارٍ التحقق من تنزيل الأدعية…</string>
+    <string name="checks_for_changes_when_you_open_the_app">يتحقق من تغيّر الموقع عند فتح التطبيق.</string>
     <string name="children">الأبناء</string>
     <string name="children_with_x">الأبناء مع %s</string>
     <string name="chime">نغمة</string>
     <string name="choose_a_language">اختر اللغة</string>
-    <string name="choose_a_location">اختر موقعًا</string>
-    <string name="choose_a_location_in_muntathir">اختر موقعًا في منتظِر</string>
     <string name="choose_a_parentage_report">اختر رواية عن النسب</string>
     <string name="choose_a_translation_to_read_alongside_arabic">اختر ترجمة لقراءتها إلى جانب النص العربي.</string>
     <string name="choose_prayer">اختر الصلاة</string>
@@ -86,10 +86,11 @@
     <string name="confirmed_month">شهر مؤكّد</string>
     <string name="continue_text">متابعة</string>
     <string name="copy_text">نسخ النص</string>
-    <string name="could_not_find_your_location_search_for_a_city_i">تعذّر العثور على موقعك. ابحث عن مدينة بدلًا من ذلك.</string>
+    <string name="could_not_find_your_location_try_again">تعذّر تحديد موقعك. حاول مرة أخرى.</string>
     <string name="could_not_get_a_precise_current_location_try_aga">تعذر تحديد موقعك الحالي بدقة. حاول مجددًا في مكان مفتوح.</string>
     <string name="count_complete">اكتمل العدّ</string>
     <string name="count_one_bead">عد حبة واحدة</string>
+    <string name="current_location">الموقع الحالي</string>
     <string name="current_location_and_direction_to_the_kaaba">الموقع الحالي والاتجاه نحو الكعبة</string>
     <string name="current_weather_with_the_weekday_and_date">الطقس الحالي مع اليوم والتاريخ.</string>
     <string name="daily_ayah">آية اليوم</string>
@@ -100,7 +101,6 @@
     <string name="delete_highlight">حذف التظليل</string>
     <string name="delete_this_highlight">هل تريد حذف هذا التظليل؟</string>
     <string name="device_direction">اتجاه الجهاز</string>
-    <string name="device_location">موقع الجهاز</string>
     <string name="dhuhr">الظهر</string>
     <string name="dhuhr_prayer">صلاة الظهر</string>
     <string name="discard_changes">تجاهل التغييرات</string>
@@ -112,6 +112,8 @@
     <string name="downloads">التنزيلات</string>
     <string name="drag_colors_to_reorder_them_the_first_colors_app">اسحب الألوان لتغيير ترتيبها. تظهر الألوان الأولى في أداة الاختيار.</string>
     <string name="edit_highlight">تعديل التظليل</string>
+    <string name="enable_location_in_muntathir">فعّل الموقع في منتظر</string>
+    <string name="enable_location_in_muntathir_to_see_prayer_times">فعّل الموقع في منتظر لعرض مواقيت الصلاة.</string>
     <string name="enable_notifications">تفعيل الإشعارات</string>
     <string name="enable_notifications_for_your_selected_prayers_y">فعّل الإشعارات للصلوات التي اخترتها. يمكنك تعديل التذكيرات في الإعدادات.</string>
     <string name="english">الإنجليزية</string>
@@ -195,8 +197,8 @@
     <string name="loading_quran">جارٍ تحميل القرآن…</string>
     <string name="local_naked_eye">الرؤية المحلية بالعين المجردة</string>
     <string name="location">الموقع</string>
-    <string name="location_access_is_disabled_search_for_a_city_in">الوصول إلى الموقع معطّل. ابحث عن مدينة بدلًا من ذلك.</string>
     <string name="simplified">مبسّطة</string>
+    <string name="location_access_is_disabled_allow_it_in_settings">الوصول إلى الموقع معطّل. اسمح به في الإعدادات لحساب أوقات الصلاة.</string>
     <string name="maghrib">المغرب</string>
     <string name="maghrib_prayer">صلاة المغرب</string>
     <string name="manual_month_correction">تعديل يدوي للشهر</string>
@@ -230,7 +232,6 @@
     <string name="no_figures_found">لم يُعثر على شخصيات</string>
     <string name="no_highlights_yet">لا توجد تظليلات بعد</string>
     <string name="no_observances_today">لا مناسبات اليوم</string>
-    <string name="no_places_found">لم يتم العثور على أماكن.</string>
     <string name="no_recorded_prayers_yet">لا توجد صلوات مسجلة بعد.</string>
     <string name="no_supplications_found">لم يتم العثور على أدعية</string>
     <string name="none">بدون ترجمة</string>
@@ -259,7 +260,6 @@
     <string name="pink">وردي</string>
     <string name="place_of_birth">مكان الولادة</string>
     <string name="place_of_death">مكان الوفاة</string>
-    <string name="place_search_is_unavailable_try_again_when_onlin">البحث عن الأماكن غير متاح. حاول مجددًا عند الاتصال بالإنترنت.</string>
     <string name="place_the_phone_screen_up_with_the_front_camera">ضع الهاتف والشاشة للأعلى، بحيث تكون الكاميرا الأمامية خلف موضع فمك قليلًا أثناء السجود ليغطيها وجهك.</string>
     <string name="please_try_again">يرجى المحاولة مرة أخرى.</string>
     <string name="prayer">الصلاة</string>
@@ -270,7 +270,6 @@
     <string name="prayer_reminders">تذكيرات الصلاة</string>
     <string name="prayer_times">أوقات الصلاة</string>
     <string name="prayer_times_for_your_location">أوقات الصلاة حسب موقعك</string>
-    <string name="prayer_times_for_your_saved_location">أوقات الصلاة لموقعك المحفوظ.</string>
     <string name="prayer_times_unavailable_f2c66b">أوقات الصلاة غير متاحة</string>
     <string name="prayer_times_unavailable_for_this_location_and_d">أوقات الصلاة غير متاحة لهذا الموقع والتاريخ</string>
     <string name="prayers">الصلوات</string>
@@ -314,14 +313,12 @@
     <string name="search_hadith">البحث في الحديث</string>
     <string name="search_all_books">البحث في جميع الكتب</string>
     <string name="search_bookmarks">البحث في الإشارات المرجعية</string>
-    <string name="search_for_a_city">ابحث عن مدينة</string>
     <string name="search_highlights">البحث في التظليلات</string>
     <string name="search_supplications">ابحث في الأدعية</string>
     <string name="search_unavailable">البحث غير متاح</string>
     <string name="searching">جارٍ البحث…</string>
     <string name="select_text_to_highlight_it">حدد نصًا لتظليله.</string>
     <string name="select_text_to_highlight_it_use_the_passage_acti">حدد النص لتظليله. استخدم إجراءات المقطع لإضافة إشارة مرجعية.</string>
-    <string name="selected_location">الموقع المحدّد</string>
     <string name="sermons_unavailable">تعذّر تحميل الخُطب</string>
     <string name="set_location_in_app">حدّد الموقع في التطبيق</string>
     <string name="set_up_muntathir">إعداد منتظر</string>
@@ -367,7 +364,6 @@
     <string name="this_download_needs_an_update">يحتاج هذا التنزيل إلى تحديث.</string>
     <string name="this_evening">هذا المساء</string>
     <string name="this_location_needs_to_be_updated_to_calculate_p">يجب تحديث هذا الموقع لحساب أوقات الصلاة.</string>
-    <string name="this_place_has_no_time_zone_choose_a_nearby_city">لا توجد منطقة زمنية لهذا المكان. اختر مدينة قريبة.</string>
     <string name="tilt_left">أمِل إلى اليسار</string>
     <string name="tilt_right">أمِل إلى اليمين</string>
     <string name="time_sensitive">إشعارات حساسة للوقت</string>
@@ -404,6 +400,7 @@
     <string name="unable_to_update">تعذّر التحديث</string>
     <string name="upcoming_prayer">الصلاة القادمة</string>
     <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">استخدم خيار الإشارة المرجعية في إجراءات الآية أو الرواية لحفظها.</string>
+    <string name="update_location">تحديث الموقع</string>
     <string name="use_bookmark_to_save_a_passage">استخدم الإشارة المرجعية لحفظ مقطع.</string>
     <string name="use_device_location">استخدام موقع الجهاز</string>
     <string name="verse_x">الآية %s</string>

@@ -58,7 +58,7 @@ struct DailyVerseScheduleTests {
         let engine = try CalendarEngine(timeZone: zone)
         let location = SavedLocation(latitude: zoneID == "Asia/Riyadh" ? 24.7136 : 40.7128,
                                      longitude: zoneID == "Asia/Riyadh" ? 46.6753 : -74.006,
-                                     name: "Test", countryCode: "", timeZoneID: zoneID)
+                                     countryCode: "", timeZoneID: zoneID)
         let prayers = WidgetPrayerSettings(location: location, method: .jafari, hiddenPrayers: [.sunset])
         let start = try #require(CivilDate(year: 2026, month: 3, day: 7).date(in: zone))
         let library = ContentLibrary()
@@ -96,8 +96,7 @@ struct DailyVerseScheduleTests {
                                          provenance: .manual, sourceID: nil)
         let engine = try CalendarEngine(timeZone: zone, manual: [correction])
         let widget = WidgetCalendarSettings(timeZoneID: zone.identifier, manual: [correction]).engine
-        let prayers = WidgetPrayerSettings(location: SavedLocation(latitude: 24.7136, longitude: 46.6753, name: "Riyadh",
-                                                                   countryCode: "SA", timeZoneID: zone.identifier),
+        let prayers = WidgetPrayerSettings(location: SavedLocation(latitude: 24.7136, longitude: 46.6753, countryCode: "SA", timeZoneID: zone.identifier),
                                            method: .jafari, hiddenPrayers: [])
         var lengths = Set<Int>()
         for offset in 0 ..< 13 {
@@ -120,7 +119,7 @@ struct DailyVerseScheduleTests {
     @Test func missingOrUncalculableSunsetFallsBackToMidnight() throws {
         let engine = try CalendarEngine(timeZone: .gmt)
         let date = try #require(CivilDate(year: 2026, month: 3, day: 7).date(in: .gmt)).addingTimeInterval(23 * 3600)
-        let invalid = SavedLocation(latitude: .nan, longitude: 0, name: "Invalid", countryCode: "", timeZoneID: "GMT")
+        let invalid = SavedLocation(latitude: .nan, longitude: 0, countryCode: "", timeZoneID: "GMT")
         for location in [nil, invalid] {
             let prayers = WidgetPrayerSettings(location: location, method: .jafari, hiddenPrayers: [])
             #expect(prayers.sunset(on: date) == nil)

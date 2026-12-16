@@ -68,8 +68,6 @@
     <string name="children_with_x">فرزندان با %s</string>
     <string name="chime">آوای زنگ</string>
     <string name="choose_a_language">زبان را انتخاب کنید</string>
-    <string name="choose_a_location">انتخاب مکان</string>
-    <string name="choose_a_location_in_muntathir">انتخاب مکان در منتظر</string>
     <string name="choose_a_parentage_report">روایت نسب را انتخاب کنید</string>
     <string name="choose_a_translation_to_read_alongside_arabic">ترجمه‌ای را برای خواندن در کنار متن عربی انتخاب کنید.</string>
     <string name="choose_prayer">نماز را انتخاب کنید</string>
@@ -82,7 +80,7 @@
     <string name="confirmed_month">ماه تأییدشده</string>
     <string name="continue_text">ادامه</string>
     <string name="copy_text">کپی متن</string>
-    <string name="could_not_find_your_location_search_for_a_city_i">مکان شما پیدا نشد. به‌جای آن شهری را جست‌وجو کنید.</string>
+    <string name="could_not_find_your_location_try_again">مکان شما پیدا نشد. دوباره تلاش کنید.</string>
     <string name="could_not_get_a_precise_current_location_try_aga">موقعیت مکانی دقیق فعلی دریافت نشد. در فضای باز دوباره تلاش کنید.</string>
     <string name="count_complete">شمارش کامل شد</string>
     <string name="count_one_bead">شمارش یک دانه</string>
@@ -96,7 +94,6 @@
     <string name="delete_highlight">حذف برجسته‌سازی</string>
     <string name="delete_this_highlight">این برجسته‌سازی حذف شود؟</string>
     <string name="device_direction">جهت دستگاه</string>
-    <string name="device_location">مکان دستگاه</string>
     <string name="dhuhr">ظهر</string>
     <string name="dhuhr_prayer">نماز ظهر</string>
     <string name="discard_changes">صرف‌نظر از تغییرات</string>
@@ -191,8 +188,8 @@
     <string name="loading_quran">در حال بارگیری قرآن…</string>
     <string name="local_naked_eye">رؤیت محلی با چشم غیرمسلح</string>
     <string name="location">مکان</string>
-    <string name="location_access_is_disabled_search_for_a_city_in">دسترسی به مکان غیرفعال است. به‌جای آن شهری را جست‌وجو کنید.</string>
     <string name="simplified">ساده</string>
+    <string name="location_access_is_disabled_allow_it_in_settings">دسترسی به مکان غیرفعال است. برای محاسبهٔ اوقات نماز آن را در تنظیمات مجاز کنید.</string>
     <string name="maghrib">مغرب</string>
     <string name="maghrib_prayer">نماز مغرب</string>
     <string name="manual_month_correction">اصلاح دستی ماه</string>
@@ -226,7 +223,6 @@
     <string name="no_figures_found">شخصیتی یافت نشد</string>
     <string name="no_highlights_yet">هنوز برجسته‌سازی ندارید</string>
     <string name="no_observances_today">امروز مناسبتی نیست</string>
-    <string name="no_places_found">مکانی پیدا نشد.</string>
     <string name="no_recorded_prayers_yet">هنوز نمازی ثبت نشده است.</string>
     <string name="no_supplications_found">دعایی یافت نشد</string>
     <string name="none">هیچ‌کدام</string>
@@ -255,7 +251,6 @@
     <string name="pink">صورتی</string>
     <string name="place_of_birth">محل تولد</string>
     <string name="place_of_death">محل وفات</string>
-    <string name="place_search_is_unavailable_try_again_when_onlin">جست‌وجوی مکان در دسترس نیست. پس از اتصال به اینترنت دوباره تلاش کنید.</string>
     <string name="place_the_phone_screen_up_with_the_front_camera">گوشی را با صفحه رو به بالا قرار دهید، طوری که دوربین جلو کمی پشت محل دهان شما هنگام سجده باشد و صورتتان آن را بپوشاند.</string>
     <string name="please_try_again">لطفاً دوباره تلاش کنید.</string>
     <string name="prayer">نماز</string>
@@ -266,7 +261,6 @@
     <string name="prayer_reminders">یادآوری‌های نماز</string>
     <string name="prayer_times">اوقات نماز</string>
     <string name="prayer_times_for_your_location">اوقات نماز برای مکان شما</string>
-    <string name="prayer_times_for_your_saved_location">اوقات نماز برای مکان ذخیره‌شدهٔ شما.</string>
     <string name="prayer_times_unavailable_f2c66b">اوقات نماز در دسترس نیست</string>
     <string name="prayer_times_unavailable_for_this_location_and_d">اوقات نماز برای این مکان و تاریخ در دسترس نیست.</string>
     <string name="prayers">نمازها</string>
@@ -310,14 +304,12 @@
     <string name="search_hadith">جستجوی حدیث</string>
     <string name="search_all_books">جستجو در همه کتاب‌ها</string>
     <string name="search_bookmarks">جستجوی نشانک‌ها</string>
-    <string name="search_for_a_city">جست‌وجوی شهر</string>
     <string name="search_highlights">جستجوی برجسته‌سازی‌ها</string>
     <string name="search_supplications">جستجوی دعاها</string>
     <string name="search_unavailable">جستجو در دسترس نیست</string>
     <string name="searching">در حال جستجو…</string>
     <string name="select_text_to_highlight_it">برای برجسته‌سازی، متن را انتخاب کنید.</string>
     <string name="select_text_to_highlight_it_use_the_passage_acti">متن را برای برجسته‌سازی انتخاب کنید. از گزینه‌های بخش برای افزودن نشانک استفاده کنید.</string>
-    <string name="selected_location">مکان انتخاب‌شده</string>
     <string name="sermons_unavailable">خطبه‌ها در دسترس نیستند</string>
     <string name="set_location_in_app">تنظیم مکان در برنامه</string>
     <string name="set_up_muntathir">راه‌اندازی منتظر</string>
@@ -363,7 +355,6 @@
     <string name="this_download_needs_an_update">این بارگیری به به‌روزرسانی نیاز دارد.</string>
     <string name="this_evening">امشب</string>
     <string name="this_location_needs_to_be_updated_to_calculate_p">برای محاسبهٔ اوقات نماز، این مکان باید به‌روزرسانی شود.</string>
-    <string name="this_place_has_no_time_zone_choose_a_nearby_city">این مکان منطقهٔ زمانی ندارد. شهر نزدیکی را انتخاب کنید.</string>
     <string name="tilt_left">به چپ متمایل کنید</string>
     <string name="tilt_right">به راست متمایل کنید</string>
     <string name="time_sensitive">حساس به زمان</string>
@@ -400,6 +391,7 @@
     <string name="unable_to_update">به‌روزرسانی ممکن نیست</string>
     <string name="upcoming_prayer">نماز پیش رو</string>
     <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">برای ذخیرهٔ آیه یا روایت، از گزینهٔ نشانک در منوی آن استفاده کنید.</string>
+    <string name="update_location">به‌روزرسانی مکان</string>
     <string name="use_bookmark_to_save_a_passage">برای ذخیره یک بخش از نشانک استفاده کنید.</string>
     <string name="use_device_location">استفاده از مکان دستگاه</string>
     <string name="verse_x">آیهٔ %s</string>

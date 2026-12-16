@@ -6,9 +6,6 @@
     <string name="move_down">انتقال به پایین</string>
     <string name="decrease_x">کاهش %1$s</string>
     <string name="increase_x">افزایش %1$s</string>
-    <string name="update_location">به‌روزرسانی مکان</string>
-    <string name="location_access_is_disabled_allow_it_in_settings">دسترسی به مکان غیرفعال است. برای محاسبهٔ اوقات نماز آن را در تنظیمات مجاز کنید.</string>
-    <string name="could_not_find_your_location_try_again">مکان شما پیدا نشد. دوباره تلاش کنید.</string>
     <string name="system_default">پیش‌فرض سیستم</string>
     <string name="exact_alarms">هشدار سر دقیقه</string>
     <string name="exact_alarms_footer">بدون این اجازه، هشدارها ممکن است تا ۱۰ دقیقه دیرتر برسند.</string>

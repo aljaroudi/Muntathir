@@ -18,7 +18,7 @@
         private var alignment: QiblaAlignment? {
             guard let location = session.location, let heading = session.heading else { return nil }
             let saved = SavedLocation(latitude: location.coordinate.latitude, longitude: location.coordinate.longitude,
-                                      name: "", countryCode: "", timeZoneID: TimeZone.current.identifier)
+                                      countryCode: "", timeZoneID: TimeZone.current.identifier)
             return QiblaAlignment(bearing: PrayerCalculator.qibla(saved), heading: heading.trueHeading)
         }
 

@@ -123,7 +123,7 @@ class DeviceQiblaSensors
                     .Builder(Priority.PRIORITY_HIGH_ACCURACY, UPDATE_MS)
                     .setMinUpdateIntervalMillis(UPDATE_MS)
                     // The most accurate fix GPS gives: precise granularity, and no coarse first fixes
-                    // (the session rejects anything over 20 m anyway).
+                    // (the session rejects anything over 50 m anyway).
                     .setGranularity(Granularity.GRANULARITY_FINE)
                     .setWaitForAccurateLocation(true)
                     .build()

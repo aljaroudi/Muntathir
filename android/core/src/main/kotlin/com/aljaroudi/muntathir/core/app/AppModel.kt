@@ -29,8 +29,16 @@ data class DeviceState(
     val onboardingCompleted: Boolean = false,
     val onboardingStep: Int = 0,
     val liveLocation: SavedLocation? = null,
+    val automaticallyUpdateLocation: Boolean = true,
     val deliveredAnnouncements: Set<String> = emptySet(),
 ) {
+    val canRefreshLocation: Boolean get() = onboardingCompleted && automaticallyUpdateLocation
+
+    fun shouldRefreshLocation(
+        fix: SavedLocation,
+        distanceKm: Double,
+    ): Boolean = canRefreshLocation && (liveLocation?.timeZoneID != fix.timeZoneID || distanceKm > 5.0)
+
     companion object {
         val STEPS = 0..1
     }
@@ -145,6 +153,14 @@ class AppModel private constructor(
             storage.savePreferences(updated)
             mutableState.value = current.copy(preferences = updated, revision = current.revision + 1)
             true
+        }
+
+    suspend fun setAutomaticLocation(enabled: Boolean) =
+        mutex.withLock {
+            val current = mutableState.value
+            val device = current.device.copy(automaticallyUpdateLocation = enabled)
+            storage.saveDevice(device)
+            mutableState.value = current.copy(device = device)
         }
 
     /** Stores a device fix locally; it never enters the backed-up preferences. */

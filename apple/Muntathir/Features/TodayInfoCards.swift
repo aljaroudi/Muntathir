@@ -74,7 +74,7 @@ struct TodayInfoCards: View {
                 }
             } else {
                 Label("Weather", systemImage: "cloud.sun").font(.headline)
-                NavigationLink("Choose a location") { LocationPicker() }.font(.caption)
+                NavigationLink("Current location") { LocationSettings() }.font(.caption)
             }
         }
         .accessibilityElement(children: .contain)

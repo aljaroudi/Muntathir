@@ -11,12 +11,12 @@ import Testing
                    horizontalAccuracy: accuracy, verticalAccuracy: -1, timestamp: now.addingTimeInterval(-age))
     }
 
-    @Test(arguments: [-1, 20.001, Double.nan, .infinity])
+    @Test(arguments: [-1, 50.001, Double.nan, .infinity])
     func rejectsPoorAccuracy(_ accuracy: Double) {
         #expect(!QiblaLocationSession.accepts(fix(accuracy: accuracy), since: now, now: now))
     }
 
-    @Test(arguments: [0.0, 20])
+    @Test(arguments: [0.0, 20, 50])
     func acceptsAccuracyBoundary(_ accuracy: Double) {
         #expect(QiblaLocationSession.accepts(fix(accuracy: accuracy), since: now, now: now))
     }
@@ -73,39 +73,30 @@ import Testing
         #expect(session.location == nil)
     }
 
-    @Test func clearingCityQuerySupersedesPendingSearch() async {
-        let service = LocationService()
-        let search = Task { await service.search("London") }
-        while !service.isBusy {
-            await Task.yield()
-        }
-        await service.search("  \n")
-        #expect(!service.isBusy)
-        #expect(service.results.isEmpty)
-        #expect(service.searchMessage == nil)
-        search.cancel()
-        await search.value
+    @Test func recentPrayerFixOnly() {
+        #expect(LocationService.usable(fix(accuracy: 5000, age: 60), now: now))
+        #expect(!LocationService.usable(fix(accuracy: 5001), now: now))
+        #expect(!LocationService.usable(fix(age: 61), now: now))
     }
 
-    @Test func invalidDeviceFixReportsFailureAndRecovers() async {
+    @Test func invalidDeviceFixReportsFailureAndRecovers() {
         let service = LocationService()
         let manager = CLLocationManager()
         service.locationManager(manager, didUpdateLocations: [fix(accuracy: -1)])
         #expect(service.message != nil)
-        #expect(!service.isBusy)
-        await service.search("")
-        #expect(service.message != nil)
-        service.locationManager(manager, didUpdateLocations: [fix()])
-        #expect(service.current != nil)
+        #expect(!service.isLocating)
+        var received: SavedLocation?
+        service.onFix = { location, _ in received = location }
+        service.locationManager(manager, didUpdateLocations: [CLLocation(latitude: 24, longitude: 46)])
+        #expect(received?.latitude == 24)
         #expect(service.message == nil)
     }
 
     @Test func qiblaPermissionDoesNotRequestPrayerLocation() {
         let prayerLocation = LocationService()
         prayerLocation.locationManagerDidChangeAuthorization(AuthorizedLocationManager())
-        #expect(prayerLocation.current == nil)
         #expect(prayerLocation.message == nil)
-        #expect(!prayerLocation.isBusy)
+        #expect(!prayerLocation.isLocating)
     }
 
     @Test(arguments: [320.0, 720.0])
@@ -160,7 +151,7 @@ import Testing
         }
         let direction = (atan2(dx, first.y - next.y) * 180 / .pi + 360).truncatingRemainder(dividingBy: 360)
         let saved = SavedLocation(latitude: coordinate.latitude, longitude: coordinate.longitude,
-                                  name: "Test", countryCode: "", timeZoneID: "UTC")
+                                  countryCode: "", timeZoneID: "UTC")
         let difference = abs(direction - PrayerCalculator.qibla(saved))
         #expect(min(difference, 360 - difference) < 1)
     }

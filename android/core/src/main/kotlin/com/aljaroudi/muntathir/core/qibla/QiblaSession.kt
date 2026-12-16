@@ -143,7 +143,7 @@ class QiblaSession(
     private fun earliest(start: Double) = if (optional) start - MAX_AGE else start
 
     companion object {
-        const val MAX_ACCURACY = 20.0
+        const val MAX_ACCURACY = 50.0
         const val MAX_AGE = 15.0
         const val MAX_HEADING_ERROR = 10.0
         const val TIMEOUT = 30.0

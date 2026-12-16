@@ -4,7 +4,7 @@ import Observation
 @MainActor @Observable
 final class SearchHistory {
     enum Area: String, CaseIterable, Codable, Sendable {
-        case quran, hadith, supplications, rulings, saved, figures, locations, dictionary
+        case quran, hadith, supplications, rulings, saved, figures, dictionary
     }
 
     static let shared = SearchHistory(defaults: ProcessInfo.processInfo.arguments.contains("--ui-testing")

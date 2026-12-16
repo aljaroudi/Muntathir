@@ -6,9 +6,6 @@
     <string name="move_down">Pindah ke bawah</string>
     <string name="decrease_x">Kurangi %1$s</string>
     <string name="increase_x">Tambah %1$s</string>
-    <string name="update_location">Perbarui lokasi</string>
-    <string name="location_access_is_disabled_allow_it_in_settings">Akses lokasi dinonaktifkan. Izinkan di Setelan untuk menghitung waktu salat.</string>
-    <string name="could_not_find_your_location_try_again">Lokasi Anda tidak ditemukan. Coba lagi.</string>
     <string name="system_default">Default sistem</string>
     <string name="exact_alarms">Alarm tepat waktu</string>
     <string name="exact_alarms_footer">Tanpa izin ini, pengingat dapat terlambat hingga 10 menit.</string>

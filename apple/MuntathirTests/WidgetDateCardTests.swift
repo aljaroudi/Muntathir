@@ -56,7 +56,7 @@ struct WidgetDateCardTests {
     @MainActor @Test(arguments: [DynamicTypeSize.large, .xxxLarge, .accessibility1, .accessibility3, .accessibility5])
     func compactLayouts(typeSize: DynamicTypeSize) throws {
         let date = Date(timeIntervalSince1970: 1_792_578_600)
-        let location = SavedLocation(latitude: 21.42, longitude: 39.82, name: "Mecca", countryCode: "SA", timeZoneID: "Asia/Riyadh")
+        let location = SavedLocation(latitude: 21.42, longitude: 39.82, countryCode: "SA", timeZoneID: "Asia/Riyadh")
         let settings = WidgetCalendarSettings(timeZoneID: location.timeZoneID)
         for language in ["en_GB", "ar_SA"] {
             for dark in [false, true] {
@@ -78,7 +78,7 @@ struct WidgetDateCardTests {
 
     @MainActor @Test func freshWeatherAndAttributionStayVisibleAfterRefreshFailure() async throws {
         let date = Date.now
-        let location = SavedLocation(latitude: 21.42, longitude: 39.82, name: "Mecca", countryCode: "SA", timeZoneID: "Asia/Riyadh")
+        let location = SavedLocation(latitude: 21.42, longitude: 39.82, countryCode: "SA", timeZoneID: "Asia/Riyadh")
         let attribution = try JSONDecoder().decode(WeatherReading.Attribution.self, from: Data(#"{"legalPageURL":"https://example.invalid/legal","combinedMarkLightURL":"file:///missing-light.png","combinedMarkDarkURL":"file:///missing-dark.png"}"#.utf8))
         var calls = 0
         let weather = CurrentWeatherStore(publish: { _, _ in }) { _ in
@@ -93,7 +93,7 @@ struct WidgetDateCardTests {
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let model = AppModel(defaults: defaults, cloud: nil)
-        model.select(location)
+        model.applyLive(location)
         func renderedCards() throws -> Data {
             let renderer = ImageRenderer(content: TodayInfoCards(skyBackground: false, weather: weather, sun: nil, moon: nil)
                 .frame(width: 380, height: 500).environment(model))
