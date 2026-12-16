@@ -10,7 +10,9 @@ struct CalendarScreen: View {
     @ScaledMetric(relativeTo: .headline) private var monthHeaderHeight: CGFloat = 44
     @State private var now: Date
     @State private var selectedYear: Int?
+    /// The month the jump sheet shows. Closing the sheet leaves it set, so the sheet doesn't go blank as it slides away.
     @State private var pickerMonth: HijriMonth?
+    @State private var showsDatePicker = false
     @State private var pendingDay: ResolvedDay?
     /// The year whose initial scroll already ran, so returning to the screen keeps the user's position.
     @State private var positionedYear: Int?
@@ -92,14 +94,11 @@ struct CalendarScreen: View {
                 ToolbarItem(placement: .trailingBar) {
                     Button("Jump to date", systemImage: "calendar") {
                         pickerMonth = year == currentMonth.year ? currentMonth : months[0]
+                        showsDatePicker = true
                     }.labelStyle(.iconOnly).accessibilityIdentifier("calendar-jump")
                 }
             }
-            .sheet(isPresented: Binding(get: { pickerMonth != nil }, set: {
-                if !$0 {
-                    pickerMonth = nil
-                }
-            }), onDismiss: {
+            .sheet(isPresented: $showsDatePicker, onDismiss: {
                 if let day = pendingDay {
                     scroll(to: Self.jumpTarget(day, eventDays: model.content.events.filter { $0.month == day.month.month }.map(\.day), engine: engine), proxy: proxy)
                     pendingDay = nil
@@ -148,9 +147,9 @@ struct CalendarScreen: View {
                     } else {
                         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 3), count: 7), spacing: 8) {
                             ForEach(0 ..< 7, id: \.self) { index in
-                                Text(weekday(index, engine: engine)).font(.caption2).foregroundStyle(.secondary)
+                                Text(weekday(index)).font(.caption2).foregroundStyle(.secondary)
                             }
-                            let blanks = (engine.gregorian.component(.weekday, from: days[0]) - engine.gregorian.firstWeekday + 7) % 7
+                            let blanks = (engine.gregorian.component(.weekday, from: days[0]) - firstWeekday + 7) % 7
                             // Offset past the weekday header IDs (0–6) so every grid child has a unique ID.
                             ForEach(7 ..< 7 + blanks, id: \.self) { _ in Color.clear.frame(height: 48).accessibilityHidden(true) }
                             ForEach(days, id: \.self) { date in dayButton(date, engine: engine) }
@@ -159,7 +158,7 @@ struct CalendarScreen: View {
                 }.padding()
             }
             .navigationTitle("Jump to date").inlineNavigationTitle()
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { pickerMonth = nil } } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { showsDatePicker = false } } }
         }
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
@@ -171,7 +170,7 @@ struct CalendarScreen: View {
         return Button {
             pendingDay = day
             selectedYear = day.month.year
-            pickerMonth = nil
+            showsDatePicker = false
         } label: {
             VStack(spacing: 3) {
                 Text(day.day, format: .number).font(.body.weight(.medium))
@@ -253,9 +252,17 @@ struct CalendarScreen: View {
         calendarMonthTitle(month, engine: engine, locale: locale, includeYear: includeYear)
     }
 
-    private func weekday(_ index: Int, engine: CalendarEngine) -> String {
+    /// The locale's first day of the week, like Monday in Turkey or Saturday in Iran. The engine's calendar
+    /// has no locale, so it always starts on Sunday.
+    private var firstWeekday: Int {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.locale = locale
+        return calendar.firstWeekday
+    }
+
+    private func weekday(_ index: Int) -> String {
         let f = DateFormatter(); f.locale = locale
-        return f.shortWeekdaySymbols[(index + engine.gregorian.firstWeekday - 1) % 7]
+        return f.shortWeekdaySymbols[(index + firstWeekday - 1) % 7]
     }
 }
 

@@ -128,23 +128,23 @@ struct WeatherDateCard: View {
     }
 
     private var shortDate: some View {
-        let engine = settings.engine
-        let day = engine.resolve(date)
-        let calendar = usesHijriDate ? engine.baseline : engine.gregorian
-        // Format resolved Hijri components to retain the user's month corrections.
-        let displayDate = usesHijriDate
-            ? calendar.date(from: DateComponents(year: day.month.year, month: day.month.month, day: day.day)) ?? date
-            : date
-        // Islamic CLDR date styles expand months to names; use the locale's numeric ordering with Hijri values.
-        var numericLocale = Locale.Components(identifier: locale.identifier)
-        numericLocale.calendar = .gregorian
-        let formatter = DateFormatter()
-        formatter.locale = locale
-        formatter.calendar = calendar
-        formatter.timeZone = settings.zone
-        formatter.dateFormat = DateFormatter.dateFormat(fromTemplate: "Md", options: 0,
-                                                        locale: Locale(components: numericLocale))
-        return Text(verbatim: formatter.string(from: displayDate))
+        let text: String
+        if usesHijriDate {
+            // The resolved parts keep the person's month corrections, including a 30th day Umm al-Qura lacks.
+            let day = settings.engine.resolve(date)
+            text = HijriDateText.numeric(month: day.month.month, day: day.day, locale: locale)
+        } else {
+            var numericLocale = Locale.Components(identifier: locale.identifier)
+            numericLocale.calendar = .gregorian
+            let formatter = DateFormatter()
+            formatter.locale = locale
+            formatter.calendar = settings.engine.gregorian
+            formatter.timeZone = settings.zone
+            formatter.dateFormat = DateFormatter.dateFormat(fromTemplate: "Md", options: 0,
+                                                            locale: Locale(components: numericLocale))
+            text = formatter.string(from: date)
+        }
+        return Text(verbatim: text)
             .font(.subheadline)
     }
 }

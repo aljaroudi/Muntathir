@@ -198,3 +198,61 @@ extension Date.FormatStyle {
         var style = self; style.timeZone = zone; style.calendar = Calendar(identifier: .gregorian); return style
     }
 }
+
+/// Corrected Hijri dates written out by the locale's own patterns. A correction can give a month a 30th day
+/// that the Umm al-Qura calendar lacks, so the parts fill the pattern directly: formatting them through a
+/// `Date` would roll Ramadan 30 over to Shawwal 1.
+enum HijriDateText {
+    /// The month and day as numbers in the locale's order, like "9/30" or "30.9.".
+    static func numeric(month: Int, day: Int, locale: Locale) -> String {
+        // Islamic CLDR patterns spell months out, so the Gregorian pattern gives the numeric order.
+        var numericLocale = Locale.Components(identifier: locale.identifier)
+        numericLocale.calendar = .gregorian
+        let pattern = DateFormatter.dateFormat(fromTemplate: "Md", options: 0, locale: Locale(components: numericLocale)) ?? "M/d"
+        return fill(pattern, month: month, day: day, locale: locale)
+    }
+
+    /// Replaces a date pattern's month and day fields, keeping its literals (quoted text, separators, and
+    /// direction marks) as they are. Digits follow `locale`, as a date formatter's would.
+    static func fill(_ pattern: String, month: Int, day: Int, locale: Locale) -> String {
+        var result = ""
+        var quoted = false
+        var index = pattern.startIndex
+        while index < pattern.endIndex {
+            let character = pattern[index]
+            var next = pattern.index(after: index)
+            if character == "'" {
+                // Two quotes stand for one; a single quote starts or ends literal text.
+                if next < pattern.endIndex, pattern[next] == "'" {
+                    result.append("'")
+                    index = pattern.index(after: next)
+                } else {
+                    quoted.toggle()
+                    index = next
+                }
+                continue
+            }
+            guard !quoted, character.isASCII, character.isLetter else {
+                result.append(character)
+                index = next
+                continue
+            }
+            var width = 1
+            while next < pattern.endIndex, pattern[next] == character {
+                width += 1
+                next = pattern.index(after: next)
+            }
+            switch character {
+            case "M", "L": result += number(month, width: width, locale: locale)
+            case "d": result += number(day, width: width, locale: locale)
+            default: break
+            }
+            index = next
+        }
+        return result
+    }
+
+    private static func number(_ value: Int, width: Int, locale: Locale) -> String {
+        value.formatted(.number.locale(locale).grouping(.never).precision(.integerLength(min(width, 2)...)))
+    }
+}

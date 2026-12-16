@@ -25,7 +25,8 @@ struct WatchPrayerView: View {
 
     var body: some View {
         NavigationStack {
-            TimelineView(.periodic(from: .now, by: 60)) { context in
+            // On the minute, so the next prayer changes exactly when the clock reaches it.
+            TimelineView(.everyMinute) { context in
                 if let settings, let location = settings.prayers.location {
                     let next = settings.prayers.nextPrayer(after: context.date)
                     let prayers = settings.prayers.prayers(on: context.date)

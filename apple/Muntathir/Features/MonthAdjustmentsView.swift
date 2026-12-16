@@ -61,7 +61,9 @@ struct MonthAdjustmentsView: View {
     private func save(_ days: Int) {
         do {
             try model.correct(month: month, offset: days)
-            // As a settings page it stays open; the stepper already shows the saved value.
+            // As a settings page it stays open, so it shows what was saved (Reset saves 0, not the stepper's value).
+            offset = days
+            error = nil
             if !isSplitDetailRoot {
                 dismiss()
             }

@@ -240,8 +240,9 @@ struct TodayView: View {
             .animation(minimumInterval: captureClock?.isAnimated == true ? 1.0 / 30 : 60)
         }
     #else
-        private var timelineSchedule: PeriodicTimelineSchedule {
-            .periodic(from: .now, by: 60)
+        /// On the minute, so a prayer becomes current and its countdown steps exactly when the clock changes.
+        private var timelineSchedule: EveryMinuteTimelineSchedule {
+            .everyMinute
         }
     #endif
 
@@ -434,6 +435,8 @@ struct UpcomingEventCard: View {
         let formatter = RelativeDateTimeFormatter()
         formatter.locale = locale
         formatter.dateTimeStyle = .named
+        // It heads the card, so "Today" rather than the mid-sentence "today", matching "Tonight".
+        formatter.formattingContext = .beginningOfSentence
         return formatter.localizedString(from: DateComponents(day: days))
     }
 }
