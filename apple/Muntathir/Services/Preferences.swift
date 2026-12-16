@@ -8,7 +8,6 @@ struct Preferences: Codable, Equatable, Sendable {
     var imsakMinutes = 10
     var enabledPrayers: Set<PrayerName> = [.fajr, .dhuhr, .maghrib]
     var showFeelsLikeTemperature = false
-    var horizontalPrayerTimes = true
     var announcementNotifications = false
     var timeSensitiveNotifications = true
     var notificationSound: PrayerAlertSound = .chime
@@ -29,14 +28,13 @@ struct Preferences: Codable, Equatable, Sendable {
 
     enum CodingKeys: String, CodingKey {
         case timeSensitiveNotifications, notificationSound, sunsetSound, otherTimesSound, calendarEventNotifications
-        case showFeelsLikeTemperature, horizontalPrayerTimes, prayerMethod, imsakMinutes, enabledPrayers, announcementNotifications, tabShortcuts, monthOffsets, hiddenPrayers
+        case showFeelsLikeTemperature, prayerMethod, imsakMinutes, enabledPrayers, announcementNotifications, tabShortcuts, monthOffsets, hiddenPrayers
     }
 
     init() {}
     init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         showFeelsLikeTemperature = try c.decodeIfPresent(Bool.self, forKey: .showFeelsLikeTemperature) ?? false
-        horizontalPrayerTimes = try c.decodeIfPresent(Bool.self, forKey: .horizontalPrayerTimes) ?? true
         prayerMethod = try c.decodeIfPresent(PrayerMethod.self, forKey: .prayerMethod) ?? .tehran
         imsakMinutes = try min(120, max(0, c.decodeIfPresent(Int.self, forKey: .imsakMinutes) ?? 10))
         enabledPrayers = try c.decodeIfPresent(Set<PrayerName>.self, forKey: .enabledPrayers) ?? [.fajr, .dhuhr, .maghrib]

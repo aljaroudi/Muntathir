@@ -64,7 +64,8 @@ extension XCUIApplication {
         let footer = buttons["settings-tab"]
         for _ in 0 ..< 6 {
             if row.waitForExistence(timeout: 1), row.isHittable,
-               row.elementType != .cell || !footer.exists || row.frame.midY < footer.frame.minY {
+               row.elementType != .cell || !footer.exists || row.frame.midY < footer.frame.minY
+            {
                 break
             }
             list.swipeUp()

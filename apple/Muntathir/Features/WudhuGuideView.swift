@@ -61,7 +61,7 @@ struct WudhuGuideView: View {
         }
         .navigationTitle("Wudhu")
         #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(.inline)
         #endif
     }
 

@@ -192,7 +192,7 @@ struct GuidePager<Page: View>: View {
     var body: some View {
         ScrollView(.horizontal) {
             LazyHStack(spacing: 0) {
-                ForEach(0..<count, id: \.self) { index in
+                ForEach(0 ..< count, id: \.self) { index in
                     page(index)
                         .containerRelativeFrame([.horizontal, .vertical])
                         .accessibilityHidden(index != selection)
@@ -203,7 +203,11 @@ struct GuidePager<Page: View>: View {
         .scrollTargetBehavior(.paging)
         .scrollPosition(id: Binding<Int?>(
             get: { selection },
-            set: { if let value = $0, value != selection { selection = value } }
+            set: {
+                if let value = $0, value != selection {
+                    selection = value
+                }
+            }
         ))
         .safeAreaInset(edge: .bottom) {
             ProgressView(value: Double(selection + 1), total: Double(count))
@@ -374,7 +378,7 @@ private struct PrayerLessonView: View {
         .prefersToolbarItems()
         .navigationTitle(prayer.title)
         #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(.inline)
         #endif
     }
 

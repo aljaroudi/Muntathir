@@ -138,20 +138,6 @@ struct WeatherSettingsSection: View {
     }
 }
 
-struct HorizontalPrayerTimesToggle: View {
-    @Environment(AppModel.self) private var model
-
-    var body: some View {
-        Toggle(isOn: Binding(
-            get: { model.preferences.horizontalPrayerTimes },
-            set: { value in model.update { $0.horizontalPrayerTimes = value } }
-        )) {
-            Label("Horizontal prayer times", systemImage: "rectangle.split.3x1")
-        }
-        .accessibilityIdentifier("settings-horizontal-prayer-times")
-    }
-}
-
 struct MonthConfirmationsSection: View {
     @Environment(AppModel.self) private var model
 

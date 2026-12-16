@@ -118,7 +118,6 @@ struct SettingsPageView: View {
         case .prayers:
             Form {
                 PrayerCalculationSection()
-                Section { HorizontalPrayerTimesToggle() }
                 PrayerVisibilitySection(header: "Visibility")
             }
             .navigationTitle("Prayer times")

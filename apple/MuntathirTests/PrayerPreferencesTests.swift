@@ -23,7 +23,7 @@ struct PrayerPreferencesTests {
     }
 
     @Test func oldSettingsKeepChoicesAndDefaultNewFields() throws {
-        let data = Data(#"{"prayerMethod":"tehran","asrRule":"hanafi","enabledPrayers":[],"hiddenPrayers":["asr"]}"#.utf8)
+        let data = Data(#"{"prayerMethod":"tehran","asrRule":"hanafi","enabledPrayers":[],"hiddenPrayers":["asr"],"horizontalPrayerTimes":false}"#.utf8)
         let preferences = try JSONDecoder().decode(Preferences.self, from: data)
         #expect(preferences.prayerMethod == .tehran)
         #expect(preferences.enabledPrayers.isEmpty)
@@ -33,11 +33,8 @@ struct PrayerPreferencesTests {
         let fresh = try JSONDecoder().decode(Preferences.self, from: Data("{}".utf8))
         #expect(fresh.prayerMethod == .tehran)
         #expect(fresh.enabledPrayers == [.fajr, .dhuhr, .maghrib])
-        #expect(fresh.horizontalPrayerTimes == true)
-        var vertical = Preferences()
-        vertical.horizontalPrayerTimes = false
-        #expect(try JSONDecoder().decode(Preferences.self, from: JSONEncoder().encode(vertical)).horizontalPrayerTimes == false)
         let encoded = try JSONEncoder().encode(preferences)
+        #expect(String(decoding: encoded, as: UTF8.self).contains("horizontalPrayerTimes") == false)
         #expect(String(decoding: encoded, as: UTF8.self).contains("asrRule") == false)
         let oldWidget = Data(#"{"method":"tehran","asrRule":"hanafi","hiddenPrayers":[]}"#.utf8)
         #expect(try JSONDecoder().decode(WidgetPrayerSettings.self, from: oldWidget).imsakMinutes == 10)
