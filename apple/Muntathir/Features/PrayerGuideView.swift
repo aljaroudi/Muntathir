@@ -20,9 +20,17 @@ struct PrayerGuideView: View {
     @State private var content: PrayerGuideContent?
 
     var body: some View {
-        Group {
+        List {
+            Section {
+                NavigationLink {
+                    WudhuGuideView()
+                } label: {
+                    Label("Wudhu", systemImage: "drop")
+                }
+                .accessibilityIdentifier("wudhu-guide")
+            }
             if assets.state == .ready, let content {
-                List(PrayerName.allCases.filter(\.isPrayer)) { prayer in
+                ForEach(PrayerName.allCases.filter(\.isPrayer)) { prayer in
                     if let steps = content.lessons[prayer.rawValue], !steps.isEmpty {
                         NavigationLink {
                             PrayerLessonView(prayer: prayer, steps: steps, content: content)
@@ -49,7 +57,7 @@ struct PrayerGuideView: View {
             case .failed: Text("Unable to download. Please try again.")
             case .incompatible: Text("This download needs an update.")
             case .checking, .downloading, .ready: EmptyView()
-            default: Text("Download the lessons, recitations and 3D guide.")
+            default: Text("Download the prayer lessons and recitations.")
             }
         } actions: {
             if assets.state == .downloading {
@@ -176,11 +184,41 @@ private actor PrayerAudioSession {
     }
 }
 
+struct GuidePager<Page: View>: View {
+    let count: Int
+    @Binding var selection: Int
+    @ViewBuilder let page: (Int) -> Page
+
+    var body: some View {
+        ScrollView(.horizontal) {
+            LazyHStack(spacing: 0) {
+                ForEach(0..<count, id: \.self) { index in
+                    page(index)
+                        .containerRelativeFrame([.horizontal, .vertical])
+                        .accessibilityHidden(index != selection)
+                }
+            }
+            .scrollTargetLayout()
+        }
+        .scrollTargetBehavior(.paging)
+        .scrollPosition(id: Binding<Int?>(
+            get: { selection },
+            set: { if let value = $0, value != selection { selection = value } }
+        ))
+        .safeAreaInset(edge: .bottom) {
+            ProgressView(value: Double(selection + 1), total: Double(count))
+                .frame(maxWidth: 240)
+                .padding(8)
+        }
+    }
+}
+
 private struct PrayerLessonView: View {
     let prayer: PrayerName
     let steps: [PrayerGuideStep]
     let content: PrayerGuideContent
     @State private var index = 0
+    @State private var previewing = true
     @State private var poseTime = 0.0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dismiss) private var dismiss
@@ -198,7 +236,7 @@ private struct PrayerLessonView: View {
     private static let fatihah = (try? QuranDatabase().verses(surah: 1))?
         .map(\.text).joined(separator: " ۞ ") ?? ""
 
-    private var spoken: [PrayerGuideStep.Phrase] {
+    private func phrases(for step: PrayerGuideStep) -> [PrayerGuideStep.Phrase] {
         switch step.label {
         case "Recite al-Fātiḥah":
             Self.fatihah.isEmpty ? [] : [.init(text: Self.fatihah, recommended: false)]
@@ -208,14 +246,15 @@ private struct PrayerLessonView: View {
     }
 
     /// The figure beside or above the step it demonstrates, whichever suits the window's shape and any fold.
-    @ViewBuilder private var lesson: some View {
+    @ViewBuilder private func lesson(_ index: Int) -> some View {
+        let step = steps[index]
         if #available(iOS 27.1, macOS 27.1, *) {
             ArrangementView {
-                figure
+                figure(step, active: index == self.index)
                     .splitArrangementLayoutRatio(minHorizontal: 0.35, idealHorizontal: 0.5, maxHorizontal: 0.6,
                                                  minVertical: 0.3, idealVertical: 0.46, maxVertical: 0.6)
             } secondary: {
-                stepText
+                stepText(step)
             }
             .arrangementViewStyle(.split)
         } else {
@@ -226,11 +265,11 @@ private struct PrayerLessonView: View {
                 // A short window keeps more room for the step under the bars.
                 let share = verticalSizeClass == .compact ? 0.4 : 0.46
                 layout {
-                    figure
+                    figure(step, active: index == self.index)
                         .frame(width: wide ? geometry.size.width * share : nil,
                                height: wide ? nil : geometry.size.height * share)
                     Divider()
-                    stepText
+                    stepText(step)
                 }
                 .frame(maxWidth: wide ? nil : 640)
                 .frame(maxWidth: .infinity)
@@ -238,12 +277,21 @@ private struct PrayerLessonView: View {
         }
     }
 
-    private var figure: some View {
-        PrayerFigureView(url: content.figureURL, time: poseTime)
+    @ViewBuilder private func figure(_ step: PrayerGuideStep, active: Bool) -> some View {
+        if !active {
+            PrayerFigureView(url: content.figureURL, time: step.speakAt ?? step.to)
+        } else if previewing, step.to > step.from {
+            GuideLoop(duration: step.to - step.from, stillTime: (step.speakAt ?? step.to) - step.from) { time in
+                PrayerFigureView(url: content.figureURL, time: step.from + time)
+            }
+        } else {
+            PrayerFigureView(url: content.figureURL, time: poseTime)
+        }
     }
 
-    private var stepText: some View {
-        ScrollView {
+    private func stepText(_ step: PrayerGuideStep) -> some View {
+        let spoken = phrases(for: step)
+        return ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 Text(LocalizedStringKey(step.label))
                     .font(.subheadline.weight(.medium))
@@ -251,7 +299,7 @@ private struct PrayerLessonView: View {
                     .underline(differentiate && step.recommended)
                     .accessibilityValue(step.recommended ? Text("Recommended") : Text("Obligatory"))
                 if !spoken.isEmpty {
-                    Text(recitation)
+                    Text(recitation(spoken))
                         .font(.title.weight(.medium))
                         .lineSpacing(6)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -270,75 +318,69 @@ private struct PrayerLessonView: View {
             .padding()
             .readingColumn()
         }
-        .id(index)
         .frame(maxHeight: .infinity)
     }
 
     @ViewBuilder private var controls: some View {
-        Button("Back", systemImage: "chevron.backward") { move(to: index - 1) }
-            .disabled(index == 0)
-            .accessibilityIdentifier("prayer-step-back")
         Button(playing ? "Pause" as LocalizedStringKey : "Play", systemImage: playing ? "pause.fill" : "play.fill") {
             if finished {
                 move(to: 0)
             }
+            previewing = false
             playing.toggle()
         }
         .accessibilityIdentifier("prayer-playback")
-        let last = index == steps.count - 1
-        Button(last ? "Done" as LocalizedStringKey : "Next", systemImage: last ? "checkmark" : "chevron.forward") {
-            if last {
-                dismiss()
-            } else {
-                move(to: index + 1)
-            }
+        if index == steps.count - 1 {
+            Button("Done", systemImage: "checkmark") { dismiss() }
         }
-        .accessibilityIdentifier("prayer-step-next")
     }
 
     var body: some View {
-        lesson
-            .task(id: index) { await playStep() }
-            .onChange(of: playing) { _, active in
-                if !active {
-                    speech.pause()
-                }
+        GuidePager(count: steps.count, selection: Binding(get: { index }, set: move)) { page in
+            lesson(page)
+        }
+        .task(id: index) { await playStep() }
+        .onChange(of: playing) { _, active in
+            if !active {
+                speech.pause()
             }
+        }
         #if os(iOS)
-            // A call, an alarm or another app's audio stops the voice. Pause the lesson with it, to go on from there.
-            .task {
-                let began = AVAudioSession.InterruptionType.began.rawValue
-                for await type in NotificationCenter.default.notifications(named: AVAudioSession.interruptionNotification)
-                    .map({ $0.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt })
-                {
-                    if type == began {
-                        playing = false
-                    }
-                }
-            }
-        #endif
-            .onChange(of: scenePhase) { _, phase in
-                if phase != .active {
+        // A call, an alarm or another app's audio stops the voice. Pause the lesson with it, to go on from there.
+        .task {
+            let began = AVAudioSession.InterruptionType.began.rawValue
+            for await type in NotificationCenter.default.notifications(named: AVAudioSession.interruptionNotification)
+                .map({ $0.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt })
+            {
+                if type == began {
                     playing = false
                 }
             }
-            .onDisappear {
+        }
+        #endif
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active {
                 playing = false
-                speech.stop()
             }
-            .alert("Arabic voice unavailable", isPresented: $missingVoice) {}
-            // Controls stay under the step they drive, clear of the fold, or join the vertical bar.
-            .bottomControls(status: Text("Rakʿah \(step.round) of \(steps.last?.round ?? 1)")) { controls }
-            // The lesson is a task, so its controls stay in the vertical bar before the tab bar does.
-            .prefersToolbarItems()
-            .navigationTitle(prayer.title)
+        }
+        .onDisappear {
+            playing = false
+            speech.stop()
+        }
+        .alert("Arabic voice unavailable", isPresented: $missingVoice) {}
+        // Controls stay under the step they drive, clear of the fold, or join the vertical bar.
+        .bottomControls(status: Text("Rakʿah \(step.round) of \(steps.last?.round ?? 1)")) { controls }
+        // The lesson is a task, so its controls stay in the vertical bar before the tab bar does.
+        .prefersToolbarItems()
+        .navigationTitle(prayer.title)
         #if os(iOS)
-            .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.inline)
         #endif
     }
 
     private func move(to target: Int) {
         speech.stop()
+        previewing = !playing
         poseTime = playing ? steps[target].from : (steps[target].speakAt ?? steps[target].to)
         finished = false
         index = target
@@ -347,6 +389,7 @@ private struct PrayerLessonView: View {
     @MainActor private func playStep() async {
         do {
             try await waitForPlay()
+            let spoken = phrases(for: step)
             let recitationPose = step.speakAt ?? step.to
             try await animate(from: step.from, to: recitationPose)
             if step.from == step.to, spoken.isEmpty {
@@ -408,7 +451,7 @@ private struct PrayerLessonView: View {
         poseTime = to
     }
 
-    private var recitation: AttributedString {
+    private func recitation(_ spoken: [PrayerGuideStep.Phrase]) -> AttributedString {
         var quote = AttributedString("«")
         for phrase in spoken {
             var span = AttributedString(phrase.text)

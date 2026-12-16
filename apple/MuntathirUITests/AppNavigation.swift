@@ -60,7 +60,13 @@ extension XCUIApplication {
             row = buttons[identifier]
             list = collectionViews.firstMatch
         }
-        for _ in 0 ..< 6 where !row.waitForExistence(timeout: 1) || !row.isHittable {
+        // On iPad a partially visible cell can be hittable behind the fixed Settings footer.
+        let footer = buttons["settings-tab"]
+        for _ in 0 ..< 6 {
+            if row.waitForExistence(timeout: 1), row.isHittable,
+               row.elementType != .cell || !footer.exists || row.frame.midY < footer.frame.minY {
+                break
+            }
             list.swipeUp()
         }
         XCTAssertTrue(row.isHittable)
