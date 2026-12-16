@@ -794,6 +794,14 @@ struct HadithSavedView: View {
     @State private var loading = true
     @State private var failed = false
     @State private var retry = 0
+    /// What the shown rows were resolved for: the saved items (not their notes or colors) and the retry.
+    @State private var loadedKey: String?
+
+    private struct Resolved: Sendable {
+        var rows: [String: Int] = [:]
+        var introductions: [String: HadithIntroduction] = [:]
+        var available: Set<String> = []
+    }
 
     private var highlights: [ReadingHighlight] {
         store?.highlights.filter {
@@ -849,41 +857,24 @@ struct HadithSavedView: View {
         }
         .readingBackground()
         .navigationTitle("Saved")
-        .task(id: highlights.map { $0.id + String($0.modifiedAt.timeIntervalSince1970) }.joined(separator: "|") + bookmarks.map(\.id).joined(separator: "|") + "-\(retry)") {
-            loading = true
+        // Keyed on what's saved, not on edits to notes or colors, which don't change where a highlight can open.
+        .task(id: highlights.map(\.id).joined(separator: "|") + bookmarks.map(\.id).joined(separator: "|") + "-\(retry)") {
+            // Runs again whenever Saved reappears, such as returning from a narration; only a change needs resolving.
+            let key = highlights.map(\.id).joined(separator: "|") + bookmarks.map(\.id).joined(separator: "|") + "-\(retry)"
+            guard loadedKey != key else { return }
+            // After the first load, refresh in place, so the list and VoiceOver's place in it stay put.
+            if loadedKey == nil {
+                loading = true
+            }
             failed = false
             do {
-                var loaded: [String: Int] = [:]
-                var loadedIntroductions: [String: HadithIntroduction] = [:]
-                var available: Set<String> = []
-                for key in keys {
-                    if key.hasPrefix(HadithIntroduction.highlightPrefix) {
-                        guard let introduction = try await reader.introduction(book: String(key.dropFirst(HadithIntroduction.highlightPrefix.count))) else { continue }
-                        loadedIntroductions[key] = introduction
-                        let blocks = introduction.highlightBlocks
-                        for highlight in highlights where highlight.source == key && highlight.isAvailable(in: blocks) {
-                            available.insert(highlight.id)
-                        }
-                        continue
-                    }
-                    guard let source = HadithSource(key: key), let id = try await reader.resolve(source) else { continue }
-                    let narration = try await reader.detail(id: id).narration
-                    loaded[key] = id
-                    var blocks = narration.highlightBlocks
-                    if narration.isSupplication {
-                        for translation in try await reader.translations(id: id) {
-                            blocks[translation.block] = HighlightTextContent.canonical(HadithText.markdown(translation.text))
-                        }
-                    }
-                    for highlight in highlights where highlight.source == key && highlight.isAvailable(in: blocks) {
-                        available.insert(highlight.id)
-                    }
-                    try Task.checkCancellation()
-                }
-                rows = loaded
-                introductions = loadedIntroductions
-                availableHighlights = available
+                let resolved = try await Self.resolve(keys, highlights: highlights, reader: reader)
+                try Task.checkCancellation()
+                rows = resolved.rows
+                introductions = resolved.introductions
+                availableHighlights = resolved.available
                 loading = false
+                loadedKey = key
             } catch is CancellationError {
             } catch {
                 if !Task.isCancelled {
@@ -892,6 +883,37 @@ struct HadithSavedView: View {
                 }
             }
         }
+    }
+
+    /// Finds where each saved item opens and which highlights still match their text. Parsing
+    /// book-length introductions and narrations is too slow for the main actor.
+    @concurrent private nonisolated static func resolve(_ keys: [String], highlights: [ReadingHighlight], reader: HadithReader) async throws -> Resolved {
+        var resolved = Resolved()
+        for key in keys {
+            try Task.checkCancellation()
+            if key.hasPrefix(HadithIntroduction.highlightPrefix) {
+                guard let introduction = try await reader.introduction(book: String(key.dropFirst(HadithIntroduction.highlightPrefix.count))) else { continue }
+                resolved.introductions[key] = introduction
+                let blocks = introduction.highlightBlocks
+                for highlight in highlights where highlight.source == key && highlight.isAvailable(in: blocks) {
+                    resolved.available.insert(highlight.id)
+                }
+                continue
+            }
+            guard let source = HadithSource(key: key), let id = try await reader.resolve(source) else { continue }
+            let narration = try await reader.detail(id: id).narration
+            resolved.rows[key] = id
+            var blocks = narration.highlightBlocks
+            if narration.isSupplication {
+                for translation in try await reader.translations(id: id) {
+                    blocks[translation.block] = HighlightTextContent.canonical(HadithText.markdown(translation.text))
+                }
+            }
+            for highlight in highlights where highlight.source == key && highlight.isAvailable(in: blocks) {
+                resolved.available.insert(highlight.id)
+            }
+        }
+        return resolved
     }
 }
 
