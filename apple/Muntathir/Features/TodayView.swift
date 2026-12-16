@@ -31,9 +31,11 @@ struct TodayView: View {
     @State private var translationStore = QuranTranslationStore.shared
     @State private var dailyAyah: Ayah?
     @Environment(\.scenePhase) private var scenePhase
+    #if os(macOS)
     @State private var skyTitleHeight: CGFloat = 52
     @State private var skyTitleWidth: CGFloat = 0
     @ScaledMetric(relativeTo: .body) private var minimumColumnWidth: CGFloat = 320
+    #endif
     @State private var refreshedAt = Date.now
     @ScaledMetric(relativeTo: .body) private var prayerSymbolWidth: CGFloat = 28
     @ScaledMetric(relativeTo: .body) private var prayerCardWidth: CGFloat = 84
@@ -54,10 +56,12 @@ struct TodayView: View {
                                        imsakMinutes: model.preferences.imsakMinutes)
                     .filter { model.preferences.isVisible($0.name) }
             } ?? []
+            let dateStyle = Date.FormatStyle(locale: locale, calendar: engine.gregorian, timeZone: engine.timeZone)
+            let gregorianDate = now.formatted(dateStyle.weekday(.abbreviated).month(.abbreviated).day())
             TodayPage(transparentBackground: sun != nil) {
                 Card(skyBackground: sun != nil, spacing: 8) {
-                    let dateStyle = Date.FormatStyle(locale: locale, calendar: engine.gregorian, timeZone: engine.timeZone)
-                    Text(now.formatted(dateStyle.weekday(.abbreviated).month(.abbreviated).day()))
+                    #if os(macOS)
+                    Text(gregorianDate)
                         .font(.headline)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 36)
@@ -67,17 +71,10 @@ struct TodayView: View {
                         .overlay(alignment: .trailing) {
                             // Overlaid so the date stays centred in the card.
                             if model.location != nil, !prayers.isEmpty {
-                                let horizontal = model.preferences.horizontalPrayerTimes
-                                Button(horizontal ? "Vertical layout" : "Horizontal layout",
-                                       systemImage: horizontal ? "list.bullet" : "rectangle.split.3x1")
-                                {
-                                    model.update { $0.horizontalPrayerTimes.toggle() }
-                                }
-                                .labelStyle(.iconOnly)
-                                .buttonStyle(.borderless)
-                                .accessibilityIdentifier("prayer-layout")
+                                prayerLayoutButton
                             }
                         }
+                    #endif
                     if let location = model.location {
                         let tomorrow = engine.addingDays(1, to: now)
                         let next =
@@ -95,12 +92,16 @@ struct TodayView: View {
                         if prayers.isEmpty {
                             LocationPrompt(message: "This location needs to be updated to calculate prayer times.")
                         } else if model.preferences.horizontalPrayerTimes {
+                            #if os(macOS)
                             Divider()
+                            #endif
                             HorizontalPrayerTimes(prayers: prayers, next: next?.name) { prayer in
                                 prayerCard(prayer, next: prayer.name == next?.name ? next : nil, now: now)
                             }
                         } else {
+                            #if os(macOS)
                             Divider()
+                            #endif
                             VStack(spacing: 16) {
                                 ForEach(prayers) { prayer in
                                     let rowLayout = typeSize.isAccessibilitySize
@@ -161,6 +162,7 @@ struct TodayView: View {
             .safeAreaInset(edge: .top, spacing: 0) {
                 if sun != nil {
                     // Reserve sky, not a card: the sun stays visible while the prayer list scrolls.
+                    #if os(macOS)
                     VStack(spacing: 0) {
                         // Aligned with the page's content, which widens once it has two columns.
                         let twoColumns = TodayPage<EmptyView>.usesColumns(width: skyTitleWidth, minimumColumnWidth: minimumColumnWidth,
@@ -182,11 +184,19 @@ struct TodayView: View {
                             .accessibilityHidden(true)
                     }
                     .allowsHitTesting(false)
+                    #else
+                    Color.clear.frame(height: skyHeight).accessibilityHidden(true).allowsHitTesting(false)
+                    #endif
                 }
             }
             .background {
                 if let sun {
-                    TodaySkyBackground(sun: sun, bandHeight: skyHeight, headerHeight: skyTitleHeight, moon: moon,
+                    #if os(macOS)
+                    let headerHeight = skyTitleHeight
+                    #else
+                    let headerHeight: CGFloat = 0
+                    #endif
+                    TodaySkyBackground(sun: sun, bandHeight: skyHeight, headerHeight: headerHeight, moon: moon,
                                        markers: model.location.map { SolarArcMarker.make(prayers: prayers, now: now, location: $0) } ?? [],
                                        mirrored: (model.location?.latitude ?? 0) < 0)
                 }
@@ -194,10 +204,18 @@ struct TodayView: View {
             #if os(iOS)
             .toolbarBackground(sun == nil ? .automatic : .hidden, for: .navigationBar)
             .toolbarColorScheme(sun == nil ? nil : .dark, for: .navigationBar)
-            #endif
+            .navigationTitle(title(now, engine: engine))
+            .navigationSubtitle(gregorianDate)
+            .navigationBarTitleDisplayMode(sun == nil ? .large : .inline)
+            .toolbar {
+                if !prayers.isEmpty {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        prayerLayoutButton
+                    }
+                }
+            }
+            #else
             .navigationTitle(sun == nil ? title(now, engine: engine) : "")
-            #if os(iOS)
-                .navigationBarTitleDisplayMode(sun == nil ? .large : .inline)
             #endif
                 .task(id: "\(engine.timeZone.identifier)-\(verseDay.month.index)-\(verseDay.day)-\(translationStore.revision)-\(String(describing: model.location))") {
                     #if DEBUG
@@ -347,6 +365,18 @@ struct TodayView: View {
     }
 
     /// iPhone landscape keeps a thin band of sky so the cards, not the header, fill the short screen.
+    private var prayerLayoutButton: some View {
+        let horizontal = model.preferences.horizontalPrayerTimes
+        return Button(horizontal ? "Vertical layout" : "Horizontal layout",
+                      systemImage: horizontal ? "list.bullet" : "rectangle.split.3x1")
+        {
+            model.update { $0.horizontalPrayerTimes.toggle() }
+        }
+        .labelStyle(.iconOnly)
+        .buttonStyle(.borderless)
+        .accessibilityIdentifier("prayer-layout")
+    }
+
     private var skyHeight: CGFloat {
         verticalSizeClass == .compact ? 56 : 148
     }
