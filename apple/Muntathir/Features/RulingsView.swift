@@ -61,6 +61,8 @@ private struct RulingsBrowser: View {
     @AppStorage("rulings.authority") private var authority = "sistani"
     @State private var search = RulingsSearchState()
     @State private var contents: [String: [RulingsSection]] = [:]
+    /// The authority `contents` were loaded for.
+    @State private var contentsAuthority: String?
     @State private var counts: [String: Int] = [:]
     @State private var authorities: [RulingsAuthority] = []
     @State private var languages: [RulingsLanguage] = []
@@ -87,7 +89,9 @@ private struct RulingsBrowser: View {
 
     /// The first top-level section of the leading language.
     private var firstSection: FigureRoute? {
-        guard let language = languages.first, let section = contents[language.id]?.first else { return nil }
+        // Right after the authority changes, the previous authority's sections are still loaded.
+        guard contentsAuthority == authority,
+              let language = languages.first, let section = contents[language.id]?.first else { return nil }
         return .rulings(.section(authority: authority, language: language.id, id: section.id, title: section.title))
     }
 
@@ -182,6 +186,7 @@ private struct RulingsBrowser: View {
                 let preferred = RulingsReader.preferredLanguage(saved: nil, locale: locale.identifier, available: available)
                 languages = available.filter { $0.id == preferred } + available.filter { $0.id != preferred }
                 contents = found
+                contentsAuthority = authority
                 counts = totals
                 loading = false
                 loadedKey = key

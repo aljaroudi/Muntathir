@@ -101,6 +101,8 @@ struct MuntathirApp: App {
                         .environment(\.rulingsAssets, AssetPackUpdates.shared.rulings)
                         .environment(\.hadithAssets, AssetPackUpdates.shared.hadith)
                         .environment(\.supplicationAssets, AssetPackUpdates.shared.supplications)
+                        // Errors from a setting show in this window, not behind it in the main one.
+                        .modifier(AppErrorAlert())
                 }
                 .frame(minWidth: 720, minHeight: 560)
             }

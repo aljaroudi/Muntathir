@@ -222,6 +222,9 @@ struct AdaptiveSplit<ListContent: View>: View {
         let selection = Binding<FigureRoute?> {
             threeColumn ? state.listSelection : state.selection
         } set: { route in
+            // A Mac list deselects on a click in empty space or a Command-click. The HIG has split views keep
+            // the current selection highlighted, so the detail stays rather than emptying to a spinner.
+            guard let route else { return }
             if threeColumn {
                 state.listSelection = route
             } else {
@@ -275,7 +278,17 @@ struct AdaptiveSplit<ListContent: View>: View {
                 columnVisibility = .detailOnly
             }
         }
-        .onChange(of: scope) { state.clear() }
+        .onChange(of: scope) {
+            state.clear()
+            // Refill at once: the defaults may not change with the scope, like a search cleared back to the same
+            // first bookmark. What's restored on macOS belonged to the previous scope, so it isn't used here.
+            if let defaultContent {
+                state.selectContent(defaultContent)
+            }
+            if let defaultSelection {
+                state.selectAutomatically(defaultSelection)
+            }
+        }
         .onChange(of: defaultContent, initial: true) { _, route in
             if state.content == nil, let route {
                 state.selectContent(route)

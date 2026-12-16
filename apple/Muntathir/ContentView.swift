@@ -119,21 +119,8 @@ struct ContentView: View {
                     model.reschedule()
                 }
             }
-            .alert(
-                "Unable to update",
-                isPresented: Binding(
-                    get: { model.error != nil },
-                    set: {
-                        if !$0 {
-                            model.error = nil
-                        }
-                    }
-                )
-            ) {
-                Button("OK") { model.error = nil }
-            } message: {
-                Text(model.error ?? "")
-            }
+            // The Settings sheet shows errors from settings itself, since an alert can't present under it.
+            .modifier(AppErrorAlert(isEnabled: !isShowingSettings))
     }
 
     private var skyTestDate: Date? {
@@ -222,6 +209,7 @@ struct ContentView: View {
                             }
                         }
                 }
+                .modifier(AppErrorAlert())
             }
         }
     }
@@ -305,6 +293,14 @@ struct ContentView: View {
                 toolPaths[tool] = Array(toolsPath.dropFirst())
             }
             toolsPath = []
+            #if os(iOS)
+                // The sidebar has its own Settings page. Left open, the Tools tab's sheet would come back
+                // when the sidebar goes away.
+                if isShowingSettings {
+                    isShowingSettings = false
+                    selectedTab = .settings
+                }
+            #endif
         } else {
             let shortcuts = model.preferences.tabShortcuts
             if case let .tool(tool) = selectedTab, !shortcuts.contains(tool) {
@@ -345,6 +341,8 @@ struct ContentView: View {
     /// Shows what an App Intent asked for, in whichever layout is active.
     private func open(_ destination: IntentRouter.Destination) {
         router.pending = nil
+        // What Siri or Spotlight opened would otherwise wait behind Settings.
+        isShowingSettings = false
         switch destination {
         case let .tool(tool, path):
             open(tool, path: path)
@@ -391,7 +389,9 @@ struct ContentView: View {
 
     private func shell(_ tab: AppTab, @ViewBuilder content: () -> some View) -> some View {
         NavigationStack {
+            // Screens pushed from here (such as the calendar from Today) link figures and other routes by value.
             content()
+                .figureDestinations(hadithAssets: hadithAssets, supplicationAssets: supplicationAssets)
         }
         .reportsTabLayout(sidebar: $isSidebarAvailable, regularWidth: $isRegularWidth, active: selectedTab == tab)
     }
@@ -581,6 +581,32 @@ struct EventRows: View {
             } icon: {
                 Image(systemName: "sparkle")
             }
+        }
+    }
+}
+
+/// Shows `AppModel.error`. The main window, the Settings sheet and the Mac Settings window each attach it, so an
+/// error shows where it happened; `appearsActive`, true only for the focused window on macOS, keeps it to one.
+struct AppErrorAlert: ViewModifier {
+    @Environment(AppModel.self) private var model
+    @Environment(\.appearsActive) private var appearsActive
+    var isEnabled = true
+
+    func body(content: Content) -> some View {
+        content.alert(
+            "Unable to update",
+            isPresented: Binding(
+                get: { isEnabled && appearsActive && model.error != nil },
+                set: {
+                    if !$0 {
+                        model.error = nil
+                    }
+                }
+            )
+        ) {
+            Button("OK") { model.error = nil }
+        } message: {
+            Text(model.error ?? "")
         }
     }
 }
