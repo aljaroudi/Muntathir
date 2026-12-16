@@ -69,6 +69,8 @@ private struct RulingsBrowser: View {
     @State private var failed = false
     @State private var loading = true
     @State private var retry = 0
+    /// The authority, language and retry the sections were last loaded for.
+    @State private var loadedKey: String?
 
     private var authorityName: String {
         authorities.first(where: { $0.id == authority }).map { locale.language.languageCode?.identifier == "ar" ? $0.arabic : $0.english } ?? authority
@@ -158,6 +160,9 @@ private struct RulingsBrowser: View {
             await search.load(reader: reader, authority: authority, languages: languages, query: submitted)
         }
         .task(id: "\(authority)|\(locale.identifier)|\(retry)") {
+            // Runs again whenever the list reappears; keep what's shown (and the search built on it) unless it changed.
+            let key = "\(authority)|\(locale.identifier)|\(retry)"
+            guard loadedKey != key else { return }
             loading = true
             languages = []
             contents = [:]
@@ -179,6 +184,7 @@ private struct RulingsBrowser: View {
                 contents = found
                 counts = totals
                 loading = false
+                loadedKey = key
             } catch {
                 guard !Task.isCancelled else { return }
                 loading = false
@@ -248,6 +254,7 @@ private struct RulingsResults: View {
     var loading = true
     var failed = false
     var retry = 0
+    private(set) var loaded = false
 
     func load(reader: RulingsReader, authority: String, language: String, section: RulingsSection) async {
         loading = true
@@ -257,6 +264,7 @@ private struct RulingsResults: View {
             try Task.checkCancellation()
             questions = found
             loading = false
+            loaded = true
         } catch {
             guard !Task.isCancelled else { return }
             failed = true
@@ -280,14 +288,19 @@ private struct RulingsGroup: Identifiable {
     var failed = false
     var retry = 0
     private var loadedAuthority = ""
+    /// The last search that finished, so the list reappearing doesn't search (and call the network) again.
+    private var completed: [String]?
 
     func clear() {
         groups = []
         loading = false
         failed = false
+        completed = nil
     }
 
     func load(reader: RulingsReader, authority: String, languages: [RulingsLanguage], query: String) async {
+        let request = [authority, query, String(retry)] + languages.map(\.id)
+        guard request != completed else { return }
         loading = true
         failed = false
         // Results from another authority shouldn't linger while the new ones load.
@@ -327,6 +340,7 @@ private struct RulingsGroup: Identifiable {
             try Task.checkCancellation()
             groups = found
             loading = false
+            completed = request
         } catch {
             guard !Task.isCancelled else { return }
             failed = true
@@ -361,8 +375,16 @@ private struct RulingsSectionView: View {
         .navigationTitle(section.title)
         .readingBackground()
         .task(id: results.retry) {
+            // Runs again whenever the section reappears; only a retry reloads what's already shown.
+            guard !results.loaded || results.failed else { return }
             do { children = try await reader.contents(authority: authority, language: language.id, parent: section.id) }
-            catch { results.failed = true; return }
+            catch {
+                guard !Task.isCancelled else { return }
+                // `RulingsResults` shows the spinner while loading, so end it for "Try again" to appear.
+                results.loading = false
+                results.failed = true
+                return
+            }
             await results.load(reader: reader, authority: authority, language: language.id, section: section)
         }
     }
@@ -380,6 +402,8 @@ private struct RulingsDetailView: View {
     @State private var notes: [RulingFootnote] = []
     @State private var expandedNotes: Set<RulingFootnote.ID> = []
     @State private var translationTarget: Locale.Language?
+    /// The ruling whose notes, sections and saved-highlight scroll are ready.
+    @State private var prepared: Rulings.ID?
     var highlight: ReadingHighlight?
 
     var body: some View {
@@ -427,6 +451,9 @@ private struct RulingsDetailView: View {
             }
             .readingListColumn()
             .task(id: rulings.id) {
+                // Runs again when the ruling reappears (after a topic, or a tab switch). Preparing it once
+                // keeps the notes the reader opened and their place, instead of scrolling back to the highlight.
+                guard prepared != rulings.id else { return }
                 if let found = try? await reader.footnotes(for: rulings.id), !Task.isCancelled {
                     notes = found
                     // Reveal the note a saved highlight points to.
@@ -440,6 +467,9 @@ private struct RulingsDetailView: View {
                 }
                 if let found = try? await reader.sections(for: rulings.id), !Task.isCancelled {
                     sections = found
+                }
+                if !Task.isCancelled {
+                    prepared = rulings.id
                 }
             }
         }
@@ -594,7 +624,8 @@ private struct RulingsIntroSection: View {
 private struct RulingsSavedView: View {
     @Environment(\.quranUserStore) private var store
     @Environment(\.rulingsAssets) private var assets
-    @State private var availableHighlights: Set<String> = []
+    /// Nil until checked, so no highlight is called unavailable before its ruling has been looked at.
+    @State private var availableHighlights: Set<String>?
 
     private var highlights: [ReadingHighlight] {
         store?.highlights.filter { $0.ruling != nil } ?? []
@@ -612,7 +643,7 @@ private struct RulingsSavedView: View {
                 }
             } else {
                 SavedList(highlights: highlights, bookmarks: store?.bookmarks.filter { $0.kind == .ruling } ?? [],
-                          canOpen: { $0.ruling != nil }, available: { availableHighlights.contains($0.id) })
+                          canOpen: { $0.ruling != nil }, available: { availableHighlights?.contains($0.id) ?? true })
                 { entry in
                     if let id = entry.ruling {
                         SavedRulingDestination(id: id, highlight: entry.highlight)
@@ -650,6 +681,8 @@ private struct SavedRulingDestination: View {
     @State private var authorityName = ""
     @State private var loading = true
     @State private var retry = 0
+    /// The pack revision, retry and language the ruling was last loaded for.
+    @State private var loadedKey: String?
 
     var body: some View {
         Group {
@@ -667,9 +700,11 @@ private struct SavedRulingDestination: View {
         }
         .task(id: "\(assets?.revision ?? 0)|\(retry)|\(locale.identifier)") {
             guard let assets, assets.state == .ready else { loading = false; return }
+            // Runs again when the reader reappears (after a topic, or a tab switch). Reloading the same
+            // ruling would rebuild the reader and lose its open notes, position and translation.
+            let key = "\(assets.revision)|\(retry)|\(locale.identifier)"
+            guard loadedKey != key else { return }
             loading = true
-            ruling = nil
-            language = nil
             do {
                 let found = try await assets.reader.question(id)
                 let languages = try await assets.reader.languages(authority: id.authority)
@@ -680,8 +715,11 @@ private struct SavedRulingDestination: View {
                 let authority = authorities.first { $0.id == id.authority }
                 authorityName = (locale.language.languageCode?.identifier == "ar" ? authority?.arabic : authority?.english) ?? id.authority
                 loading = false
+                loadedKey = key
             } catch {
                 guard !Task.isCancelled else { return }
+                ruling = nil
+                language = nil
                 loading = false
             }
         }

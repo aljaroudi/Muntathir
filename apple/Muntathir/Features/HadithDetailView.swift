@@ -23,6 +23,11 @@ struct HadithDetailView: View {
         detail?.narration.isSupplication ?? supplication
     }
 
+    /// A saved highlight in the English text reveals it on the highlighted narration without changing the setting.
+    private var englishShown: Bool {
+        showEnglish || (currentID == nil && (highlight?.block == "english" || highlight?.block == "englishNarrator"))
+    }
+
     @AppStorage("supplicationTranslation.v2") private var translation = "auto"
     @State private var translationLanguages: [String] = []
     @State private var translationChanged = false
@@ -77,7 +82,7 @@ struct HadithDetailView: View {
                                 .environment(\.layoutDirection, .rightToLeft)
                                 .accessibilityIdentifier("hadith-full-arabic")
                         }
-                        if !isSupplication, showEnglish, !narration.englishNarrator.isEmpty || !narration.english.isEmpty {
+                        if !isSupplication, englishShown, !narration.englishNarrator.isEmpty || !narration.english.isEmpty {
                             VStack(alignment: .leading, spacing: 12) {
                                 TranslationHeader(title: languageName("en"))
                                 if !narration.englishNarrator.isEmpty {
@@ -218,12 +223,12 @@ struct HadithDetailView: View {
             }
         }
         .task(id: "\(currentID ?? initialID)-\(retry)-\(translation)-\(translationChanged)-\(locale.identifier)") {
-            if highlight?.block == "english" || highlight?.block == "englishNarrator" {
-                showEnglish = true
+            // A new translation or language reloads the same narration in place, keeping the reader's position.
+            if detail?.narration.id != currentID ?? initialID {
+                loading = true
+                detail = nil
             }
-            loading = true
             failed = false
-            detail = nil
             do {
                 var highlightedTranslation: String?
                 if !translationChanged, let block = highlight?.block, block.hasPrefix("translation:") {
@@ -297,7 +302,7 @@ struct HadithDetailView: View {
 
     /// A trusted translation already on screen in the machine translation's target makes it redundant.
     private func showsTrustedTranslation(in target: Locale.Language, narration: Hadith) -> Bool {
-        if !isSupplication, showEnglish, !narration.english.isEmpty, target.languageCode == "en" {
+        if !isSupplication, englishShown, !narration.english.isEmpty, target.languageCode == "en" {
             return true
         }
         guard let translation = narration.translation else { return false }
@@ -306,7 +311,7 @@ struct HadithDetailView: View {
 
     private func highlighted(_ text: AttributedString, block: String, narration: Hadith, arabic: Bool = false) -> some View {
         HighlightText(text: HighlightTextContent.canonical(text), source: narration.source?.key ?? "", block: block,
-                      isHadith: true, reference: HadithShareContent(narration: narration, showEnglish: showEnglish, locale: locale).reference,
+                      isHadith: true, reference: HadithShareContent(narration: narration, showEnglish: englishShown, locale: locale).reference,
                       arabic: arabic, markdown: text, focusWholeItem: narration.arabic.isEmpty && (block == "englishNarrator" || narration.englishNarrator.isEmpty))
     }
 }

@@ -101,6 +101,10 @@ struct MachineTranslationSection: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .translationTask(configuration) { session in
+            // The action also runs each time the view reappears with a configuration set (a list row
+            // scrolling back, or a pop). Only translate on request, so a declined language download
+            // isn't offered again and a finished translation isn't redone.
+            guard phase == .translating else { return }
             do {
                 let responses = try await session.translations(from: Self.requests(paragraphs))
                 phase = .translated(responses.map(\.targetText))

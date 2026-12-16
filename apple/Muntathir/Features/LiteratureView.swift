@@ -121,7 +121,8 @@ struct LiteratureView: View {
         if !search.isEmpty {
             do { try await Task.sleep(for: .milliseconds(150)) } catch { return }
         }
-        if let found = await Matches.find(search, in: poems) {
+        // A newer search may have started (and even finished) while this one ran.
+        if let found = await Matches.find(search, in: poems), !Task.isCancelled {
             matches = found
         }
     }

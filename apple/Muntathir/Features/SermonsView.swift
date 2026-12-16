@@ -87,13 +87,71 @@ private struct SermonMatch: Identifiable {
     }
 }
 
+/// What the sermon list shows for a search, worked out off the main actor so typing stays responsive.
+private nonisolated struct SermonSearch: Sendable {
+    /// The search these results answer; nil until the first search finishes.
+    var query: String?
+    var terms: [String] = []
+    var titles: Set<String> = []
+    var matches: [String: [SermonMatch]] = [:]
+    /// Speakers with something to show, in the collection's order.
+    var speakers: [String] = []
+
+    /// Every sermon, before the first search finishes.
+    static func all(_ sermons: [Sermon]) -> Self {
+        var all = Self(titles: Set(sermons.map(\.id)))
+        all.speakers = speakers(in: sermons) { _ in true }
+        return all
+    }
+
+    /// Returns nil if cancelled part-way.
+    @concurrent static func find(_ query: String, in sermons: [Sermon], contents: [String: Sermon.Content]) async -> Self? {
+        var found = Self(query: query, terms: QuranSearchText.queryTerms(query))
+        for sermon in sermons {
+            if Task.isCancelled {
+                return nil
+            }
+            if found.terms.isEmpty || !SearchMatch.ranges(in: sermon.title, terms: found.terms).isEmpty {
+                found.titles.insert(sermon.id)
+            }
+            if let content = contents[sermon.id] {
+                var seen: Set<[String]> = []
+                let matches = SermonMatch.find(content, editions: content.editions, terms: found.terms).filter {
+                    seen.insert([$0.segment, $0.block]).inserted
+                }
+                if !matches.isEmpty {
+                    found.matches[sermon.id] = matches
+                }
+            }
+        }
+        let titles = found.titles, matches = found.matches
+        found.speakers = speakers(in: sermons) { titles.contains($0.id) || matches[$0.id] != nil }
+        return found
+    }
+
+    private static func speakers(in sermons: [Sermon], showing shows: (Sermon) -> Bool) -> [String] {
+        sermons.filter(shows).map(\.speakerID).reduce(into: []) {
+            if !$0.contains($1) {
+                $0.append($1)
+            }
+        }
+    }
+}
+
 struct SermonsView: View {
     @Environment(\.locale) private var locale
     @State private var query = ""
     @State private var contents: [String: Sermon.Content] = [:]
     @State private var sermons: [Sermon]?
+    @State private var search: SermonSearch?
     @State private var figures: FigureLibrary?
     @State private var failed = false
+
+    private struct SearchInput: Equatable {
+        let query: String
+        let sermons: Int?
+        let contents: Int
+    }
 
     var body: some View {
         AdaptiveSplit(restorationKey: "sermons", defaultSelection: sermons?.first.map(\.route)) { selection in
@@ -104,34 +162,27 @@ struct SermonsView: View {
     private func list(selection: Binding<FigureRoute?>) -> some View {
         Group {
             if let sermons {
-                let terms = QuranSearchText.queryTerms(query)
-                let titles = Set(sermons.filter {
-                    terms.isEmpty || !SearchMatch.ranges(in: $0.title, terms: terms).isEmpty
-                }.map(\.id))
-                let matches = contents.mapValues { collectionMatches($0, terms: terms) }
-                // One section per speaker, in the collection's order, leaving out speakers with nothing matching the search.
-                let speakers = sermons.map(\.speakerID).reduce(into: [String]()) {
-                    if !$0.contains($1) {
-                        $0.append($1)
-                    }
-                }
-                .filter { id in sermons.contains { $0.speakerID == id && (titles.contains($0.id) || matches[$0.id]?.isEmpty == false) } }
+                let results = search ?? .all(sermons)
                 AdaptiveList(selection: selection) {
                     Section {
                         AdaptiveLink(route: .sermonsSaved) { Label("Saved", systemImage: "bookmark") }
-                        if !terms.isEmpty, titles.isEmpty, contents.count == sermons.count,
-                           matches.values.allSatisfy(\.isEmpty)
+                        // Wait for the search to catch up with the field, so typing never flashes "No results".
+                        if !results.terms.isEmpty, results.query == query, results.titles.isEmpty,
+                           results.matches.isEmpty, contents.count == sermons.count
                         {
                             Text("No results")
                         }
                     }
-                    ForEach(speakers, id: \.self) { speakerID in
+                    // One section per speaker, leaving out speakers with nothing matching the search.
+                    ForEach(results.speakers, id: \.self) { speakerID in
                         Section {
                             ForEach(sermons.filter { $0.speakerID == speakerID }) { sermon in
-                                row(sermon, titleMatches: titles.contains(sermon.id), matches: matches[sermon.id] ?? [], terms: terms)
+                                row(sermon, titleMatches: results.titles.contains(sermon.id), matches: results.matches[sermon.id] ?? [], terms: results.terms)
                             }
                         } header: {
-                            Text(verbatim: figures?.byID[speakerID]?.title(locale) ?? "")
+                            if let speaker = figures?.byID[speakerID]?.title(locale) {
+                                Text(verbatim: speaker)
+                            }
                         }
                     }
                 }
@@ -151,9 +202,29 @@ struct SermonsView: View {
                 }
             }
         }
+        .task(id: SearchInput(query: query, sermons: sermons?.count, contents: contents.count)) { await refreshSearch() }
         .task {
+            // Runs again whenever the list reappears; the sermons only need loading once.
+            guard sermons == nil else { return }
             do { sermons = try await Sermon.load() } catch { failed = true }
-            figures = try? await FigureStore.shared.load().get()
+        }
+        // Speakers are named from the figures pack, which can be installed or updated while the list is open.
+        .task(id: AssetPackUpdates.shared.figures.revision) {
+            let library = try? await FigureStore.shared.load().get()
+            guard !Task.isCancelled else { return }
+            figures = library
+        }
+    }
+
+    /// Clearing the field answers at once; typing waits for a pause, and the previous results stay up meanwhile.
+    private func refreshSearch() async {
+        guard let sermons else { return }
+        let text = query
+        if !text.isEmpty {
+            do { try await Task.sleep(for: .milliseconds(150)) } catch { return }
+        }
+        if let found = await SermonSearch.find(text, in: sermons, contents: contents), !Task.isCancelled {
+            search = found
         }
     }
 
@@ -177,13 +248,6 @@ struct SermonsView: View {
                     }
                 }
             }
-        }
-    }
-
-    private func collectionMatches(_ content: Sermon.Content, terms: [String]) -> [SermonMatch] {
-        var seen: Set<[String]> = []
-        return SermonMatch.find(content, editions: content.editions, terms: terms).filter {
-            seen.insert([$0.segment, $0.block]).inserted
         }
     }
 }
@@ -296,8 +360,12 @@ private struct SermonReader: View {
         }
         .readingBackground()
         .task {
+            // Runs again when the reader reappears (after the speaker's profile, or a tab switch);
+            // seeding only once keeps the reader's edition, find text and position.
+            guard content == nil else { return }
             do {
                 content = try await sermon.content()
+                failed = false
                 selection = initialEdition
                 query = initialQuery
                 position = initialSegment
