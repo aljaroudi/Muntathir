@@ -73,6 +73,33 @@ import Testing
         #expect(session.location == nil)
     }
 
+    @Test func clearingCityQuerySupersedesPendingSearch() async {
+        let service = LocationService()
+        let search = Task { await service.search("London") }
+        while !service.isBusy {
+            await Task.yield()
+        }
+        await service.search("  \n")
+        #expect(!service.isBusy)
+        #expect(service.results.isEmpty)
+        #expect(service.searchMessage == nil)
+        search.cancel()
+        await search.value
+    }
+
+    @Test func invalidDeviceFixReportsFailureAndRecovers() async {
+        let service = LocationService()
+        let manager = CLLocationManager()
+        service.locationManager(manager, didUpdateLocations: [fix(accuracy: -1)])
+        #expect(service.message != nil)
+        #expect(!service.isBusy)
+        await service.search("")
+        #expect(service.message != nil)
+        service.locationManager(manager, didUpdateLocations: [fix()])
+        #expect(service.current != nil)
+        #expect(service.message == nil)
+    }
+
     @Test func qiblaPermissionDoesNotRequestPrayerLocation() {
         let prayerLocation = LocationService()
         prayerLocation.locationManagerDidChangeAuthorization(AuthorizedLocationManager())

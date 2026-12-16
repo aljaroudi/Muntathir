@@ -88,23 +88,65 @@ struct PrayerGuideDownloadRow: View {
     }
 }
 
-private final class PrayerSpeech {
+/// Audio session activation and file loading can block. Serialize them off the UI thread.
+private actor PrayerAudioSession {
+    static let shared = PrayerAudioSession()
+    private var owner: UUID?
+
+    func prepare(_ url: URL, id: UUID) throws -> sending AVAudioPlayer {
+        try Task.checkCancellation()
+        let player = try AVAudioPlayer(contentsOf: url)
+        #if os(iOS)
+            let session = AVAudioSession.sharedInstance()
+            try session.setCategory(.playback, mode: .spokenAudio)
+            try session.setActive(true)
+        #endif
+        owner = id
+        player.prepareToPlay()
+        return player
+    }
+
+    func deactivate(_ id: UUID) {
+        guard owner == id else { return }
+        owner = nil
+        #if os(iOS)
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        #endif
+    }
+}
+
+@MainActor private final class PrayerSpeech {
     private var player: AVAudioPlayer?
+    private var playbackID: UUID?
     var isPlaying: Bool {
         player?.isPlaying == true
     }
 
-    func play(_ url: URL?) -> Bool {
+    func play(_ url: URL?, shouldPlay: () -> Bool) async -> Bool {
         guard let url else { return false }
+        let id = UUID()
+        playbackID = id
         do {
-            #if os(iOS)
-                let session = AVAudioSession.sharedInstance()
-                try session.setCategory(.playback, mode: .spokenAudio)
-                try session.setActive(true)
-            #endif
-            player = try AVAudioPlayer(contentsOf: url)
-            return player?.play() == true
+            let prepared = try await PrayerAudioSession.shared.prepare(url, id: id)
+            guard playbackID == id, !Task.isCancelled else {
+                await PrayerAudioSession.shared.deactivate(id)
+                return false
+            }
+            player = prepared
+            // The lesson may have paused or moved into the background during preparation.
+            if !shouldPlay() {
+                pausedDuringSpeech = true
+                return true
+            }
+            if prepared.play() {
+                return true
+            }
+            stop()
+            return false
         } catch {
+            if playbackID == id {
+                playbackID = nil
+            }
             return false
         }
     }
@@ -125,12 +167,11 @@ private final class PrayerSpeech {
 
     func stop() {
         pausedDuringSpeech = false
-        guard let player else { return }
-        player.stop()
-        self.player = nil
-        #if os(iOS)
-            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
-        #endif
+        player?.stop()
+        player = nil
+        guard let id = playbackID else { return }
+        playbackID = nil
+        Task { await PrayerAudioSession.shared.deactivate(id) }
     }
 }
 
@@ -299,7 +340,12 @@ private struct PrayerLessonView: View {
             if step.from == step.to && spoken.isEmpty {
                 try await animate(from: step.to, to: step.to, duration: 1)
             }
-            while !spoken.isEmpty && !speech.play(content.clipURL(for: step.label)) {
+            while !spoken.isEmpty {
+                let started = await speech.play(content.clipURL(for: step.label)) { playing && scenePhase == .active }
+                try Task.checkCancellation()
+                if started {
+                    break
+                }
                 playing = false
                 missingVoice = true
                 repeat {
@@ -313,6 +359,7 @@ private struct PrayerLessonView: View {
             if index + 1 < steps.count {
                 move(to: index + 1)
             } else {
+                speech.stop()
                 finished = true; playing = false
             }
         } catch { return }

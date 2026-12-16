@@ -261,7 +261,8 @@ struct TodayView: View {
             .font(.title3.weight(.medium))
             .monospacedDigit()
             .fixedSize(horizontal: true, vertical: false)
-            .accessibilityLabel(Text(date, format: style.hour().minute()))
+            // SwiftUI's date Text can override the selected city's zone with the environment zone.
+            .accessibilityLabel(Text(verbatim: date.formatted(style.hour().minute())))
     }
 
     @ViewBuilder private func prayerMenu(_ name: PrayerName) -> some View {
@@ -494,14 +495,14 @@ private struct LocationPrompt: View {
                 locating = true
                 service.locate()
             } label: {
-                if locating, service.isBusy {
+                if locating, service.isLocating {
                     ProgressView()
                 } else {
                     Label("Use device location", systemImage: "location")
                 }
             }
             .buttonStyle(.borderedProminent)
-            .disabled(locating && service.isBusy)
+            .disabled(locating && service.isLocating)
             .accessibilityIdentifier("use-device-location")
             NavigationLink {
                 LocationPicker()

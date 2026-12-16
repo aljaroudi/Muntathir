@@ -90,6 +90,9 @@ final class FiguresUITests: XCTestCase {
 
     @MainActor func testExpandGenerationsAndOpenProfile() throws {
         let app = XCUIApplication()
+        let originalOrientation = XCUIDevice.shared.orientation
+        XCUIDevice.shared.orientation = .portrait
+        defer { XCUIDevice.shared.orientation = originalOrientation.isLandscape ? originalOrientation : .portrait }
         app.launchArguments = ["--ui-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         try launchWithFigures(app)
         app.openTool("figures")
@@ -117,7 +120,10 @@ final class FiguresUITests: XCTestCase {
         grandmother.tap()
         app.buttons["Parents"].tap()
         XCTAssertTrue(app.buttons["family-node-prophet-muhammad"].waitForExistence(timeout: 5))
-        app.buttons["Children"].tap()
+        XCUIDevice.shared.orientation = .landscapeRight
+        let children = app.buttons["Children"]
+        XCTAssertTrue(children.wait(for: \.isHittable, toEqual: true, timeout: 5))
+        children.tap()
         XCTAssertTrue(app.buttons["family-node-hasan-ibn-ali"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["family-node-jafar-al-sadiq"].exists)
         let expanded = XCTAttachment(screenshot: app.screenshot())
@@ -125,6 +131,7 @@ final class FiguresUITests: XCTestCase {
         expanded.lifetime = .keepAlways
         add(expanded)
         app.buttons["Back to original figure"].tap()
+        XCUIDevice.shared.orientation = .portrait
         father.tap()
         app.buttons["View profile"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["figure-profile-husayn-ibn-ali"].firstMatch.waitForExistence(timeout: 5))

@@ -56,10 +56,11 @@ final class ReadingAppearanceUITests: XCTestCase {
         screenshot.lifetime = .keepAlways
         add(screenshot)
         bookmark.tap()
-        XCTAssertFalse(app.buttons["hadith-translation-picker"].exists)
+        let translation = app.readerMenuButton("hadith-translation-picker", label: "Translation")
+        XCTAssertFalse(translation.exists)
         app.hadithActions.tap()
-        XCTAssertTrue(app.buttons["hadith-translation-picker"].waitForExistence(timeout: 5))
-        app.buttons["reading-size"].tap()
+        XCTAssertTrue(translation.waitForExistence(timeout: 5))
+        app.readerMenuButton("reading-size", label: "Text size").tap()
         XCTAssertTrue(app.buttons["reading-size-increase"].waitForExistence(timeout: 5))
         for _ in 0 ..< 3 {
             app.buttons["reading-size-increase"].tap()
@@ -71,7 +72,7 @@ final class ReadingAppearanceUITests: XCTestCase {
         XCTAssertTrue(bookmark.waitForExistence(timeout: 15))
         XCTAssertEqual(bookmark.label, "Remove Bookmark")
         app.hadithActions.tap()
-        app.buttons["reading-size"].tap()
+        app.readerMenuButton("reading-size", label: "Text size").tap()
         XCTAssertTrue(app.buttons["reading-size-increase"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.buttons["reading-size-increase"].value as? String, "130%")
         if app.otherElements["PopoverDismissRegion"].firstMatch.exists {
@@ -128,7 +129,7 @@ extension ReadingAppearanceUITests {
         app.buttons["hadith-result-1"].tap()
         XCTAssertTrue(app.hadithActions.waitForExistence(timeout: 10))
         app.hadithActions.tap()
-        app.buttons["reading-size"].tap()
+        app.readerMenuButton("reading-size", label: "Text size").tap()
         let increase = app.buttons["reading-size-increase"]
         XCTAssertTrue(increase.waitForExistence(timeout: 5))
         XCTAssertTrue(app.frame.contains(increase.frame))

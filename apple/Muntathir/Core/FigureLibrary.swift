@@ -385,14 +385,16 @@ actor FigureStore {
                 return Result { try FigureLibrary(data: data, events: FigureLibrary.bundledEvents) }
             }
         #endif
-        guard let library = await Self.packLibrary() else { return .failure(CocoaError(.fileNoSuchFile)) }
+        let library = await Self.packLibrary()
+        guard !Task.isCancelled else { return .failure(CancellationError()) }
+        guard let library else { return .failure(CocoaError(.fileNoSuchFile)) }
         return .success(library)
     }
 
     /// Waits out the first check, which a launch refresh may already be running.
     @MainActor private static func packLibrary() async -> FigureLibrary? {
         let assets = AssetPackUpdates.shared.figures
-        while assets.state == .checking {
+        while assets.state == .checking, !Task.isCancelled {
             await assets.refresh()
             if assets.state == .checking {
                 try? await Task.sleep(for: .milliseconds(20))

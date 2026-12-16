@@ -87,6 +87,17 @@ struct PrayerProgressTests {
         #expect(PrayerProgress.days(for: .isha, in: [decoded]).keys.contains(expectedDay))
     }
 
+    @Test func syncedHistoryExcludesCoordinatesAndReadsLegacyRecords() throws {
+        let snapshot = PrayerProgress.snapshot(prayer: .fajr, at: day, location: location, method: .jafari)
+        let payload = try PrayerHistoryRecord(snapshot).payload
+        var json = try #require(JSONSerialization.jsonObject(with: payload) as? [String: Any])
+        #expect(json["location"] == nil)
+        #expect(json["timeZoneID"] as? String == location.timeZoneID)
+        json["location"] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(location))
+        let legacy = try JSONDecoder().decode(PrayerCompletion.self, from: JSONSerialization.data(withJSONObject: json))
+        #expect(legacy == snapshot)
+    }
+
     @Test func completionUsesCalibrationAndOnlySavesOnce() throws {
         let times = PrayerCalculator.times(on: day, location: location, method: .jafari)
         let sunrise = try #require(times.first { $0.name == .sunrise }?.date)

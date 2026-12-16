@@ -9,7 +9,13 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     var heading: Double?
     var headingAccuracy: Double?
     var message: String?
-    var isBusy = false
+    private(set) var searchMessage: String?
+    private var isSearching = false
+    private(set) var isLocating = false
+    var isBusy: Bool {
+        isSearching || isLocating
+    }
+
     private let manager = CLLocationManager()
     private(set) var headingOwners: Set<UUID> = []
     private var requestID = UUID()
@@ -29,20 +35,21 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     }
 
     func search(_ query: String) async {
+        guard !Task.isCancelled else { return }
         let id = UUID()
         requestID = id
-        guard !query.trimmingCharacters(in: .whitespaces).isEmpty else {
-            results = []
-            return
-        }
-        isBusy = true
-        message = nil
+        results = []
+        searchMessage = nil
+        isSearching = !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        guard isSearching else { return }
         defer {
             if requestID == id {
-                isBusy = false
+                isSearching = false
             }
         }
         do {
+            try await Task.sleep(for: .milliseconds(350))
+            guard requestID == id else { return }
             let request = MKLocalSearch.Request()
             request.naturalLanguageQuery = query
             request.resultTypes = .address
@@ -50,11 +57,11 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
             guard requestID == id, !Task.isCancelled else { return }
             results = response.mapItems
             if results.isEmpty {
-                message = String(localized: "No places found.")
+                searchMessage = String(localized: "No places found.")
             }
         } catch {
             if requestID == id, !Task.isCancelled {
-                message = String(
+                searchMessage = String(
                     localized:
                     "Place search is unavailable. Try again when online."
                 )
@@ -64,7 +71,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
 
     func saved(_ item: MKMapItem) -> SavedLocation? {
         guard let zone = item.timeZone else {
-            message = String(
+            searchMessage = String(
                 localized: "This place has no time zone. Choose a nearby city."
             )
             return nil
@@ -83,12 +90,13 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
 
     func locate() {
         message = nil
+        current = nil
         switch manager.authorizationStatus {
         case .notDetermined:
             awaitingAuthorization = true
             manager.requestWhenInUseAuthorization()
         case .authorizedWhenInUse, .authorizedAlways:
-            isBusy = true
+            isLocating = true
             manager.requestLocation()
         default:
             message = String(
@@ -138,12 +146,15 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     }
 
     func locationManager(
-        _: CLLocationManager,
+        _ manager: CLLocationManager,
         didUpdateLocations locations: [CLLocation]
     ) {
         guard let location = locations.last, location.horizontalAccuracy >= 0,
               CLLocationCoordinate2DIsValid(location.coordinate)
-        else { return }
+        else {
+            locationManager(manager, didFailWithError: CLError(.locationUnknown))
+            return
+        }
         // Coordinates are sufficient. Device time zone supplies local civil time.
         current = SavedLocation(
             latitude: location.coordinate.latitude,
@@ -152,14 +163,15 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
             countryCode: "",
             timeZoneID: TimeZone.current.identifier
         )
-        isBusy = false
+        isLocating = false
+        message = nil
     }
 
     func locationManager(
         _: CLLocationManager,
         didFailWithError _: Error
     ) {
-        isBusy = false
+        isLocating = false
         message = String(
             localized:
             "Could not find your location. Search for a city instead."

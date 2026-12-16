@@ -165,6 +165,9 @@ struct FigureFamilyTree: View {
         // The selected person stays named while the actions sit in the toolbar.
         .navigationSubtitle(library.byID[selected.person]?.title(locale) ?? selected.person)
         .inlineNavigationTitle()
+        #if os(iOS)
+            .toolbar(.hidden, for: .tabBar)
+        #endif
     }
 
     /// Scrolls the selected person to the middle, or to the middle of the larger side of an active fold.

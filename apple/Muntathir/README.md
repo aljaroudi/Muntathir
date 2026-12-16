@@ -34,4 +34,4 @@ Highlights (each with a color and an optional note) sync through SwiftData with 
 
 ## Onboarding
 
-Onboarding requires a city or device location. Completion is stored per device and doesn't sync. Interrupted setup resumes at the same step, including after the app restarts for a language change.
+Onboarding offers prayer reminders. Today asks for a city or device location after setup. Completion is stored per device and doesn't sync. Interrupted setup resumes at the same step, including after the app restarts for a language change.

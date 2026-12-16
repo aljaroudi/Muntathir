@@ -206,6 +206,30 @@ private actor RulingsTestBackend: AssetPackBackend {
 }
 
 extension RulingsTests {
+    @MainActor @Test func lateUpdateCannotRestoreRemovedLibrary() async throws {
+        let fixture = try RulingsFixture()
+        defer { fixture.remove() }
+        let root = URL.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let suite = UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let backend = RulingsTestBackend(url: fixture.url)
+        let library = root.appending(path: "rulings.db")
+        let store = RulingsAssetStore(backend: backend, defaults: defaults, library: library)
+        await store.download()
+        #expect(store.state == .ready)
+        await store.remove()
+        try await backend.download()
+        let reopened = RulingsAssetStore(backend: backend, defaults: defaults, library: library)
+        await reopened.refresh()
+        #expect(reopened.state == .missing)
+        #expect(!FileManager.default.fileExists(atPath: library.path))
+        #expect(await backend.installed == false)
+        await reopened.download()
+        #expect(reopened.state == .ready)
+    }
+
     @MainActor @Test func brokenRulingsUpdateIsSkippedAndCopyKept() async throws {
         let fixture = try RulingsFixture()
         defer { fixture.remove() }

@@ -45,12 +45,8 @@ final class MuntathirUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
-        if app.usesTabSidebar {
-            app.showTabSidebar()
-        } else {
-            app.buttons["Tools"].firstMatch.tap()
-        }
-        XCTAssertTrue(app.descendants(matching: .any)["Qibla"].firstMatch.waitForExistence(timeout: 5))
+        let qibla = app.revealTool("qibla")
+        XCTAssertEqual(qibla.label, "Qibla")
         XCTAssertFalse(app.descendants(matching: .any)["Prayer counter"].firstMatch.exists)
         XCTAssertFalse(app.tabBars.buttons["Qibla"].exists)
         XCTAssertFalse(app.tabBars.buttons["Prayer counter"].exists)

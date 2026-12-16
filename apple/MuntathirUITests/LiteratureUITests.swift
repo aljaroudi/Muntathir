@@ -6,8 +6,13 @@ final class LiteratureUITests: XCTestCase {
         app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "-AppleLanguages", "(en)"]
         app.launch()
         app.openTool("literature")
-        let title = "مدارس آيات خلت من تلاوة"
-        app.buttons.containing(NSPredicate(format: "label CONTAINS %@", title)).firstMatch.tap()
+        let title = "مدارس آيات"
+        let poem = app.buttons[title]
+        for _ in 0 ..< 8 where !poem.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertTrue(poem.isHittable)
+        poem.tap()
         XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: 5))
         let screenshot = XCTAttachment(screenshot: app.screenshot())
         screenshot.name = "Literature reader"

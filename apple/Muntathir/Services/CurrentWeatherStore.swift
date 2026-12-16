@@ -29,6 +29,7 @@ import WidgetKit
     }
 
     func refresh(location newLocation: SavedLocation?, now: Date = .now, force: Bool = false) async {
+        guard !Task.isCancelled else { return }
         if location != newLocation {
             task?.cancel()
             requestID = UUID()
@@ -40,6 +41,12 @@ import WidgetKit
             failed = false
         }
         guard let newLocation else { reading = nil; return }
+        // A replacement view task can start before the cancelled fetch unwinds.
+        if isLoading, task?.isCancelled == true {
+            requestID = UUID()
+            attemptedAt = nil
+            isLoading = false
+        }
         guard !isLoading, force || fetchedAt == nil || now.timeIntervalSince(fetchedAt!) >= 900 else { return }
         guard force || attemptedAt == nil || now.timeIntervalSince(attemptedAt!) >= 300 else { return }
         attemptedAt = now
@@ -67,6 +74,9 @@ import WidgetKit
         task = work
         await withTaskCancellationHandler { await work.value } onCancel: { work.cancel() }
         if requestID == id {
+            if work.isCancelled, isLoading {
+                attemptedAt = nil
+            }
             isLoading = false
         }
     }

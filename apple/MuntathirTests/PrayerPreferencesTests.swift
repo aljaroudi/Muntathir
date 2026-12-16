@@ -3,6 +3,13 @@ import Foundation
 import Testing
 
 struct PrayerPreferencesTests {
+    @Test func refreshRetainsMatchingNotificationsAndUnrelatedRequests() {
+        let pending = ["prayer.1.fajr", "event.2", "prayer.3.asr", "announcement.a.1", "other"]
+        let kept = ScheduledAlert(id: "prayer.1.fajr", date: .now, prayer: .fajr, events: [])
+        #expect(NotificationPlan.obsoleteIDs(pending: pending, keeping: [kept]) == ["event.2", "prayer.3.asr"])
+        #expect(NotificationPlan.obsoleteIDs(pending: pending, keeping: []) == Array(pending.prefix(3)))
+    }
+
     private let location = SavedLocation(latitude: 21.4225, longitude: 39.8262, name: "Mecca", countryCode: "SA", timeZoneID: "Asia/Riyadh")
 
     @Test(arguments: ["null", "\"government-SA\"", "\"legacy\"", "\"naked-eye-middle-east\""])

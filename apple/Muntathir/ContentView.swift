@@ -108,8 +108,17 @@ struct ContentView: View {
                     Task { await AssetPackUpdates.shared.run(.foreground) }
                 }
             }
-            .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in model.reschedule() }
-            .onReceive(NotificationCenter.default.publisher(for: .NSSystemTimeZoneDidChange)) { _ in model.reschedule() }
+            // Foundation can post these on a background thread, including at midnight.
+            .task { @MainActor in
+                for await _ in NotificationCenter.default.notifications(named: .NSCalendarDayChanged).map({ _ in () }) {
+                    model.reschedule()
+                }
+            }
+            .task { @MainActor in
+                for await _ in NotificationCenter.default.notifications(named: .NSSystemTimeZoneDidChange).map({ _ in () }) {
+                    model.reschedule()
+                }
+            }
             .alert(
                 "Unable to update",
                 isPresented: Binding(

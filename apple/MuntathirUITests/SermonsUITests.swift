@@ -29,14 +29,17 @@ final class SermonsUITests: XCTestCase {
         XCTAssertTrue(app.buttons["sermon-fadak"].exists)
     }
 
-    @MainActor func testSpeakerOpensFigureProfile() {
+    @MainActor func testSpeakerOpensFigureProfile() throws {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "figures", withExtension: "json"))
+        app.launchEnvironment["UITEST_FIGURES"] = try Data(contentsOf: url).base64EncodedString()
         app.launch()
         app.openTool("sermons")
         let row = app.buttons["sermon-fadak"]
         XCTAssertTrue(row.waitForExistence(timeout: 5))
-        XCTAssertTrue(row.staticTexts["Fatima al-Zahra"].waitForExistence(timeout: 5))
+        // Speakers are section headers shared by all their sermons.
+        XCTAssertTrue(app.staticTexts["Fatima al-Zahra"].firstMatch.waitForExistence(timeout: 5))
         row.tap()
         let speaker = app.buttons["sermon-speaker"]
         XCTAssertTrue(speaker.waitForExistence(timeout: 5))

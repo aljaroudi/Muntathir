@@ -226,7 +226,7 @@ final class HadithUITests: XCTestCase {
         }
         XCTAssertTrue(english.waitForExistence(timeout: 5))
         app.hadithActions.tap()
-        app.buttons["hadith-translation-picker"].tap()
+        app.readerMenuButton("hadith-translation-picker", label: "Translation").tap()
         app.descendants(matching: .any)["hadith-translation-english"].firstMatch.tap()
         expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: english)
         waitForExpectations(timeout: 5)
@@ -236,7 +236,7 @@ final class HadithUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["hadith-full-arabic"].waitForExistence(timeout: 5))
         XCTAssertFalse(english.exists)
         app.hadithActions.tap()
-        app.buttons["hadith-translation-picker"].tap()
+        app.readerMenuButton("hadith-translation-picker", label: "Translation").tap()
         app.descendants(matching: .any)["hadith-translation-english"].firstMatch.tap()
         if !english.exists {
             app.swipeUp()

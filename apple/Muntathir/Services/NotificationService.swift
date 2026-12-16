@@ -10,6 +10,11 @@ struct ScheduledPrayer: Identifiable, Sendable {
 }
 
 enum NotificationPlan {
+    static func obsoleteIDs(pending: [String], keeping alerts: [ScheduledAlert]) -> [String] {
+        let retained = Set(alerts.map(\.id))
+        return pending.filter { ($0.hasPrefix("prayer.") || $0.hasPrefix("event.")) && !retained.contains($0) }
+    }
+
     static func make(now: Date, preferences: Preferences, location: SavedLocation) -> [ScheduledPrayer] {
         var calendar = Calendar(identifier: .gregorian); calendar.timeZone = location.timeZone
         return (0 ..< 10).flatMap { offset -> [ScheduledPrayer] in
@@ -26,6 +31,8 @@ enum NotificationPlan {
     private let center = UNUserNotificationCenter.current()
     private var generation = UUID()
     private var previewPlayer: AVAudioPlayer?
+    private var previewID = UUID()
+    private var announcing = Set<String>()
     private let addRequest: (UNNotificationRequest) async throws -> Void
     init(addRequest: @escaping (UNNotificationRequest) async throws -> Void = { try await UNUserNotificationCenter.current().add($0) }) {
         self.addRequest = addRequest
@@ -38,6 +45,7 @@ enum NotificationPlan {
     }
 
     func stopPreview() {
+        previewID = UUID()
         previewPlayer?.stop()
         previewPlayer = nil
     }
@@ -51,7 +59,11 @@ enum NotificationPlan {
             await Self.playSystemSound()
         default:
             guard let url = sound.audioURL else { throw CocoaError(.fileNoSuchFile) }
-            previewPlayer = try await Self.playAudio(at: url)
+            let id = previewID
+            let player = try await Self.prepareAudio(at: url)
+            guard id == previewID, !Task.isCancelled else { return }
+            guard player.play() else { throw CocoaError(.fileReadUnknown) }
+            previewPlayer = player
         }
     }
 
@@ -63,9 +75,9 @@ enum NotificationPlan {
         #endif
     }
 
-    private nonisolated static func playAudio(at url: URL) async throws -> AVAudioPlayer {
+    @concurrent private nonisolated static func prepareAudio(at url: URL) async throws -> AVAudioPlayer {
         let player = try AVAudioPlayer(contentsOf: url)
-        guard player.play() else { throw CocoaError(.fileReadUnknown) }
+        player.prepareToPlay()
         return player
     }
 
@@ -73,28 +85,35 @@ enum NotificationPlan {
         await (try? center.requestAuthorization(options: [.alert, .sound])) ?? false
     }
 
+    func authorizationStatus() async -> UNAuthorizationStatus {
+        await center.notificationSettings().authorizationStatus
+    }
+
     func rebuild(preferences: Preferences, location: SavedLocation?, engine: CalendarEngine? = nil, events: [IslamicEvent] = []) async {
         let token = UUID(); generation = token
-        let pending = await center.pendingNotificationRequests()
+        let pending = await center.pendingNotificationRequests().map(\.identifier)
         guard generation == token, !Task.isCancelled else { return }
-        center.removePendingNotificationRequests(withIdentifiers: pending.filter { $0.identifier.hasPrefix("prayer.") || $0.identifier.hasPrefix("event.") }.map(\.identifier))
-        guard let location else { return }
-        let settings = await center.notificationSettings()
-        guard generation == token, !Task.isCancelled, settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional else { return }
+        let status = await authorizationStatus()
+        guard generation == token, !Task.isCancelled else { return }
+        guard let location, status == .authorized || status == .provisional else {
+            center.removePendingNotificationRequests(withIdentifiers: NotificationPlan.obsoleteIDs(pending: pending, keeping: []))
+            return
+        }
         let now = Date()
         let prayers = NotificationPlan.make(now: now, preferences: preferences, location: location)
             .map { ScheduledAlert(id: $0.id, date: $0.date, prayer: $0.name, events: []) }
         let reminders = engine.map { NotificationPlan.events(now: now, preferences: preferences, location: location, engine: $0, events: events) } ?? []
-        for prayer in NotificationPlan.nearest(prayers + reminders) {
+        let alerts = NotificationPlan.nearest(prayers + reminders)
+        guard !Task.isCancelled else { return }
+        // Adding the same identifier replaces its content. Keep valid alerts if refresh expires midway.
+        center.removePendingNotificationRequests(withIdentifiers: NotificationPlan.obsoleteIDs(pending: pending, keeping: alerts))
+        for prayer in alerts {
             guard generation == token, !Task.isCancelled else { return }
             let content = prayer.prayer.map { Self.content(for: $0, preferences: preferences) } ?? Self.eventContent(prayer.events)
             var calendar = Calendar(identifier: .gregorian); calendar.timeZone = .gmt
             var parts = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: prayer.date); parts.timeZone = .gmt
             let request = UNNotificationRequest(identifier: prayer.id, content: content, trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false))
             try? await addRequest(request)
-            if generation != token || Task.isCancelled {
-                center.removePendingNotificationRequests(withIdentifiers: [prayer.id]); return
-            }
         }
     }
 
@@ -120,18 +139,23 @@ enum NotificationPlan {
 
     func announce(_ rows: [Announcement], enabled: Bool, sound: PrayerAlertSound, defaults: UserDefaults = .standard) async {
         guard enabled else { return }
-        var delivered = Set(defaults.stringArray(forKey: "announcements.delivered") ?? [])
+        let historyKey = "announcements.delivered"
         for row in rows {
             let key = "\(row.id).\(row.revision)"
-            guard !delivered.contains(key) else { continue }
+            guard !Task.isCancelled else { return }
+            guard defaults.stringArray(forKey: historyKey)?.contains(key) != true,
+                  announcing.insert(key).inserted else { continue }
+            defer { announcing.remove(key) }
             let content = UNMutableNotificationContent(); content.title = String(localized: "Month confirmed")
             content.body = row.sourceID; content.sound = sound.notificationSound
             do {
                 try await addRequest(UNNotificationRequest(identifier: "announcement.\(key)", content: content, trigger: nil))
+                // Another refresh may have delivered a different month while addRequest suspended.
+                var delivered = Set(defaults.stringArray(forKey: historyKey) ?? [])
                 delivered.insert(key)
+                defaults.set(Array(delivered), forKey: historyKey)
             } catch { continue }
         }
-        defaults.set(Array(delivered), forKey: "announcements.delivered")
     }
 }
 

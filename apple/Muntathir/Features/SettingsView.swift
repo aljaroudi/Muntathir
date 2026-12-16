@@ -1,5 +1,6 @@
 import MapKit
 import SwiftUI
+import UserNotifications
 
 /// Settings as a short list of pages, for layouts without room for the split view.
 struct SettingsView: View {
@@ -29,12 +30,28 @@ struct SettingsView: View {
 
 struct LocationSettingLabel: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
+    var isSelected = false
 
     var body: some View {
-        LabeledContent {
-            Text(model.location?.name ?? String(localized: "Not selected"))
-        } label: {
-            Label("Location", systemImage: "location")
+        let value = model.location?.name ?? String(localized: "Not selected")
+        if isSelected {
+            // Let List supply the selection foreground for both pieces of text.
+            let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout())
+            layout {
+                Label("Location", systemImage: "location")
+                if !typeSize.isAccessibilitySize {
+                    Spacer()
+                }
+                Text(value).multilineTextAlignment(typeSize.isAccessibilitySize ? .leading : .trailing)
+            }
+            .accessibilityElement(children: .combine)
+        } else {
+            LabeledContent {
+                Text(value)
+            } label: {
+                Label("Location", systemImage: "location")
+            }
         }
     }
 }
@@ -232,7 +249,7 @@ struct LocationPicker: View {
             if model.locationService.isBusy {
                 ProgressView()
             }
-            if let message = model.locationService.message {
+            if let message = usingDeviceLocation ? model.locationService.message : model.locationService.searchMessage {
                 Text(message).foregroundStyle(.secondary)
             }
             ForEach(model.locationService.results, id: \.self) { item in
@@ -253,7 +270,7 @@ struct LocationPicker: View {
                                 includingRegion: true,
                                 singleLine: true
                             ) ?? ""
-                        ).font(.caption).foregroundStyle(.secondary)
+                        ).font(.caption).foregroundStyle(Color.primary)
                     }
                 }
             }
@@ -269,11 +286,9 @@ struct LocationPicker: View {
             prompt: "Search for a city"
         )
         .searchHistory($query, area: .locations)
+        .onChange(of: query) { usingDeviceLocation = false }
         .task(id: query) {
-            do {
-                try await Task.sleep(for: .milliseconds(350))
-                await model.locationService.search(query)
-            } catch {}
+            await model.locationService.search(query)
         }
     }
 
@@ -313,7 +328,9 @@ struct PrayerVisibilitySection: View {
 struct PrayerNotificationSettings: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
-    @State private var permissionDenied = false
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var authorization: UNAuthorizationStatus?
+    @State private var requesting = false
 
     var body: some View {
         Form {
@@ -322,6 +339,19 @@ struct PrayerNotificationSettings: View {
                     model.update { $0.timeSensitiveNotifications = value }
                 })) {
                     Label("Time Sensitive", systemImage: "bell.badge")
+                }
+                if authorization == .notDetermined {
+                    Button("Enable notifications") {
+                        requesting = true
+                        Task {
+                            if await model.notifications.authorize() {
+                                model.reschedule()
+                            }
+                            authorization = await model.notifications.authorizationStatus()
+                            requesting = false
+                        }
+                    }
+                    .disabled(requesting)
                 }
                 Button("System notification settings", systemImage: "gear") {
                     #if os(macOS)
@@ -334,7 +364,7 @@ struct PrayerNotificationSettings: View {
                     }
                 }
             } footer: {
-                if permissionDenied {
+                if authorization == .denied {
                     Text("Notifications are disabled. Enable them in system Settings.")
                 }
                 Text("Allow Time Sensitive alerts in Settings and Focus. Sound follows Silent mode and your Ringtone and Alerts volume.")
@@ -357,14 +387,11 @@ struct PrayerNotificationSettings: View {
             CalendarEventNotificationsSection()
         }.navigationTitle("Notifications")
             .onDisappear { model.notifications.stopPreview() }
-            .task {
-                if !model.preferences.enabledPrayers.isEmpty {
-                    let authorized = await model.notifications.authorize()
-                    permissionDenied = !authorized
-                    if authorized {
-                        model.reschedule()
-                    }
-                }
+            .task(id: scenePhase) {
+                guard scenePhase == .active else { return }
+                let status = await model.notifications.authorizationStatus()
+                guard !Task.isCancelled else { return }
+                authorization = status
             }
     }
 

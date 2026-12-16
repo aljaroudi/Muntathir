@@ -388,15 +388,18 @@ import OSLog
         let packID = packID
         checkingForUpdates = true
         defer { checkingForUpdates = false }
+        let generation = downloadGeneration
         guard await library.localURL() != nil else { return }
         do {
-            guard let remote = try await backend.remoteVersion() else { return }
+            guard let remote = try await backend.remoteVersion(), generation == downloadGeneration, !Task.isCancelled else { return }
             policy.markChecked(now)
             guard policy.accepts(remote, over: installedVersion) else { return }
             if let installedVersion {
                 log.notice("Updating \(packID, privacy: .public) from \(installedVersion) to \(remote).")
             }
-            if await backend.localVersion() != remote {
+            let localVersion = await backend.localVersion()
+            guard generation == downloadGeneration, !Task.isCancelled else { return }
+            if localVersion != remote {
                 try await backend.download()
             }
             await refresh()

@@ -5,9 +5,9 @@ struct PrayerCompletion: Codable, Equatable, Identifiable, Sendable {
     let prayer: PrayerName
     let startedAt: Date
     var completedAt: Date
+    // This snapshot syncs through CloudKit. Keep the local day and zone, never GPS coordinates.
     let prayerDay: String
     let timeZoneID: String
-    let location: SavedLocation?
     let method: PrayerMethod
     let athan: Date?
     let deadline: Date?
@@ -120,7 +120,7 @@ enum PrayerProgress {
         }
         return PrayerCompletion(id: UUID(), prayer: prayer, startedAt: date, completedAt: date,
                                 prayerDay: dayKey(day, timeZone: zone), timeZoneID: zone.identifier,
-                                location: location, method: method, athan: athan, deadline: deadline, timing: timing)
+                                method: method, athan: athan, deadline: deadline, timing: timing)
     }
 
     static func days(for prayer: PrayerName, in records: [PrayerCompletion]) -> [String: PrayerTiming] {

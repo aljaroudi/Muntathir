@@ -25,9 +25,14 @@ struct AppIntentsTests {
     }
 
     @Test func figuresAndEventsRoundTrip() async throws {
-        let figures = try await FigureQuery().suggestedEntities()
+        // The simulator test host has no managed asset packs. Use the same production dataset.
+        final class BundleToken {}
+        let url = try #require(Bundle(for: BundleToken.self).url(forResource: "figures", withExtension: "json"))
+        let library = try FigureLibrary(data: Data(contentsOf: url), events: FigureLibrary.bundledEvents)
+        let query = FigureQuery(loadLibrary: { library })
+        let figures = try await query.suggestedEntities()
         let figure = try #require(figures.first)
-        #expect(try await FigureQuery().entities(for: [figure.id]).map(\.id) == [figure.id])
+        #expect(try await query.entities(for: [figure.id]).map(\.id) == [figure.id])
 
         let events = try await IslamicEventQuery().suggestedEntities()
         let event = try #require(events.first)

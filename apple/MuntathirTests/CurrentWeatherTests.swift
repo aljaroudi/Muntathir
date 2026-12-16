@@ -90,6 +90,26 @@ import WeatherKit
         #expect(calls == 2)
     }
 
+    @Test func cancellationDoesNotThrottleNextAppearance() async {
+        var calls = 0
+        let store = CurrentWeatherStore(cached: { _, _ in nil }, publish: { _, _ in }) { _ in
+            calls += 1
+            if calls == 1 {
+                try await Task.sleep(for: .seconds(60))
+            }
+            return reading()
+        }
+        let first = Task { await store.refresh(location: location, now: now) }
+        while calls == 0 {
+            await Task.yield()
+        }
+        first.cancel()
+        await first.value
+        await store.refresh(location: location, now: now)
+        #expect(calls == 2)
+        #expect(store.reading != nil && !store.failed && !store.isLoading)
+    }
+
     @Test func failureCanRetry() async {
         var calls = 0
         let store = CurrentWeatherStore(publish: { _, _ in }) { _ in

@@ -14,6 +14,7 @@ struct CalendarScreen: View {
     @State private var pendingDay: ResolvedDay?
     /// The year whose initial scroll already ran, so returning to the screen keeps the user's position.
     @State private var positionedYear: Int?
+    @State private var scrollRetry: Task<Void, Never>?
 
     init() {
         #if DEBUG
@@ -38,11 +39,18 @@ struct CalendarScreen: View {
                 }
             }
             .groupedListStyle()
+            .onDisappear { scrollRetry?.cancel() }
+            .onScrollPhaseChange { _, phase in
+                if phase == .tracking || phase == .interacting {
+                    scrollRetry?.cancel()
+                }
+            }
             // Scrolling to a Section aligns its first row with the top of the content area; this
             // margin keeps the (non-sticky) month header visible above it instead of under the bar.
             // Headers aren't scroll targets in a List, so the jump can't aim at the header itself.
             .safeAreaPadding(.top, monthHeaderHeight)
             .task(id: year) {
+                scrollRetry?.cancel()
                 // `task` reruns whenever the List reappears (tab switch, popping a profile);
                 // only position each year once so the user's scroll position isn't thrown away.
                 guard positionedYear != year else { return }
@@ -102,7 +110,11 @@ struct CalendarScreen: View {
                 }
             }
         }
-        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in now = currentDate }
+        .task { @MainActor in
+            for await _ in NotificationCenter.default.notifications(named: .NSCalendarDayChanged).map({ _ in () }) {
+                now = currentDate
+            }
+        }
         .onChange(of: scenePhase) {
             _, phase in if phase == .active {
                 now = currentDate
@@ -214,8 +226,9 @@ struct CalendarScreen: View {
         withAnimation(animation) { proxy.scrollTo(id, anchor: .top) }
         // Rows far from the viewport only have estimated heights, so a long jump can land short.
         // Repeat once the rows around the target have been measured.
-        Task {
-            try? await Task.sleep(for: .milliseconds(300))
+        scrollRetry?.cancel()
+        scrollRetry = Task {
+            do { try await Task.sleep(for: .milliseconds(300)) } catch { return }
             withAnimation(animation) { proxy.scrollTo(id, anchor: .top) }
         }
     }

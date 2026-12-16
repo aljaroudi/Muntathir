@@ -1,6 +1,12 @@
 import XCTest
 
 extension XCUIApplication {
+    /// System overflow menus can expose just the localized label on iOS 27.
+    /// These reader tests explicitly launch with English as the app language.
+    @MainActor func readerMenuButton(_ identifier: String, label: String) -> XCUIElement {
+        buttons.matching(NSPredicate(format: "identifier == %@ OR label == %@", identifier, label)).firstMatch
+    }
+
     /// A narration's actions: the system overflow menu from iOS 27, or the reader's own menu before it.
     @MainActor var hadithActions: XCUIElement {
         buttons.matching(NSPredicate(format: "identifier IN %@", ["hadith-actions", "TopOverflowBarButtonItem"])).firstMatch
@@ -41,27 +47,28 @@ extension XCUIApplication {
         (button.exists ? button : cells.matching(predicate).firstMatch).tap()
     }
 
-    /// Opens a tool such as `holy-quran` from the sidebar or, without one, from the Tools tab.
-    @MainActor func openTool(_ identifier: String) {
+    /// Reveals a tool in the sidebar or the Tools tab, including in short landscape windows.
+    @MainActor func revealTool(_ identifier: String) -> XCUIElement {
         let row: XCUIElement
+        let list: XCUIElement
         if usesTabSidebar {
             showTabSidebar()
             row = cells[identifier]
-            // Large text can push later tools below the sidebar's fold.
-            let sidebar = collectionViews.containing(.cell, identifier: "sun.max").firstMatch
-            for _ in 0 ..< 6 where !row.isHittable {
-                sidebar.swipeUp()
-            }
+            list = collectionViews.containing(.cell, identifier: "sun.max").firstMatch
         } else {
             selectMainTab("square.grid.2x2")
             row = buttons[identifier]
+            list = collectionViews.firstMatch
         }
-        // Large text can push later tools below the fold, where the list hasn't loaded them yet.
         for _ in 0 ..< 6 where !row.waitForExistence(timeout: 1) || !row.isHittable {
-            swipeUp()
+            list.swipeUp()
         }
         XCTAssertTrue(row.isHittable)
-        row.tap()
+        return row
+    }
+
+    @MainActor func openTool(_ identifier: String) {
+        revealTool(identifier).tap()
     }
 
     @MainActor func openSettingsFromTools() {
