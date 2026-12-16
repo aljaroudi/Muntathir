@@ -95,6 +95,30 @@ struct QuranPageReader: View {
             }, canHighlight: content.canHighlight
         )
         .accessibilityIdentifier("quran-page-text-\(page.number)")
+        // Highlights open with a tap on their words, and a verse's actions from the selection menu, neither of
+        // which VoiceOver or Switch Control can aim at on a page of text.
+        .accessibilityActions {
+            ForEach(highlights.filter { ranges[$0.id]?.isEmpty == false }) { highlight in
+                Button(highlight.accessibilityActionName) {
+                    additionalHighlights = []
+                    editing = highlight
+                }
+            }
+            ForEach(Self.verses(in: content)) { ayah in
+                Button("Actions for verse \(QuranReference.display(ayah.id, locale: locale))") {
+                    select(ayah)
+                    actionVerse = ayah
+                }
+            }
+        }
+    }
+
+    /// The page's verses in reading order.
+    static func verses(in content: QuranPageText) -> [Ayah] {
+        var seen = Set<String>()
+        return content.words.compactMap { word in
+            seen.insert(word.source).inserted ? content.verses[word.source] : nil
+        }
     }
 
     /// `gap` follows line `gapAfterLine`, keeping the lines after it off a horizontal fold.

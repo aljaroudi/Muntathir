@@ -10,7 +10,7 @@ struct TasbihView: View {
     @State private var activityID = UUID()
     @State private var startedAt = Date.now
     @State private var session = TasbihSession.testStart
-    @State private var beads = TasbihBeadScene()
+    @State private var beadScene = LazyBeadScene()
     @State private var pull: Float = 0
     @State private var settling = false
     @State private var showingSwipeHint = false
@@ -70,7 +70,7 @@ struct TasbihView: View {
 
     private var beadView: some View {
         ZStack {
-            beadLayer(beads.rearRoot)
+            beadLayer(beadScene.beads.rearRoot)
                 .blur(radius: 3)
             VStack(spacing: 12) {
                 ZStack {
@@ -97,7 +97,7 @@ struct TasbihView: View {
                         .accessibilityIdentifier("tasbih-phrase")
                 }
             }
-            beadLayer(beads.frontRoot)
+            beadLayer(beadScene.beads.frontRoot)
         }
         .overlay {
             Color.clear
@@ -162,7 +162,7 @@ struct TasbihView: View {
             content.camera = .virtual
             content.add(root)
         } update: { _ in
-            beads.update(phase: Float(session.total) + (reduceMotion ? 0 : pull), animated: settling && !reduceMotion)
+            beadScene.beads.update(phase: Float(session.total) + (reduceMotion ? 0 : pull), animated: settling && !reduceMotion)
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
@@ -188,6 +188,11 @@ struct TasbihView: View {
         activityID = UUID()
         startedAt = .now
     }
+}
+
+/// Avoid rebuilding hundreds of entities whenever the parent recreates the view.
+@MainActor private final class LazyBeadScene {
+    private(set) lazy var beads = TasbihBeadScene()
 }
 
 private extension TasbihSession {

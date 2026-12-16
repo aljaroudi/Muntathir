@@ -66,6 +66,26 @@ struct HadithLocalLibraryTests {
             Double(beforeOther) / Double(before.compactMap(\.estimatedBytes).reduce(0, +)))
     }
 
+    @Test func sizesAreMeasuredOncePerLibraryVersion() async throws {
+        let fixture = try HadithFixture(count: 2)
+        defer { fixture.remove() }
+        let root = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let library = HadithLocalLibrary(root: root)
+        let reader = HadithReader()
+        try await reader.commit(library.prepare(source: fixture.url), to: library.url)
+        #expect(try await library.books(measure: false).allSatisfy { $0.estimatedBytes == nil })
+        let measured = try await library.books().filter(\.installed)
+        #expect(measured.count == 2)
+        #expect(measured.allSatisfy { $0.estimatedBytes != nil })
+        let known = try await library.books(measure: false).filter(\.installed)
+        #expect(known.map(\.estimatedBytes) == measured.map(\.estimatedBytes))
+        // A replaced library isn't given the old library's sizes.
+        try await reader.commit(library.prepare(source: library.url, removing: "merged"), to: library.url)
+        #expect(try await library.books(measure: false).allSatisfy { $0.estimatedBytes == nil })
+        #expect(try await library.books().first { $0.id == "other" }?.estimatedBytes != nil)
+    }
+
     @Test func cancelledPreparationKeepsTheCurrentLibrary() async throws {
         let fixture = try HadithFixture(count: 2)
         defer { fixture.remove() }

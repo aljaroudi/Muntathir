@@ -35,6 +35,24 @@ struct QiblaAlignmentTests {
         #expect(aligned.pulse == nil)
     }
 
+    @Test func feedbackBandsHoldPastTheirEdge() throws {
+        func band(_ error: Double, after previous: QiblaAlignment.Feedback) throws -> QiblaAlignment.Feedback {
+            try #require(QiblaAlignment(bearing: error, heading: 0)).feedback(aligned: false, previously: previous)
+        }
+        // Jitter around 10°, 30° and 60° keeps the band it was in.
+        #expect(try band(11, after: .strong) == .strong)
+        #expect(try band(12, after: .strong) == .strong)
+        #expect(try band(12.5, after: .strong) == .medium)
+        #expect(try band(31, after: .medium) == .medium)
+        #expect(try band(61, after: .gentle) == .gentle)
+        #expect(try band(62.5, after: .gentle) == .none)
+        // Coming closer changes band at the edge itself.
+        #expect(try band(10, after: .medium) == .strong)
+        #expect(try band(11, after: .medium) == .medium)
+        #expect(try band(30, after: .gentle) == .medium)
+        #expect(try band(60, after: .none) == .gentle)
+    }
+
     @Test(arguments: [Double.nan, .infinity, -1, 360])
     func invalidReadingsNeverGuide(_ value: Double) {
         #expect(QiblaAlignment(bearing: value, heading: 0) == nil)

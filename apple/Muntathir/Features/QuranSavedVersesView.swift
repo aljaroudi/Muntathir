@@ -31,6 +31,7 @@ struct QuranSavedVersesView: View {
     }
 
     var body: some View {
+        let request = Request(ids: savedIDs, retry: retry, translationRevision: translationStore.revision)
         SavedList(highlights: highlights, bookmarks: bookmarks, canOpen: { entry in
             verses.contains { ayah in ayah.id == entry.source && surahs.contains(where: { $0.id == ayah.surah }) }
         }, available: { highlight in
@@ -68,14 +69,14 @@ struct QuranSavedVersesView: View {
             }
         }
         .navigationTitle("Saved")
-        .task(id: Request(ids: savedIDs, retry: retry, translationRevision: translationStore.revision)) {
-            await load(Request(ids: savedIDs, retry: retry, translationRevision: translationStore.revision))
+        .task(id: request) {
+            await load(request)
         }
     }
 
     private func load(_ request: Request) async {
         // Runs again whenever Saved reappears, such as returning from a verse; only a change needs a reload.
-        guard request != loaded else { return }
+        guard failed || request != loaded else { return }
         // After the first load, refresh in place, so the list and VoiceOver's place in it stay put.
         if loaded == nil {
             loading = true

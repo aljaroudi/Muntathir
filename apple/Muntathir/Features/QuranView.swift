@@ -151,9 +151,7 @@ struct QuranVerseRow: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        let arabic = highlight?.arabic ?? SearchMatch.text(ayah.text, query: searchQuery)
-        let translated = highlight?.translation ?? SearchMatch.text(translation.flatMap { ayah.translations[$0.id] } ?? "", query: searchQuery)
-        let visible = SearchMatch.visibleBlocks([arabic, translated], preferred: locale.language.languageCode?.identifier == "ar" ? 0 : 1)
+        let (arabic, translated, visible) = Self.previewBlocks(ayah, translation: translation, query: searchQuery, highlight: highlight, locale: locale)
         VStack(alignment: .leading, spacing: 16) {
             HStack {
                 Text(QuranReference.display(ayah.id, locale: locale)).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
@@ -195,5 +193,25 @@ struct QuranVerseRow: View {
         .padding(.vertical, 12)
         .listRowInsets(EdgeInsets(top: 0, leading: 20, bottom: 0, trailing: 20))
         .accessibilityElement(children: .contain)
+    }
+
+    /// The Arabic and translation with the search's matches marked, and which of them a preview shows:
+    /// the ones that match, or else the one in the reader's language.
+    static func previewBlocks(_ ayah: Ayah, translation: QuranTranslation?, query: String, highlight: QuranSearchHighlight?,
+                              locale: Locale) -> (arabic: AttributedString, translation: AttributedString, visible: [Int])
+    {
+        let arabic = highlight?.arabic ?? SearchMatch.text(ayah.text, query: query)
+        let translated = highlight?.translation ?? SearchMatch.text(translation.flatMap { ayah.translations[$0.id] } ?? "", query: query)
+        return (arabic, translated, SearchMatch.visibleBlocks([arabic, translated], preferred: locale.language.languageCode?.identifier == "ar" ? 0 : 1))
+    }
+
+    /// What a search result shows, for VoiceOver: the matching text that put the verse in the results.
+    static func spokenPreview(_ ayah: Ayah, translation: QuranTranslation?, query: String, highlight: QuranSearchHighlight?,
+                              locale: Locale) -> String
+    {
+        let visible = previewBlocks(ayah, translation: translation, query: query, highlight: highlight, locale: locale).visible
+        let translated = translation.flatMap { ayah.translations[$0.id] } ?? ""
+        return [visible.contains(0) ? ayah.text : "", visible.contains(1) ? translated : ""]
+            .filter { !$0.isEmpty }.joined(separator: "\n")
     }
 }

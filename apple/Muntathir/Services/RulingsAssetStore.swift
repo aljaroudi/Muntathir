@@ -35,6 +35,7 @@ extension LibraryPackStore where Reader == RulingsReader {
     /// An explicit download may replace an unreadable copy, even with the same pack version.
     private var replaceRequested = false
     private var signature: String?
+    private let updates = SharedLoop()
     private let defaults: UserDefaults
     /// The app-owned copy that is read. Without one (tests and UI tests), the managed pack is read in place.
     private let library: URL?
@@ -286,7 +287,13 @@ extension LibraryPackStore where Reader == RulingsReader {
         }
     }
 
+    /// Follows the pack's downloads until the calling task is cancelled. Each window and screen that shows the pack
+    /// can call this; one loop serves them all, so a finished download is installed once.
     func monitor() async {
+        await updates.join { [self] in await followUpdates() }
+    }
+
+    private func followUpdates() async {
         for await event in backend.updates() {
             guard !Task.isCancelled else { return }
             if wasRemoved {

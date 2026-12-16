@@ -5,6 +5,8 @@ struct MuntathirApp: App {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.locale) private var locale
     @State private var model: AppModel
+    /// The refresh started when the app became active, so coming back mid-refresh doesn't start a second.
+    @State private var activationRefresh: Task<Void, Never>?
     @State private var progressStore = ProgressStore.application()
     @State private var quranStore: QuranUserStore
     init() {
@@ -71,9 +73,14 @@ struct MuntathirApp: App {
                 guard scenePhase == .active else { return }
                 QuranTranslationStore.shared.activate(languages: Locale.preferredLanguages)
             }
-            .task(id: scenePhase) {
-                guard scenePhase == .active else { return }
-                await model.refreshInBackground()
+            .onChange(of: scenePhase, initial: true) {
+                guard scenePhase == .active, activationRefresh == nil else { return }
+                // Not the view's task: a passing phase, like Control Center or a system alert, would cancel it partway
+                // through rebuilding notifications. Only a background refresh that runs out of time cancels it.
+                activationRefresh = Task {
+                    await model.refreshInBackground()
+                    activationRefresh = nil
+                }
             }
             #if os(macOS)
             // Keeps a mushaf page's 15 lines readable and the Tasbih beads unsqueezed; WindowGroup's

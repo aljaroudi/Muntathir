@@ -117,10 +117,13 @@ import SwiftUI
         }
         guard let context = container?.mainContext else { return }
         do {
-            let existing = try context.fetch(FetchDescriptor<PrayerHistoryRecord>())
-            var saved = Set(existing.map(\.sessionID))
-            for completion in pending where saved.insert(completion.id).inserted {
-                try context.insert(PrayerHistoryRecord(completion))
+            // Only completions need the history checked for duplicates; a tasbih count doesn't.
+            if !pending.isEmpty {
+                let existing = try context.fetch(FetchDescriptor<PrayerHistoryRecord>())
+                var saved = Set(existing.map(\.sessionID))
+                for completion in pending where saved.insert(completion.id).inserted {
+                    try context.insert(PrayerHistoryRecord(completion))
+                }
             }
             for activity in pendingActivities {
                 let id = activity.id

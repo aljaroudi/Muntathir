@@ -6,6 +6,9 @@ struct SavedList<Destination: View>: View {
     let bookmarks: [ReadingBookmark]
     let canOpen: (SavedEntry) -> Bool
     let available: (ReadingHighlight) -> Bool
+    /// Where an entry opens, as a route in the stack's path. Screens that push routes of their own, like a speaker's
+    /// profile, need this: a stack whose path changes pushes the screens it doesn't track again.
+    var route: ((SavedEntry) -> FigureRoute?)?
     @ViewBuilder let destination: (SavedEntry) -> Destination
     @Environment(\.quranUserStore) private var store
     @Environment(\.locale) private var locale
@@ -136,8 +139,14 @@ struct SavedList<Destination: View>: View {
 
     @ViewBuilder private func row(_ entry: SavedEntry) -> some View {
         if canOpen(entry) {
-            NavigationLink { destination(entry).recordSearchOnOpen(submitted, area: .saved) } label: { summary(entry) }
-                .accessibilityIdentifier((entry.ruling != nil ? "saved-ruling-" : entry.isHadith ? "saved-hadith-" : "saved-verse-") + entry.source)
+            Group {
+                if let route = route?(entry) {
+                    NavigationLink(value: FigureRoute.opened(route, search: submitted, area: .saved)) { summary(entry) }
+                } else {
+                    NavigationLink { destination(entry).recordSearchOnOpen(submitted, area: .saved) } label: { summary(entry) }
+                }
+            }
+            .accessibilityIdentifier((entry.ruling != nil ? "saved-ruling-" : entry.isHadith ? "saved-hadith-" : "saved-verse-") + entry.source)
         } else if let highlight = entry.highlight {
             Button { SearchHistory.shared.record(submitted, in: .saved); editing = highlight } label: { summary(entry) }
                 .tint(.primary)

@@ -33,8 +33,27 @@ struct AssetDownloadProgress: View {
     }
 
     private var measurableFraction: Double? {
-        guard let progress, progress.totalUnitCount > 0 else { return nil }
-        let fraction = progress.fractionCompleted
+        progress?.measurableFraction
+    }
+}
+
+/// A row's compact download bar. Like `AssetDownloadProgress`, it reads the fraction every second: a `Progress`
+/// changes without telling Observation, and a bar that stops moving looks stalled.
+struct AssetProgressBar: View {
+    let progress: Progress?
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { _ in
+            ProgressView(value: progress?.measurableFraction)
+        }
+    }
+}
+
+private extension Progress {
+    /// The fraction done, or `nil` while the total isn't known.
+    var measurableFraction: Double? {
+        guard totalUnitCount > 0 else { return nil }
+        let fraction = fractionCompleted
         return fraction.isFinite ? min(1, max(0, fraction)) : nil
     }
 }

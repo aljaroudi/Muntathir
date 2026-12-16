@@ -201,6 +201,8 @@ private struct QuranPageView: View {
     @State private var page: QuranPage?
     @State private var failed = false
     @State private var retry = 0
+    /// Counts finished loads, so each one is reported with the current `loaded`.
+    @State private var loads = 0
 
     var body: some View {
         Group {
@@ -227,7 +229,7 @@ private struct QuranPageView: View {
                 let loaded = try await reader.page(number)
                 try Task.checkCancellation()
                 page = loaded
-                self.loaded(loaded)
+                loads += 1
             } catch is CancellationError {
             } catch {
                 guard !Task.isCancelled else { return }
@@ -237,6 +239,13 @@ private struct QuranPageView: View {
         }
         .onChange(of: active) { _, active in
             if active, let page {
+                loaded(page)
+            }
+        }
+        // Not from the task: its `loaded` is the one from when it started, which doesn't know the page
+        // became current while it loaded, so the title and saved position would stay on the previous page.
+        .onChange(of: loads) {
+            if let page {
                 loaded(page)
             }
         }

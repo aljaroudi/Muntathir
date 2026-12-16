@@ -825,6 +825,7 @@ struct HadithSavedView: View {
     }
 
     var body: some View {
+        let key = highlights.map(\.id).joined(separator: "|") + ":" + bookmarks.map(\.id).joined(separator: "|") + "-\(retry)"
         SavedList(highlights: highlights, bookmarks: bookmarks, canOpen: { rows[$0.source] != nil || introductions[$0.source] != nil },
                   available: { availableHighlights.contains($0.id) })
         { entry in
@@ -857,11 +858,8 @@ struct HadithSavedView: View {
         }
         .readingBackground()
         .navigationTitle("Saved")
-        // Keyed on what's saved, not on edits to notes or colors, which don't change where a highlight can open.
-        .task(id: highlights.map(\.id).joined(separator: "|") + bookmarks.map(\.id).joined(separator: "|") + "-\(retry)") {
-            // Runs again whenever Saved reappears, such as returning from a narration; only a change needs resolving.
-            let key = highlights.map(\.id).joined(separator: "|") + bookmarks.map(\.id).joined(separator: "|") + "-\(retry)"
-            guard loadedKey != key else { return }
+        .task(id: key) {
+            guard failed || loadedKey != key else { return }
             // After the first load, refresh in place, so the list and VoiceOver's place in it stay put.
             if loadedKey == nil {
                 loading = true

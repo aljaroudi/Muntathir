@@ -22,7 +22,8 @@
                             success: succeeded && !Task.isCancelled
                         )
                     }
-                    task.expirationHandler = { work.cancel() }
+                    // Sendable: the system doesn't say which thread runs the handler, and cancelling is safe on any.
+                    task.expirationHandler = { @Sendable in work.cancel() }
                 }
             }
         #endif

@@ -86,7 +86,6 @@ extension HighlightColor {
 struct HighlightEditor: View {
     @Environment(\.quranUserStore) private var store
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.scenePhase) private var scenePhase
     let original: ReadingHighlight
     let existing: Bool
     let additionalHighlights: [ReadingHighlight]
@@ -96,8 +95,6 @@ struct HighlightEditor: View {
     @State private var selectedColor: HighlightColor?
     @State private var lastSaved: ReadingHighlight?
     @State private var pendingRetry: SaveAction?
-    /// Typing in the note that hasn't been saved yet.
-    @State private var notePending = false
     @State private var paletteHeight: CGFloat = 136
 
     private enum SaveAction {
@@ -122,10 +119,7 @@ struct HighlightEditor: View {
                 if let pendingRetry {
                     Text("Unable to save").font(.headline)
                     Button("Retry") { save(pendingRetry) }
-                    Button("Discard changes", role: .destructive) {
-                        notePending = false
-                        dismiss()
-                    }
+                    Button("Discard changes", role: .destructive) { dismiss() }
                 }
                 palette
                 if existing {
@@ -142,15 +136,7 @@ struct HighlightEditor: View {
                             .frame(minHeight: 100)
                             .accessibilityLabel("Highlight note")
                             .accessibilityIdentifier("highlight-note-editor")
-                            .onChange(of: draft.note) { notePending = true }
-                            // Each save rewrites the synced store and redraws every highlight on screen,
-                            // so a note saves after a pause in typing, and when the editor closes.
-                            .task(id: draft.note) {
-                                do { try await Task.sleep(for: .milliseconds(500)) } catch { return }
-                                if notePending {
-                                    save(.note)
-                                }
-                            }
+                            .onChange(of: draft.note) { save(.note) }
                     }
                     HStack {
                         Button("Delete highlight", systemImage: "trash", role: .destructive) { deleting = true }
@@ -164,16 +150,6 @@ struct HighlightEditor: View {
             .padding(.vertical, existing ? 16 : 12)
         }
         .scrollBounceBehavior(.basedOnSize)
-        .onDisappear {
-            if notePending {
-                save(.note)
-            }
-        }
-        .onChange(of: scenePhase) {
-            if scenePhase != .active, notePending {
-                save(.note)
-            }
-        }
         .interactiveDismissDisabled(pendingRetry != nil && pendingRetry != .delete)
         .confirmationDialog("Delete this highlight?", isPresented: $deleting, titleVisibility: .visible) {
             Button("Delete highlight", role: .destructive) { save(.delete) }
@@ -221,8 +197,6 @@ struct HighlightEditor: View {
                 AppTip.complete(.reading)
                 lastSaved = draft
             }
-            // Every save writes the whole draft, note included; after a delete there's nothing left to save.
-            notePending = false
             pendingRetry = nil
             if action != .note {
                 dismiss()

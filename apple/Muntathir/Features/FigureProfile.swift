@@ -167,9 +167,9 @@ struct FigureProfile: View {
     @ViewBuilder
     private func relative(_ id: String?, role: LocalizedStringKey? = nil) -> some View {
         if let id, let person = library.byID[id] {
-            NavigationLink {
-                FigureDestination(id: id)
-            } label: {
+            // A route in the stack's path, like the family tree's, so the profile stays open when the window
+            // changes size and the split hands its path over.
+            NavigationLink(value: FigureRoute.profile(id)) {
                 if let role {
                     VStack(alignment: .leading) {
                         Text(role).font(.subheadline).foregroundStyle(.secondary)

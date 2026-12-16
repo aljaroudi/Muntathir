@@ -72,6 +72,8 @@ struct LiteratureView: View {
         }
         .task(id: Filter(query: query, loaded: poems != nil)) { await refreshMatches() }
         .task {
+            // Runs again whenever the list reappears; the bundled poems don't change.
+            guard poems == nil else { return }
             do { poems = try await Poem.collection() }
             catch { failed = true }
         }
@@ -148,6 +150,8 @@ struct PoemDestination: View {
             }
         }
         .task(id: id) {
+            // Runs again whenever the poem reappears, as after a figure's profile.
+            guard poem?.id != id else { return }
             poem = try? await Poem.collection().first { $0.id == id }
             failed = poem == nil
         }

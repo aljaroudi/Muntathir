@@ -11,10 +11,21 @@ final class RulingsUITests: XCTestCase {
         XCTAssertTrue(app.buttons["rulings-authority"].label.contains("Sistani"))
         XCTAssertTrue(app.descendants(matching: .any)["rulings-notice"].firstMatch.exists)
         XCTAssertTrue(app.staticTexts["rulings-language-en"].waitForExistence(timeout: 5))
+        let authority = app.buttons["rulings-authority"]
+        authority.tap()
+        app.buttons["Shirazi"].tap()
+        authority.tap()
+        app.buttons["Sistani"].tap()
+        XCTAssertTrue(app.staticTexts["rulings-language-en"].waitForExistence(timeout: 5))
         let result = app.buttons["rulings-question-42"]
         XCTAssertFalse(result.exists)
         let search = app.searchFields.firstMatch
         search.tap()
+        search.typeText("Prayer\n")
+        XCTAssertTrue(result.waitForExistence(timeout: 5))
+        search.buttons["Clear text"].tap()
+        search.typeText("missing-query\n")
+        search.buttons["Clear text"].tap()
         search.typeText("Prayer\n")
         XCTAssertTrue(result.waitForExistence(timeout: 5))
         result.tap()

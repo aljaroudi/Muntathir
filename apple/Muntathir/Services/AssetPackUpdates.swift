@@ -55,3 +55,43 @@ import Foundation
         }
     }
 }
+
+/// One loop for any number of callers, such as a pack's download updates followed by each window and each screen
+/// that shows the pack. It starts with the first caller and stops once every caller's task is cancelled, so an
+/// update is handled once however many are waiting.
+@MainActor final class SharedLoop {
+    private var callers = 0
+    private var loop: Task<Void, Never>?
+    private var generation = 0
+
+    /// Returns when the calling task is cancelled.
+    func join(_ body: @escaping @MainActor () async -> Void) async {
+        callers += 1
+        if loop == nil {
+            generation += 1
+            let current = generation
+            loop = Task {
+                await body()
+                // A loop that ended by itself is started again by the next caller.
+                if generation == current {
+                    loop = nil
+                }
+            }
+        }
+        await Self.untilCancelled()
+        callers -= 1
+        if callers == 0 {
+            loop?.cancel()
+            loop = nil
+        }
+    }
+
+    private static func untilCancelled() async {
+        let (cancelled, continuation) = AsyncStream<Void>.makeStream()
+        await withTaskCancellationHandler {
+            for await _ in cancelled {}
+        } onCancel: {
+            continuation.finish()
+        }
+    }
+}

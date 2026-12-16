@@ -82,7 +82,12 @@ struct DownloadsSettingsView: View {
             .task { await prayerGuide.refresh() }
             .task { await prayerGuide.monitor() }
             .task { await quran.refresh() }
-            .task(id: installed.map(\.bytes)) { freeBytes = Self.freeSpace() }
+            .task(id: installed.map(\.bytes)) {
+                let bytes = await Self.freeSpace()
+                if !Task.isCancelled {
+                    freeBytes = bytes
+                }
+            }
             .alert("Unable to finish storage cleanup", isPresented: $quran.storageError) {
                 Button("Try again") { Task { await quran.refresh() } }
                 Button("Cancel", role: .cancel) {}
@@ -91,14 +96,15 @@ struct DownloadsSettingsView: View {
             }
     }
 
-    private nonisolated static func freeSpace() -> Int64? {
+    /// Off the main thread: finding the space for important use can mean working out what's purgeable.
+    @concurrent private nonisolated static func freeSpace() async -> Int64? {
         let values = try? URL.homeDirectory.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
         return values?.volumeAvailableCapacityForImportantUsage
     }
 
     @ViewBuilder private func progress(_ entry: LibraryStatus) -> some View {
         if entry.downloading {
-            ProgressView(value: entry.progress).frame(width: 80)
+            AssetProgressBar(progress: entry.progress).frame(width: 80)
         } else if entry.busy {
             ProgressView()
         } else if let bytes = AssetDownloadSize.bytes(for: entry.library.pack) {
@@ -116,7 +122,7 @@ struct DownloadsSettingsView: View {
         case .prayerGuide: LibraryStatus(library: library, pack: prayerGuide)
         case .translations:
             LibraryStatus(library: library, bytes: quran.installedSizes.isEmpty ? nil : quran.installedSizes.values.reduce(0, +),
-                          downloading: quran.isDownloading, progress: quran.downloadProgress?.fractionCompleted,
+                          downloading: quran.isDownloading, progress: quran.downloadProgress,
                           busy: quran.busy, failed: quran.downloadState == .failed)
         }
     }
@@ -226,7 +232,7 @@ private struct LibraryStatus: Identifiable {
     /// The size on this device, or `nil` when it isn't downloaded.
     var bytes: Int64?
     var downloading = false
-    var progress: Double?
+    var progress: Progress?
     var busy = false
     var failed = false
 
@@ -238,13 +244,13 @@ private struct LibraryStatus: Identifiable {
 extension LibraryStatus {
     @MainActor init(library: DownloadLibrary, hadith: HadithAssetStore) {
         self.init(library: library, bytes: hadith.hasLocalAsset ? hadith.installedBytes : nil, downloading: hadith.isDownloading,
-                  progress: hadith.downloadProgress?.fractionCompleted, busy: hadith.busy || hadith.state == .checking,
+                  progress: hadith.downloadProgress, busy: hadith.busy || hadith.state == .checking,
                   failed: hadith.state == .failed || hadith.state == .incompatible)
     }
 
     @MainActor init(library: DownloadLibrary, pack: LibraryPackStore<some LibraryPackReader>) {
         self.init(library: library, bytes: pack.state == .ready ? pack.installedBytes : nil, downloading: pack.state == .downloading,
-                  progress: pack.progress?.fractionCompleted, busy: pack.busy || pack.state == .checking,
+                  progress: pack.progress, busy: pack.busy || pack.state == .checking,
                   failed: pack.state == .failed || pack.state == .incompatible)
     }
 }

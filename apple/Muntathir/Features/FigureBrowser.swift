@@ -9,7 +9,8 @@ enum FigureRoute: Hashable, Codable {
     case hadith
     case supplications
     case sermon(id: String, title: String, speakerID: String)
-    case sermonPassage(id: String, title: String, speakerID: String, segment: String, edition: String?, query: String)
+    /// `highlight` is the id of a saved highlight to bring into view, for a passage opened from Saved.
+    case sermonPassage(id: String, title: String, speakerID: String, segment: String, edition: String?, query: String, highlight: String? = nil)
     case poem(String)
     /// A poem opened from a matching line in search, in that line's edition.
     case poemLine(id: String, edition: Int, line: Int)
@@ -43,7 +44,6 @@ struct FigureBrowser: View {
     private struct LocalFilter: Equatable {
         let query: String
         let locale: Locale
-        let loaded: Bool
     }
 
     private func refreshLocalMatches() {
@@ -122,10 +122,15 @@ struct FigureBrowser: View {
         .searchHistory($query, area: .figures)
         .submitsSearch($query, submitted: $submitted)
         .intentSearch(.figures) { query = $0; submitted = $0 }
-        .onChange(of: LocalFilter(query: submitted, locale: locale, loaded: library != nil), initial: true) { refreshLocalMatches() }
+        .onChange(of: LocalFilter(query: submitted, locale: locale), initial: true) { refreshLocalMatches() }
         .navigationTitle("Figures")
         .task(id: AssetPackUpdates.shared.figures.revision) {
-            library = await FigureStore.shared.load()
+            let loaded = await FigureStore.shared.load()
+            // A cancelled load reports a failure that isn't one; the task loads again when the list reappears.
+            guard !Task.isCancelled else { return }
+            library = loaded
+            // Matches come from the library, so a pack that just arrived or updated lists its figures.
+            refreshLocalMatches()
         }
     }
 }
@@ -156,7 +161,10 @@ struct FigureDestination: View {
             }
         }
         .task(id: AssetPackUpdates.shared.figures.revision) {
-            library = await FigureStore.shared.load()
+            let loaded = await FigureStore.shared.load()
+            // A cancelled load reports a failure that isn't one; the task loads again when the profile reappears.
+            guard !Task.isCancelled else { return }
+            library = loaded
         }
     }
 }
@@ -182,8 +190,9 @@ struct FigureRouteView: View {
         case let .profile(id): FigureDestination(id: id).onscreenEntity(FigureEntity.self, id: id)
         case let .tree(id): FigureDestination(id: id, showsTree: true)
         case let .observance(_, figureIDs): ObservanceFigurePicker(figureIDs: figureIDs)
-        case let .sermonPassage(id, title, speakerID, segment, edition, query):
+        case let .sermonPassage(id, title, speakerID, segment, edition, query, highlight):
             SermonDestination(id: id, title: title, speakerID: speakerID, segment: segment, edition: edition, query: query)
+                .modifier(SavedHighlightFocus(id: highlight))
         case let .poem(id): PoemDestination(id: id)
         case let .poemLine(id, edition, _): PoemDestination(id: id, edition: edition)
         case .sermonsSaved: SermonsSavedView()
@@ -261,11 +270,15 @@ struct FigureObservanceRow: View {
                 label
             }
         }
+        // Runs again each time the row scrolls back into view. Clearing the link first would make it blink.
         .task(id: event.figureIDs) {
-            ids = []
-            guard !event.figureIDs.isEmpty,
-                  let library = try? await FigureStore.shared.load().get() else { return }
-            ids = event.figureIDs.filter { library.byID[$0] != nil }
+            guard !event.figureIDs.isEmpty else { ids = []; return }
+            let loaded = await FigureStore.shared.load()
+            guard !Task.isCancelled else { return }
+            let found = (try? loaded.get()).map { library in event.figureIDs.filter { library.byID[$0] != nil } } ?? []
+            if found != ids {
+                ids = found
+            }
         }
     }
 
@@ -350,5 +363,15 @@ private struct FigureBrowserLabel: View {
             }
         }
         .padding(.vertical, 3)
+    }
+}
+
+/// Brings a saved highlight into view on a screen opened from Saved, as the store has it now.
+private struct SavedHighlightFocus: ViewModifier {
+    let id: String?
+    @Environment(\.quranUserStore) private var store
+
+    func body(content: Content) -> some View {
+        content.environment(\.focusedHighlight, id.flatMap { id in store?.highlights.first { $0.id == id } })
     }
 }

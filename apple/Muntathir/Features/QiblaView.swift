@@ -5,10 +5,13 @@
 
     struct QiblaView: View {
         @Environment(\.scenePhase) private var scenePhase
+        @Environment(\.isPresented) private var isPresented
         @Environment(\.openURL) private var openURL
         @State private var session = QiblaLocationSession()
         @State private var visible = false
         @State private var aligned = false
+        /// The haptic band, kept between compass samples so it changes only past an edge.
+        @State private var band: QiblaAlignment.Feedback = .none
         /// Moves the fix and its heading ring beside an active fold, to the centre of the larger side.
         @State private var foldOffset: CGFloat = 0
 
@@ -21,7 +24,7 @@
 
         private var feedback: QiblaAlignment.Feedback {
             guard visible, scenePhase == .active else { return .none }
-            return alignment?.feedback(aligned: aligned) ?? .none
+            return band
         }
 
         var body: some View {
@@ -84,7 +87,7 @@
                                     }
                                 }
                             }
-                            Button("Retry") { session.start() }
+                            Button("Retry") { session.retry() }
                         }
                     }
                     .accessibilityIdentifier("qibla-location-required")
@@ -92,21 +95,24 @@
             }
             .navigationTitle("Qibla")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar(.hidden, for: .tabBar)
+            // Full screen when pushed from Tools. As a tab of its own it's the tab's first screen, and without the
+            // tab bar there would be no way to another tab.
+            .toolbar(isPresented ? .hidden : .automatic, for: .tabBar)
             .toolbarBackground(.hidden, for: .navigationBar)
             .onChange(of: alignment, initial: true) {
                 aligned = alignment?.isAligned(previously: aligned) ?? false
+                band = alignment?.feedback(aligned: aligned, previously: band) ?? .none
             }
             .task(id: feedback) {
                 if feedback == .aligned {
                     UINotificationFeedbackGenerator().notificationOccurred(.success)
                 } else if let pulse = feedback.pulse {
+                    // Pulse on entering a band, then at its pace, so the pace changes the moment the band does.
                     let generator = UIImpactFeedbackGenerator(style: .medium)
-                    while !Task.isCancelled {
+                    while !Task.isCancelled, visible, scenePhase == .active {
+                        generator.impactOccurred(intensity: pulse.intensity)
                         generator.prepare()
                         do { try await Task.sleep(for: .seconds(pulse.interval)) } catch { return }
-                        guard !Task.isCancelled, visible, scenePhase == .active else { return }
-                        generator.impactOccurred(intensity: pulse.intensity)
                     }
                 }
             }
@@ -150,8 +156,12 @@
         }
 
         private func updateSession() {
-            if visible, scenePhase == .active {
-                session.start()
+            // Inactive passes, as while Control Center or a permission prompt is up, so only leaving the screen or
+            // the app stops the compass. Starting again would also clear the fix and map.
+            if visible, scenePhase != .background {
+                if session.startedAt == nil {
+                    session.start()
+                }
             } else {
                 session.stop()
             }
@@ -188,12 +198,16 @@
         }
 
         func updateUIView(_ map: QiblaMapView, context: Context) {
-            context.coordinator.aligned = aligned
             map.focusOffset = focusOffset
-            map.tintColor = aligned ? .systemGreen : .systemTeal
-            for overlay in map.overlays {
-                if let renderer = map.renderer(for: overlay) as? MKPolylineRenderer {
-                    renderer.strokeColor = aligned ? .systemGreen : .systemTeal
+            // The screen redraws with every compass sample; recolour only when alignment changes.
+            if context.coordinator.colored != aligned {
+                context.coordinator.colored = aligned
+                context.coordinator.aligned = aligned
+                map.tintColor = aligned ? .systemGreen : .systemTeal
+                for overlay in map.overlays {
+                    if let renderer = map.renderer(for: overlay) as? MKPolylineRenderer {
+                        renderer.strokeColor = aligned ? .systemGreen : .systemTeal
+                    }
                 }
             }
             // Supply only the validated fix; MapKit must not start a second location stream.
@@ -217,6 +231,8 @@
             var coordinate: CLLocationCoordinate2D?
             var location: CLLocation?
             var aligned = false
+            /// The alignment the map's colours show, if they've been set.
+            var colored: Bool?
 
             func mapView(_: MKMapView, viewFor annotation: any MKAnnotation) -> MKAnnotationView? {
                 let view = MKUserLocationView(annotation: annotation, reuseIdentifier: nil)

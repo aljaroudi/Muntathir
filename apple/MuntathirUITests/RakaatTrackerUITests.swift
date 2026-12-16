@@ -100,6 +100,18 @@ final class RakaatTrackerUITests: XCTestCase {
         XCTAssertTrue(app.buttons["rakaat-other"].waitForExistence(timeout: 3))
     }
 
+    @MainActor func testLeavingTheAppSaysCountingStopped() {
+        let app = open("--rakaat-demo")
+        choose(4, in: app)
+        let count = app.staticTexts["rakaat-count"]
+        XCTAssertTrue(count.waitForExistence(timeout: 4))
+        XCTAssertEqual(count.label, "1 rakaat")
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        XCTAssertTrue(app.staticTexts["Camera capture ended. Start a new session to try again."].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.descendants(matching: .any)["rakaat-complete"].exists)
+    }
+
     @MainActor func testCameraPermissionDenied() {
         let app = open("--rakaat-denied")
         choose(2, in: app)

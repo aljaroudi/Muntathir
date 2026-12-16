@@ -148,7 +148,9 @@ struct QuranSearchContent: View {
                     }
                     .accessibilityIdentifier("quran-result-\(ayah.id)")
                     .accessibilityLabel(Text("Verse \(QuranReference.display(ayah.id, locale: locale))"))
-                    .accessibilityValue(ayah.text)
+                    // The visible match, which may be in the translation, rather than always the Arabic.
+                    .accessibilityValue(QuranVerseRow.spokenPreview(ayah, translation: translation, query: resultQuery,
+                                                                    highlight: highlights[ayah.id], locale: locale))
                     .overlay(alignment: .topTrailing) {
                         VerseActions(ayah: ayah, translation: translation)
                             .buttonStyle(.borderless)

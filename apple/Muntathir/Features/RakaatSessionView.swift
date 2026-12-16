@@ -82,6 +82,10 @@
                 }
                 .onChange(of: scenePhase) {
                     if scenePhase == .background || (scenePhase == .inactive && update != nil) {
+                        // Say counting stopped, as when the camera is interrupted, rather than leave the count looking live.
+                        if !ended, update?.complete != true {
+                            failed = true
+                        }
                         ended = true
                     }
                 }

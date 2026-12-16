@@ -363,7 +363,7 @@ struct DictionaryDownloadRow: View {
     var body: some View {
         switch assets.state {
         case .checking: ProgressView()
-        case .downloading: ProgressView(value: assets.progress?.fractionCompleted)
+        case .downloading: AssetProgressBar(progress: assets.progress)
         case .ready:
             LabeledContent { AssetSizeText(bytes: assets.installedBytes) } label: { Text("Arabic Dictionary") }
                 .removeDownloadControl("Remove download", id: "downloads-remove-lexicon") { Task { await assets.remove() } }

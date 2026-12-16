@@ -90,7 +90,7 @@ private struct SermonMatch: Identifiable {
 /// What the sermon list shows for a search, worked out off the main actor so typing stays responsive.
 private nonisolated struct SermonSearch: Sendable {
     /// The search these results answer; nil until the first search finishes.
-    var query: String?
+    var query = ""
     var terms: [String] = []
     var titles: Set<String> = []
     var matches: [String: [SermonMatch]] = [:]
@@ -177,7 +177,7 @@ struct SermonsView: View {
                     ForEach(results.speakers, id: \.self) { speakerID in
                         Section {
                             ForEach(sermons.filter { $0.speakerID == speakerID }) { sermon in
-                                row(sermon, titleMatches: results.titles.contains(sermon.id), matches: results.matches[sermon.id] ?? [], terms: results.terms)
+                                row(sermon, results: results)
                             }
                         } header: {
                             if let speaker = figures?.byID[speakerID]?.title(locale) {
@@ -204,7 +204,6 @@ struct SermonsView: View {
         }
         .task(id: SearchInput(query: query, sermons: sermons?.count, contents: contents.count)) { await refreshSearch() }
         .task {
-            // Runs again whenever the list reappears; the sermons only need loading once.
             guard sermons == nil else { return }
             do { sermons = try await Sermon.load() } catch { failed = true }
         }
@@ -216,35 +215,30 @@ struct SermonsView: View {
         }
     }
 
-    /// Clearing the field answers at once; typing waits for a pause, and the previous results stay up meanwhile.
     private func refreshSearch() async {
         guard let sermons else { return }
-        let text = query
-        if !text.isEmpty {
-            do { try await Task.sleep(for: .milliseconds(150)) } catch { return }
-        }
-        if let found = await SermonSearch.find(text, in: sermons, contents: contents), !Task.isCancelled {
+        if let found = await SermonSearch.find(query, in: sermons, contents: contents), !Task.isCancelled {
             search = found
         }
     }
 
     /// A sermon's title, when it matches, followed by its matching passages.
-    @ViewBuilder private func row(_ sermon: Sermon, titleMatches: Bool, matches: [SermonMatch], terms: [String]) -> some View {
-        if titleMatches {
+    @ViewBuilder private func row(_ sermon: Sermon, results: SermonSearch) -> some View {
+        if results.titles.contains(sermon.id) {
             // Value-based so the reader lives in the stack's path; a view-based push gets
             // re-pushed when the speaker link appends a figure profile to the path.
             AdaptiveLink(route: sermon.route) { Text(verbatim: sermon.title) }
                 .accessibilityIdentifier("sermon-\(sermon.id)")
         }
         if let content = contents[sermon.id] {
-            ForEach(matches) { match in
+            ForEach(results.matches[sermon.id] ?? []) { match in
                 AdaptiveLink(route: .sermonPassage(id: sermon.id, title: sermon.title, speakerID: sermon.speakerID,
-                                                   segment: match.segment, edition: match.block == "arabic" ? nil : match.block, query: query))
+                                                   segment: match.segment, edition: match.block == "arabic" ? nil : match.block, query: results.query))
                 {
                     VStack(alignment: .leading) {
                         let edition = content.editions.first { $0.id == match.block }
                         Text(verbatim: sermon.title + " · " + (edition.map { sermonLanguage($0.language) + " · " + $0.label } ?? "العربية"))
-                        SearchMatchText(SearchMatch.preview(HadithText.highlighted(match.text, terms: terms), compact: true))
+                        SearchMatchText(SearchMatch.preview(HadithText.highlighted(match.text, terms: results.terms), compact: true))
                     }
                 }
             }
@@ -475,16 +469,17 @@ struct SermonsSavedView: View {
 
     var body: some View {
         SavedList(highlights: store?.highlights.filter { $0.source.hasPrefix("sermon/") } ?? [],
-                  bookmarks: [], canOpen: { sermon(for: $0.source) != nil }, available: { _ in true })
-        { entry in
-            if let sermon = sermon(for: entry.source), let segment = entry.source.split(separator: "/").last {
-                SermonDestination(id: sermon.id, title: sermon.title, speakerID: sermon.speakerID,
-                                  segment: String(segment), edition: entry.highlight?.block == "arabic" ? nil : entry.highlight?.block)
-                    .environment(\.focusedHighlight, entry.highlight)
-            }
-        }
-        .navigationTitle("Saved")
-        .task { sermons = await (try? Sermon.load()) ?? [] }
+                  bookmarks: [], canOpen: { sermon(for: $0.source) != nil }, available: { _ in true },
+                  // In the stack's path, so the speaker link in the reader doesn't push the reader again.
+                  route: { entry in
+                      guard let sermon = sermon(for: entry.source), let segment = entry.source.split(separator: "/").last else { return nil }
+                      return .sermonPassage(id: sermon.id, title: sermon.title, speakerID: sermon.speakerID, segment: String(segment),
+                                            edition: entry.highlight?.block == "arabic" ? nil : entry.highlight?.block, query: "",
+                                            highlight: entry.highlight?.id)
+                  })
+        { _ in EmptyView() }
+            .navigationTitle("Saved")
+            .task { sermons = await (try? Sermon.load()) ?? [] }
     }
 
     private func sermon(for source: String) -> Sermon? {

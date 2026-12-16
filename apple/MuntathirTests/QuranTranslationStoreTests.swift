@@ -51,4 +51,19 @@ extension QuranTranslationStoreTests {
         #expect(store.revision == revision + 1)
         #expect(reloads == initialReloads + 1)
     }
+
+    @Test func launchReloadsWidgetsOnlyForAChangedChoice() throws {
+        let suite = "QuranTranslationStoreTests.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        var reloads = 0
+        _ = QuranTranslationStore(defaults: defaults, languages: ["en"], reloadWidgets: { reloads += 1 })
+        #expect(reloads == 1)
+        _ = QuranTranslationStore(defaults: defaults, languages: ["en"], reloadWidgets: { reloads += 1 })
+        #expect(reloads == 1)
+        // "Automatic" now resolves to German.
+        _ = QuranTranslationStore(defaults: defaults, languages: ["de"], reloadWidgets: { reloads += 1 })
+        #expect(reloads == 2)
+        #expect(defaults.string(forKey: QuranTranslationPreferences.resolvedKey) == "de.bubenheim")
+    }
 }

@@ -141,6 +141,28 @@ final class VerseActionsUITests: XCTestCase {
         XCTAssertFalse(app.menuItems.matching(NSPredicate(format: "label BEGINSWITH %@", "Edit highlight")).firstMatch.exists)
     }
 
+    @MainActor func testFailedNoteEditKeepsTheDraft() {
+        let app = launch()
+        openFirstVerse(app)
+        addHighlight(app, note: "Original")
+        app.terminate()
+        app.launchArguments += ["--ui-testing-preserve-state", "--ui-testing-quran-save-failure"]
+        app.launch()
+        openQuran(app)
+        openFirstVerse(app)
+        editHighlight(app)
+        let editor = app.textViews["highlight-note-editor"]
+        editor.tap()
+        editor.typeText(" amended")
+        XCTAssertTrue(app.staticTexts["Unable to save"].waitForExistence(timeout: 5))
+        app.buttons["Retry"].tap()
+        XCTAssertTrue((editor.value as? String)?.contains("amended") == true)
+        app.buttons["Discard changes"].tap()
+        XCTAssertTrue(editor.waitForNonExistence(timeout: 5))
+        editHighlight(app)
+        XCTAssertEqual(editor.value as? String, "Original")
+    }
+
     @MainActor func testFailedSaveKeepsTheDraft() {
         let app = launch(extra: ["--ui-testing-quran-save-failure"])
         openFirstVerse(app)

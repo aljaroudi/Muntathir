@@ -74,7 +74,7 @@ struct PrayerGuideDownloadRow: View {
     var body: some View {
         switch assets.state {
         case .checking: ProgressView()
-        case .downloading: ProgressView(value: assets.progress?.fractionCompleted)
+        case .downloading: AssetProgressBar(progress: assets.progress)
         case .ready:
             LabeledContent { AssetSizeText(bytes: assets.installedBytes) } label: { Text("Learn to Pray") }
                 .removeDownloadControl("Remove download", id: "downloads-remove-prayer-guide") { Task { await assets.remove() } }
@@ -154,15 +154,16 @@ private actor PrayerAudioSession {
     private var pausedDuringSpeech = false
 
     func pause() {
-        pausedDuringSpeech = isPlaying
-        player?.pause()
+        guard let player, player.isPlaying || player.currentTime > 0 else { return }
+        pausedDuringSpeech = true
+        player.pause()
     }
 
-    func resume() {
-        if pausedDuringSpeech {
-            player?.play()
-        }
+    func resume() -> Bool {
+        guard pausedDuringSpeech else { return true }
+        guard player?.play() == true else { return false }
         pausedDuringSpeech = false
+        return true
     }
 
     func stop() {
@@ -299,12 +300,23 @@ private struct PrayerLessonView: View {
         lesson
             .task(id: index) { await playStep() }
             .onChange(of: playing) { _, active in
-                if active {
-                    speech.resume()
-                } else {
+                if !active {
                     speech.pause()
                 }
             }
+        #if os(iOS)
+            // A call, an alarm or another app's audio stops the voice. Pause the lesson with it, to go on from there.
+            .task {
+                let began = AVAudioSession.InterruptionType.began.rawValue
+                for await type in NotificationCenter.default.notifications(named: AVAudioSession.interruptionNotification)
+                    .map({ $0.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt })
+                {
+                    if type == began {
+                        playing = false
+                    }
+                }
+            }
+        #endif
             .onChange(of: scenePhase) { _, phase in
                 if phase != .active {
                     playing = false
@@ -337,7 +349,7 @@ private struct PrayerLessonView: View {
             try await waitForPlay()
             let recitationPose = step.speakAt ?? step.to
             try await animate(from: step.from, to: recitationPose)
-            if step.from == step.to && spoken.isEmpty {
+            if step.from == step.to, spoken.isEmpty {
                 try await animate(from: step.to, to: step.to, duration: 1)
             }
             while !spoken.isEmpty {
@@ -348,11 +360,18 @@ private struct PrayerLessonView: View {
                 }
                 playing = false
                 missingVoice = true
-                repeat {
-                    try await Task.sleep(for: .milliseconds(150))
-                } while !playing
+                try await waitForPlay()
             }
-            while speech.isPlaying || !playing {
+            while true {
+                try await waitForPlay()
+                guard speech.resume() else {
+                    playing = false
+                    missingVoice = true
+                    continue
+                }
+                if !speech.isPlaying {
+                    break
+                }
                 try await Task.sleep(for: .milliseconds(25))
             }
             try await animate(from: recitationPose, to: step.to)

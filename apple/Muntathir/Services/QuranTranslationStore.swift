@@ -24,6 +24,7 @@ import WidgetKit
     var storageError = false
     var downloadRequest: QuranTranslation?
     private let backend: any AssetPackBackend
+    private let updates = SharedLoop()
     private let files: QuranTranslationFiles?
     private var requesting = false
     private var requestTask: Task<Void, Error>?
@@ -55,7 +56,11 @@ import WidgetKit
         let initial = saved == "auto" || saved.isEmpty || QuranTranslation.catalog.contains(where: { $0.id == saved }) ? saved : "auto"
         selection = initial
         activeID = QuranTranslationPreferences.resolve(initial, languages: languages)?.id ?? ""
-        publish()
+        // Every launch makes a store, background refreshes included, and a widget reload from the background
+        // counts against the widget's budget; only a choice that changed needs one.
+        if saved != selection || defaults?.string(forKey: QuranTranslationPreferences.resolvedKey) != activeID {
+            publish()
+        }
     }
 
     func select(_ value: String) {
@@ -360,7 +365,12 @@ import WidgetKit
         }
     }
 
+    /// Follows downloads until the calling task is cancelled. Each window can call this; one loop serves them all.
     func monitor() async {
+        await updates.join { [self] in await followUpdates() }
+    }
+
+    private func followUpdates() async {
         await withTaskGroup(of: Void.self) { group in
             group.addTask { [backend] in
                 for await event in backend.updates() {

@@ -236,9 +236,7 @@ struct HighlightText: View {
         }
         .accessibilityActions {
             ForEach(highlights.filter { ranges[$0.id]?.isEmpty == false }) { highlight in
-                let preview = String((highlight.note.isEmpty ? highlight.excerpt : highlight.note).prefix(60))
-                let label = highlight.note.isEmpty ? preview : String(localized: "Highlight note") + ": " + preview
-                Button(label) {
+                Button(highlight.accessibilityActionName) {
                     editing = highlight
                 }
             }
@@ -650,6 +648,9 @@ struct HighlightTextAction {
             while let current = ancestor {
                 if let scroll = current as? UIScrollView {
                     scrolledID = focusID
+                    // Rows are made again as they scroll back into view, without this view's memory of the first
+                    // scroll. Moving the reader under someone's finger would pull them back to the highlight.
+                    guard !scroll.isTracking, !scroll.isDecelerating else { break }
                     let target = convert(rect.insetBy(dx: 0, dy: -30), to: scroll)
                     Task { @MainActor [weak scroll] in
                         await Task.yield()
@@ -669,5 +670,14 @@ extension SearchMatch {
             text.addAttributes([.underlineStyle: NSUnderlineStyle.thick.rawValue, .underlineColor: PlatformColor(Color.accentColor)], range: range)
         }
         return text
+    }
+}
+
+extension ReadingHighlight {
+    /// The VoiceOver action that opens the highlight, for text that opens highlights with a tap: its note,
+    /// or else the highlighted words.
+    var accessibilityActionName: String {
+        let preview = String((note.isEmpty ? excerpt : note).prefix(60))
+        return note.isEmpty ? preview : String(localized: "Highlight note") + ": " + preview
     }
 }
