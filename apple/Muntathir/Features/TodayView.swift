@@ -201,11 +201,14 @@ struct TodayView: View {
             #endif
                 .task(id: "\(engine.timeZone.identifier)-\(verseDay.month.index)-\(verseDay.day)-\(translationStore.revision)-\(String(describing: model.location))") {
                     #if DEBUG
-                        dailyAyah = ProcessInfo.processInfo.arguments.contains("--marketing-capture")
-                            ? (ProcessInfo.processInfo.arguments.contains("--screenshot-verse")
-                                ? (try? QuranDatabase().verse(surah: 94, number: 6)) : exampleAyah) : ContentLibrary().verse(on: verseDay)
+                        if ProcessInfo.processInfo.arguments.contains("--marketing-capture") {
+                            dailyAyah = ProcessInfo.processInfo.arguments.contains("--screenshot-verse")
+                                ? (try? QuranDatabase().verse(surah: 94, number: 6)) : exampleAyah
+                        } else {
+                            await loadDailyAyah(on: verseDay)
+                        }
                     #else
-                        dailyAyah = ContentLibrary().verse(on: verseDay)
+                        await loadDailyAyah(on: verseDay)
                     #endif
                     guard referenceDate == nil,
                           let boundary = versePrayerSettings.dailyVerseTimelineDates(from: now, engine: engine).dropFirst().first else { return }
@@ -232,6 +235,18 @@ struct TodayView: View {
                 refreshedAt = .now
             }
         }
+    }
+
+    /// Reading the daily verses opens the Quran and translation databases, so it happens off the main actor.
+    private func loadDailyAyah(on day: ResolvedDay) async {
+        let ayah = await Self.dailyAyah(on: day)
+        if !Task.isCancelled {
+            dailyAyah = ayah
+        }
+    }
+
+    @concurrent private nonisolated static func dailyAyah(on day: ResolvedDay) async -> Ayah? {
+        ContentLibrary().verse(on: day)
     }
 
     #if DEBUG

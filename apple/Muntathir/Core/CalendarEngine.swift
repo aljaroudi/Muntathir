@@ -20,9 +20,14 @@ struct CivilDate: Codable, Hashable, Comparable, Sendable {
 
     func date(in zone: TimeZone) -> Date? {
         var calendar = Calendar(identifier: .gregorian); calendar.timeZone = zone
-        guard let date = calendar.date(from: DateComponents(year: year, month: month, day: day)),
-              CivilDate(date, in: zone) == self else { return nil }
-        return date
+        return date(using: calendar)
+    }
+
+    /// The start of this day in `calendar`, a Gregorian calendar in the time zone the date belongs to.
+    func date(using calendar: Calendar) -> Date? {
+        guard let date = calendar.date(from: DateComponents(year: year, month: month, day: day)) else { return nil }
+        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        return parts.year == year && parts.month == month && parts.day == day ? date : nil
     }
 }
 
@@ -80,33 +85,36 @@ enum CalendarError: Error, LocalizedError {
 struct CalendarEngine: Sendable {
     let timeZone: TimeZone
     private(set) var corrections: [HijriMonth: MonthCorrection] = [:]
-    var gregorian: Calendar {
-        var c = Calendar(identifier: .gregorian); c.timeZone = timeZone; return c
-    }
-
-    var baseline: Calendar {
-        var c = Calendar(identifier: .islamicUmmAlQura); c.timeZone = timeZone; return c
-    }
+    /// Both calendars are made once: creating one, above all the ICU-backed Umm al-Qura calendar, costs far
+    /// more than using it, and resolving a year of dates uses them thousands of times.
+    let gregorian: Calendar
+    let baseline: Calendar
 
     init(timeZone: TimeZone, manual: [MonthCorrection] = [], confirmed: [MonthCorrection] = []) throws {
         self.timeZone = timeZone
+        var gregorian = Calendar(identifier: .gregorian)
+        gregorian.timeZone = timeZone
+        self.gregorian = gregorian
+        var baseline = Calendar(identifier: .islamicUmmAlQura)
+        baseline.timeZone = timeZone
+        self.baseline = baseline
         for rows in [confirmed, manual] {
             var seen = Set<HijriMonth>()
             for row in rows {
-                guard row.month.isValid, row.start.date(in: timeZone) != nil,
+                guard row.month.isValid, row.start.date(using: gregorian) != nil,
                       row.provenance != .calculated, seen.insert(row.month).inserted else { throw CalendarError.invalidDate }
                 corrections[row.month] = row
             }
         }
         let anchors = corrections.keys.sorted()
         for (left, right) in zip(anchors, anchors.dropFirst()) {
-            let days = distance(corrections[left]!.start.date(in: timeZone)!, corrections[right]!.start.date(in: timeZone)!)
+            let days = distance(corrections[left]!.start.date(using: gregorian)!, corrections[right]!.start.date(using: gregorian)!)
             let months = right.index - left.index
             guard (29 * months ... 30 * months).contains(days) else { throw CalendarError.conflictingMonths }
         }
         // Limit corrections to nearby baseline starts, preventing mislabeled years or unbounded searches.
         for row in corrections.values {
-            guard abs(distance(baselineStart(row.month), row.start.date(in: timeZone)!)) <= 7 else { throw CalendarError.invalidDate }
+            guard abs(distance(baselineStart(row.month), row.start.date(using: gregorian)!)) <= 7 else { throw CalendarError.invalidDate }
         }
     }
 
@@ -140,12 +148,12 @@ struct CalendarEngine: Sendable {
 
     func start(of month: HijriMonth) -> Date {
         if let exact = corrections[month] {
-            return exact.start.date(in: timeZone)!
+            return exact.start.date(using: gregorian)!
         }
         guard let previous = corrections.keys.filter({ $0 < month }).max() else {
             guard let next = corrections.keys.filter({ $0 > month }).min() else { return baselineStart(month) }
             var cursor = next
-            var end = corrections[next]!.start.date(in: timeZone)!
+            var end = corrections[next]!.start.date(using: gregorian)!
             while cursor > month {
                 cursor = cursor.advanced(-1)
                 let candidate = baselineStart(cursor)
@@ -154,13 +162,13 @@ struct CalendarEngine: Sendable {
             return end
         }
         var cursor = previous
-        var date = corrections[previous]!.start.date(in: timeZone)!
+        var date = corrections[previous]!.start.date(using: gregorian)!
         let next = corrections.keys.filter { $0 > previous }.min()
         while cursor < month {
             var length = baselineLength(cursor)
             if let next, cursor < next {
                 let remaining = next.index - cursor.index - 1
-                let days = distance(date, corrections[next]!.start.date(in: timeZone)!)
+                let days = distance(date, corrections[next]!.start.date(using: gregorian)!)
                 length = min(max(length, days - 30 * remaining), days - 29 * remaining)
             } else {
                 let candidate = baselineStart(cursor.advanced(1))

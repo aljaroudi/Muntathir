@@ -68,7 +68,8 @@ struct Preferences: Codable, Equatable, Sendable {
     private(set) var confirmations: [Announcement] = []
     var liveLocation: SavedLocation?
     var error: String?
-    let content = ContentLibrary()
+    /// Observances only: the daily verse is read where it's shown, off the main actor, rather than at launch.
+    let content = ContentLibrary(events: ContentLibrary.loadEvents())
     let locationService = LocationService()
     let notifications = NotificationService()
     private let feedClient: FeedClient?
@@ -87,9 +88,27 @@ struct Preferences: Codable, Equatable, Sendable {
         location?.timeZone ?? .current
     }
 
+    /// Built again only when its inputs change: screens read it in every row, and building it walks months
+    /// from each correction. Reading the inputs here still makes callers update when they change.
     var engine: CalendarEngine {
-        (try? CalendarEngine(timeZone: zone, offsets: preferences.monthOffsets, confirmed: confirmations.map(\.correction))) ?? (try! CalendarEngine(timeZone: zone))
+        let inputs = EngineInputs(zone: zone, offsets: preferences.monthOffsets, confirmed: confirmations.map(\.correction))
+        if let cached = engineCache, cached.inputs == inputs {
+            return cached.engine
+        }
+        let engine = (try? CalendarEngine(timeZone: inputs.zone, offsets: inputs.offsets, confirmed: inputs.confirmed))
+            ?? (try! CalendarEngine(timeZone: inputs.zone))
+        engineCache = (inputs, engine)
+        return engine
     }
+
+    private struct EngineInputs: Equatable {
+        let zone: TimeZone
+        let offsets: [MonthOffset]
+        let confirmed: [MonthCorrection]
+    }
+
+    /// Ignored by observation: filling the cache while a view reads the engine must not invalidate that view.
+    @ObservationIgnored private var engineCache: (inputs: EngineInputs, engine: CalendarEngine)?
 
     init(defaults: UserDefaults = .standard, cloud: NSUbiquitousKeyValueStore? = .default, feedClient: FeedClient? = nil) {
         self.defaults = defaults; self.cloud = cloud

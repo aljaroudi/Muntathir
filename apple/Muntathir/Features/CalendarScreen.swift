@@ -32,12 +32,14 @@ struct CalendarScreen: View {
         let currentMonth = engine.resolve(now).month
         let year = selectedYear ?? currentMonth.year
         let months = (1 ... 12).map { HijriMonth(year: year, month: $0) }
+        // The same for every month, and a day-by-day search, so it's found once rather than in each section.
+        let nextEvent = model.content.nextEventDate(onOrAfter: now, engine: engine)
         // The List is the screen's root scroll view so the navigation bar tracks it and it
         // receives swipes across the full width (including iPad margins).
         ScrollViewReader { proxy in
             List {
                 ForEach(months, id: \.self) { month in
-                    CalendarMonthSection(month: month, now: now)
+                    CalendarMonthSection(month: month, now: now, nextEvent: nextEvent)
                 }
             }
             .groupedListStyle()
@@ -286,6 +288,7 @@ private struct CalendarMonthSection: View {
     @Environment(\.locale) private var locale
     let month: HijriMonth
     let now: Date
+    let nextEvent: Date?
 
     var body: some View {
         let engine = model.engine
@@ -296,7 +299,6 @@ private struct CalendarMonthSection: View {
             return model.content.events(on: day).isEmpty && !isToday ? nil : EventDay(date: date, day: day)
         }
         let expected = CalendarScreen.isExpected(month, now: now, engine: engine, confirmations: model.confirmations.map(\.correction))
-        let nextEvent = model.content.nextEventDate(onOrAfter: now, engine: engine)
         Section {
             if dates.isEmpty {
                 Text("No events").foregroundStyle(.secondary)
