@@ -106,7 +106,7 @@ fun HadithIntroductionScreen(
     val reading by viewModel.reading.collectAsStateWithLifecycle()
     var sizing by rememberSaveable { mutableStateOf(false) }
     val context = LocalContext.current
-    val lateef = remember { ResourcesCompat.getFont(context, R.font.lateef_regular) }
+    val arabicTypeface = remember { ResourcesCompat.getFont(context, R.font.scheherazade_new_regular) }
     val locale = currentLocale()
     ScreenScaffold(
         stringResource(R.string.introduction),
@@ -151,7 +151,7 @@ fun HadithIntroductionScreen(
                                 arabic,
                                 block = "introduction",
                                 sizeSp = ReadingTextStyle.arabicSize(reading.readingSizePercent),
-                                typeface = lateef,
+                                typeface = arabicTypeface,
                                 rightToLeft = true,
                                 modifier = Modifier.fillMaxWidth(),
                             )

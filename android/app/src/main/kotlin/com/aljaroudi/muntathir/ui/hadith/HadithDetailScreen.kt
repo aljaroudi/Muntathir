@@ -209,7 +209,7 @@ private fun DetailContent(
 ) {
     val narration = detail.narration
     val context = LocalContext.current
-    val lateef = remember { ResourcesCompat.getFont(context, R.font.lateef_regular) }
+    val arabicTypeface = remember { ResourcesCompat.getFont(context, R.font.scheherazade_new_regular) }
     Column(
         Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 20.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp),
@@ -265,7 +265,7 @@ private fun DetailContent(
                     } else {
                         ReadingTextStyle.bodySize(sizePercent)
                     },
-                typeface = if (arabic) lateef else null,
+                typeface = if (arabic) arabicTypeface else null,
                 rightToLeft = arabic || rightToLeft,
                 modifier = Modifier.fillMaxWidth().testTag("hadith-text-$block"),
                 highlights = highlights,

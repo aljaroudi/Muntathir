@@ -37,7 +37,7 @@ enum HighlightTextContent {
     }
 
     static func attributed(text: String, markdown: AttributedString?, arabic: Bool, hadith: Bool = false, heading: Int? = nil, size: CGFloat, alignment: NSTextAlignment) -> NSMutableAttributedString {
-        var font = arabic ? PlatformFont(name: hadith ? "Lateef-Light" : "KFGQPCHAFSUthmanicScript-Regula", size: size) ?? .systemFont(ofSize: size) : .systemFont(ofSize: size)
+        var font = arabic ? PlatformFont(name: hadith ? "ScheherazadeNew-Regular" : "KFGQPCHAFSUthmanicScript-Regula", size: size) ?? .systemFont(ofSize: size) : .systemFont(ofSize: size)
         if let heading {
             // Matches the markdown heading scale below for plain-text headings.
             font = font.with(bold: true, size: size * (heading <= 2 ? 1.3 : 1.1))

@@ -109,7 +109,7 @@ fun HadithPreviewRow(
 private fun Caption(text: String) =
     Text(text, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
-/** Lateef at the Arabic reading size, for previews. */
+/** Scheherazade New at the Arabic reading size, for previews. */
 @Composable
 fun hadithArabicStyle(): TextStyle =
     MaterialTheme.typography.bodyLarge.copy(

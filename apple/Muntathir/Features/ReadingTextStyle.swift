@@ -13,7 +13,7 @@ struct ReadingTextStyle: ViewModifier {
         let scale = adjustable ? Double(min(160, max(80, percent))) / 100 : 1
         let size = (arabic ? arabicSize : bodySize) * scale * (heading.map { $0 <= 2 ? 1.3 : 1.1 } ?? 1)
         let font = arabic
-            ? PlatformFont(name: hadith ? "Lateef-Light" : "KFGQPCHAFSUthmanicScript-Regula", size: size) ?? PlatformFont.systemFont(ofSize: size)
+            ? PlatformFont(name: hadith ? "ScheherazadeNew-Regular" : "KFGQPCHAFSUthmanicScript-Regula", size: size) ?? PlatformFont.systemFont(ofSize: size)
             : PlatformFont.systemFont(ofSize: size, weight: heading == nil ? .regular : .semibold)
         content
             .font(Font(font))

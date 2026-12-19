@@ -739,7 +739,7 @@ private fun Passage(
                         if (language ==
                             "ar"
                         ) {
-                            ResourcesCompat.getFont(view.context, R.font.lateef_regular)
+                            ResourcesCompat.getFont(view.context, R.font.scheherazade_new_regular)
                         } else {
                             null
                         },

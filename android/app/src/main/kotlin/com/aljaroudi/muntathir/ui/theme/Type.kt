@@ -26,11 +26,7 @@ val ReaderBodyFont = FontFamily.Default
 val QuranFont = FontFamily(Font(R.font.qpc_hafs))
 
 /** Arabic Hadith and supplication text, same as iOS. */
-val HadithFont =
-    FontFamily(
-        Font(R.font.lateef_light, FontWeight.Light),
-        Font(R.font.lateef_regular, FontWeight.Normal),
-    )
+val HadithFont = FontFamily(Font(R.font.scheherazade_new_regular))
 
 val Typography =
     Typography().run {

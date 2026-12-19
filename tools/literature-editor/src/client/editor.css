@@ -49,13 +49,8 @@
   }
 }
 @font-face {
-  font-family: "Lateef";
-  src: url("../../../../apple/Muntathir/Resources/Lateef-Light.ttf") format("truetype");
-  font-weight: 300;
-}
-@font-face {
-  font-family: "Lateef";
-  src: url("../../../../apple/Muntathir/Resources/Lateef-Regular.ttf") format("truetype");
+  font-family: "Scheherazade New";
+  src: url("../../../../apple/Muntathir/Resources/ScheherazadeNew-Regular.ttf") format("truetype");
   font-weight: 400;
 }
 body {
@@ -341,11 +336,11 @@ main {
     sans-serif;
   unicode-bidi: plaintext;
 }
-/* Arabic reads in Lateef Light, like the apps' reader; other languages use the system font. */
+/* Arabic reads in Scheherazade New, like the apps' reader; other languages use the system font. */
 .cm-content:lang(ar),
 q:lang(ar) {
-  font-family: "Lateef", serif !important;
-  font-weight: 300;
+  font-family: "Scheherazade New", serif !important;
+  font-weight: 400;
 }
 .mark {
   color: var(--ink);

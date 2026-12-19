@@ -295,9 +295,9 @@ internal fun PoemReader(
             val inks = poem.people.associate { it.id to speakerInk(it) }
             val style =
                 MaterialTheme.typography.titleLarge.copy(
-                    // The reader's Arabic font (Lateef Light), like iOS; the system font otherwise.
+                    // The reader's Arabic font (Scheherazade New), like iOS; the system font otherwise.
                     fontFamily = if (arabic) HadithFont else ReaderBodyFont,
-                    fontWeight = if (arabic) FontWeight.Light else FontWeight.Normal,
+                    fontWeight = FontWeight.Normal,
                     fontSize = if (arabic) 28.sp else 17.sp,
                     lineHeight = if (arabic) 49.sp else 30.sp,
                     textDirection = TextDirection.Content,

@@ -206,7 +206,7 @@ struct PoemReader: View {
         /// Stretches each Arabic line with tatweel to the poem's widest line, as `readingText(arabic:hadith:)` sets it.
         private func justified(_ text: AttributedString, lines: [(text: String, inset: CGFloat)], inset: CGFloat) -> AttributedString {
             let size = arabicSize * CGFloat(min(160, max(80, percent))) / 100
-            guard arabic, let columnWidth, let font = PlatformFont(name: "Lateef-Light", size: size) else { return text }
+            guard arabic, let columnWidth, let font = PlatformFont(name: "ScheherazadeNew-Regular", size: size) else { return text }
             let measure: (String) -> CGFloat = { NSAttributedString(string: $0, attributes: [.font: font]).size().width }
             let tiers = KashidaTiers.tiers(for: lines, width: columnWidth - 1, size: size, measure: measure)
             var result = text
@@ -626,7 +626,7 @@ private extension Poem.Note.Kind {
             let locale = Locale.Language(identifier: language)
             let arabic = locale.languageCode?.identifier == "ar"
             let size = (arabic ? arabicSize : bodySize) * CGFloat(min(160, max(80, percent))) / 100
-            let font = (arabic ? UIFont(name: "Lateef-Light", size: size) : nil) ?? .systemFont(ofSize: size)
+            let font = (arabic ? UIFont(name: "ScheherazadeNew-Regular", size: size) : nil) ?? .systemFont(ofSize: size)
             let paragraph = NSMutableParagraphStyle()
             paragraph.baseWritingDirection = locale.characterDirection == .rightToLeft ? .rightToLeft : .leftToRight
             paragraph.alignment = locale.characterDirection == .rightToLeft ? .right : .left
