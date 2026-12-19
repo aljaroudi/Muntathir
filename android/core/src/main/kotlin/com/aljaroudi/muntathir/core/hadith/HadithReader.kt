@@ -3,6 +3,7 @@ package com.aljaroudi.muntathir.core.hadith
 import com.aljaroudi.muntathir.core.sql.ContentSql
 import com.aljaroudi.muntathir.core.sql.SqlDriver
 import com.aljaroudi.muntathir.core.sql.query
+import com.aljaroudi.muntathir.core.text.HadithLayout
 import com.aljaroudi.muntathir.core.text.HadithText
 import com.aljaroudi.muntathir.core.text.QuranSearchText
 import com.aljaroudi.muntathir.core.text.ReadingTime
@@ -291,7 +292,7 @@ class HadithReader(
             sql
                 .query("SELECT $COLUMNS $JOINS WHERE h.id IN (${ids.joinToString(",") { "?" }})", ids) { row ->
                     val narration = narration(row)
-                    val arabic = HadithText.preview(narration.arabic, terms)
+                    val arabic = HadithText.preview(HadithLayout.preview(narration.arabic, terms), terms)
                     val english = HadithText.preview(narration.englishNarrator + " " + narration.english, terms)
                     narration.copy(
                         arabic = arabic.text,

@@ -2,6 +2,7 @@ package com.aljaroudi.muntathir.ui.reader
 
 import android.text.Selection
 import android.text.Spannable
+import android.text.style.ForegroundColorSpan
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
@@ -9,6 +10,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.platform.app.InstrumentationRegistry
 import com.aljaroudi.muntathir.core.highlight.HighlightRange
 import com.aljaroudi.muntathir.core.highlight.ReadingHighlight
+import com.aljaroudi.muntathir.core.text.HadithLayout
 import com.aljaroudi.muntathir.core.text.StyledText
 import com.aljaroudi.muntathir.core.text.TextRange
 import org.junit.Assert.assertEquals
@@ -36,6 +38,42 @@ class HighlightSelectionTest {
     private fun backgrounds(): List<TextRange> = reader().highlightRanges()
 
     @Test
+    fun hadithLayoutKeepsSelectionsAcrossTheChain() {
+        val source = "عن زرارة عن أبي عبد الله (عليه السلام) قَالَ: نص قال:جواب"
+        val layout = HadithLayout(source)
+        var selected = emptyList<TextRange>()
+        for (size in listOf(20f, 40f)) {
+            compose.runOnUiThread {
+                compose.activity.setContent {
+                    CompositionLocalProvider(LocalShowArabicDiacritics provides false) {
+                        ReaderText(
+                            StyledText(source),
+                            ReaderSpikeActivity.BLOCK,
+                            size,
+                            honorifics = true,
+                            layout = layout,
+                            onHighlight = { selected = it },
+                            canHighlight = { true },
+                            configure = { tag = ReaderSpikeActivity.VIEW_TAG },
+                        )
+                    }
+                }
+            }
+            compose.waitForIdle()
+            compose.runOnUiThread {
+                val view = reader()
+                val text = view.text as Spannable
+                assertEquals("عن زرارة عن أبي عبد الله (﵇) قال:\nنص قال:\nجواب", text.toString())
+                val span = text.getSpans(0, text.length, ForegroundColorSpan::class.java).single()
+                assertEquals(text.indexOf("نص"), text.getSpanEnd(span))
+                Selection.setSelection(text, text.indexOf("زرارة"), text.length)
+                assertTrue(view.highlightSelection())
+                assertEquals(listOf(TextRange.of(source.indexOf("زرارة"), source.length)), selected)
+            }
+        }
+    }
+
+    @Test
     fun copyingOneSymbolRestoresTheOriginalPhrase() {
         val phrase = "عَلَيْهِ السَّـلَامُ"
         compose.runOnUiThread {
@@ -58,7 +96,14 @@ class HighlightSelectionTest {
             Selection.setSelection(view.text as Spannable, 4, 5)
             assertTrue(view.onTextContextMenuItem(android.R.id.copy))
             val clipboard = view.context.getSystemService(android.content.ClipboardManager::class.java)
-            assertEquals(phrase, clipboard?.primaryClip?.getItemAt(0)?.text.toString())
+            assertEquals(
+                phrase,
+                clipboard
+                    ?.primaryClip
+                    ?.getItemAt(0)
+                    ?.text
+                    .toString(),
+            )
         }
     }
 

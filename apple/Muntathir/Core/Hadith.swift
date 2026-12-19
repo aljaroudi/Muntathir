@@ -112,6 +112,7 @@ struct Hadith: Identifiable, Hashable, Sendable {
     let englishNarrator: String
     let english: String
     var source: HadithSource?
+    var layout: HadithLayout?
     var arabicDisplay: AttributedString = .init()
     var englishDisplay: AttributedString = .init()
     var narratorDisplay: AttributedString = .init()

@@ -243,9 +243,9 @@ fun HadithBrowseScreen(
                             }
                         }
                     }
-                    // Keyed apart while loading: as the only row on screen it would otherwise anchor the list, which
+                    // Keyed apart even before loading starts: as the only row on screen it would otherwise anchor the list, which
                     // would then follow it to the bottom as the rows load in above it.
-                    item(key = if (state.loading) "status-loading" else "status") {
+                    item(key = if (rows.isEmpty()) "status-empty" else "status") {
                         Status(viewModel, state, query, submitted, rows.any { it !is BrowseRow.Saved }) {
                             open(HadithBrowseRoute(query = submitted.trim()))
                         }

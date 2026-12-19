@@ -103,7 +103,6 @@ struct WudhuGuideView: View {
             Text("Follow the steps in order without long breaks. If you pause briefly, make sure the parts already washed are still damp.")
             Text("Intention").font(.title2.bold())
             Text("Intend to perform wudhu for the sake of Allah, seeking closeness to Him.")
-            Link("According to Ayatollah Sistani", destination: URL(string: "https://www.sistani.org/english/book/26890/8479/")!)
         }
     }
 }

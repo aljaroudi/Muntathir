@@ -55,8 +55,11 @@ import com.aljaroudi.muntathir.core.highlight.QuranUserStore
 import com.aljaroudi.muntathir.core.highlight.ReadingBookmark
 import com.aljaroudi.muntathir.core.highlight.ReadingHighlight
 import com.aljaroudi.muntathir.core.highlight.SavedEntry
+import com.aljaroudi.muntathir.core.text.HadithLayout
 import com.aljaroudi.muntathir.core.text.HadithText
+import com.aljaroudi.muntathir.core.text.QuranSearchText
 import com.aljaroudi.muntathir.core.text.SearchArea
+import com.aljaroudi.muntathir.core.text.StyledText
 import com.aljaroudi.muntathir.data.ReadingSettings
 import com.aljaroudi.muntathir.data.SearchHistoryStore
 import com.aljaroudi.muntathir.data.library.ContentLibraries
@@ -73,7 +76,6 @@ import com.aljaroudi.muntathir.ui.navigation.HadithSavedRoute
 import com.aljaroudi.muntathir.ui.reader.HighlightDraft
 import com.aljaroudi.muntathir.ui.reader.HighlightEditorSheet
 import com.aljaroudi.muntathir.ui.reader.highlightSwatch
-import com.aljaroudi.muntathir.core.text.StyledText
 import com.aljaroudi.muntathir.ui.reader.toAnnotatedString
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
@@ -337,6 +339,17 @@ fun HadithSavedScreen(
                                             val id = loaded.ids[entry.source]
                                             SavedNarrationRow(
                                                 entry = entry,
+                                                preview =
+                                                    remember(entry.excerpt, query, supplications) {
+                                                        if (entry.bookmark != null && !supplications) {
+                                                            HadithLayout.preview(
+                                                                entry.excerpt,
+                                                                QuranSearchText.queryTerms(query),
+                                                            )
+                                                        } else {
+                                                            entry.excerpt
+                                                        }
+                                                    },
                                                 available =
                                                     id != null &&
                                                         entry.highlight.let { it == null || it.id in loaded.available },
@@ -389,6 +402,7 @@ private fun savedEntries(
 @Composable
 private fun SavedNarrationRow(
     entry: SavedEntry,
+    preview: String,
     available: Boolean,
     onOpen: () -> Unit,
     onEdit: () -> Unit,
@@ -419,7 +433,7 @@ private fun SavedNarrationRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                StyledText(entry.excerpt).toAnnotatedString(honorifics = true),
+                StyledText(preview).toAnnotatedString(honorifics = true),
                 maxLines = 4,
                 overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.bodyLarge,

@@ -242,7 +242,8 @@ actor HadithReader {
         """, parameters: ids.map(String.init)) { row in
             try Task.checkCancellation()
             var narration = Self.narration(row)
-            narration.arabicDisplay = HadithText.preview(narration.arabic, terms: terms)
+            let preview = HadithLayout.preview(narration.arabic, terms: terms)
+            narration.arabicDisplay = HadithText.preview(preview, terms: terms)
             narration.englishDisplay = HadithText.preview(narration.englishNarrator + " " + narration.english, terms: terms)
             return Hadith(id: narration.id, collectionID: narration.collectionID, number: narration.number,
                           chapter: narration.chapter, arabic: String(narration.arabicDisplay.characters), englishNarrator: "",
@@ -273,6 +274,9 @@ actor HadithReader {
         }
         let terms = QuranSearchText.queryTerms(query)
         narration.arabicDisplay = HadithText.highlighted(narration.arabic, terms: terms)
+        if !narration.isSupplication {
+            narration.layout = HadithLayout(HighlightTextContent.canonical(narration.arabicDisplay))
+        }
         narration.englishDisplay = HadithText.highlighted(narration.english, terms: terms)
         narration.narratorDisplay = HadithText.highlighted(narration.englishNarrator, terms: terms)
         if narration.isSupplication {

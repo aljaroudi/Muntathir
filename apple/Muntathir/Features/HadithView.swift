@@ -789,6 +789,7 @@ struct HadithSavedView: View {
     var supplications = false
     @Environment(\.quranUserStore) private var store
     @State private var rows: [String: Int] = [:]
+    @State private var bookmarkPreviews: [String: String] = [:]
     @State private var introductions: [String: HadithIntroduction] = [:]
     @State private var availableHighlights: Set<String> = []
     @State private var loading = true
@@ -799,6 +800,7 @@ struct HadithSavedView: View {
 
     private struct Resolved: Sendable {
         var rows: [String: Int] = [:]
+        var previews: [String: String] = [:]
         var introductions: [String: HadithIntroduction] = [:]
         var available: Set<String> = []
     }
@@ -826,7 +828,7 @@ struct HadithSavedView: View {
 
     var body: some View {
         let key = highlights.map(\.id).joined(separator: "|") + ":" + bookmarks.map(\.id).joined(separator: "|") + "-\(retry)"
-        SavedList(highlights: highlights, bookmarks: bookmarks, canOpen: { rows[$0.source] != nil || introductions[$0.source] != nil },
+        SavedList(bookmarkPreviews: bookmarkPreviews, highlights: highlights, bookmarks: bookmarks, canOpen: { rows[$0.source] != nil || introductions[$0.source] != nil },
                   available: { availableHighlights.contains($0.id) })
         { entry in
             if let introduction = introductions[entry.source] {
@@ -869,6 +871,7 @@ struct HadithSavedView: View {
                 let resolved = try await Self.resolve(keys, highlights: highlights, reader: reader)
                 try Task.checkCancellation()
                 rows = resolved.rows
+                bookmarkPreviews = resolved.previews
                 introductions = resolved.introductions
                 availableHighlights = resolved.available
                 loading = false
@@ -902,6 +905,9 @@ struct HadithSavedView: View {
             let narration = try await reader.detail(id: id).narration
             resolved.rows[key] = id
             var blocks = narration.highlightBlocks
+            if let start = narration.layout?.matn, let arabic = blocks["arabic"] {
+                resolved.previews[key] = String((arabic as NSString).substring(from: start).prefix(260))
+            }
             if narration.isSupplication {
                 for translation in try await reader.translations(id: id) {
                     blocks[translation.block] = HighlightTextContent.canonical(HadithText.markdown(translation.text))

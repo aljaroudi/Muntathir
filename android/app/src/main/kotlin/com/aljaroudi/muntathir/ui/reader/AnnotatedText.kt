@@ -11,6 +11,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import com.aljaroudi.muntathir.core.text.ArabicDisplay
+import com.aljaroudi.muntathir.core.text.HadithLayout
 import com.aljaroudi.muntathir.core.text.StyledText
 import com.aljaroudi.muntathir.core.text.TextStyle
 
@@ -21,11 +22,14 @@ fun String.readingDisplay(): String =
     if (LocalShowArabicDiacritics.current) this else remember(this) { filterNot(ArabicDisplay::isMark) }
 
 @Composable
-fun StyledText.readingDisplay(honorifics: Boolean = false): ArabicDisplay? {
+fun StyledText.readingDisplay(
+    honorifics: Boolean = false,
+    layout: HadithLayout? = null,
+): ArabicDisplay? {
     val showMarks = LocalShowArabicDiacritics.current
-    return remember(this, showMarks, honorifics) {
-        if (honorifics || (!showMarks && text.any(ArabicDisplay::isMark))) {
-            ArabicDisplay(this, showMarks, honorifics)
+    return remember(this, showMarks, honorifics, layout) {
+        if (layout != null || honorifics || (!showMarks && text.any(ArabicDisplay::isMark))) {
+            ArabicDisplay(this, showMarks, honorifics, layout)
         } else {
             null
         }

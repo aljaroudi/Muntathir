@@ -1,6 +1,8 @@
 package com.aljaroudi.muntathir.core.hadith
 
+import com.aljaroudi.muntathir.core.text.HadithLayout
 import com.aljaroudi.muntathir.core.text.HadithParagraph
+import com.aljaroudi.muntathir.core.text.HadithText
 import com.aljaroudi.muntathir.core.text.QuranSearchText
 import com.aljaroudi.muntathir.core.text.SearchRelevance
 import com.aljaroudi.muntathir.core.text.StyledText
@@ -131,6 +133,8 @@ data class HadithDetail(
     val englishText: List<HadithParagraph> = emptyList(),
     val narratorText: List<HadithParagraph> = emptyList(),
 ) {
+    val arabicLayout = if (narration.isSupplication) null else HadithLayout(HadithText.canonical(arabicText).text)
+
     fun authorName(locale: Locale) = if (locale.isArabic && authorArabic.isNotEmpty()) authorArabic else author
 }
 

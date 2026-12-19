@@ -312,6 +312,6 @@ struct HadithDetailView: View {
     private func highlighted(_ text: AttributedString, block: String, narration: Hadith, arabic: Bool = false) -> some View {
         HighlightText(text: HighlightTextContent.canonical(text), source: narration.source?.key ?? "", block: block,
                       isHadith: true, honorifics: true, reference: HadithShareContent(narration: narration, showEnglish: englishShown, locale: locale).reference,
-                      arabic: arabic, markdown: text, focusWholeItem: narration.arabic.isEmpty && (block == "englishNarrator" || narration.englishNarrator.isEmpty))
+                      arabic: arabic, markdown: text, layout: arabic ? narration.layout : nil, focusWholeItem: narration.arabic.isEmpty && (block == "englishNarrator" || narration.englishNarrator.isEmpty))
     }
 }

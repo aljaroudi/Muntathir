@@ -86,7 +86,7 @@ struct HadithShareArtwork: View {
     var body: some View {
         ShareArtwork(reference: content.reference) {
             if !content.narration.arabic.isEmpty {
-                HadithMarkdownView(text: HadithText.markdown(content.narration.arabic), arabic: true, adjustable: false, highlights: highlights, block: "arabic")
+                HadithMarkdownView(text: HadithText.markdown(content.narration.arabic), arabic: true, adjustable: false, highlights: highlights, block: "arabic", formatNarration: !content.narration.isSupplication)
                     .environment(\.layoutDirection, .rightToLeft)
             }
             if let translation = content.narration.translation {

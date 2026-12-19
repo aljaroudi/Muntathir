@@ -15,7 +15,9 @@ struct ArabicDisplay {
     private static let phrases: NSRegularExpression = {
         func phrase(_ words: String) -> String {
             words.map { letter in
-                if letter == " " { return #"\h*"# }
+                if letter == " " {
+                    return #"\h*"#
+                }
                 let base = switch letter {
                 case "ى": "[ىيی]"
                 case "ي": "[يی]"
@@ -36,8 +38,16 @@ struct ArabicDisplay {
         }
     }
 
-    init(_ source: NSMutableAttributedString, showMarks: Bool, honorifics: Bool = false) {
-        let matches = honorifics ? Self.substitutions(source.string) : []
+    init(_ source: NSMutableAttributedString, showMarks: Bool, honorifics: Bool = false, layout: HadithLayout? = nil) {
+        var matches = honorifics ? Self.substitutions(source.string) : []
+        if let layout {
+            if let end = layout.matn {
+                source.addAttribute(.foregroundColor, value: PlatformColor.label.withAlphaComponent(0.65), range: NSRange(location: 0, length: end))
+            }
+            matches += layout.breaks.map { (range: $0, symbol: "\n") }
+            // An insertion immediately before an honorific must precede its contraction.
+            matches.sort { ($0.range.location, $0.range.length) < ($1.range.location, $1.range.length) }
+        }
         guard !matches.isEmpty || (!showMarks && source.string.rangeOfCharacter(from: Self.marks) != nil) else {
             attributed = source
             return
@@ -48,6 +58,11 @@ struct ArabicDisplay {
         var next = 0
         var removed = IndexSet()
         for (index, unit) in source.string.utf16.enumerated() {
+            if next < matches.count, matches[next].range == NSRange(location: index, length: 0) {
+                original.append(index)
+                displayed[index] += 1
+                next += 1
+            }
             if next < matches.count, index >= matches[next].range.location {
                 if index + 1 == NSMaxRange(matches[next].range) {
                     original.append(index + 1)
@@ -63,8 +78,22 @@ struct ArabicDisplay {
         }
         for (range, symbol) in matches.reversed() {
             var attributes = source.attributes(at: range.location, effectiveRange: nil)
+            if symbol == "\n" {
+                if NSMaxRange(range) == layout?.matn,
+                   let style = (attributes[.paragraphStyle] as? NSParagraphStyle)?.mutableCopy() as? NSMutableParagraphStyle,
+                   let font = attributes[.font] as? PlatformFont
+                {
+                    style.paragraphSpacing = font.pointSize * 0.25
+                    attributes[.paragraphStyle] = style
+                }
+                attributes[.underlineStyle] = nil
+                attributed.replaceCharacters(in: range, with: NSAttributedString(string: symbol, attributes: attributes))
+                continue
+            }
             source.enumerateAttribute(.underlineStyle, in: range) { value, _, _ in
-                if let value { attributes[.underlineStyle] = value }
+                if let value {
+                    attributes[.underlineStyle] = value
+                }
             }
             attributed.replaceCharacters(in: range, with: NSAttributedString(string: symbol, attributes: attributes))
         }
@@ -79,7 +108,9 @@ struct ArabicDisplay {
         guard !displayed.isEmpty else { return range }
         let start = displayed[range.location]
         var end = displayed[NSMaxRange(range)]
-        if original[end] < NSMaxRange(range) { end += 1 }
+        if original[end] < NSMaxRange(range) {
+            end += 1
+        }
         return NSRange(location: start, length: end - start)
     }
 

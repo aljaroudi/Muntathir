@@ -2210,16 +2210,6 @@
         }
       }
     },
-    "According to Ayatollah Sistani" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "وفقًا لفتاوى السيد السيستاني"
-          }
-        }
-      }
-    },
     "Actions for verse %@" : {
       "localizations" : {
         "ar" : {
@@ -18202,22 +18192,22 @@
         }
       }
     },
-    "Intention" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "النيّة"
-          }
-        }
-      }
-    },
     "Intend to perform wudhu for the sake of Allah, seeking closeness to Him." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "انوِ الوضوء قربةً إلى الله تعالى."
+          }
+        }
+      }
+    },
+    "Intention" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النيّة"
           }
         }
       }
@@ -30358,12 +30348,12 @@
         }
       }
     },
-    "Preferably use your right palm and wipe an area one finger long and three fingers wide. The surface must be dry enough for moisture to transfer." : {
+    "Preferably use your left hand. The foot must be dry enough for moisture to transfer." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الأفضل أن تمسح بباطن كفك اليمنى بمقدار طول إصبع وعرض ثلاثة أصابع. يجب أن يكون موضع المسح جافًا بما يكفي ليتأثر برطوبة اليد."
+            "value" : "الأفضل أن تمسح بيدك اليسرى. يجب أن تكون القدم جافة بما يكفي لتتأثر برطوبة اليد."
           }
         }
       }
@@ -30378,12 +30368,12 @@
         }
       }
     },
-    "Preferably use your left hand. The foot must be dry enough for moisture to transfer." : {
+    "Preferably use your right palm and wipe an area one finger long and three fingers wide. The surface must be dry enough for moisture to transfer." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الأفضل أن تمسح بيدك اليسرى. يجب أن تكون القدم جافة بما يكفي لتتأثر برطوبة اليد."
+            "value" : "الأفضل أن تمسح بباطن كفك اليمنى بمقدار طول إصبع وعرض ثلاثة أصابع. يجب أن يكون موضع المسح جافًا بما يكفي ليتأثر برطوبة اليد."
           }
         }
       }
@@ -33494,6 +33484,16 @@
         }
       }
     },
+    "Remove anything that blocks water from reaching the skin, such as paint, nail polish or a thick layer of cream." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أزل كل ما يمنع وصول الماء إلى البشرة، كالطلاء أو طلاء الأظافر أو طبقة سميكة من الكريم."
+          }
+        }
+      }
+    },
     "Remove Bookmark" : {
       "localizations" : {
         "ar" : {
@@ -33578,16 +33578,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "移除書籤"
-          }
-        }
-      }
-    },
-    "Remove anything that blocks water from reaching the skin, such as paint, nail polish or a thick layer of cream." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "أزل كل ما يمنع وصول الماء إلى البشرة، كالطلاء أو طلاء الأظافر أو طبقة سميكة من الكريم."
           }
         }
       }
@@ -41753,6 +41743,16 @@
         }
       }
     },
+    "The parts you wash or wipe must be ritually pure. When washing with abundant (kurr) water, they may become pure during the wash." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجب أن تكون أعضاء الغسل والمسح طاهرة. وعند الغسل بالماء الكثير (الكرّ) يمكن أن تطهر أثناء الغسل."
+          }
+        }
+      }
+    },
     "The Six" : {
       "localizations" : {
         "ar" : {
@@ -41837,16 +41837,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "六部聖訓集"
-          }
-        }
-      }
-    },
-    "The parts you wash or wipe must be ritually pure. When washing with abundant (kurr) water, they may become pure during the wash." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يجب أن تكون أعضاء الغسل والمسح طاهرة. وعند الغسل بالماء الكثير (الكرّ) يمكن أن تطهر أثناء الغسل."
           }
         }
       }
@@ -47700,36 +47690,6 @@
         }
       }
     },
-    "Wash the face" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "غسل الوجه"
-          }
-        }
-      }
-    },
-    "Wash the right arm" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "غسل الذراع اليمنى"
-          }
-        }
-      }
-    },
-    "Wash the left arm" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "غسل الذراع اليسرى"
-          }
-        }
-      }
-    },
     "Wash from the hairline to the bottom of the chin, covering the width between the tips of your thumb and middle finger. As an obligatory precaution, wash from top to bottom." : {
       "localizations" : {
         "ar" : {
@@ -47746,6 +47706,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "اغسل الذراع كاملةً من المرفق إلى أطراف الأصابع، بما في ذلك المرفق وظاهر الكف وباطنها."
+          }
+        }
+      }
+    },
+    "Wash the face" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غسل الوجه"
+          }
+        }
+      }
+    },
+    "Wash the left arm" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غسل الذراع اليسرى"
+          }
+        }
+      }
+    },
+    "Wash the right arm" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غسل الذراع اليمنى"
           }
         }
       }
@@ -48192,22 +48182,22 @@
         }
       }
     },
+    "Wipe a small area in the front quarter of your head, just above the forehead. Use the moisture left on your hand from wudhu. Do not take fresh water." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "امسح جزءًا من الربع الأمامي من الرأس فوق الجبهة برطوبة الوضوء الباقية على يدك. لا تأخذ ماءً جديدًا."
+          }
+        }
+      }
+    },
     "Wipe the head" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "مسح الرأس"
-          }
-        }
-      }
-    },
-    "Wipe the right foot" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "مسح القدم اليمنى"
           }
         }
       }
@@ -48222,12 +48212,12 @@
         }
       }
     },
-    "Wipe a small area in the front quarter of your head, just above the forehead. Use the moisture left on your hand from wudhu. Do not take fresh water." : {
+    "Wipe the right foot" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "امسح جزءًا من الربع الأمامي من الرأس فوق الجبهة برطوبة الوضوء الباقية على يدك. لا تأخذ ماءً جديدًا."
+            "value" : "مسح القدم اليمنى"
           }
         }
       }

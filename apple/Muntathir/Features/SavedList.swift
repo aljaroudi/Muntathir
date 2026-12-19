@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SavedList<Destination: View>: View {
     var bookmarksOnly = false
+    var bookmarkPreviews: [String: String] = [:]
     let highlights: [ReadingHighlight]
     let bookmarks: [ReadingBookmark]
     let canOpen: (SavedEntry) -> Bool
@@ -163,7 +164,8 @@ struct SavedList<Destination: View>: View {
                     Text(entry.title(locale: locale)).font(.subheadline).foregroundStyle(.secondary)
                 }
                 if submitted.isEmpty {
-                    SearchMatchText(AttributedString(entry.excerpt), honorifics: entry.isHadith && !entry.source.hasPrefix("sermon/")).font(.body).lineLimit(4)
+                    let excerpt = entry.bookmark == nil ? entry.excerpt : bookmarkPreviews[entry.source] ?? entry.excerpt
+                    SearchMatchText(AttributedString(excerpt), honorifics: entry.isHadith && !entry.source.hasPrefix("sermon/")).font(.body).lineLimit(4)
                 } else {
                     SearchMatchText(SearchMatch.preview(SearchMatch.text(entry.excerpt, query: submitted), compact: true), honorifics: entry.isHadith && !entry.source.hasPrefix("sermon/"))
                         .font(.body).lineLimit(2)

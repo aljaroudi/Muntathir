@@ -179,6 +179,7 @@ struct HighlightText: View {
     var arabic = false
     var centered = false
     var markdown: AttributedString?
+    var layout: HadithLayout?
     var focusWholeItem = false
     var ruling: Rulings.ID?
     var heading: Int?
@@ -257,7 +258,7 @@ struct HighlightText: View {
         if let emphasizedMatch, NSMaxRange(emphasizedMatch) <= matched.length {
             matched.addAttribute(.underlineStyle, value: NSUnderlineStyle.double.rawValue, range: emphasizedMatch)
         }
-        return ArabicDisplay(matched, showMarks: showMarks, honorifics: honorifics)
+        return ArabicDisplay(matched, showMarks: showMarks, honorifics: honorifics, layout: layout)
     }
 
     private func displayRanges(of highlight: ReadingHighlight, display: ArabicDisplay) -> [NSRange] {

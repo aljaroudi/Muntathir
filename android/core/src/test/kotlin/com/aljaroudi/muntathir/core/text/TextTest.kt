@@ -2,6 +2,8 @@ package com.aljaroudi.muntathir.core.text
 
 import com.aljaroudi.muntathir.core.highlight.HighlightRange
 import com.aljaroudi.muntathir.core.highlight.ReadingHighlight
+import kotlinx.serialization.json.Json
+import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -14,12 +16,37 @@ import kotlin.test.assertTrue
 // Styling is asserted as `TextStyle` spans rather than SwiftUI attributes.
 class TextTest {
     @Test
+    fun narrationLayoutKeepsSourceOffsets() {
+        val fixture = File(System.getProperty("fixtures"), "hadith-layout.json")
+        for ((source, matn, expected) in Json.decodeFromString<List<List<String>>>(fixture.readText())) {
+            val layout = HadithLayout(source)
+            val preview = matn.ifEmpty { source }
+            assertEquals(preview, HadithLayout.preview(source, emptyList()))
+            assertEquals(if ("زرارة" in source) source else preview, HadithLayout.preview(source, listOf("زرارة")))
+            for (marks in listOf(true, false)) {
+                val display = ArabicDisplay(StyledText(source), marks, honorifics = !marks, layout = layout)
+                if (marks) assertEquals(expected, display.text.text)
+                val all = TextRange(0, source.length)
+                assertEquals(all, display.sourceRange(display.displayRange(all)))
+                layout.matn?.let { start ->
+                    val range = TextRange.of(start, source.length)
+                    assertEquals(range, display.sourceRange(display.displayRange(range)))
+                }
+            }
+        }
+    }
+
+    @Test
     fun honorificsKeepOriginalSelections() {
         val phrase = "صَلَّى اللهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ"
-        val original = StyledText("🌙 ($phrase) عَليه  السّلام، جل جلاله صلى الله عليه وسلم صلى الله عليه وآله عليها السلام عليهما السلام عليهم السلام")
+        val original =
+            StyledText(
+                "🌙 ($phrase) عَليه  السّلام، جل جلاله صلى الله عليه وسلم صلى الله عليه وآله عليها السلام عليهما السلام عليهم السلام",
+            )
         val start = original.text.indexOf(phrase)
         for (marks in listOf(true, false)) {
-            val display = ArabicDisplay(original.styled(start + 3, start + 5, TextStyle.Match), marks, honorifics = true)
+            val display =
+                ArabicDisplay(original.styled(start + 3, start + 5, TextStyle.Match), marks, honorifics = true)
             assertEquals("🌙 (﵌) ﵇، ﷻ ﵌ ﵌ عليها السلام عليهما السلام عليهم السلام", display.text.text)
             assertEquals(TextRange(start, phrase.length), display.sourceRange(TextRange(start, 1)))
             assertEquals(listOf(TextSpan(start, start + 1, TextStyle.Match)), display.text.spans)

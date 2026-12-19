@@ -16,7 +16,7 @@ struct HadithPeekView: View {
                         Text(number.formatted(.number.grouping(.never))).font(.headline)
                     }
                     if !narration.arabic.isEmpty {
-                        HadithMarkdownView(text: narration.arabicDisplay, arabic: true)
+                        HadithMarkdownView(text: narration.arabicDisplay, arabic: true, formatNarration: !narration.isSupplication)
                             .environment(\.layoutDirection, .rightToLeft)
                     }
                     if showEnglish, !narration.english.isEmpty {

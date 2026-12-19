@@ -169,7 +169,8 @@ class HighlightTextView(
         if (id != android.R.id.copy || display == null || selected == null) return super.onTextContextMenuItem(id)
         val range = display.sourceRange(selected)
         val original = display.source.text.substring(range.location, range.end)
-        context.getSystemService(android.content.ClipboardManager::class.java)
+        context
+            .getSystemService(android.content.ClipboardManager::class.java)
             ?.setPrimaryClip(android.content.ClipData.newPlainText(null, original))
         (text as? Spannable)?.let { Selection.removeSelection(it) }
         return true

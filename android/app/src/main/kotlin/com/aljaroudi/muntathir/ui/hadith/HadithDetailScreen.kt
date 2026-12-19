@@ -256,6 +256,7 @@ private fun DetailContent(
             val arabic = block == HadithBlock.ARABIC
             ReaderText(
                 honorifics = true,
+                layout = if (arabic) detail.arabicLayout else null,
                 text = text,
                 block = block,
                 sizeSp =
