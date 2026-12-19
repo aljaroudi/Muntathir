@@ -96,7 +96,7 @@ struct SupplicationsView: View {
                                             let blocks = [prayer.arabicDisplay, translated]
                                             let visible = SearchMatch.visibleBlocks(blocks, preferred: locale.language.languageCode?.identifier == "ar" ? 0 : 1)
                                             ForEach(visible, id: \.self) { index in
-                                                SearchMatchText(SearchMatch.preview(blocks[index], compact: true))
+                                                SearchMatchText(SearchMatch.preview(blocks[index], compact: true), honorifics: true)
                                                     .font(.body)
                                                     .foregroundStyle(.secondary)
                                                     .lineLimit(2)

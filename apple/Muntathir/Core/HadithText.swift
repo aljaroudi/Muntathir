@@ -310,12 +310,29 @@ struct SearchMatchText: View {
     @AppStorage("showArabicDiacritics") private var showMarks = true
     let text: AttributedString
 
-    init(_ text: AttributedString) {
-        self.text = text
+    private let original: String?
+
+    init(_ text: AttributedString, honorifics: Bool = false) {
+        guard honorifics else {
+            self.text = text
+            original = nil
+            return
+        }
+        let source = String(text.characters)
+        original = source
+        var result = text
+        for (range, symbol) in ArabicDisplay.substitutions(source).reversed() {
+            guard let indices = Range(range, in: result) else { continue }
+            let runs = result[indices].runs
+            guard let style = runs.first(where: { $0.underlineStyle != nil }) ?? runs.first else { continue }
+            result.replaceSubrange(indices, with: AttributedString(symbol, attributes: style.attributes))
+        }
+        self.text = result
     }
 
     var body: some View {
         rendered.textRenderer(MatchRenderer())
+            .accessibilityLabel(Text(original ?? ""), isEnabled: original != nil)
     }
 
     private var rendered: Text {

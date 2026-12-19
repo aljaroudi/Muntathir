@@ -255,6 +255,7 @@ private fun DetailContent(
             val text = HadithText.canonical(paragraphs)
             val arabic = block == HadithBlock.ARABIC
             ReaderText(
+                honorifics = true,
                 text = text,
                 block = block,
                 sizeSp =

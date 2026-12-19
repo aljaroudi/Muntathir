@@ -36,6 +36,33 @@ class HighlightSelectionTest {
     private fun backgrounds(): List<TextRange> = reader().highlightRanges()
 
     @Test
+    fun copyingOneSymbolRestoresTheOriginalPhrase() {
+        val phrase = "عَلَيْهِ السَّـلَامُ"
+        compose.runOnUiThread {
+            compose.activity.setContent {
+                CompositionLocalProvider(LocalShowArabicDiacritics provides false) {
+                    ReaderText(
+                        StyledText("قَالَ $phrase ثُمَّ جَلَّ جَلَالُهُ"),
+                        ReaderSpikeActivity.BLOCK,
+                        20f,
+                        honorifics = true,
+                        configure = { tag = ReaderSpikeActivity.VIEW_TAG },
+                    )
+                }
+            }
+        }
+        compose.waitForIdle()
+        compose.runOnUiThread {
+            val view = reader()
+            assertEquals("قال ﵇ ثم ﷻ", view.text.toString())
+            Selection.setSelection(view.text as Spannable, 4, 5)
+            assertTrue(view.onTextContextMenuItem(android.R.id.copy))
+            val clipboard = view.context.getSystemService(android.content.ClipboardManager::class.java)
+            assertEquals(phrase, clipboard?.primaryClip?.getItemAt(0)?.text.toString())
+        }
+    }
+
+    @Test
     fun hiddenMarksKeepSelectionsAndHighlightPositionsWhenRestored() {
         val source = StyledText("بِسْمِ اللَّهِ")
         val showMarks = mutableStateOf(false)

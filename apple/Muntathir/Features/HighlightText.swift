@@ -174,6 +174,7 @@ struct HighlightText: View {
     let source: String
     let block: String
     var isHadith = false
+    var honorifics = false
     var reference: String = ""
     var arabic = false
     var centered = false
@@ -223,7 +224,8 @@ struct HighlightText: View {
                     tappedHighlights = matches
                     choosingHighlight = true
                 }
-            }, mappedRanges: ranges, canHighlight: { _ in !source.isEmpty }
+            }, mappedRanges: ranges, canHighlight: { _ in !source.isEmpty },
+            copySource: honorifics ? (text, display) : nil
         )
         .frame(maxWidth: .infinity)
         .fixedSize(horizontal: false, vertical: true)
@@ -255,7 +257,7 @@ struct HighlightText: View {
         if let emphasizedMatch, NSMaxRange(emphasizedMatch) <= matched.length {
             matched.addAttribute(.underlineStyle, value: NSUnderlineStyle.double.rawValue, range: emphasizedMatch)
         }
-        return ArabicDisplay(matched, showMarks: showMarks)
+        return ArabicDisplay(matched, showMarks: showMarks, honorifics: honorifics)
     }
 
     private func displayRanges(of highlight: ReadingHighlight, display: ArabicDisplay) -> [NSRange] {
@@ -264,7 +266,7 @@ struct HighlightText: View {
             let start = max(range.location - offset, 0), end = min(NSMaxRange(range) - offset, length)
             guard start < end else { return nil }
             let local = NSRange(location: start, length: end - start)
-            return showMarks ? local : display.displayRange(local)
+            return display.displayRange(local)
         }
     }
 }
@@ -292,6 +294,7 @@ struct HighlightTextAction {
         var additionalActions: ([NSRange]) -> [HighlightTextAction] = { _ in [] }
         var selectionChanged: (NSRange) -> Void = { _ in }
         var canHighlight: ([NSRange]) -> Bool = { _ in true }
+        var copySource: (String, ArabicDisplay)?
 
         func ranges(for highlight: ReadingHighlight) -> [NSRange] {
             mappedRanges?[highlight.id] ?? highlight.ranges(in: attributed.string, block: block)
@@ -328,6 +331,7 @@ struct HighlightTextAction {
             let rendered = HighlightTextContent.applying(highlights, to: attributed, block: block, differentiate: differentiate, mappedRanges: mappedRanges)
             view.sheenEnabled = !reduceMotion && scenePhase == .active
             view.setRenderedText(rendered)
+            view.accessibilityLabel = copySource?.0
             if let focused, let range = ranges(for: focused).first {
                 view.focusID = focused.id
                 view.focusRange = range
@@ -555,6 +559,12 @@ struct HighlightTextAction {
     }
 
     final class HighlightUITextView: UITextView {
+        override func copy(_ sender: Any?) {
+            guard let (text, display) = (delegate as? SelectableHighlightText.Coordinator)?.parent.copySource,
+                  selectedRange.length > 0 else { return super.copy(sender) }
+            UIPasteboard.general.string = (text as NSString).substring(with: display.sourceRange(selectedRange))
+        }
+
         private var renderedText: NSAttributedString?
         private let sheen = CAGradientLayer()
         private var needsSheen = true

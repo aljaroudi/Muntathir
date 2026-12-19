@@ -359,7 +359,7 @@ private fun SupplicationRow(
                     LocalLayoutDirection provides if (rightToLeft) LayoutDirection.Rtl else LayoutDirection.Ltr,
                 ) {
                     Text(
-                        SearchMatch.preview(blocks[index], compact = true).toAnnotatedString(),
+                        SearchMatch.preview(blocks[index], compact = true).toAnnotatedString(honorifics = true),
                         style = if (index == 0) hadithArabicStyle() else MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 2,

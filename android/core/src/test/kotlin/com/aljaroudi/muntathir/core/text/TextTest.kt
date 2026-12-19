@@ -14,6 +14,20 @@ import kotlin.test.assertTrue
 // Styling is asserted as `TextStyle` spans rather than SwiftUI attributes.
 class TextTest {
     @Test
+    fun honorificsKeepOriginalSelections() {
+        val phrase = "صَلَّى اللهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ"
+        val original = StyledText("🌙 ($phrase) عَليه  السّلام، جل جلاله صلى الله عليه وسلم صلى الله عليه وآله عليها السلام عليهما السلام عليهم السلام")
+        val start = original.text.indexOf(phrase)
+        for (marks in listOf(true, false)) {
+            val display = ArabicDisplay(original.styled(start + 3, start + 5, TextStyle.Match), marks, honorifics = true)
+            assertEquals("🌙 (﵌) ﵇، ﷻ ﵌ ﵌ عليها السلام عليهما السلام عليهم السلام", display.text.text)
+            assertEquals(TextRange(start, phrase.length), display.sourceRange(TextRange(start, 1)))
+            assertEquals(listOf(TextSpan(start, start + 1, TextStyle.Match)), display.text.spans)
+            assertEquals(TextRange(0, original.length), display.sourceRange(TextRange(0, display.text.length)))
+        }
+    }
+
+    @Test
     fun hiddenMarksPreserveLettersPauseSignsStylesAndSourceSelections() {
         val prefix = "🌙 أ آ أ آ ۖ "
         val marked = "رَّحۡمَٰنࣰ"

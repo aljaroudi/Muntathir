@@ -25,10 +25,11 @@ fun ReaderText(
     onHighlight: (List<TextRange>) -> Unit = {},
     canHighlight: (List<TextRange>) -> Boolean = { false },
     onOpenHighlights: (List<ReadingHighlight>) -> Unit = {},
+    honorifics: Boolean = false,
     configure: HighlightTextView.() -> Unit = {},
 ) {
     val color = LocalContentColor.current.toArgb()
-    val display = text.readingDisplay()
+    val display = text.readingDisplay(honorifics)
     AndroidView(
         factory = { context ->
             HighlightTextView(context).apply {
@@ -46,6 +47,8 @@ fun ReaderText(
                 view.setTag(R.id.reading_style, style)
                 view.applyReadingStyle(sizeSp, typeface)
             }
+            view.copyDisplay = display.takeIf { honorifics }
+            view.contentDescription = text.text.takeIf { honorifics }
             view.onHighlight = { onHighlight(display?.let { map -> it.map(map::sourceRange) } ?: it) }
             view.canHighlight = { canHighlight(display?.let { map -> it.map(map::sourceRange) } ?: it) }
             view.onOpenHighlights = onOpenHighlights

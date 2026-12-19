@@ -82,7 +82,7 @@ fun HadithPreviewRow(
             if (narration.arabic.isNotEmpty() && (!searching || 0 in visible)) {
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                     Text(
-                        (if (searching) SearchMatch.preview(arabic, compact = true) else arabic).toAnnotatedString(),
+                        (if (searching) SearchMatch.preview(arabic, compact = true) else arabic).toAnnotatedString(honorifics = true),
                         style = hadithArabicStyle(),
                         maxLines = lines,
                         overflow = TextOverflow.Ellipsis,
@@ -93,7 +93,7 @@ fun HadithPreviewRow(
             if (showEnglish && narration.english.isNotEmpty() && (!searching || 1 in visible)) {
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                     Text(
-                        (if (searching) SearchMatch.preview(english, compact = true) else english).toAnnotatedString(),
+                        (if (searching) SearchMatch.preview(english, compact = true) else english).toAnnotatedString(honorifics = true),
                         style = MaterialTheme.typography.bodyLarge,
                         maxLines = lines,
                         overflow = TextOverflow.Ellipsis,

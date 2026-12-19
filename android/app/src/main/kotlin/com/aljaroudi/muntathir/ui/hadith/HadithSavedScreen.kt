@@ -73,7 +73,8 @@ import com.aljaroudi.muntathir.ui.navigation.HadithSavedRoute
 import com.aljaroudi.muntathir.ui.reader.HighlightDraft
 import com.aljaroudi.muntathir.ui.reader.HighlightEditorSheet
 import com.aljaroudi.muntathir.ui.reader.highlightSwatch
-import com.aljaroudi.muntathir.ui.reader.readingDisplay
+import com.aljaroudi.muntathir.core.text.StyledText
+import com.aljaroudi.muntathir.ui.reader.toAnnotatedString
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -418,7 +419,7 @@ private fun SavedNarrationRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                entry.excerpt.readingDisplay(),
+                StyledText(entry.excerpt).toAnnotatedString(honorifics = true),
                 maxLines = 4,
                 overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.bodyLarge,

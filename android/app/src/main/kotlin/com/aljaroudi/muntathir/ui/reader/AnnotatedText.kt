@@ -21,18 +21,20 @@ fun String.readingDisplay(): String =
     if (LocalShowArabicDiacritics.current) this else remember(this) { filterNot(ArabicDisplay::isMark) }
 
 @Composable
-fun StyledText.readingDisplay(): ArabicDisplay? =
-    if (LocalShowArabicDiacritics.current) {
-        null
-    } else {
-        remember(this) {
-            if (text.any(ArabicDisplay::isMark)) ArabicDisplay(this) else null
+fun StyledText.readingDisplay(honorifics: Boolean = false): ArabicDisplay? {
+    val showMarks = LocalShowArabicDiacritics.current
+    return remember(this, showMarks, honorifics) {
+        if (honorifics || (!showMarks && text.any(ArabicDisplay::isMark))) {
+            ArabicDisplay(this, showMarks, honorifics)
+        } else {
+            null
         }
     }
+}
 
-/** Compose text for previews and lists; search matches are underlined and bold, never color alone. */
 @Composable
-fun StyledText.toAnnotatedString(): AnnotatedString = (readingDisplay()?.text ?: this).annotated()
+fun StyledText.toAnnotatedString(honorifics: Boolean = false): AnnotatedString =
+    (readingDisplay(honorifics)?.text ?: this).annotated()
 
 private fun StyledText.annotated(): AnnotatedString =
     AnnotatedString

@@ -30,6 +30,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.ViewCompat
 import com.aljaroudi.muntathir.R
 import com.aljaroudi.muntathir.core.highlight.ReadingHighlight
+import com.aljaroudi.muntathir.core.text.ArabicDisplay
 import com.aljaroudi.muntathir.core.text.StyledText
 import com.aljaroudi.muntathir.core.text.TextRange
 import com.aljaroudi.muntathir.core.text.TextStyle
@@ -158,6 +159,20 @@ class HighlightTextView(
 
                 override fun onDestroyActionMode(mode: ActionMode) = Unit
             }
+    }
+
+    var copyDisplay: ArabicDisplay? = null
+
+    override fun onTextContextMenuItem(id: Int): Boolean {
+        val display = copyDisplay
+        val selected = selection()
+        if (id != android.R.id.copy || display == null || selected == null) return super.onTextContextMenuItem(id)
+        val range = display.sourceRange(selected)
+        val original = display.source.text.substring(range.location, range.end)
+        context.getSystemService(android.content.ClipboardManager::class.java)
+            ?.setPrimaryClip(android.content.ClipData.newPlainText(null, original))
+        (text as? Spannable)?.let { Selection.removeSelection(it) }
+        return true
     }
 
     /** The current selection, or `null` when nothing is selected. */

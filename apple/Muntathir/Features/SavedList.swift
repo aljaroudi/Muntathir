@@ -55,7 +55,6 @@ struct SavedList<Destination: View>: View {
         let locale: Locale
     }
 
-    @AppStorage("showArabicDiacritics") private var showMarks = true
     var body: some View {
         let savedEntries = entries
         List {
@@ -164,9 +163,9 @@ struct SavedList<Destination: View>: View {
                     Text(entry.title(locale: locale)).font(.subheadline).foregroundStyle(.secondary)
                 }
                 if submitted.isEmpty {
-                    Text(showMarks ? entry.excerpt : ArabicDisplay.plain(entry.excerpt)).font(.body).lineLimit(4)
+                    SearchMatchText(AttributedString(entry.excerpt), honorifics: entry.isHadith && !entry.source.hasPrefix("sermon/")).font(.body).lineLimit(4)
                 } else {
-                    SearchMatchText(SearchMatch.preview(SearchMatch.text(entry.excerpt, query: submitted), compact: true))
+                    SearchMatchText(SearchMatch.preview(SearchMatch.text(entry.excerpt, query: submitted), compact: true), honorifics: entry.isHadith && !entry.source.hasPrefix("sermon/"))
                         .font(.body).lineLimit(2)
                 }
                 if !canOpen(entry) {
