@@ -1,3 +1,4 @@
+import { editDates } from "./figure-dates.ts";
 import { app, parts, range, active, type Figure } from "./state.ts";
 import { el, k } from "./dom.ts";
 import { matches, type Command } from "./keys.ts";
@@ -5,7 +6,7 @@ import { metadata } from "./editions.ts";
 import { refreshStatus, status } from "./status.ts";
 import { renameFigures } from "./view.ts";
 import { voiceAt } from "./document.ts";
-import { searchNames } from "./figures.ts";
+import { searchNames, needsReview } from "./figures.ts";
 import { palette } from "./commands.ts";
 
 const dialog = el("figureEditor") as HTMLDialogElement;
@@ -14,14 +15,15 @@ const error = dialog.querySelector<HTMLElement>(".error")!;
 const languagesBox = dialog.querySelector<HTMLElement>(".languages")!;
 const idInput = form.elements.namedItem("id") as HTMLInputElement;
 const groupSelect = form.elements.namedItem("group") as HTMLSelectElement;
+const genderSelect = form.elements.namedItem("gender") as HTMLSelectElement;
 const verifiedBox = form.elements.namedItem("verified") as HTMLInputElement;
 
 /** Name kinds: one string each, then lists, one per line in the form. */
 const single = ["name", "full_name"] as const;
 const lists = ["title", "laqab", "kunya", "nisba", "surname", "nickname"] as const;
 const kindLabels: Record<string, string> = {
-  name: "Name",
-  full_name: "Full name",
+  name: "Personal name",
+  full_name: "Recorded full name",
   title: "Titles",
   laqab: "Laqabs",
   kunya: "Kunyas",
@@ -29,9 +31,15 @@ const kindLabels: Record<string, string> = {
   surname: "Surnames",
   nickname: "Nicknames",
 };
-const texts = ["birth_place", "death_place", "notes"] as const;
-const textLabels = { birth_place: "Birth place", death_place: "Death place", notes: "Notes" };
+const texts = ["birth", "death", "notes", "lineage_name"] as const;
+const textLabels = {
+  birth: "Birth place",
+  death: "Death place",
+  lineage_name: "Lineage name · only if different",
+};
 
+let sources: Parameters<typeof editDates>[1] = [];
+let readDates: (target: Figure) => void;
 let original: Figure | undefined;
 let isNew = false;
 let idEdited = false;
@@ -39,6 +47,7 @@ let baseline = "";
 
 export async function loadFigures() {
   const data = await (await fetch("/figures.json")).json();
+  sources = data.sources;
   app.allFigures = data.people;
   app.groups = data.browser_groups;
   app.figures = app.allFigures.filter((p) => p.verified);
@@ -99,26 +108,39 @@ function addLanguage(lang: string, f?: Figure) {
     display.addEventListener("input", () => {
       if (isNew && !idEdited) idInput.value = slug(display.value);
     });
+  const extra = document.createElement("details");
+  const summary = document.createElement("summary");
+  summary.textContent = "Titles, laqabs and other names · one per line";
+  const grid = document.createElement("div");
+  grid.className = "group";
+  extra.append(summary, grid);
   set.append(
     legend,
     field("Display name", display, true),
     ...single.map((kind) =>
       field(kindLabels[kind]!, control(lang, kind, String(names[kind] ?? ""), false)),
     ),
-    ...lists.map((kind) =>
-      field(
-        kindLabels[kind]! + " · one per line",
-        control(lang, kind, [names[kind] ?? []].flat().join("\n"), true),
-      ),
+    field(
+      textLabels.lineage_name,
+      control(lang, "lineage_name", f?.lineage_name?.[lang] ?? "", false),
+      true,
     ),
-    ...texts.map((key) =>
-      field(
-        textLabels[key],
-        control(lang, key, f?.[key]?.[lang] ?? "", key === "notes"),
-        key === "notes",
-      ),
+    extra,
+  );
+  grid.append(
+    ...lists.map((kind) =>
+      field(kindLabels[kind]!, control(lang, kind, [names[kind] ?? []].flat().join("\n"), true)),
     ),
   );
+  set.append(field("Notes", control(lang, "notes", f?.notes?.[lang] ?? "", true), true));
+  for (const key of ["birth", "death"] as const) {
+    el(key + "Places").append(
+      field(
+        textLabels[key] + " · " + lang,
+        control(lang, key, f?.[key]?.place?.[lang] ?? "", false),
+      ),
+    );
+  }
   languagesBox.append(set);
 }
 
@@ -138,6 +160,7 @@ export function editFigure(f?: Figure) {
   else title.textContent = "New figure";
   idInput.value = f?.id ?? "";
   idInput.readOnly = !isNew;
+  genderSelect.value = f?.gender ?? "";
   verifiedBox.checked = f?.verified === true;
   groupSelect.replaceChildren(
     ...app.groups.map((g) =>
@@ -146,15 +169,16 @@ export function editFigure(f?: Figure) {
   );
   groupSelect.value =
     (f && app.groups.find((g) => g.figure_ids.includes(f.id))?.id) || app.groups.at(-1)?.id || "";
-  const births = f?.birth_dates?.length ?? 0;
-  const deaths = f?.death_dates?.length ?? 0;
-  el("figureDates").textContent =
-    births +
-    " birth and " +
-    deaths +
-    " death date claims, parents and marriages: edit them in shared/figures/figures.json.";
+  readDates = editDates(f, sources);
   const langs = new Set(["ar", "en"]);
-  for (const map of [f?.display_names, f?.names, f?.birth_place, f?.death_place, f?.notes])
+  for (const map of [
+    f?.display_names,
+    f?.names,
+    f?.birth?.place,
+    f?.death?.place,
+    f?.lineage_name,
+    f?.notes,
+  ])
     for (const lang of Object.keys(map ?? {})) langs.add(lang);
   languagesBox.replaceChildren();
   for (const lang of langs) addLanguage(lang, f);
@@ -167,17 +191,18 @@ export function editFigure(f?: Figure) {
   ).focus();
 }
 
-/** The person as the form has it: the original's dates and other fields kept as they were. */
+/** The person as the form has it: retain any fields the form does not edit. */
 function collect(): Figure {
   const id = idInput.value.trim();
   const person: Figure = original
     ? structuredClone(original)
-    : { id, display_names: {}, names: {}, birth_dates: [], death_dates: [] };
+    : { id, display_names: {}, names: {}, birth: { dates: [] }, death: { dates: [] } };
   person.id = id;
+  person.gender = genderSelect.value;
+  readDates(person);
   const value = (lang: string, key: string) =>
     (
-      languagesBox.querySelector<HTMLInputElement>(`[data-lang="${lang}"][data-key="${key}"]`)
-        ?.value ?? ""
+      form.querySelector<HTMLInputElement>(`[data-lang="${lang}"][data-key="${key}"]`)?.value ?? ""
     ).trim();
   const langs = [...languagesBox.querySelectorAll<HTMLElement>("fieldset")].map(
     (s) => s.dataset.lang!,
@@ -217,11 +242,15 @@ function collect(): Figure {
 
   for (const key of texts) {
     const map: Record<string, string> = {};
-    for (const lang of ordered(person[key], langs)) {
-      const v = langs.includes(lang) ? value(lang, key) : person[key]![lang];
+    const old = key === "birth" || key === "death" ? person[key]?.place : person[key];
+    for (const lang of ordered(old, langs)) {
+      const v = langs.includes(lang) ? value(lang, key) : old![lang];
       if (v) map[lang] = v;
     }
-    if (Object.keys(map).length) person[key] = map;
+    if (key === "birth" || key === "death") {
+      if (Object.keys(map).length) person[key]!.place = map;
+      else delete person[key]!.place;
+    } else if (Object.keys(map).length) person[key] = map;
     else delete person[key];
   }
   if (verifiedBox.checked) person.verified = true;
@@ -230,6 +259,7 @@ function collect(): Figure {
 }
 
 async function save() {
+  if (!form.reportValidity()) return;
   const person = collect();
   if (!person.id) return showError("Enter an ID.");
   const response = await fetch("/api/figures/" + encodeURIComponent(person.id), {
@@ -320,6 +350,17 @@ export function figureCommands(): Command[] {
       aliases: ["figures", "people", "names"],
       run: () =>
         palette.open((c) => c.group === "Figure" && c.id !== "figure.edit", "Which figure?"),
+    },
+    {
+      id: "figure.review",
+      label: "Review figure dates…",
+      group: "Figure",
+      run: () => {
+        const pending = new Set(
+          app.allFigures.filter(needsReview).map((f) => "figure.edit." + f.id),
+        );
+        palette.open((c) => pending.has(c.id), "Disputed, unreviewed or missing citations");
+      },
     },
     {
       id: "figure.here",

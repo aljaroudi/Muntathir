@@ -2,6 +2,7 @@ package com.aljaroudi.muntathir.ui.figures
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.aljaroudi.muntathir.core.app.AppModel
 import com.aljaroudi.muntathir.core.figures.FigureLibrary
 import com.aljaroudi.muntathir.core.search.SemanticSearchResult
 import com.aljaroudi.muntathir.core.text.SearchArea
@@ -9,6 +10,7 @@ import com.aljaroudi.muntathir.data.FigureLoad
 import com.aljaroudi.muntathir.data.FigureStore
 import com.aljaroudi.muntathir.data.SearchHistoryStore
 import com.aljaroudi.muntathir.data.library
+import com.aljaroudi.muntathir.data.minutes
 import com.aljaroudi.muntathir.search.SmartSearch
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
@@ -16,9 +18,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.time.Clock
 import javax.inject.Inject
 
 /** Swift `FigureBrowser`: the library, the query and its recent searches. */
@@ -84,6 +88,18 @@ class FigureLibraryViewModel
     @Inject
     constructor(
         store: FigureStore,
+        model: AppModel,
+        clock: Clock,
     ) : ViewModel() {
+        val today =
+            combine(model.state, clock.minutes()) { app, now ->
+                app.engine.resolve(now)
+            }.stateIn(
+                viewModelScope,
+                SharingStarted.WhileSubscribed(5_000),
+                model.state.value.engine
+                    .resolve(clock.instant()),
+            )
+
         val library: StateFlow<FigureLoad> = store.state
     }

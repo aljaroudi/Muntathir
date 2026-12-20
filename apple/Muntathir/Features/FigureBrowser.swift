@@ -4,7 +4,7 @@ enum FigureRoute: Hashable, Codable {
     case tool(AppTool)
     case browser
     case profile(String)
-    case tree(String)
+    case ancestors(String)
     case observance(eventID: String, figureIDs: [String])
     case hadith
     case supplications
@@ -52,14 +52,7 @@ struct FigureBrowser: View {
     }
 
     var body: some View {
-        // A family tree spreads sideways, so it takes the whole width like the Mushaf.
-        AdaptiveSplit(restorationKey: "figures", defaultSelection: firstFigure, detailFillsWidth: { route in
-            if case .tree = route {
-                true
-            } else {
-                false
-            }
-        }) { selection in
+        AdaptiveSplit(restorationKey: "figures", defaultSelection: firstFigure) { selection in
             browser(selection: selection)
         }
     }
@@ -137,7 +130,7 @@ struct FigureBrowser: View {
 
 struct FigureDestination: View {
     let id: String
-    var showsTree = false
+    var showsAncestors = false
     @State private var library: Result<FigureLibrary, any Error>?
 
     var body: some View {
@@ -145,8 +138,8 @@ struct FigureDestination: View {
             switch library {
             case let .success(library):
                 if let figure = library.byID[id] {
-                    if showsTree {
-                        FigureFamilyTree(originalID: id, library: library)
+                    if showsAncestors {
+                        FigureAncestors(id: id, library: library)
                     } else {
                         FigureProfile(figure: figure, library: library)
                             .id(figure.id)
@@ -188,7 +181,7 @@ struct FigureRouteView: View {
         case let .tool(tool): ToolDestination(tool: tool)
         case .browser: FigureBrowser()
         case let .profile(id): FigureDestination(id: id).onscreenEntity(FigureEntity.self, id: id)
-        case let .tree(id): FigureDestination(id: id, showsTree: true)
+        case let .ancestors(id): FigureDestination(id: id, showsAncestors: true)
         case let .observance(_, figureIDs): ObservanceFigurePicker(figureIDs: figureIDs)
         case let .sermonPassage(id, title, speakerID, segment, edition, query, highlight):
             SermonDestination(id: id, title: title, speakerID: speakerID, segment: segment, edition: edition, query: query)

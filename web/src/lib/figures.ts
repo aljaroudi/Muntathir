@@ -1,5 +1,5 @@
 import dataset from '@shared/figures/figures.json'
-import schema from '@shared/figures/schema.json'
+import schema from './figures-v1.schema.json'
 
 type Claim = { citations?: { source_id: string }[]; notes?: string | Record<string, string> }
 
@@ -17,6 +17,11 @@ function legacyClaim<T extends Claim>(claim: T) {
   }
 }
 
+function legacyDate<T extends Claim & { year: number; month?: number; day?: number }>(date: T) {
+  const { year, month, day, ...claim } = date
+  return { calendar: 'hijri', ...legacyClaim(claim), start: { year, month, day } }
+}
+
 // Installed apps still consume the original string-note, required-citations contract.
 export function legacyDataset({ browser_groups: _, ...source } = dataset) {
   const people = source.people
@@ -24,18 +29,19 @@ export function legacyDataset({ browser_groups: _, ...source } = dataset) {
     .map(person => {
       const {
         verified: _,
-        birth_place: _birthPlace,
-        death_place: _deathPlace,
+        gender: _gender,
+        lineage_name: _lineage,
+        birth,
+        death,
         ...published
       } = person as typeof person & {
         verified?: boolean
-        birth_place?: Record<string, string>
-        death_place?: Record<string, string>
+        lineage_name?: Record<string, string>
       }
       return {
         ...published,
-        birth_dates: person.birth_dates.map(legacyClaim),
-        death_dates: person.death_dates.map(legacyClaim),
+        birth_dates: birth.dates.map(legacyDate),
+        death_dates: death.dates.map(legacyDate),
       }
     })
   const ids = new Set(people.map(person => person.id))
@@ -61,6 +67,7 @@ export function legacyDataset({ browser_groups: _, ...source } = dataset) {
   )
   return {
     ...source,
+    schema_version: 1,
     people,
     unions,
     parentages,
@@ -68,19 +75,7 @@ export function legacyDataset({ browser_groups: _, ...source } = dataset) {
   }
 }
 
+// Freeze the released format independently of future changes to the editable schema.
 export function legacySchema() {
-  const legacy = structuredClone(schema)
-  const { browser_groups: _, ...properties } = legacy.properties
-  const definitions = legacy.$defs as unknown as Record<
-    string,
-    { properties: Record<string, unknown>; required?: string[] }
-  >
-  delete definitions.person.properties.verified
-  delete definitions.person.properties.birth_place
-  delete definitions.person.properties.death_place
-  for (const name of ['dateClaim', 'parentage', 'union']) {
-    definitions[name].properties.notes = { type: 'string' }
-  }
-  definitions.dateClaim.required!.push('citations')
-  return { ...legacy, properties }
+  return structuredClone(schema)
 }

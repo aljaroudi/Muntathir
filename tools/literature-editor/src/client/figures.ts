@@ -24,3 +24,9 @@ export function matchFigures(figures: Figure[], value: string) {
       ),
   );
 }
+
+export function needsReview(person: Figure) {
+  return (["birth", "death"] as const).some((key) =>
+    person[key]?.dates.some((date) => date.status !== "accepted" || !date.citations?.length),
+  );
+}

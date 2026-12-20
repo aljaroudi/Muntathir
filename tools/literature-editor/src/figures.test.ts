@@ -1,3 +1,4 @@
+import { calendarEvents, calendarPath, renderCalendar } from "../../../shared/scripts/events.ts";
 import { expect, test } from "bun:test";
 import { formatFigures, upsertFigure, type FiguresFile } from "./figures.ts";
 
@@ -18,8 +19,9 @@ test("a new figure lands in exactly one group, and can move to another", () => {
     id: "test-figure",
     display_names: { en: "Test" },
     names: {},
-    birth_dates: [],
-    death_dates: [],
+    gender: "male",
+    birth: { dates: [] },
+    death: { dates: [] },
   };
   const [first, second] = data.browser_groups;
   const added = upsertFigure(data, { person, group: first!.id, isNew: true });
@@ -46,4 +48,66 @@ test("rejects taken and malformed IDs, unknown groups and schema errors", () => 
   expect(() => upsertFigure(data, { person, group: "nope", isNew: false })).toThrow(/group/);
   const broken = { ...person, display_names: {} };
   expect(() => upsertFigure(data, { person: broken, group: group!, isNew: false })).toThrow();
+});
+
+test("date edits round-trip without losing evidence or changing visibility", () => {
+  const person = structuredClone(data.people.find((p) => p.id === "muhammad-al-jawad")!);
+  const [group] = groupOf(data, person.id);
+  person.death.dates[0]!.day = 28;
+  person.death.dates[0]!.status = "disputed";
+  const saved = upsertFigure(data, { person, group: group!, isNew: false });
+  expect(saved.people.find((p) => p.id === person.id)).toEqual(person);
+  expect(calendarEvents(saved.people).find((e) => e.id === "jawad-death")?.day).toBe(28);
+  person.death.dates[0]!.day = 31;
+  expect(() => upsertFigure(data, { person, group: group!, isNew: false })).toThrow();
+});
+
+test("calendar matches shared inputs, including alternatives and corrected dates", async () => {
+  expect(await Bun.file(calendarPath).text()).toBe(renderCalendar(data.people));
+  const events = calendarEvents(data.people);
+  const dates = (id: string) =>
+    events
+      .filter((e) => e.id === id || e.id.startsWith(id + "-"))
+      .map((e) => [e.month, e.day, e.year]);
+  expect(dates("jawad-death")).toEqual([[11, 29, 220]]);
+  expect(dates("ridha-death")).toContainEqual([2, 29, 203]);
+  expect(dates("sakina-birth")).toEqual([[7, 20, 47]]);
+  expect(dates("abu-talib-death")).toEqual([[7, 26, -4]]);
+  expect(data.people.find((p) => p.id === "abu-talib")?.death.dates.map((d) => d.year)).toEqual([
+    4, 3,
+  ]);
+  expect(dates("zaynab-birth")).toEqual([[5, 5, 5]]);
+  expect(dates("hasan-death")).toEqual([
+    [2, 7, 50],
+    [2, 28, 50],
+  ]);
+  expect(events.some((e) => e.figure_ids?.includes("abu-bakr"))).toBe(false);
+  expect(data.people.some((p) => p.id === "abu-bakr")).toBe(false);
+  const standalone = calendarEvents([]);
+  expect(standalone.every((e) => !/^(Birth|Death|Martyrdom) of /.test(e.title.en!))).toBe(true);
+  expect(standalone.some((e) => e.id === "prophet-khadija-marriage")).toBe(true);
+  const ids = new Set(data.people.map((p) => p.id));
+  for (const event of events) {
+    expect(event.figure_ids?.every((id) => ids.has(id)) ?? true).toBe(true);
+    expect(Object.keys(event.title).length).toBe(15);
+  }
+});
+
+test("only complete Hijri claims from verified figures create anniversaries", () => {
+  const person = {
+    id: "test",
+    verified: true,
+    display_names: { en: "Test" },
+    gender: "male",
+    birth: { dates: [] },
+    death: {
+      dates: [
+        { year: 1, era: "AH", status: "accepted" },
+        { year: 1, month: 2, day: 3, era: "CE", status: "accepted" },
+        { year: 1, month: 1, day: 10, era: "AH", status: "accepted" },
+      ],
+    },
+  };
+  expect(calendarEvents([person]).filter((e) => e.figure_ids?.includes(person.id))).toHaveLength(1);
+  expect(calendarEvents([{ ...person, verified: false }])).toEqual(calendarEvents([]));
 });

@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { matchFigures, searchNames } from "./figures";
+import { matchFigures, searchNames, needsReview } from "./figures";
 import { rank } from "./fuzzy";
 import type { Figure } from "./state";
 
@@ -30,4 +30,18 @@ test("other names match as substrings only, not scattered letters", () => {
       () => ["abc"],
     ),
   ).toEqual([]);
+});
+
+test("date review includes missing evidence and alternate reports", () => {
+  const claim = {
+    era: "AH",
+    year: 11,
+    original: "11 AH",
+    status: "accepted",
+    precision: "exact",
+  };
+  const figure = { id: "example", display_names: { en: "Example" }, birth: { dates: [claim] } };
+  expect(needsReview(figure)).toBe(true);
+  expect(needsReview(figures.find((p) => p.id === "abu-talib")!)).toBe(true);
+  expect(needsReview(figures.find((p) => p.id === "muhammad-al-mahdi")!)).toBe(false);
 });

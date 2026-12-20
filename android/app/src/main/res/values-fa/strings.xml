@@ -42,7 +42,6 @@
     <string name="bce">پ. م.</string>
     <string name="bh">پ. ه‍.</string>
     <string name="back">بازگشت</string>
-    <string name="back_to_original_figure">بازگشت به شخصیت نخست</string>
     <string name="beads_counted">تسبیح‌های شمرده‌شده</string>
     <string name="bell">زنگ</string>
     <string name="birth">تولد</string>
@@ -118,7 +117,7 @@
     <string name="expected_x">پیش‌بینی‌شده: %s</string>
     <string name="fajr">صبح</string>
     <string name="fajr_prayer">نماز صبح</string>
-    <string name="family_tree">شجره‌نامه</string>
+    <string name="ancestors">نیاکان</string>
     <string name="father">پدر</string>
     <string name="figures">شخصیت‌ها</string>
     <string name="figures_unavailable">شخصیت‌ها در دسترس نیستند</string>
@@ -126,7 +125,6 @@
     <string name="finding_your_precise_current_location">در حال یافتن موقعیت مکانی دقیق فعلی شما…</string>
     <string name="finish_setup">پایان راه‌اندازی</string>
     <string name="first_sujood">سجده اول</string>
-    <string name="from_x_to_x">%1$s – %2$s</string>
     <string name="full_siblings">خواهران و برادران تنی</string>
     <string name="future_dates_are_estimates_until_the_month_s_moo">تاریخ‌های آینده تخمینی هستند تا رؤیت هلال ماه تأیید شود یا ماه آغاز شود.</string>
     <string name="get_started">شروع</string>
@@ -319,8 +317,8 @@
     <string name="share_as_image">اشتراک‌گذاری به‌صورت تصویر</string>
     <string name="show_arabic_diacritics">نمایش اعراب عربی</string>
     <string name="show_feels_like_temperature">نمایش دمای محسوس</string>
-    <string name="show_fewer_laqabs">نمایش لقب‌های کمتر</string>
-    <string name="show_more_laqabs">نمایش لقب‌های بیشتر</string>
+    <string name="show_less">نمایش کمتر</string>
+    <string name="show_more">نمایش بیشتر</string>
     <string name="siblings">خواهران و برادران</string>
     <string name="silent">بی‌صدا</string>
     <string name="silent_reminders_at_sunset_for_observances_begin">یادآوری‌های بی‌صدا هنگام غروب برای مناسبت‌هایی که امشب آغاز می‌شوند.</string>
@@ -400,7 +398,7 @@
     <string name="verse_unavailable">آیه در دسترس نیست</string>
     <string name="verses">آیات</string>
     <string name="vertical_layout">چیدمان عمودی</string>
-    <string name="view_profile">نمایش نمایه</string>
+    <string name="lineage">نسب</string>
     <string name="visibility">نمایش</string>
     <string name="weather">آب‌وهوا</string>
     <string name="weather_unavailable">آب‌وهوا در دسترس نیست</string>
@@ -425,5 +423,4 @@
     <string name="person">شخص</string>
     <string name="word_meaning">معنی واژه</string>
     <string name="search_literature">جستجو در ادبیات</string>
-    <string name="mother_name">مادر: %1$s</string>
 </resources>

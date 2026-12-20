@@ -42,7 +42,6 @@
     <string name="bce">av. J.-C.</string>
     <string name="bh">av. H.</string>
     <string name="back">Retour</string>
-    <string name="back_to_original_figure">Revenir à la personne initiale</string>
     <string name="beads_counted">Grains comptés</string>
     <string name="bell">Cloche</string>
     <string name="birth">Naissance</string>
@@ -118,7 +117,7 @@
     <string name="expected_x">Prévu : %s</string>
     <string name="fajr">Fajr</string>
     <string name="fajr_prayer">Prière du Fajr</string>
-    <string name="family_tree">Arbre généalogique</string>
+    <string name="ancestors">Ancêtres</string>
     <string name="father">Père</string>
     <string name="figures">Personnalités</string>
     <string name="figures_unavailable">Personnalités indisponibles</string>
@@ -126,7 +125,6 @@
     <string name="finding_your_precise_current_location">Recherche de votre position actuelle précise…</string>
     <string name="finish_setup">Terminer la configuration</string>
     <string name="first_sujood">Première prosternation</string>
-    <string name="from_x_to_x">%1$s – %2$s</string>
     <string name="full_siblings">Frères et sœurs germains</string>
     <string name="future_dates_are_estimates_until_the_month_s_moo">Les dates futures sont estimatives jusqu’à la confirmation de l’observation du croissant lunaire ou au début du mois.</string>
     <string name="get_started">Commencer</string>
@@ -319,8 +317,8 @@
     <string name="share_as_image">Partager en image</string>
     <string name="show_arabic_diacritics">Afficher les signes diacritiques arabes</string>
     <string name="show_feels_like_temperature">Afficher la température ressentie</string>
-    <string name="show_fewer_laqabs">Afficher moins de surnoms</string>
-    <string name="show_more_laqabs">Afficher plus de surnoms</string>
+    <string name="show_less">Afficher moins</string>
+    <string name="show_more">Afficher plus</string>
     <string name="siblings">Frères et sœurs</string>
     <string name="silent">Silencieux</string>
     <string name="silent_reminders_at_sunset_for_observances_begin">Rappels silencieux au coucher du soleil pour les commémorations commençant ce soir.</string>
@@ -400,7 +398,7 @@
     <string name="verse_unavailable">Verset indisponible</string>
     <string name="verses">Versets</string>
     <string name="vertical_layout">Disposition verticale</string>
-    <string name="view_profile">Voir le profil</string>
+    <string name="lineage">Ascendance</string>
     <string name="visibility">Visibilité</string>
     <string name="weather">Météo</string>
     <string name="weather_unavailable">Météo indisponible</string>
@@ -425,5 +423,4 @@
     <string name="person">Personne</string>
     <string name="word_meaning">Sens du mot</string>
     <string name="search_literature">Rechercher dans la littérature</string>
-    <string name="mother_name">Mère : %1$s</string>
 </resources>

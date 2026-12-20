@@ -232,7 +232,7 @@ struct AdaptiveSplit<ListContent: View>: View {
             }
             save(route)
         }
-        // A pushed route counts too, like a family tree opened from a profile.
+        // A pushed route can also request the full width.
         let fillsWidth = [state.selection, state.detailPath.last].contains { $0.map(detailFillsWidth) ?? false }
         return Group {
             if threeColumn {

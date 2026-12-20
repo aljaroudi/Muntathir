@@ -764,9 +764,25 @@ dialog::backdrop {
   gap: 0.9rem;
   padding: 1.1rem 1.3rem 1rem;
 }
+#figureDates,
+#figureDates section,
 #figureEditor .languages {
   display: grid;
   gap: 0.9rem;
+}
+#figureEditor .languages details {
+  grid-column: 1 / -1;
+}
+#figureEditor summary {
+  cursor: pointer;
+  padding: 0.4rem 0;
+  font-weight: 600;
+}
+#figureDates button {
+  justify-self: start;
+}
+#figureDates a {
+  color: inherit;
 }
 #figureEditor .field.check {
   grid-template-columns: auto 1fr;

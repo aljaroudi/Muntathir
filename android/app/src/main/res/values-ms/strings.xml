@@ -41,7 +41,6 @@
     <string name="bce">SM</string>
     <string name="bh">SH</string>
     <string name="back">Kembali</string>
-    <string name="back_to_original_figure">Kembali ke tokoh asal</string>
     <string name="beads_counted">Biji tasbih dikira</string>
     <string name="bell">Loceng</string>
     <string name="birth">Kelahiran</string>
@@ -117,7 +116,7 @@
     <string name="expected_x">Jangkaan: %s</string>
     <string name="fajr">Subuh</string>
     <string name="fajr_prayer">Solat Subuh</string>
-    <string name="family_tree">Salasilah keluarga</string>
+    <string name="ancestors">Leluhur</string>
     <string name="father">Bapa</string>
     <string name="figures">Tokoh</string>
     <string name="figures_unavailable">Data tokoh tidak tersedia</string>
@@ -125,7 +124,6 @@
     <string name="finding_your_precise_current_location">Mencari lokasi semasa anda yang tepat…</string>
     <string name="finish_setup">Selesaikan persediaan</string>
     <string name="first_sujood">Sujud pertama</string>
-    <string name="from_x_to_x">%1$s – %2$s</string>
     <string name="full_siblings">Adik-beradik kandung</string>
     <string name="future_dates_are_estimates_until_the_month_s_moo">Tarikh akan datang ialah anggaran sehingga cerapan anak bulan disahkan atau bulan tersebut bermula.</string>
     <string name="get_started">Bermula</string>
@@ -318,8 +316,8 @@
     <string name="share_as_image">Kongsi sebagai imej</string>
     <string name="show_arabic_diacritics">Paparkan baris Arab</string>
     <string name="show_feels_like_temperature">Tunjukkan suhu dirasai</string>
-    <string name="show_fewer_laqabs">Tunjukkan lebih sedikit gelaran</string>
-    <string name="show_more_laqabs">Tunjukkan lebih banyak gelaran</string>
+    <string name="show_less">Tunjukkan kurang</string>
+    <string name="show_more">Tunjukkan lagi</string>
     <string name="siblings">Adik-beradik</string>
     <string name="silent">Senyap</string>
     <string name="silent_reminders_at_sunset_for_observances_begin">Peringatan senyap ketika matahari terbenam untuk peristiwa yang bermula malam ini.</string>
@@ -399,7 +397,7 @@
     <string name="verse_unavailable">Ayat tidak tersedia</string>
     <string name="verses">Ayat</string>
     <string name="vertical_layout">Susun atur menegak</string>
-    <string name="view_profile">Lihat profil</string>
+    <string name="lineage">Nasab</string>
     <string name="visibility">Keterlihatan</string>
     <string name="weather">Cuaca</string>
     <string name="weather_unavailable">Cuaca tidak tersedia</string>
@@ -424,5 +422,4 @@
     <string name="person">Individu</string>
     <string name="word_meaning">Makna perkataan</string>
     <string name="search_literature">Cari kesusasteraan</string>
-    <string name="mother_name">Ibu: %1$s</string>
 </resources>

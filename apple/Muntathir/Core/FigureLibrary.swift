@@ -52,31 +52,74 @@ struct Figure: Decodable, Identifiable, Sendable {
     let verified: Bool?
     let displayNames: [String: String]
     let names: [String: Names]
-    let birthPlace: [String: String]?
-    let deathPlace: [String: String]?
-    let birthDates: [FigureDate]
-    let deathDates: [FigureDate]
+    let gender: String?
+    let lineageName: [String: String]?
+    struct LifeEvent: Decodable, Sendable {
+        let dates: [FigureDate]
+        let place: [String: String]?
+    }
+
+    let birth: LifeEvent
+    let death: LifeEvent
+    var birthPlace: [String: String]? {
+        birth.place
+    }
+
+    var deathPlace: [String: String]? {
+        death.place
+    }
+
+    var birthDates: [FigureDate] {
+        birth.dates
+    }
+
+    var deathDates: [FigureDate] {
+        death.dates
+    }
+
+    private enum CodingKeys: CodingKey {
+        case id, verified, displayNames, names, gender, lineageName, notes
+        case birth, death, birthDates, deathDates, birthPlace, deathPlace
+    }
+
+    init(from decoder: Decoder) throws {
+        let data = try decoder.container(keyedBy: CodingKeys.self)
+        id = try data.decode(String.self, forKey: .id)
+        verified = try data.decodeIfPresent(Bool.self, forKey: .verified)
+        gender = try data.decodeIfPresent(String.self, forKey: .gender)
+        lineageName = try data.decodeIfPresent([String: String].self, forKey: .lineageName)
+        displayNames = try data.decode([String: String].self, forKey: .displayNames)
+        names = try data.decode([String: Names].self, forKey: .names)
+        notes = try data.decodeIfPresent([String: String].self, forKey: .notes)
+        /// Installed asset packs may still have separate date and place fields.
+        func event(_ key: CodingKeys, _ dates: CodingKeys, _ place: CodingKeys) throws -> LifeEvent {
+            try data.decodeIfPresent(LifeEvent.self, forKey: key) ?? LifeEvent(
+                dates: data.decode([FigureDate].self, forKey: dates),
+                place: data.decodeIfPresent([String: String].self, forKey: place)
+            )
+        }
+        birth = try event(.birth, .birthDates, .birthPlace)
+        death = try event(.death, .deathDates, .deathPlace)
+    }
+
     let notes: [String: String]?
 
     /// Estimate at the precision shared by the recorded dates.
     var age: DateComponents? {
+        age(on: nil)
+    }
+
+    func age(on today: DateComponents?) -> DateComponents? {
         let births = birthDates.filter { $0.status == .accepted }
         let deaths = deathDates.filter { $0.status == .accepted }
         for birth in births.isEmpty ? birthDates : births {
+            if id == "muhammad-al-mahdi", birth.calendar == .hijri, let today, let year = today.year {
+                return birth.elapsed(until: year, month: today.month, day: today.day)
+            }
             for death in deaths.isEmpty ? deathDates : deaths where birth.calendar == death.calendar {
-                let birthYear = birth.era == .bh || birth.era == .bce ? 1 - birth.start.year : birth.start.year
-                let deathYear = death.era == .bh || death.era == .bce ? 1 - death.start.year : death.start.year
-                let years = deathYear - birthYear
-                guard years >= 0 else { continue }
-                guard let birthMonth = birth.start.month, let deathMonth = death.start.month else {
-                    return DateComponents(year: years)
+                if let age = birth.elapsed(until: death.signedYear, month: death.month, day: death.day) {
+                    return age
                 }
-                var months = years * 12 + deathMonth - birthMonth
-                if let birthDay = birth.start.day, let deathDay = death.start.day, deathDay < birthDay {
-                    months -= 1
-                }
-                guard months >= 0 else { continue }
-                return DateComponents(year: months / 12, month: months % 12)
             }
         }
         return nil
@@ -129,35 +172,50 @@ struct FigureCitation: Decodable, Sendable {
 struct FigureDate: Decodable, Hashable, Sendable {
     enum CalendarKind: String, Decodable, Sendable { case gregorian, julian, hijri }
     enum Era: String, Decodable, Sendable { case ce = "CE", bce = "BCE", ah = "AH", bh = "BH" }
-    enum Precision: String, Decodable, Sendable { case exact, approximate, range }
+    enum Precision: String, Decodable, Sendable { case exact, approximate }
 
-    struct Point: Decodable, Hashable, Sendable {
-        let year: Int
-        let month: Int?
-        let day: Int?
+    let year: Int
+    let month: Int?
+    let day: Int?
+
+    var signedYear: Int {
+        era == .bh || era == .bce ? 1 - year : year
+    }
+
+    func elapsed(until endYear: Int, month endMonth: Int?, day endDay: Int?) -> DateComponents? {
+        let years = endYear - signedYear
+        guard years >= 0 else { return nil }
+        guard let month, let endMonth else { return DateComponents(year: years) }
+        var months = years * 12 + endMonth - month
+        if let day, let endDay, endDay < day {
+            months -= 1
+        }
+        guard months >= 0 else { return nil }
+        return DateComponents(year: months / 12, month: months % 12)
     }
 
     let calendar: CalendarKind
     let era: Era
     let precision: Precision
-    let start: Point
-    let end: Point?
     let original: String
     let status: FigureClaimStatus
     let citations: [FigureCitation]
     let notes: FigureNotes?
 
     private enum CodingKeys: String, CodingKey {
-        case calendar, era, precision, start, end, original, status, citations, notes
+        case calendar, era, precision, year, month, day, original, status, citations, notes, start
     }
 
     init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
-        calendar = try values.decode(CalendarKind.self, forKey: .calendar)
+        calendar = try values.decodeIfPresent(CalendarKind.self, forKey: .calendar) ?? .hijri
         era = try values.decode(Era.self, forKey: .era)
         precision = try values.decode(Precision.self, forKey: .precision)
-        start = try values.decode(Point.self, forKey: .start)
-        end = try values.decodeIfPresent(Point.self, forKey: .end)
+        // Installed asset packs can outlive the app version that downloaded them.
+        let date = try values.contains(.year) ? values : values.nestedContainer(keyedBy: CodingKeys.self, forKey: .start)
+        year = try date.decode(Int.self, forKey: .year)
+        month = try date.decodeIfPresent(Int.self, forKey: .month)
+        day = try date.decodeIfPresent(Int.self, forKey: .day)
         original = try values.decode(String.self, forKey: .original)
         status = try values.decode(FigureClaimStatus.self, forKey: .status)
         citations = try values.decodeIfPresent([FigureCitation].self, forKey: .citations) ?? []
@@ -166,15 +224,16 @@ struct FigureDate: Decodable, Hashable, Sendable {
 
     static func == (lhs: Self, rhs: Self) -> Bool {
         lhs.calendar == rhs.calendar && lhs.era == rhs.era && lhs.precision == rhs.precision
-            && lhs.start == rhs.start && lhs.end == rhs.end && lhs.original == rhs.original && lhs.status == rhs.status
+            && lhs.year == rhs.year && lhs.month == rhs.month && lhs.day == rhs.day && lhs.original == rhs.original && lhs.status == rhs.status
     }
 
     func hash(into hasher: inout Hasher) {
         hasher.combine(calendar)
         hasher.combine(era)
         hasher.combine(precision)
-        hasher.combine(start)
-        hasher.combine(end)
+        hasher.combine(year)
+        hasher.combine(month)
+        hasher.combine(day)
         hasher.combine(original)
         hasher.combine(status)
     }
@@ -266,7 +325,7 @@ struct FigureLibrary: Sendable {
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
         let dataset = try decoder.decode(Dataset.self, from: data)
-        guard dataset.schemaVersion == 1 else { throw Failure.unsupportedVersion }
+        guard (1 ... 2).contains(dataset.schemaVersion) else { throw Failure.unsupportedVersion }
         let ids = Set(dataset.people.map(\.id))
         let unionIDs = Set(dataset.unions.map(\.id))
         guard ids.count == dataset.people.count, unionIDs.count == dataset.unions.count,
@@ -334,6 +393,84 @@ struct FigureLibrary: Sendable {
                 $0.range(of: query, options: [.caseInsensitive, .diacriticInsensitive], locale: locale) != nil
             }
         }
+    }
+
+    func lineage(of id: String, locale: Locale) -> String? {
+        guard var person = byID[id], person.gender != nil else { return nil }
+        let language = locale.language.languageCode?.identifier ?? "en"
+        let arabic = ["ar", "fa", "ur"].contains(language)
+        let tag = arabic ? "ar" : "en"
+        func name(_ figure: Figure) -> String? {
+            figure.lineageName?[tag] ?? figure.names[tag]?[.personal].first
+        }
+        guard var result = name(person) else { return nil }
+        // A kunya takes the nominative only at the head of the chain.
+        if result.hasPrefix("أبي ") {
+            result = "أبو " + result.dropFirst(4)
+        }
+        if result.hasPrefix("Abi ") {
+            result = "Abu " + result.dropFirst(4)
+        }
+        var seen: Set<String> = [id]
+        while true {
+            let fathers = Set(parents[person.id, default: []].filter(\.isDefault).compactMap(\.fatherId))
+            guard fathers.count == 1, let next = fathers.first, !seen.contains(next),
+                  let father = byID[next], let fatherName = name(father) else { break }
+            let female = person.gender == "female"
+            let connector = if arabic {
+                female ? "بنت" : "بن"
+            } else {
+                if ["ms", "id"].contains(language) {
+                    female ? "binti" : "bin"
+                } else {
+                    female ? "bint" : "ibn"
+                }
+            }
+            result += " \(connector) \(fatherName)"
+            seen.insert(next)
+            person = father
+        }
+        return seen.count > 1 ? result : nil
+    }
+
+    struct Ancestor: Identifiable {
+        let person: Figure
+        let isMother: Bool
+        let column: Int
+        let childColumn: Int
+        var id: String {
+            person.id
+        }
+    }
+
+    /// The first parent continues the child's column. Reserve the entire subtree
+    /// before placing the other parent, so neighboring branches cannot cross.
+    func ancestors(of id: String) -> [[Ancestor]] {
+        var seen: Set<String> = [id]
+        var rows: [[Ancestor]] = []
+        var lastColumn = 0
+        func visit(_ child: String, column: Int, depth: Int) {
+            var first = true
+            for claim in parents[child, default: []] where claim.isDefault {
+                for parent in claim.parentIDs {
+                    guard let person = byID[parent], seen.insert(parent).inserted else { continue }
+                    if depth == rows.count {
+                        rows.append([])
+                    }
+                    // A leaf can sit beside its partner even if the next row is wider.
+                    let continues = parents[parent, default: []].contains(where: \.isDefault)
+                    let occupied = continues ? lastColumn : (rows[depth].last?.column ?? column)
+                    let position = first ? column : occupied + 1
+                    lastColumn = max(lastColumn, position)
+                    first = false
+                    rows[depth].append(Ancestor(person: person, isMother: parent == claim.motherId,
+                                                column: position, childColumn: column))
+                    visit(parent, column: position, depth: depth + 1)
+                }
+            }
+        }
+        visit(id, column: 0, depth: 0)
+        return rows
     }
 
     func siblings(of id: String, account: FigureParentage?) -> [SiblingDegree: [Figure]] {

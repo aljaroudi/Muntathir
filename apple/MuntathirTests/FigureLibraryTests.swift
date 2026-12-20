@@ -69,6 +69,40 @@ struct FigureLibraryTests {
         #expect(library.byID["abbas-ibn-ali"]?.deathPlace?["en"] == "Karbala")
     }
 
+    @Test func packReaderInstallsCachedDatesWithNestedComponents() async throws {
+        let data = """
+        {"schema_version":1,"people":[{"id":"example","verified":true,"display_names":{"en":"Example"},
+        "names":{},"birth_dates":[{"calendar":"hijri","era":"BH","precision":"exact",
+        "start":{"year":53,"month":3,"day":17},"original":"17 Rabi I 53 BH","status":"accepted"}],
+        "death_dates":[]}],"parentages":[],"unions":[],"sources":[]}
+        """
+        let url = URL.temporaryDirectory.appending(path: "figures-\(UUID().uuidString).json")
+        try Data(data.utf8).write(to: url)
+        defer { try? FileManager.default.removeItem(at: url) }
+        let reader = FigureReader()
+        try await reader.install(url)
+        let birth = try #require(await reader.library?.byID["example"]?.birthDates.first)
+        #expect(birth.year == 53 && birth.month == 3 && birth.day == 17 && birth.era == .bh)
+    }
+
+    @Test func incompatibleUpdateKeepsWorkingFigures() async throws {
+        let directory = URL.temporaryDirectory.appending(path: UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let current = directory.appending(path: "current.json")
+        let staged = directory.appending(path: "staged.json")
+        let data = try Data(contentsOf: #require(Bundle(for: BundleToken.self).url(forResource: "figures", withExtension: "json")))
+        try data.write(to: current)
+        let reader = FigureReader()
+        try await reader.install(current)
+        var future = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        future["schema_version"] = 3
+        try JSONSerialization.data(withJSONObject: future).write(to: staged)
+        await #expect(throws: HadithDatabaseError.incompatible) { try await reader.replace(current, with: staged) }
+        #expect(try Data(contentsOf: current) == data)
+        #expect(await reader.library?.byID["muhammad-al-mahdi"]?.birthDates.first?.calendar == .hijri)
+    }
+
     @Test func packReaderRejectsUnreadableFigures() async throws {
         let url = URL.temporaryDirectory.appending(path: "figures-\(UUID().uuidString).json")
         try Data("{\"people\": 1}".utf8).write(to: url)
@@ -97,7 +131,7 @@ struct FigureLibraryTests {
     }
 
     @Test func claimNotesAcceptLocalizedAndLegacyTextAndCitationsCanBeAbsent() throws {
-        let base = #"{"calendar":"hijri","era":"AH","precision":"exact","start":{"year":61,"month":1,"day":10},"original":"61 AH","status":"accepted","notes":NOTES}"#
+        let base = #"{"calendar":"hijri","era":"AH","precision":"exact","year":61,"month":1,"day":10,"original":"61 AH","status":"accepted","notes":NOTES}"#
         for notes in [#"{"ar":"ملاحظة","en":"Note"}"#, #""Note""#] {
             let date = try JSONDecoder().decode(FigureDate.self, from: Data(base.replacingOccurrences(of: "NOTES", with: notes).utf8))
             #expect(date.citations.isEmpty)
@@ -128,7 +162,7 @@ struct FigureLibraryTests {
                 "qasim-ibn-al-hasan", "qasim-ibn-al-kadhim", "muslim-ibn-aqil",
             ],
             ["salman-al-muhammadi", "abu-dharr-al-ghifari", "miqdad-ibn-al-aswad", "ammar-ibn-yasir"],
-            ["hani-ibn-urwa", "jabir-ibn-abdullah"],
+            ["hani-ibn-urwa", "jabir-ibn-abdullah", "ali-ibn-muhammad-al-samarri"],
         ])
 
         let results = library.browserSections(matching: "abbas ibn ali", locale: locale)
@@ -197,7 +231,7 @@ struct FigureLibraryTests {
                 point += #","day":\#(day)"#
             }
             return """
-            [{"calendar":"\(calendar)","era":"\(era)","precision":"approximate","start":{\(point)},"original":"estimate","status":"accepted"}]
+            [{"calendar":"\(calendar)","era":"\(era)","precision":"approximate",\(point),"original":"estimate","status":"accepted"}]
             """
         }
         #expect(try person(birth: date(26), death: date(61)).age == DateComponents(year: 35))
@@ -215,6 +249,31 @@ struct FigureLibraryTests {
         #expect(try person(birth: date(26, month: 12, day: 20), death: date(28, month: 1, day: 20)).age == DateComponents(year: 1, month: 1))
         #expect(try person(birth: date(26, month: 12), death: date(26, month: 11)).age == nil)
         #expect(try person(birth: date(26, month: 12, day: 20), death: date(26, month: 12, day: 19)).age == nil)
+    }
+
+    @Test func currentAgeAndAncestry() throws {
+        let library = try productionLibrary()
+        let mahdi = try #require(library.byID["muhammad-al-mahdi"])
+        #expect(mahdi.age(on: DateComponents(year: 1448, month: 8, day: 14)) == DateComponents(year: 1192, month: 11))
+        #expect(mahdi.age(on: DateComponents(year: 1448, month: 8, day: 15)) == DateComponents(year: 1193, month: 0))
+        let ar = Locale(identifier: "ar")
+        #expect(library.lineage(of: "abu-talib", locale: ar) == "أبو طالب بن عبد المطلب")
+        #expect(library.lineage(of: mahdi.id, locale: ar) == "الحجة بن الحسن بن علي بن محمد بن علي بن موسى بن جعفر بن محمد بن علي بن الحسين بن علي بن أبي طالب بن عبد المطلب")
+        #expect(library.lineage(of: "zaynab-bint-ali", locale: ar) == "زينب بنت علي بن أبي طالب بن عبد المطلب")
+        #expect(library.lineage(of: "zaynab-bint-ali", locale: Locale(identifier: "en")) == "Zaynab bint Ali ibn Abi Talib ibn Abd al-Muttalib")
+        let rows = library.ancestors(of: mahdi.id)
+        let pair = try #require(rows.firstIndex { $0.contains { $0.id == "fatima-al-zahra" } })
+        #expect(rows[pair].map(\.id) == ["ali-ibn-abi-talib", "fatima-al-zahra"])
+        let next = rows[pair + 1]
+        #expect(next.map(\.id) == ["abu-talib", "prophet-muhammad", "khadija-bint-khuwaylid"])
+        #expect(next.map(\.column) == [0, 1, 2])
+        #expect(next.map(\.childColumn) == [0, 1, 1])
+        let ancestors = rows.flatMap { $0.map(\.id) }
+        #expect(ancestors.contains("prophet-muhammad"))
+        #expect(ancestors.contains("fatima-al-zahra"))
+        #expect(Set(ancestors).count == ancestors.count)
+        #expect(!ancestors.contains(mahdi.id))
+        #expect(library.ancestors(of: "unknown").isEmpty)
     }
 
     private func productionLibrary() throws -> FigureLibrary {

@@ -15,15 +15,26 @@ export type Cursor = Partial<Draft> & {
 export type DocumentFile =
   Poem | { poem: Poem; cursor?: Cursor; source?: string; baseline?: string };
 export type LibraryPoem = { id: string; title: string; authors: string[] };
+export type FigureDate = {
+  year?: number;
+  month?: number;
+  day?: number;
+  era: string;
+  precision: string;
+  original: string;
+  status: string;
+  citations?: { source_id: string; locator: string; quote?: string }[];
+  notes?: Record<string, string>;
+};
 export type Figure = {
   id: string;
   verified?: boolean;
   display_names: Record<string, string>;
   names?: Record<string, Record<string, string | string[]>>;
-  birth_dates?: unknown[];
-  death_dates?: unknown[];
-  birth_place?: Record<string, string>;
-  death_place?: Record<string, string>;
+  gender?: string;
+  lineage_name?: Record<string, string>;
+  birth?: { dates: FigureDate[]; place?: Record<string, string> };
+  death?: { dates: FigureDate[]; place?: Record<string, string> };
   notes?: Record<string, string>;
   [key: string]: unknown;
 };

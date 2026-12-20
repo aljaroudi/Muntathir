@@ -42,7 +42,6 @@
     <string name="bce">a. C.</string>
     <string name="bh">a. H.</string>
     <string name="back">Atrás</string>
-    <string name="back_to_original_figure">Volver a la figura inicial</string>
     <string name="beads_counted">Cuentas contadas</string>
     <string name="bell">Campana</string>
     <string name="birth">Nacimiento</string>
@@ -118,7 +117,7 @@
     <string name="expected_x">Previsto: %s</string>
     <string name="fajr">Fajr</string>
     <string name="fajr_prayer">Oración del Fajr</string>
-    <string name="family_tree">Árbol genealógico</string>
+    <string name="ancestors">Antepasados</string>
     <string name="father">Padre</string>
     <string name="figures">Personajes</string>
     <string name="figures_unavailable">Personajes no disponibles</string>
@@ -126,7 +125,6 @@
     <string name="finding_your_precise_current_location">Buscando tu ubicación actual precisa…</string>
     <string name="finish_setup">Finalizar configuración</string>
     <string name="first_sujood">Primera postración</string>
-    <string name="from_x_to_x">%1$s – %2$s</string>
     <string name="full_siblings">Hermanos de padre y madre</string>
     <string name="future_dates_are_estimates_until_the_month_s_moo">Las fechas futuras son estimaciones hasta que se confirme el avistamiento lunar del mes o comience el mes.</string>
     <string name="get_started">Comenzar</string>
@@ -319,8 +317,8 @@
     <string name="share_as_image">Compartir como imagen</string>
     <string name="show_arabic_diacritics">Mostrar signos diacríticos árabes</string>
     <string name="show_feels_like_temperature">Mostrar sensación térmica</string>
-    <string name="show_fewer_laqabs">Mostrar menos epítetos</string>
-    <string name="show_more_laqabs">Mostrar más epítetos</string>
+    <string name="show_less">Mostrar menos</string>
+    <string name="show_more">Mostrar más</string>
     <string name="siblings">Hermanos</string>
     <string name="silent">Silencio</string>
     <string name="silent_reminders_at_sunset_for_observances_begin">Recordatorios silenciosos al atardecer para las conmemoraciones que comienzan esta tarde.</string>
@@ -400,7 +398,7 @@
     <string name="verse_unavailable">Aleya no disponible</string>
     <string name="verses">Aleyas</string>
     <string name="vertical_layout">Diseño vertical</string>
-    <string name="view_profile">Ver perfil</string>
+    <string name="lineage">Linaje</string>
     <string name="visibility">Visibilidad</string>
     <string name="weather">Tiempo</string>
     <string name="weather_unavailable">Tiempo no disponible</string>
@@ -425,5 +423,4 @@
     <string name="person">Persona</string>
     <string name="word_meaning">Significado de la palabra</string>
     <string name="search_literature">Buscar en literatura</string>
-    <string name="mother_name">Madre: %1$s</string>
 </resources>

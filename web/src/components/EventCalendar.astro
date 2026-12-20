@@ -1,7 +1,7 @@
 ---
 import { Font } from "astro:assets";
 import "@/styles/global.css";
-import events from "@shared/events.json";
+import events from "@shared/generated/events.json";
 import feed from "@public/calendar/corrections-v1.json";
 import { calendarStarts, currentMonthIndex, validateEvents } from "@/calendar";
 import { calendarCopy, calendarYears, calendarPath, renderCalendar } from "@/calendar-view";

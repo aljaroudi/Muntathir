@@ -27,6 +27,7 @@ extension FigureLibrary.SiblingDegree {
 
 struct FigureProfile: View {
     @Environment(\.locale) private var locale
+    @Environment(AppModel.self) private var model
     @State private var laqabsExpanded = false
     let figure: Figure
     let library: FigureLibrary
@@ -52,18 +53,15 @@ struct FigureProfile: View {
             Section {
                 lifeEvent("Birth", dates: figure.birthDates, place: birthplace)
                 lifeEvent("Death", dates: figure.deathDates, place: deathplace)
-                if let age = figure.age {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Estimated age").font(.subheadline).foregroundStyle(.secondary)
-                        Text(verbatim: formattedAge(age))
+                if figure.id == "muhammad-al-mahdi" {
+                    TimelineView(.everyMinute) { context in
+                        let day = model.engine.resolve(context.date)
+                        ageRow(figure.age(on: DateComponents(year: day.month.year, month: day.month.month, day: day.day)))
                     }
-                    .accessibilityIdentifier("figure-age")
+                } else {
+                    ageRow(figure.age)
                 }
             }
-            NavigationLink(value: FigureRoute.tree(id)) {
-                Label("Family tree", systemImage: "person.3")
-            }
-            .accessibilityIdentifier("figure-family-tree")
             ForEach(Figure.NameKind.allCases.filter { $0 != .personal }, id: \.self) { kind in
                 let names = Array(Set(figure.names(kind, locale: locale).filter { kind != .full || ($0 != title && $0 != fullName) })).sorted()
                 let hasMoreLaqabs = kind == .laqab && names.count > 3
@@ -77,9 +75,9 @@ struct FigureProfile: View {
                                 withAnimation { laqabsExpanded.toggle() }
                             } label: {
                                 if laqabsExpanded {
-                                    Text("Show fewer laqabs")
+                                    Text("Show less")
                                 } else {
-                                    Text("Show more laqabs")
+                                    Text("Show more")
                                 }
                             }
                         }
@@ -90,7 +88,14 @@ struct FigureProfile: View {
                 Section("Notes") { Text(verbatim: notes) }
             }
             if !parents.isEmpty {
-                Section("Parents") {
+                Section("Lineage") {
+                    if !primary.isEmpty {
+                        NavigationLink(value: FigureRoute.ancestors(id)) {
+                            Text(library.lineage(of: id, locale: locale) ?? String(localized: "Ancestors"))
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .accessibilityIdentifier("figure-ancestors")
+                    }
                     ForEach(parents) { claim in
                         relative(claim.fatherId, role: "Father")
                         relative(claim.motherId, role: "Mother")
@@ -153,6 +158,17 @@ struct FigureProfile: View {
         .inlineNavigationTitle()
     }
 
+    @ViewBuilder
+    private func ageRow(_ age: DateComponents?) -> some View {
+        if let age {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Estimated age").font(.subheadline).foregroundStyle(.secondary)
+                Text(verbatim: formattedAge(age))
+            }
+            .accessibilityIdentifier("figure-age")
+        }
+    }
+
     private func formattedAge(_ age: DateComponents) -> String {
         var calendar = Calendar(identifier: .gregorian)
         calendar.locale = locale
@@ -167,7 +183,7 @@ struct FigureProfile: View {
     @ViewBuilder
     private func relative(_ id: String?, role: LocalizedStringKey? = nil) -> some View {
         if let id, let person = library.byID[id] {
-            // A route in the stack's path, like the family tree's, so the profile stays open when the window
+            // A route in the stack's path, so the profile stays open when the window
             // changes size and the split hands its path over.
             NavigationLink(value: FigureRoute.profile(id)) {
                 if let role {
@@ -201,5 +217,80 @@ struct FigureProfile: View {
 extension [FigureParentage] {
     var firstID: String? {
         first?.id
+    }
+}
+
+struct FigureAncestors: View {
+    @Environment(\.locale) private var locale
+    @ScaledMetric(relativeTo: .body) private var cardWidth: CGFloat = 154
+    private let gap: CGFloat = 16
+    let id: String
+    let library: FigureLibrary
+
+    var body: some View {
+        let rows = library.ancestors(of: id)
+        GeometryReader { geometry in
+            ScrollView([.horizontal, .vertical]) {
+                VStack(alignment: .leading, spacing: 0) {
+                    if let root = library.byID[id] {
+                        Text(verbatim: root.title(locale))
+                            .font(.headline).multilineTextAlignment(.center)
+                            .padding(12).frame(width: cardWidth)
+                            .background(.tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
+                            .accessibilityAddTraits(.isHeader)
+                    }
+                    ForEach(rows.indices, id: \.self) { depth in
+                        generation(rows[depth])
+                    }
+                }
+                .padding()
+                .frame(minWidth: geometry.size.width)
+            }
+        }
+        .navigationTitle("Ancestors")
+    }
+
+    private func generation(_ row: [FigureLibrary.Ancestor]) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Path { path in
+                for ancestor in row {
+                    let from = CGFloat(ancestor.childColumn) * (cardWidth + gap) + cardWidth / 2
+                    let to = CGFloat(ancestor.column) * (cardWidth + gap) + cardWidth / 2
+                    path.move(to: CGPoint(x: from, y: 0))
+                    path.addLine(to: CGPoint(x: from, y: 14))
+                    path.addLine(to: CGPoint(x: to, y: 14))
+                    path.addLine(to: CGPoint(x: to, y: 28))
+                }
+            }
+            .stroke(.secondary.opacity(0.5), lineWidth: 2)
+            .flipsForRightToLeftLayoutDirection(true)
+            .frame(width: cardWidth + CGFloat(row.last?.column ?? 0) * (cardWidth + gap), height: 28)
+            HStack(spacing: gap) {
+                ForEach(row.indices, id: \.self) { index in
+                    let ancestor = row[index]
+                    let previous = index == 0 ? -1 : row[index - 1].column
+                    node(ancestor.person, role: ancestor.isMother ? "Mother" : "Father")
+                        .frame(width: cardWidth)
+                        .padding(.leading, CGFloat(ancestor.column - previous - 1) * (cardWidth + gap))
+                }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func node(_ person: Figure, role: LocalizedStringKey) -> some View {
+        NavigationLink(value: FigureRoute.profile(person.id)) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(role).font(.caption).foregroundStyle(.secondary)
+                Text(verbatim: person.title(locale)).font(.body.weight(.medium))
+                    .foregroundStyle(.tint).multilineTextAlignment(.leading)
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+            .background(.quaternary, in: RoundedRectangle(cornerRadius: 14))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("ancestor-\(person.id)")
     }
 }

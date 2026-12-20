@@ -1,14 +1,25 @@
 package com.aljaroudi.muntathir.ui.figures
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
@@ -19,16 +30,20 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aljaroudi.muntathir.R
 import com.aljaroudi.muntathir.core.figures.Figure
+import com.aljaroudi.muntathir.core.figures.FigureAge
 import com.aljaroudi.muntathir.core.figures.FigureDate
 import com.aljaroudi.muntathir.core.figures.FigureLibrary
 import com.aljaroudi.muntathir.core.figures.FigureLibrary.SiblingDegree
@@ -36,8 +51,8 @@ import com.aljaroudi.muntathir.data.library
 import com.aljaroudi.muntathir.ui.components.ScreenScaffold
 import com.aljaroudi.muntathir.ui.components.SectionHeader
 import com.aljaroudi.muntathir.ui.components.currentLocale
+import com.aljaroudi.muntathir.ui.navigation.FigureAncestorsRoute
 import com.aljaroudi.muntathir.ui.navigation.FigureProfileRoute
-import com.aljaroudi.muntathir.ui.navigation.FigureTreeRoute
 import com.aljaroudi.muntathir.ui.navigation.Route
 import java.util.Locale
 
@@ -83,9 +98,16 @@ fun FigureProfileScreen(
                 FiguresUnavailable(padding)
                 return@FigureGate
             }
+            val age =
+                if (figure.id == "muhammad-al-mahdi") {
+                    val today by viewModel.today.collectAsStateWithLifecycle()
+                    figure.ageOn(today)
+                } else {
+                    figure.age
+                }
             var laqabsExpanded by rememberSaveable(figure.id) { mutableStateOf(false) }
             LazyColumn(Modifier.fillMaxSize().testTag("figure-profile-${figure.id}"), contentPadding = padding) {
-                profile(figure, library, locale, { open(FigureTreeRoute(figure.id)) }, laqabsExpanded, {
+                profile(figure, library, locale, age, { open(FigureAncestorsRoute(figure.id)) }, laqabsExpanded, {
                     laqabsExpanded =
                         !laqabsExpanded
                 }) {
@@ -100,7 +122,8 @@ private fun LazyListScope.profile(
     figure: Figure,
     library: FigureLibrary,
     locale: Locale,
-    onTree: () -> Unit,
+    estimatedAge: FigureAge?,
+    onAncestors: () -> Unit,
     laqabsExpanded: Boolean,
     onToggleLaqabs: () -> Unit,
     onOpen: (String) -> Unit,
@@ -128,7 +151,7 @@ private fun LazyListScope.profile(
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     LifeEvent(R.string.birth, figure.birthDates, birthplace, locale)
                     LifeEvent(R.string.death, figure.deathDates, deathplace, locale)
-                    figure.age?.let { age ->
+                    estimatedAge?.let { age ->
                         Column(Modifier.testTag("figure-age")) {
                             Text(stringResource(R.string.estimated_age), style = MaterialTheme.typography.labelLarge)
                             Text(formattedAge(age, locale))
@@ -136,11 +159,6 @@ private fun LazyListScope.profile(
                     }
                 }
             }
-        }
-    }
-    item(key = "tree") {
-        TextButton(onClick = onTree, modifier = Modifier.padding(horizontal = 8.dp).testTag("figure-family-tree")) {
-            Text(stringResource(R.string.family_tree))
         }
     }
     for (kind in Figure.NameKind.entries) {
@@ -161,7 +179,7 @@ private fun LazyListScope.profile(
         if (hasMore) {
             item(key = "laqabs-toggle") {
                 TextButton(onClick = onToggleLaqabs, modifier = Modifier.testTag("figure-laqabs-toggle")) {
-                    Text(stringResource(if (laqabsExpanded) R.string.show_fewer_laqabs else R.string.show_more_laqabs))
+                    Text(stringResource(if (laqabsExpanded) R.string.show_less else R.string.show_more))
                 }
             }
         }
@@ -188,7 +206,14 @@ private fun LazyListScope.profile(
 
     val parents = library.parents[id].orEmpty()
     if (parents.isNotEmpty()) {
-        header("parents", R.string.parents)
+        header("parents", R.string.lineage)
+        if (parents.any { it.isDefault }) {
+            item(key = "ancestors") {
+                TextButton(onClick = onAncestors, modifier = Modifier.testTag("figure-ancestors")) {
+                    Text(library.lineage(id, locale) ?: stringResource(R.string.ancestors))
+                }
+            }
+        }
         parents.forEach { claim ->
             relative("parents-${claim.id}-father", claim.fatherId, R.string.father)
             relative("parents-${claim.id}-mother", claim.motherId, R.string.mother)
@@ -262,5 +287,97 @@ private fun LifeEvent(
         Text(stringResource(label), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
         dates.distinct().forEach { FigureDateText(it, locale) }
         place?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+    }
+}
+
+@Composable
+fun FigureAncestorsScreen(
+    route: FigureAncestorsRoute,
+    open: (Route) -> Unit,
+    onBack: (() -> Unit)?,
+    viewModel: FigureLibraryViewModel = hiltViewModel(),
+) {
+    val load by viewModel.library.collectAsStateWithLifecycle()
+    val locale = currentLocale()
+    ScreenScaffold(R.string.ancestors, onBack = onBack) { padding ->
+        FigureGate(load, padding) { library ->
+            val rows = library.ancestors(route.id)
+            val cardWidth = 154.dp
+            val gap = 16.dp
+            val line = MaterialTheme.colorScheme.outline
+            Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
+                Column(
+                    Modifier
+                        .horizontalScroll(rememberScrollState())
+                        .verticalScroll(rememberScrollState())
+                        .padding(16.dp),
+                ) {
+                    library.byID[route.id]?.let { root ->
+                        Text(
+                            root.title(locale),
+                            Modifier
+                                .width(cardWidth)
+                                .background(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.shapes.medium)
+                                .padding(12.dp)
+                                .semantics { heading() },
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            style = MaterialTheme.typography.titleMedium,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                        )
+                    }
+                    rows.forEach { row ->
+                        Canvas(Modifier.width(cardWidth + (cardWidth + gap) * row.last().column).height(28.dp)) {
+                            fun center(column: Int): Float {
+                                val x = ((cardWidth + gap) * column + cardWidth / 2).toPx()
+                                return if (layoutDirection == LayoutDirection.Rtl) size.width - x else x
+                            }
+                            for (ancestor in row) {
+                                val from = center(ancestor.childColumn)
+                                val to = center(ancestor.column)
+                                val middle = size.height / 2
+                                drawLine(line, Offset(from, 0f), Offset(from, middle), 2.dp.toPx())
+                                drawLine(line, Offset(from, middle), Offset(to, middle), 2.dp.toPx())
+                                drawLine(line, Offset(to, middle), Offset(to, size.height), 2.dp.toPx())
+                            }
+                        }
+                        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(gap)) {
+                            row.forEachIndexed { index, ancestor ->
+                                val previous = row.getOrNull(index - 1)?.column ?: -1
+                                val inset = (cardWidth + gap) * (ancestor.column - previous - 1)
+                                AncestorNode(
+                                    ancestor.person,
+                                    if (ancestor.isMother) R.string.mother else R.string.father,
+                                    locale,
+                                    open,
+                                    Modifier.padding(start = inset).width(cardWidth),
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AncestorNode(
+    person: Figure,
+    @StringRes role: Int,
+    locale: Locale,
+    open: (Route) -> Unit,
+    modifier: Modifier,
+) {
+    Card(onClick = {
+        open(FigureProfileRoute(person.id))
+    }, modifier = modifier.fillMaxHeight().testTag("ancestor-${person.id}")) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(stringResource(role), style = MaterialTheme.typography.labelMedium)
+            Text(
+                person.title(locale),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
     }
 }

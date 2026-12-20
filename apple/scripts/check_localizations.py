@@ -42,7 +42,7 @@ def main():
                 assert value.strip(), f"Empty text: {locale}: {key}"
                 assert arguments(key) == arguments(value), f"Placeholder mismatch: {locale}: {key}"
                 assert "{apple}" not in value and "{events}" not in value, f"Unresolved link: {locale}: {key}"
-    events = json.loads((APPLE.parent / "shared/events.json").read_text())
+    events = json.loads((APPLE.parent / "shared/generated/events.json").read_text())
     figures = json.loads((APPLE.parent / "shared/figures/figures.json").read_text())
     figure_ids = {person["id"] for person in figures["people"]}
     for event in events:

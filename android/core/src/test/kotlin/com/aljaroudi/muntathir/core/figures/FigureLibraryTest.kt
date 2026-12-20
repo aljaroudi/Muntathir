@@ -1,7 +1,10 @@
 package com.aljaroudi.muntathir.core.figures
 
 import com.aljaroudi.muntathir.core.Fixtures
+import com.aljaroudi.muntathir.core.calendar.DateProvenance
 import com.aljaroudi.muntathir.core.calendar.EventLibrary
+import com.aljaroudi.muntathir.core.calendar.HijriMonth
+import com.aljaroudi.muntathir.core.calendar.ResolvedDay
 import com.aljaroudi.muntathir.core.figures.FigureLibrary.SiblingDegree
 import com.aljaroudi.muntathir.core.figures.FigureLibraryException.Failure
 import kotlinx.serialization.json.JsonArray
@@ -29,6 +32,39 @@ class FigureLibraryTest {
     private val example = Fixtures.repository("apple/MuntathirTests/figure-example.json").readText()
 
     private fun productionLibrary() = FigureLibrary(production, EventLibrary.bundled().events)
+
+    @Test
+    fun currentAgeAndAncestry() {
+        val library = productionLibrary()
+        val mahdi = library.byID.getValue("muhammad-al-mahdi")
+
+        fun day(n: Int) = ResolvedDay(HijriMonth(1448, 8), n, DateProvenance.Calculated)
+        assertEquals(FigureAge(1192, 11), mahdi.ageOn(day(14)))
+        assertEquals(FigureAge(1193, 0), mahdi.ageOn(day(15)))
+        val ar = Locale.forLanguageTag("ar")
+        assertEquals("أبو طالب بن عبد المطلب", library.lineage("abu-talib", ar))
+        assertEquals(
+            "الحجة بن الحسن بن علي بن محمد بن علي بن موسى بن جعفر بن محمد بن علي بن الحسين بن علي بن أبي طالب بن عبد المطلب",
+            library.lineage(mahdi.id, ar),
+        )
+        assertEquals("زينب بنت علي بن أبي طالب بن عبد المطلب", library.lineage("zaynab-bint-ali", ar))
+        assertEquals(
+            "Zaynab bint Ali ibn Abi Talib ibn Abd al-Muttalib",
+            library.lineage("zaynab-bint-ali", Locale.ENGLISH),
+        )
+        val rows = library.ancestors(mahdi.id)
+        val pair = rows.indexOfFirst { row -> row.any { it.person.id == "fatima-al-zahra" } }
+        assertEquals(listOf("ali-ibn-abi-talib", "fatima-al-zahra"), rows[pair].map { it.person.id })
+        val next = rows[pair + 1]
+        assertEquals(listOf("abu-talib", "prophet-muhammad", "khadija-bint-khuwaylid"), next.map { it.person.id })
+        assertEquals(listOf(0, 1, 2), next.map { it.column })
+        assertEquals(listOf(0, 1, 1), next.map { it.childColumn })
+        val ancestors = rows.flatten().map { it.person.id }
+        assertTrue("prophet-muhammad" in ancestors && "fatima-al-zahra" in ancestors)
+        assertEquals(ancestors.distinct(), ancestors)
+        assertTrue(mahdi.id !in ancestors)
+        assertTrue(library.ancestors("unknown").isEmpty())
+    }
 
     private fun exampleObject() = FigureLibrary.json.parseToJsonElement(example).jsonObject
 
@@ -161,7 +197,7 @@ class FigureLibraryTest {
     @Test
     fun claimNotesAcceptLocalizedAndLegacyTextAndCitationsCanBeAbsent() {
         val base =
-            """{"calendar":"hijri","era":"AH","precision":"exact","start":{"year":61,"month":1,"day":10},""" +
+            """{"calendar":"hijri","era":"AH","precision":"exact","year":61,"month":1,"day":10,""" +
                 """"original":"61 AH","status":"accepted","notes":NOTES}"""
         for (notes in listOf("""{"ar":"ملاحظة","en":"Note"}""", "\"Note\"")) {
             val date = FigureLibrary.json.decodeFromString<FigureDate>(base.replace("NOTES", notes))
@@ -245,7 +281,7 @@ class FigureLibraryTest {
                     "muslim-ibn-aqil",
                 ),
                 listOf("salman-al-muhammadi", "abu-dharr-al-ghifari", "miqdad-ibn-al-aswad", "ammar-ibn-yasir"),
-                listOf("hani-ibn-urwa", "jabir-ibn-abdullah"),
+                listOf("hani-ibn-urwa", "jabir-ibn-abdullah", "ali-ibn-muhammad-al-samarri"),
             ),
             sections.map { section -> section.figures.map { it.id } },
         )
@@ -292,8 +328,31 @@ class FigureLibraryTest {
     }
 
     @Test
+    fun legacyNestedDatesAndNewHijriDefaults() {
+        val nested = example.replace("\"year\": 40", "\"start\": {\"year\": 40}")
+        val legacy = FigureLibrary(nested, verifiedOnly = false)
+        assertEquals(
+            40,
+            legacy.people
+                .first()
+                .birthDates
+                .first()
+                .year,
+        )
+        assertEquals(
+            FigureDate.CalendarKind.Hijri,
+            productionLibrary()
+                .byID
+                .getValue("muhammad-al-mahdi")
+                .birthDates
+                .first()
+                .calendar,
+        )
+    }
+
+    @Test
     fun unsupportedVersionsAreRejected() {
-        val invalid = exampleObject().with("schema_version", JsonPrimitive(2)).toString()
+        val invalid = exampleObject().with("schema_version", JsonPrimitive(3)).toString()
         assertEquals(
             Failure.UnsupportedVersion,
             assertFailsWith<FigureLibraryException> { FigureLibrary(invalid) }.failure,
@@ -339,7 +398,7 @@ class FigureLibraryTest {
             var point = "\"year\":$year"
             if (month != null) point += ",\"month\":$month"
             if (day != null) point += ",\"day\":$day"
-            return """[{"calendar":"$calendar","era":"$era","precision":"approximate","start":{$point},""" +
+            return """[{"calendar":"$calendar","era":"$era","precision":"approximate",$point,""" +
                 """"original":"estimate","status":"accepted"}]"""
         }
         assertEquals(FigureAge(35), person(date(26), date(61)).age)

@@ -58,7 +58,7 @@ The phased port (P0–P8) is done; the checklist was retired. For new work:
 - **Qibla has its own precise session** (`ACCESS_FINE_LOCATION`), never saved. The Rakaat hint reuses it in optional mode, which never asks for permission.
 - **Drawn, not 3D:** Canvas bead loop (no RealityKit), Compose bars (no chart library).
 - **Rakaat light is Y-plane luma** (BT.601); the detector is relative to its own baseline, so Rec. 709 isn't needed.
-- **No family tree**, matching iOS, until the layout handles several spouses.
+- **Ancestors** shows both parents in one scrollable tree, with a row for each generation.
 
 ### System surfaces (P6)
 - **IBM Plex Sans Arabic is the app font** (iOS uses the system font), four weights bundled in `res/font` so it works offline, on first launch and in widgets. Reader bodies keep their fonts (`ReaderBodyFont`): Hafs for Quran text everywhere, Scheherazade New for Hadith/supplication Arabic, system font for translations.

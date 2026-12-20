@@ -118,14 +118,22 @@
             ><span class="name">Browser group</span
             ><select name="group"></select
           ></label>
+          <label class="field"
+            ><span class="name">Gender for lineage</span>
+            <select name="gender" required>
+              <option value="">Choose…</option>
+              <option value="male">Male · بن</option>
+              <option value="female">Female · بنت</option>
+            </select>
+          </label>
           <label class="field check"
             ><input type="checkbox" name="verified" /><span class="name">Verified</span
             ><span class="help"
               >Reviewed; only verified figures show in the apps and pickers</span
             ></label
           >
-          <p class="field wide help" id="figureDates"></p>
         </fieldset>
+        <div id="figureDates"></div>
         <div class="languages"></div>
         <footer>
           <button type="button" id="figureAddLanguage">Add language…</button>

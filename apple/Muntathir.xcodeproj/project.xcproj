@@ -52,7 +52,7 @@
         "MuntathirUITests/resources",
       ],
     }, {
-      "path": "<PROJECT>/../shared/events.json",
+      "path": "<PROJECT>/../shared/generated/events.json",
       "target-membership": [
         "MuntathirWidgets/resources",
         "Muntathir/resources",

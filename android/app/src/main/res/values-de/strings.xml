@@ -42,7 +42,6 @@
     <string name="bce">v. Chr.</string>
     <string name="bh">v. H.</string>
     <string name="back">Zurück</string>
-    <string name="back_to_original_figure">Zur ersten Person zurück</string>
     <string name="beads_counted">Gezählte Perlen</string>
     <string name="bell">Glocke</string>
     <string name="birth">Geburt</string>
@@ -118,7 +117,7 @@
     <string name="expected_x">Voraussichtlich: %s</string>
     <string name="fajr">Fajr</string>
     <string name="fajr_prayer">Fajr-Gebet</string>
-    <string name="family_tree">Stammbaum</string>
+    <string name="ancestors">Vorfahren</string>
     <string name="father">Vater</string>
     <string name="figures">Persönlichkeiten</string>
     <string name="figures_unavailable">Personen nicht verfügbar</string>
@@ -126,7 +125,6 @@
     <string name="finding_your_precise_current_location">Dein genauer aktueller Standort wird ermittelt…</string>
     <string name="finish_setup">Einrichtung abschließen</string>
     <string name="first_sujood">Erste Niederwerfung</string>
-    <string name="from_x_to_x">%1$s – %2$s</string>
     <string name="full_siblings">Vollgeschwister</string>
     <string name="future_dates_are_estimates_until_the_month_s_moo">Zukünftige Daten sind Schätzungen, bis die Mondsichtung für den Monat bestätigt ist oder der Monat beginnt.</string>
     <string name="get_started">Loslegen</string>
@@ -319,8 +317,8 @@
     <string name="share_as_image">Als Bild teilen</string>
     <string name="show_arabic_diacritics">Arabische Vokalzeichen anzeigen</string>
     <string name="show_feels_like_temperature">Gefühlte Temperatur anzeigen</string>
-    <string name="show_fewer_laqabs">Weniger Beinamen anzeigen</string>
-    <string name="show_more_laqabs">Mehr Beinamen anzeigen</string>
+    <string name="show_less">Weniger anzeigen</string>
+    <string name="show_more">Mehr anzeigen</string>
     <string name="siblings">Geschwister</string>
     <string name="silent">Lautlos</string>
     <string name="silent_reminders_at_sunset_for_observances_begin">Stille Erinnerungen bei Sonnenuntergang an Gedenktage, die heute Abend beginnen.</string>
@@ -400,7 +398,7 @@
     <string name="verse_unavailable">Vers nicht verfügbar</string>
     <string name="verses">Verse</string>
     <string name="vertical_layout">Vertikales Layout</string>
-    <string name="view_profile">Profil ansehen</string>
+    <string name="lineage">Abstammung</string>
     <string name="visibility">Sichtbarkeit</string>
     <string name="weather">Wetter</string>
     <string name="weather_unavailable">Wetter nicht verfügbar</string>
@@ -425,5 +423,4 @@
     <string name="person">Person</string>
     <string name="word_meaning">Wortbedeutung</string>
     <string name="search_literature">Literatur durchsuchen</string>
-    <string name="mother_name">Mutter: %1$s</string>
 </resources>

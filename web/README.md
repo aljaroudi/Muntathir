@@ -32,7 +32,7 @@ Don't add pricing, ratings or unsupported claims.
 
 ## Vercel
 
-- Root Directory `web`, with **Include source files outside of the Root Directory in the Build Step** enabled ([docs](https://vercel.com/docs/monorepos/monorepo-faq)) so `shared/events.json` is available. Changes to shared inputs must trigger a web deploy; disable skipping of unaffected projects if it excludes them.
+- Root Directory `web`, with **Include source files outside of the Root Directory in the Build Step** enabled ([docs](https://vercel.com/docs/monorepos/monorepo-faq)) so `shared/generated/events.json` is available. Changes to shared inputs must trigger a web deploy; disable skipping of unaffected projects if it excludes them.
 - `vercel.json` sets Astro, `bun install --frozen-lockfile`, `bun run build` and `dist`. No adapter, functions or secrets.
 - Domain: **منتظر.com** (DNS records from Vercel). Never use the preview hostname as the canonical origin.
 - `VERCEL_ENV=preview` builds emit `noindex, nofollow` and a disallow-all robots.txt. That isn't access control; use preview protection for private previews.
@@ -47,7 +47,7 @@ bun run build && bun test
 ## Calendar
 
 - **Corrections feed:** `public/calendar/corrections-v1.json` is served at `/calendar/corrections-v1.json` and fetched by the apps (ETag, last-good cache). Keep the envelope even with no announcements, and never publish fixture announcements. Source IDs, validation and publication rules: [apple/Shared/README.md](../apple/Shared/README.md). After deploying, confirm the production URL returns 200 and a valid v1 payload.
-- **Events:** edit `shared/events.json` (also bundled by the apps). Each `title` needs `en`; missing `ar` falls back to English. Invalid data fails the build.
+- **Events:** edit `shared/events.json` or the [figure dates](../shared/figures/README.md#calendar), then run `bun shared/scripts/events.ts` from the repository root. Each `title` needs `en`; missing `ar` falls back to English. Invalid data fails the build.
 - **ICS feeds:** `/calendar/ar.ics` and `/calendar/en.ics` (linked via `webcal:`) are built from `naked-eye-middle-east` / `nakedEye` announcements in the checked-in feed, falling back to Umm al-Qura, with month resolution mirroring Apple's `CalendarEngine`. Events are all-day civil dates. Each build covers the previous, current and next five Hijri years, so rebuild at least yearly. UIDs are stable. After deploying, check both URLs return 200 with `Content-Type: text/calendar; charset=utf-8`.
 - **Calendar pages:** `/calendar/` and `/en/calendar/` show the current Hijri year without JavaScript; year pages `/calendar/1350/`–`/calendar/1500/` (and `/en/calendar/{year}/`) are pre-rendered with canonical URLs and sitemap entries. Today follows the visitor's civil date (no sunset rollover); unconfirmed future months are labeled estimates.
 

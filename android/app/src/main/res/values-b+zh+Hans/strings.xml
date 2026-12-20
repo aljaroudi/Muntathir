@@ -41,7 +41,6 @@
     <string name="bce">公元前</string>
     <string name="bh">伊历前</string>
     <string name="back">返回</string>
-    <string name="back_to_original_figure">返回最初人物</string>
     <string name="beads_counted">已计数念珠</string>
     <string name="bell">铃声</string>
     <string name="birth">出生</string>
@@ -117,7 +116,7 @@
     <string name="expected_x">预计：%s</string>
     <string name="fajr">晨礼</string>
     <string name="fajr_prayer">晨礼拜功</string>
-    <string name="family_tree">家谱</string>
+    <string name="ancestors">祖先</string>
     <string name="father">父亲</string>
     <string name="figures">人物</string>
     <string name="figures_unavailable">人物数据不可用</string>
@@ -125,7 +124,6 @@
     <string name="finding_your_precise_current_location">正在获取您当前的精确位置…</string>
     <string name="finish_setup">完成设置</string>
     <string name="first_sujood">第一次叩头</string>
-    <string name="from_x_to_x">%1$s至%2$s</string>
     <string name="full_siblings">同父同母的兄弟姐妹</string>
     <string name="future_dates_are_estimates_until_the_month_s_moo">未来日期为估计日期，直到该月的新月观测得到确认或该月开始。</string>
     <string name="get_started">开始使用</string>
@@ -318,8 +316,8 @@
     <string name="share_as_image">分享为图片</string>
     <string name="show_arabic_diacritics">显示阿拉伯语音标</string>
     <string name="show_feels_like_temperature">显示体感温度</string>
-    <string name="show_fewer_laqabs">显示更少尊称</string>
-    <string name="show_more_laqabs">显示更多尊称</string>
+    <string name="show_less">收起</string>
+    <string name="show_more">显示更多</string>
     <string name="siblings">兄弟姐妹</string>
     <string name="silent">静音</string>
     <string name="silent_reminders_at_sunset_for_observances_begin">日落时静音提醒今晚开始的纪念日。</string>
@@ -399,7 +397,7 @@
     <string name="verse_unavailable">经文不可用</string>
     <string name="verses">经文</string>
     <string name="vertical_layout">纵向布局</string>
-    <string name="view_profile">查看资料</string>
+    <string name="lineage">世系</string>
     <string name="visibility">显示设置</string>
     <string name="weather">天气</string>
     <string name="weather_unavailable">天气不可用</string>
@@ -424,5 +422,4 @@
     <string name="person">人物</string>
     <string name="word_meaning">词义</string>
     <string name="search_literature">搜索文学</string>
-    <string name="mother_name">母亲：%1$s</string>
 </resources>

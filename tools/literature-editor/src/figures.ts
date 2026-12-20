@@ -1,6 +1,5 @@
-// Edits to shared/figures/figures.json: a person's names and basics, and their browser group.
-// Dates, family links and sources stay hand-edited in the file.
-
+// Edit names, life events, and browser groups here. Family links and sources stay in figures.json.
+import type { CalendarPerson } from "../../../shared/scripts/events.ts";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import schema from "../../../shared/figures/schema.json";
 import { schemaError } from "./poem.ts";
@@ -11,7 +10,7 @@ const matchesSchema = new Ajv2020({ allErrors: false })
 
 export const figureID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-export type FigurePerson = { id: string; verified?: true; [key: string]: unknown };
+export type FigurePerson = CalendarPerson & { [key: string]: unknown };
 export type FigureGroup = { id: string; figure_ids: string[]; [key: string]: unknown };
 export type FiguresFile = {
   people: FigurePerson[];

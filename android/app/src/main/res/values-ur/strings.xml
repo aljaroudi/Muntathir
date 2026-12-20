@@ -42,7 +42,6 @@
     <string name="bce">قبل مسیح</string>
     <string name="bh">قبل ھ</string>
     <string name="back">واپس</string>
-    <string name="back_to_original_figure">ابتدائی شخصیت پر واپس جائیں</string>
     <string name="beads_counted">گنی گئی تسبیحات</string>
     <string name="bell">گھنٹی</string>
     <string name="birth">ولادت</string>
@@ -118,7 +117,7 @@
     <string name="expected_x">متوقع: %s</string>
     <string name="fajr">فجر</string>
     <string name="fajr_prayer">نمازِ فجر</string>
-    <string name="family_tree">شجرۂ نسب</string>
+    <string name="ancestors">آبا و اجداد</string>
     <string name="father">والد</string>
     <string name="figures">شخصیات</string>
     <string name="figures_unavailable">شخصیات دستیاب نہیں</string>
@@ -126,7 +125,6 @@
     <string name="finding_your_precise_current_location">آپ کا موجودہ درست مقام تلاش کیا جا رہا ہے…</string>
     <string name="finish_setup">ابتدائی ترتیب مکمل کریں</string>
     <string name="first_sujood">پہلا سجدہ</string>
-    <string name="from_x_to_x">%1$s تا %2$s</string>
     <string name="full_siblings">سگے بہن بھائی</string>
     <string name="future_dates_are_estimates_until_the_month_s_moo">مستقبل کی تاریخیں تخمینی ہیں، جب تک اس مہینے کی رؤیتِ ہلال کی تصدیق نہ ہو جائے یا مہینہ شروع نہ ہو جائے۔</string>
     <string name="get_started">شروع کریں</string>
@@ -319,8 +317,8 @@
     <string name="share_as_image">تصویر کے طور پر شیئر کریں</string>
     <string name="show_arabic_diacritics">عربی اعراب دکھائیں</string>
     <string name="show_feels_like_temperature">محسوس ہونے والا درجہ حرارت دکھائیں</string>
-    <string name="show_fewer_laqabs">کم القاب دکھائیں</string>
-    <string name="show_more_laqabs">مزید القاب دکھائیں</string>
+    <string name="show_less">کم دکھائیں</string>
+    <string name="show_more">مزید دکھائیں</string>
     <string name="siblings">بہن بھائی</string>
     <string name="silent">خاموش</string>
     <string name="silent_reminders_at_sunset_for_observances_begin">آج شام شروع ہونے والی مناسبتوں کے لیے غروب آفتاب پر خاموش یاددہانیاں۔</string>
@@ -400,7 +398,7 @@
     <string name="verse_unavailable">آیت دستیاب نہیں</string>
     <string name="verses">آیات</string>
     <string name="vertical_layout">عمودی ترتیب</string>
-    <string name="view_profile">پروفائل دیکھیں</string>
+    <string name="lineage">نسب</string>
     <string name="visibility">نمائش</string>
     <string name="weather">موسم</string>
     <string name="weather_unavailable">موسم دستیاب نہیں</string>
@@ -425,5 +423,4 @@
     <string name="person">شخص</string>
     <string name="word_meaning">لفظ کا مطلب</string>
     <string name="search_literature">ادب میں تلاش کریں</string>
-    <string name="mother_name">والدہ: %1$s</string>
 </resources>

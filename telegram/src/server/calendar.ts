@@ -1,5 +1,5 @@
 import bundledFeed from '../../../web/public/calendar/corrections-v1.json'
-import rawEvents from '../../../shared/events.json'
+import rawEvents from '../../../shared/generated/events.json'
 import { calendarStarts, validateEvents } from '../../../web/src/calendar.ts'
 import type { CalendarData, Event } from '../core/calendar.ts'
 import { baseline, dayIn, hijri, monthIndex } from '../core/day.ts'

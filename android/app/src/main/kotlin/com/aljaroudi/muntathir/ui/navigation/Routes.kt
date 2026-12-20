@@ -147,7 +147,7 @@ data class FigureProfileRoute(
 ) : DetailRoute
 
 @Serializable
-data class FigureTreeRoute(
+data class FigureAncestorsRoute(
     val id: String,
 ) : DetailRoute
 

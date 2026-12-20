@@ -47,7 +47,6 @@
     <string name="bce">ق. م</string>
     <string name="bh">ق. هـ</string>
     <string name="back">رجوع</string>
-    <string name="back_to_original_figure">العودة إلى الشخصية الأولى</string>
     <string name="beads_counted">التسبيحات المسجلة</string>
     <string name="bell">جرس</string>
     <string name="birth">الميلاد</string>
@@ -127,7 +126,7 @@
     <string name="expected_x">متوقع: %s</string>
     <string name="fajr">الفجر</string>
     <string name="fajr_prayer">صلاة الفجر</string>
-    <string name="family_tree">شجرة العائلة</string>
+    <string name="ancestors">الأسلاف</string>
     <string name="father">الأب</string>
     <string name="figures">الشخصيات</string>
     <string name="figures_unavailable">الشخصيات غير متاحة</string>
@@ -135,7 +134,6 @@
     <string name="finding_your_precise_current_location">جارٍ تحديد موقعك الحالي بدقة…</string>
     <string name="finish_setup">إنهاء الإعداد</string>
     <string name="first_sujood">السجدة الأولى</string>
-    <string name="from_x_to_x">%1$s – %2$s</string>
     <string name="full_siblings">الإخوة الأشقاء</string>
     <string name="future_dates_are_estimates_until_the_month_s_moo">التواريخ المستقبلية تقديرية حتى تثبت رؤية هلال الشهر أو يبدأ الشهر.</string>
     <string name="get_started">ابدأ</string>
@@ -328,8 +326,8 @@
     <string name="share_as_image">مشاركة كصورة</string>
     <string name="show_arabic_diacritics">إظهار التشكيل</string>
     <string name="show_feels_like_temperature">عرض درجة الحرارة المحسوسة</string>
-    <string name="show_fewer_laqabs">عرض ألقاب أقل</string>
-    <string name="show_more_laqabs">عرض المزيد من الألقاب</string>
+    <string name="show_less">عرض أقل</string>
+    <string name="show_more">عرض المزيد</string>
     <string name="siblings">الإخوة والأخوات</string>
     <string name="silent">صامت</string>
     <string name="silent_reminders_at_sunset_for_observances_begin">تذكيرات صامتة عند غروب الشمس بالمناسبات التي تبدأ هذا المساء.</string>
@@ -409,7 +407,7 @@
     <string name="verse_unavailable">الآية غير متاحة</string>
     <string name="verses">الآيات</string>
     <string name="vertical_layout">تخطيط عمودي</string>
-    <string name="view_profile">عرض الملف</string>
+    <string name="lineage">النسب</string>
     <string name="visibility">الظهور</string>
     <string name="weather">الطقس</string>
     <string name="weather_unavailable">الطقس غير متاح</string>
@@ -438,5 +436,4 @@
     <string name="about">عن</string>
     <string name="person">شخص</string>
     <string name="word_meaning">معنى الكلمة</string>
-    <string name="mother_name">الأم: %1$s</string>
 </resources>

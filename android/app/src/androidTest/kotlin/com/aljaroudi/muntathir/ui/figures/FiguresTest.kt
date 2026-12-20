@@ -2,7 +2,6 @@ package com.aljaroudi.muntathir.ui.figures
 
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -27,7 +26,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
 
-/** Swift `FiguresUITests`: browse, search, profile, relatives, family tree, and observance links. */
+/** Swift `FiguresUITests`: browse, search, profile, relatives, ancestors, and observance links. */
 @HiltAndroidTest
 @UninstallModules(StorageModule::class, LocationModule::class)
 class FiguresTest {
@@ -65,12 +64,9 @@ class FiguresTest {
         profile.performScrollToNode(hasTestTag("figure-relative-ali-ibn-abi-talib"))
         compose.onNodeWithTag("figure-relative-ali-ibn-abi-talib").performClick()
         waitFor("figure-profile-ali-ibn-abi-talib")
-        compose.onNodeWithTag("figure-profile-ali-ibn-abi-talib").performScrollToNode(hasTestTag("figure-family-tree"))
-        compose.onNodeWithTag("figure-family-tree").performClick()
-        val mother = compose.activity.getString(com.aljaroudi.muntathir.R.string.mother_name, "Fatima al-Zahra")
-        compose.onNodeWithTag("family-node-zaynab-bint-ali").assertTextContains(mother)
-        compose.onNodeWithTag("family-node-abu-talib").performClick()
-        compose.onNodeWithTag("tree-view-profile").performClick()
+        compose.onNodeWithTag("figure-profile-ali-ibn-abi-talib").performScrollToNode(hasTestTag("figure-ancestors"))
+        compose.onNodeWithTag("figure-ancestors").performClick()
+        compose.onNodeWithTag("ancestor-abu-talib").performClick()
         waitFor("figure-profile-abu-talib")
     }
 

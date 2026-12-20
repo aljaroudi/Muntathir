@@ -26,7 +26,8 @@ dependencies {
 
 // Content shared with the Apple app ships as classpath resources.
 tasks.processResources {
-    from(rootProject.file("../shared")) { include("events.json", "ummalqura.json") }
+    from(rootProject.file("../shared")) { include("ummalqura.json") }
+    from(rootProject.file("../shared/generated")) { include("events.json") }
 }
 
 tasks.test {

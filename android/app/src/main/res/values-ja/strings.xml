@@ -41,7 +41,6 @@
     <string name="bce">紀元前</string>
     <string name="bh">ヒジュラ紀元前</string>
     <string name="back">戻る</string>
-    <string name="back_to_original_figure">最初の人物に戻る</string>
     <string name="beads_counted">数えた珠</string>
     <string name="bell">ベル</string>
     <string name="birth">誕生</string>
@@ -117,7 +116,7 @@
     <string name="expected_x">予定：%s</string>
     <string name="fajr">ファジュル</string>
     <string name="fajr_prayer">ファジュルの礼拝</string>
-    <string name="family_tree">家系図</string>
+    <string name="ancestors">祖先</string>
     <string name="father">父</string>
     <string name="figures">人物</string>
     <string name="figures_unavailable">人物データを利用できません</string>
@@ -125,7 +124,6 @@
     <string name="finding_your_precise_current_location">現在の正確な位置を取得中…</string>
     <string name="finish_setup">設定を完了</string>
     <string name="first_sujood">1回目のサジダ</string>
-    <string name="from_x_to_x">%1$s～%2$s</string>
     <string name="full_siblings">同父母のきょうだい</string>
     <string name="future_dates_are_estimates_until_the_month_s_moo">将来の日付は、その月の新月の目視が確認されるか、その月が始まるまでは推定です。</string>
     <string name="get_started">始める</string>
@@ -318,8 +316,8 @@
     <string name="share_as_image">画像として共有</string>
     <string name="show_arabic_diacritics">アラビア語の発音記号を表示</string>
     <string name="show_feels_like_temperature">体感温度を表示</string>
-    <string name="show_fewer_laqabs">称号の表示を減らす</string>
-    <string name="show_more_laqabs">さらに称号を表示</string>
+    <string name="show_less">閉じる</string>
+    <string name="show_more">もっと見る</string>
     <string name="siblings">きょうだい</string>
     <string name="silent">消音</string>
     <string name="silent_reminders_at_sunset_for_observances_begin">今晩始まる行事について、日没時に音なしで通知します。</string>
@@ -399,7 +397,7 @@
     <string name="verse_unavailable">聖句を利用できません</string>
     <string name="verses">聖句</string>
     <string name="vertical_layout">縦並びレイアウト</string>
-    <string name="view_profile">プロフィールを表示</string>
+    <string name="lineage">系譜</string>
     <string name="visibility">表示設定</string>
     <string name="weather">天気</string>
     <string name="weather_unavailable">天気を利用できません</string>
@@ -424,5 +422,4 @@
     <string name="person">人物</string>
     <string name="word_meaning">語の意味</string>
     <string name="search_literature">文学を検索</string>
-    <string name="mother_name">母：%1$s</string>
 </resources>

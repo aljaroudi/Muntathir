@@ -44,7 +44,6 @@
     <string name="bce">до н. э.</string>
     <string name="bh">до х.</string>
     <string name="back">Назад</string>
-    <string name="back_to_original_figure">К исходной личности</string>
     <string name="beads_counted">Посчитано бусин</string>
     <string name="bell">Колокол</string>
     <string name="birth">Рождение</string>
@@ -120,7 +119,7 @@
     <string name="expected_x">Ожидается: %s</string>
     <string name="fajr">Фаджр</string>
     <string name="fajr_prayer">Намаз фаджр</string>
-    <string name="family_tree">Родословное древо</string>
+    <string name="ancestors">Предки</string>
     <string name="father">Отец</string>
     <string name="figures">Личности</string>
     <string name="figures_unavailable">Данные недоступны</string>
@@ -128,7 +127,6 @@
     <string name="finding_your_precise_current_location">Определение вашей точной текущей геопозиции…</string>
     <string name="finish_setup">Завершить настройку</string>
     <string name="first_sujood">Первый земной поклон</string>
-    <string name="from_x_to_x">%1$s – %2$s</string>
     <string name="full_siblings">Полнородные братья и сёстры</string>
     <string name="future_dates_are_estimates_until_the_month_s_moo">Будущие даты являются приблизительными до подтверждения наблюдения лунного серпа или начала месяца.</string>
     <string name="get_started">Начать</string>
@@ -321,8 +319,8 @@
     <string name="share_as_image">Поделиться изображением</string>
     <string name="show_arabic_diacritics">Показывать арабские огласовки</string>
     <string name="show_feels_like_temperature">Показывать ощущаемую температуру</string>
-    <string name="show_fewer_laqabs">Показать меньше прозвищ</string>
-    <string name="show_more_laqabs">Показать больше прозвищ</string>
+    <string name="show_less">Показать меньше</string>
+    <string name="show_more">Показать больше</string>
     <string name="siblings">Братья и сёстры</string>
     <string name="silent">Без звука</string>
     <string name="silent_reminders_at_sunset_for_observances_begin">Беззвучные напоминания на закате о памятных датах, начинающихся сегодня вечером.</string>
@@ -402,7 +400,7 @@
     <string name="verse_unavailable">Аят недоступен</string>
     <string name="verses">Аяты</string>
     <string name="vertical_layout">Вертикальный вид</string>
-    <string name="view_profile">Открыть профиль</string>
+    <string name="lineage">Родословная</string>
     <string name="visibility">Видимость</string>
     <string name="weather">Погода</string>
     <string name="weather_unavailable">Погода недоступна</string>
@@ -427,5 +425,4 @@
     <string name="person">Человек</string>
     <string name="word_meaning">Значение слова</string>
     <string name="search_literature">Поиск по литературе</string>
-    <string name="mother_name">Мать: %1$s</string>
 </resources>

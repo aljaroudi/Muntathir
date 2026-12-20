@@ -1,3 +1,4 @@
+import { calendarPath, renderCalendar } from "../../../shared/scripts/events.ts";
 import { networkInterfaces } from "node:os"; // Bun has no native equivalent.
 import index from "./client/index.html";
 import { define, type DefineRequest } from "./define.ts";
@@ -94,7 +95,9 @@ const server = Bun.serve({
           const edit = (await req.json()) as FigureEdit;
           if (edit.person?.id !== id) return problem("The figure ID must match the address.");
           const data = upsertFigure(await figuresFile.json(), edit);
+          const calendar = renderCalendar(data.people);
           await Bun.write(figuresFile, formatFigures(data));
+          await Bun.write(calendarPath, calendar);
           return Response.json({ saved: data.people.find((p) => p.id === id) });
         } catch (e) {
           return problem(message(e));

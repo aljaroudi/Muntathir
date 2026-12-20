@@ -57,7 +57,7 @@ data class UpcomingEvent(
     val timing: EventTiming,
 )
 
-/** Islamic events from `shared/events.json`. Port of the event half of Swift `ContentLibrary`. */
+/** Islamic events from `shared/generated/events.json`. Port of the event half of Swift `ContentLibrary`. */
 class EventLibrary(
     val events: List<IslamicEvent>,
 ) {
