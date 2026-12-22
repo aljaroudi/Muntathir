@@ -1,3 +1,4 @@
+import ImageIO
 import SwiftUI
 
 extension Figure.NameKind {
@@ -21,6 +22,83 @@ extension FigureLibrary.SiblingDegree {
         case .full: "Full siblings"
         case .half: "Half-siblings"
         case .unknown: "Siblings"
+        }
+    }
+}
+
+enum FigureArtwork {
+    private static let filenames: [String: String] = {
+        guard let url = Bundle.main.url(forResource: "figure-artwork", withExtension: "json"),
+              let data = try? Data(contentsOf: url) else { return [:] }
+        return (try? JSONDecoder().decode([String: String].self, from: data)) ?? [:]
+    }()
+
+    static func url(for id: String) -> URL? {
+        filenames[id].flatMap { Bundle.main.url(forResource: $0, withExtension: nil) }
+    }
+
+    @concurrent static func load(_ url: URL, thumbnail: Bool = false) async -> CGImage? {
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
+        if thumbnail {
+            return CGImageSourceCreateThumbnailAtIndex(source, 0, [
+                kCGImageSourceCreateThumbnailFromImageAlways: true,
+                kCGImageSourceThumbnailMaxPixelSize: 240,
+                kCGImageSourceShouldCacheImmediately: true,
+            ] as CFDictionary)
+        }
+        return CGImageSourceCreateImageAtIndex(source, 0, [kCGImageSourceShouldCacheImmediately: true] as CFDictionary)
+    }
+}
+
+private struct FigureHeader: ViewModifier {
+    let id: String
+    @State private var offset: CGFloat = 0
+    @State private var image: CGImage?
+
+    func body(content: Content) -> some View {
+        if let url = FigureArtwork.url(for: id) {
+            GeometryReader { pane in
+                let height = pane.size.width * 9 / 16
+                let titleTop = max(pane.safeAreaInsets.top, height - min(88, height * 0.38))
+                content
+                    .scrollContentBackground(.hidden)
+                    .contentMargins(.top, image == nil ? pane.safeAreaInsets.top : titleTop, for: .scrollContent)
+                    .onScrollGeometryChange(for: CGFloat.self) {
+                        min(height, $0.contentOffset.y + $0.contentInsets.top)
+                    } action: { _, value in offset = value }
+                    .background(alignment: .top) {
+                        if let image {
+                            Image(decorative: image, scale: 1)
+                                .resizable()
+                                .frame(width: pane.size.width, height: height)
+                                .mask {
+                                    LinearGradient(stops: [
+                                        .init(color: .black, location: 0.48),
+                                        .init(color: .black.opacity(0.22), location: 0.8),
+                                        .init(color: .clear, location: 1),
+                                    ], startPoint: .top, endPoint: .bottom)
+                                }
+                                .offset(y: -offset)
+                                .allowsHitTesting(false)
+                        }
+                    }
+                    .background(Color.groupedBackground)
+                    .overlay(alignment: .top) {
+                        if image != nil, offset < height {
+                            LinearGradient(colors: [.groupedBackground.opacity(0.8), .clear],
+                                           startPoint: .top, endPoint: .bottom)
+                                .frame(height: pane.safeAreaInsets.top)
+                                .allowsHitTesting(false)
+                        }
+                    }
+                    .ignoresSafeArea(.container, edges: .top)
+                    .navigationTitle(image == nil || offset >= height ? LocalizedStringKey("Figures") : "")
+                    .task(id: url) {
+                        image = await FigureArtwork.load(url)
+                    }
+            }
+        } else {
+            content.navigationTitle("Figures")
         }
     }
 }
@@ -154,7 +232,7 @@ struct FigureProfile: View {
         }
         .accessibilityIdentifier("figure-profile-\(id)")
         .readingListColumn()
-        .navigationTitle("Figures")
+        .modifier(FigureHeader(id: id))
         .inlineNavigationTitle()
     }
 

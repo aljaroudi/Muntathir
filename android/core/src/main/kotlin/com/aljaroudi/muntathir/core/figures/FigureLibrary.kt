@@ -20,6 +20,7 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.JsonTransformingSerializer
+import java.text.Collator
 import java.text.Normalizer
 import java.util.Locale
 
@@ -317,6 +318,7 @@ class FigureLibrary(
     private data class BrowserGroup(
         val id: String,
         @SerialName("figure_ids") val figureIds: List<String>,
+        @SerialName("sort_by_name") val sortByName: Boolean = false,
     )
 
     @Serializable
@@ -428,9 +430,12 @@ class FigureLibrary(
         locale: Locale,
     ): List<BrowserSection> {
         val matches = search(query, locale).map { it.id }.toSet()
+        val byName = compareBy<Figure, String>(Collator.getInstance(locale)) { it.title(locale) }
         return browserGroups.mapNotNull { group ->
             val figures = group.figureIds.filter { it in matches }.mapNotNull { byID[it] }
-            if (figures.isEmpty()) null else BrowserSection(group.id, figures)
+            if (figures.isEmpty()) return@mapNotNull null
+            val ordered = if (group.sortByName) figures.sortedWith(byName) else figures
+            BrowserSection(group.id, ordered)
         }
     }
 

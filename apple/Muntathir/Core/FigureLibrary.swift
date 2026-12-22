@@ -282,6 +282,7 @@ struct FigureLibrary: Sendable {
     private struct BrowserGroup: Decodable, Sendable {
         let id: String
         let figureIds: [String]
+        var sortByName: Bool?
     }
 
     struct BrowserSection: Identifiable {
@@ -379,8 +380,11 @@ struct FigureLibrary: Sendable {
     func browserSections(matching query: String, locale: Locale) -> [BrowserSection] {
         let matches = Set(search(query, locale: locale).map(\.id))
         return browserGroups.compactMap { group in
-            let figures = group.figureIds.filter(matches.contains).compactMap { byID[$0] }
+            var figures = group.figureIds.filter(matches.contains).compactMap { byID[$0] }
             guard !figures.isEmpty else { return nil }
+            if group.sortByName == true {
+                figures.sort { $0.title(locale).compare($1.title(locale), locale: locale) == .orderedAscending }
+            }
             return BrowserSection(id: group.id, figures: figures)
         }
     }

@@ -1,9 +1,11 @@
 package com.aljaroudi.muntathir.ui.figures
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.HorizontalDivider
@@ -16,6 +18,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -153,7 +157,23 @@ private fun FigureRow(
     val subtitle =
         (figure.names(Figure.NameKind.Full, locale) + figure.names(Figure.NameKind.Kunya, locale))
             .firstOrNull { it.isNotBlank() && it != title }
+    val thumbnail = rememberFigureArtwork(figure.id, thumbnail = true)
     ListItem(
+        leadingContent =
+            thumbnail?.let { image ->
+                {
+                    Image(
+                        image,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier =
+                            Modifier
+                                .size(44.dp)
+                                .clip(MaterialTheme.shapes.small)
+                                .testTag("figure-thumbnail-${figure.id}"),
+                    )
+                }
+            },
         headlineContent = { Text(title, style = MaterialTheme.typography.titleMedium) },
         supportingContent = subtitle?.let { { Text(it) } },
         modifier = modifier,

@@ -18,6 +18,7 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
+import java.text.Collator
 import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -56,9 +57,10 @@ class FigureLibraryTest {
         val pair = rows.indexOfFirst { row -> row.any { it.person.id == "fatima-al-zahra" } }
         assertEquals(listOf("ali-ibn-abi-talib", "fatima-al-zahra"), rows[pair].map { it.person.id })
         val next = rows[pair + 1]
-        assertEquals(listOf("abu-talib", "prophet-muhammad", "khadija-bint-khuwaylid"), next.map { it.person.id })
-        assertEquals(listOf(0, 1, 2), next.map { it.column })
-        assertEquals(listOf(0, 1, 1), next.map { it.childColumn })
+        val grandparents = listOf("abu-talib", "fatima-bint-asad", "prophet-muhammad", "khadija-bint-khuwaylid")
+        assertEquals(grandparents, next.map { it.person.id })
+        assertEquals(listOf(0, 1, 2, 3), next.map { it.column })
+        assertEquals(listOf(0, 0, 2, 2), next.map { it.childColumn })
         val ancestors = rows.flatten().map { it.person.id }
         assertTrue("prophet-muhammad" in ancestors && "fatima-al-zahra" in ancestors)
         assertEquals(ancestors.distinct(), ancestors)
@@ -218,13 +220,26 @@ class FigureLibraryTest {
     }
 
     @Test
-    fun browserSectionsPreservePublishedFigureOrder() {
+    fun familyLinksThroughAqilAndFatima() {
+        val library = productionLibrary()
+        val ar = Locale.forLanguageTag("ar")
+        assertEquals("مسلم بن عقيل بن أبي طالب بن عبد المطلب", library.lineage("muslim-ibn-aqil", ar))
+        val ali = assertNotNull(library.parents["ali-ibn-abi-talib"]?.first())
+        val siblings = library.siblings(ali.childId, ali)
+        assertEquals(listOf("aqil-ibn-abi-talib"), siblings[SiblingDegree.Full]?.map { it.id })
+        assertEquals("fatima-bint-al-hasan", library.parents["muhammad-al-baqir"]?.first()?.motherId)
+        assertEquals("hasan-ibn-ali", library.parents["fatima-bint-al-hasan"]?.first()?.fatherId)
+    }
+
+    @Test
+    fun browserSectionsRespectCuratedAndLocalizedOrder() {
         val library = productionLibrary()
         val sections = library.browserSections("", en)
         assertEquals(
             listOf(
                 "infallibles",
                 "otherInfallibles",
+                "mothersOfInfallibles",
                 "messengers",
                 "prophetRelatives",
                 "companions",
@@ -232,59 +247,45 @@ class FigureLibraryTest {
             ),
             sections.map { it.id },
         )
-        assertEquals(
-            listOf(
+        val alphabetical = setOf("otherInfallibles", "prophetRelatives", "companions", "otherCompanions")
+        for (locale in listOf(en, Locale.forLanguageTag("ar"))) {
+            val groups = library.browserSections("", locale)
+            val collator = Collator.getInstance(locale)
+            for (group in groups.filter { it.id in alphabetical }) {
+                val names = group.figures.map { it.title(locale) }
+                assertEquals(names.sortedWith(collator), names)
+            }
+            val curated = groups.filterNot { it.id in alphabetical }
+            assertEquals(
                 listOf(
-                    "prophet-muhammad",
-                    "ali-ibn-abi-talib",
-                    "fatima-al-zahra",
-                    "hasan-ibn-ali",
-                    "husayn-ibn-ali",
-                    "ali-zayn-al-abidin",
-                    "muhammad-al-baqir",
-                    "jafar-al-sadiq",
-                    "musa-al-kadhim",
-                    "ali-al-ridha",
-                    "muhammad-al-jawad",
-                    "ali-al-hadi",
-                    "hasan-al-askari",
-                    "muhammad-al-mahdi",
+                    listOf(
+                        "prophet-muhammad",
+                        "ali-ibn-abi-talib",
+                        "fatima-al-zahra",
+                        "hasan-ibn-ali",
+                        "husayn-ibn-ali",
+                        "ali-zayn-al-abidin",
+                        "muhammad-al-baqir",
+                        "jafar-al-sadiq",
+                        "musa-al-kadhim",
+                        "ali-al-ridha",
+                        "muhammad-al-jawad",
+                        "ali-al-hadi",
+                        "hasan-al-askari",
+                        "muhammad-al-mahdi",
+                    ),
+                    listOf(
+                        "amina-bint-wahb",
+                        "fatima-bint-asad",
+                        "khadija-bint-khuwaylid",
+                        "fatima-bint-al-hasan",
+                        "umm-al-banin",
+                    ),
+                    listOf("prophet-ibrahim", "prophet-isa", "prophet-musa", "prophet-nuh"),
                 ),
-                listOf(
-                    "zaynab-bint-ali",
-                    "muhsin-ibn-ali",
-                    "abbas-ibn-ali",
-                    "ali-al-akbar",
-                    "abdullah-al-radi",
-                    "fatima-al-masuma",
-                ),
-                listOf("prophet-ibrahim", "prophet-isa", "prophet-musa", "prophet-nuh"),
-                listOf(
-                    "abd-al-muttalib",
-                    "abdullah-ibn-abd-al-muttalib",
-                    "amina-bint-wahb",
-                    "abu-talib",
-                    "khadija-bint-khuwaylid",
-                    "hamza-ibn-abd-al-muttalib",
-                    "umm-kulthum-bint-ali",
-                    "umm-al-banin",
-                    "muhammad-ibn-al-hanafiyya",
-                    "ruqayya-bint-ali",
-                    "jafar-ibn-ali",
-                    "uthman-ibn-ali",
-                    "abdullah-ibn-ali",
-                    "ruqayya-bint-al-husayn",
-                    "sukayna-bint-al-husayn",
-                    "fatima-bint-al-husayn",
-                    "qasim-ibn-al-hasan",
-                    "qasim-ibn-al-kadhim",
-                    "muslim-ibn-aqil",
-                ),
-                listOf("salman-al-muhammadi", "abu-dharr-al-ghifari", "miqdad-ibn-al-aswad", "ammar-ibn-yasir"),
-                listOf("hani-ibn-urwa", "jabir-ibn-abdullah", "ali-ibn-muhammad-al-samarri"),
-            ),
-            sections.map { section -> section.figures.map { it.id } },
-        )
+                curated.map { section -> section.figures.map { it.id } },
+            )
+        }
 
         val results = library.browserSections("abbas ibn ali", en)
         assertEquals(listOf("otherInfallibles"), results.map { it.id })

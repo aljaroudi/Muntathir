@@ -13,7 +13,11 @@ final class FiguresUITests: XCTestCase {
         app.launchArguments = ["--ui-testing", "-AppleLanguages", "(\(language))", "-AppleLocale", locale]
         try launchWithFigures(app)
         app.openTool("figures")
-        let hasan = app.buttons["figure-hasan-ibn-ali"]
+        // Split view exposes the row's text, while compact navigation exposes a button.
+        let rows = app.descendants(matching: .any).matching(NSPredicate(
+            format: "elementType IN %@", [XCUIElement.ElementType.button.rawValue, XCUIElement.ElementType.staticText.rawValue]
+        ))
+        let hasan = rows["figure-hasan-ibn-ali"].firstMatch
         XCTAssertTrue(hasan.waitForExistence(timeout: 10))
         hasan.tap()
 
@@ -37,8 +41,12 @@ final class FiguresUITests: XCTestCase {
 
         showMore.tap()
         XCTAssertTrue(showFewer.waitForExistence(timeout: 5))
-        app.navigationBars.buttons.firstMatch.tap()
-        app.buttons["figure-husayn-ibn-ali"].tap()
+        let husayn = rows["figure-husayn-ibn-ali"].firstMatch
+        if !husayn.exists || !husayn.isHittable {
+            app.navigationBars.buttons.firstMatch.tap()
+        }
+        husayn.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["figure-profile-husayn-ibn-ali"].firstMatch.waitForExistence(timeout: 5))
         for _ in 0 ..< 10 where !showMore.isHittable {
             app.swipeUp()
         }

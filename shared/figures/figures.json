@@ -30,6 +30,17 @@
         "ali-al-akbar",
         "abdullah-al-radi",
         "fatima-al-masuma"
+      ],
+      "sort_by_name": true
+    },
+    {
+      "id": "mothersOfInfallibles",
+      "figure_ids": [
+        "amina-bint-wahb",
+        "fatima-bint-asad",
+        "khadija-bint-khuwaylid",
+        "fatima-bint-al-hasan",
+        "umm-al-banin"
       ]
     },
     {
@@ -50,12 +61,10 @@
       "figure_ids": [
         "abd-al-muttalib",
         "abdullah-ibn-abd-al-muttalib",
-        "amina-bint-wahb",
         "abu-talib",
-        "khadija-bint-khuwaylid",
+        "aqil-ibn-abi-talib",
         "hamza-ibn-abd-al-muttalib",
         "umm-kulthum-bint-ali",
-        "umm-al-banin",
         "muhammad-ibn-al-hanafiyya",
         "ruqayya-bint-ali",
         "jafar-ibn-ali",
@@ -67,7 +76,8 @@
         "qasim-ibn-al-hasan",
         "qasim-ibn-al-kadhim",
         "muslim-ibn-aqil"
-      ]
+      ],
+      "sort_by_name": true
     },
     {
       "id": "companions",
@@ -76,7 +86,8 @@
         "abu-dharr-al-ghifari",
         "miqdad-ibn-al-aswad",
         "ammar-ibn-yasir"
-      ]
+      ],
+      "sort_by_name": true
     },
     {
       "id": "otherCompanions",
@@ -84,7 +95,8 @@
         "hani-ibn-urwa",
         "jabir-ibn-abdullah",
         "ali-ibn-muhammad-al-samarri"
-      ]
+      ],
+      "sort_by_name": true
     }
   ],
   "people": [
@@ -178,7 +190,7 @@
         ],
         "place": {
           "en": "Mecca",
-          "ar": "مكة"
+          "ar": "مكة المكرمة"
         }
       },
       "death": {
@@ -202,14 +214,14 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       }
     },
     {
       "id": "fatima-al-zahra",
       "display_names": {
-        "ar": "فاطمة بنت محمد ﷺ",
+        "ar": "فاطمة الزهراء",
         "en": "Fatima al-Zahra"
       },
       "names": {
@@ -237,7 +249,8 @@
           "title": [
             "سيدة نساء العالمين"
           ],
-          "name": "فاطمة"
+          "name": "فاطمة",
+          "full_name": "فاطمة بنت محمد ﷺ"
         },
         "ar-Latn": {
           "name": "Fatima"
@@ -274,7 +287,7 @@
         ],
         "place": {
           "en": "Mecca",
-          "ar": "مكة"
+          "ar": "مكة المكرمة"
         }
       },
       "death": {
@@ -354,7 +367,7 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       }
     },
@@ -517,7 +530,7 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       },
       "death": {
@@ -561,7 +574,7 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       }
     },
@@ -614,7 +627,7 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       },
       "death": {
@@ -710,7 +723,7 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       },
       "death": {
@@ -734,7 +747,7 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       }
     },
@@ -783,7 +796,7 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       },
       "death": {
@@ -811,7 +824,7 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       }
     },
@@ -859,7 +872,7 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       },
       "death": {
@@ -883,7 +896,7 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       }
     },
@@ -1009,7 +1022,7 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       },
       "death": {
@@ -1105,7 +1118,7 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       },
       "death": {
@@ -1281,7 +1294,7 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       },
       "death": {
@@ -1477,7 +1490,7 @@
         ],
         "place": {
           "en": "Mecca",
-          "ar": "مكة"
+          "ar": "مكة المكرمة"
         }
       }
     },
@@ -1505,7 +1518,7 @@
         "dates": [],
         "place": {
           "en": "Mecca",
-          "ar": "مكة"
+          "ar": "مكة المكرمة"
         }
       },
       "death": {
@@ -1552,7 +1565,7 @@
         "dates": [],
         "place": {
           "en": "Mecca",
-          "ar": "مكة"
+          "ar": "مكة المكرمة"
         }
       },
       "death": {
@@ -1609,7 +1622,7 @@
         "dates": [],
         "place": {
           "en": "Mecca",
-          "ar": "مكة"
+          "ar": "مكة المكرمة"
         }
       },
       "death": {
@@ -1648,7 +1661,7 @@
         ],
         "place": {
           "en": "Mecca",
-          "ar": "مكة"
+          "ar": "مكة المكرمة"
         }
       }
     },
@@ -1682,7 +1695,7 @@
         "dates": [],
         "place": {
           "en": "Mecca",
-          "ar": "مكة"
+          "ar": "مكة المكرمة"
         }
       },
       "death": {
@@ -1721,7 +1734,7 @@
         ],
         "place": {
           "en": "Mecca",
-          "ar": "مكة"
+          "ar": "مكة المكرمة"
         }
       }
     },
@@ -1754,7 +1767,7 @@
         "dates": [],
         "place": {
           "en": "Mecca",
-          "ar": "مكة"
+          "ar": "مكة المكرمة"
         }
       },
       "death": {
@@ -1859,7 +1872,7 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       },
       "death": {
@@ -1932,7 +1945,7 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       },
       "death": {
@@ -1978,7 +1991,7 @@
         "dates": [],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       },
       "death": {
@@ -2002,7 +2015,7 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       }
     },
@@ -2053,7 +2066,7 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       },
       "death": {
@@ -2125,7 +2138,7 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       },
       "death": {
@@ -2174,7 +2187,7 @@
         "dates": [],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       },
       "death": {
@@ -2266,7 +2279,7 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       }
     },
@@ -2307,7 +2320,7 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       },
       "death": {
@@ -2377,7 +2390,7 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       },
       "death": {
@@ -2445,7 +2458,7 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       },
       "death": {
@@ -2465,7 +2478,7 @@
       "names": {
         "ar": {
           "name": "مسلم",
-          "full_name": "مسلم بن عقيل"
+          "full_name": "مسلم بن عقيل بن أبي طالب"
         },
         "en": {
           "name": "Muslim"
@@ -2477,7 +2490,7 @@
         "dates": [],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       },
       "death": {
@@ -2592,7 +2605,7 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       }
     },
@@ -3095,7 +3108,7 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       },
       "death": {
@@ -3155,7 +3168,7 @@
         "dates": [],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       },
       "death": {
@@ -3300,7 +3313,7 @@
         ],
         "place": {
           "en": "Medina",
-          "ar": "المدينة"
+          "ar": "المدينة المنورة"
         }
       },
       "death": {
@@ -3366,6 +3379,86 @@
           }
         ]
       }
+    },
+    {
+      "id": "aqil-ibn-abi-talib",
+      "display_names": {
+        "ar": "عقيل بن أبي طالب",
+        "en": "Aqil ibn Abi Talib"
+      },
+      "names": {
+        "ar": {
+          "name": "عقيل",
+          "full_name": "عقيل بن أبي طالب"
+        },
+        "en": {
+          "name": "Aqil",
+          "full_name": "Aqil ibn Abi Talib"
+        }
+      },
+      "verified": true,
+      "gender": "male",
+      "birth": {
+        "dates": []
+      },
+      "death": {
+        "dates": []
+      }
+    },
+    {
+      "id": "fatima-bint-asad",
+      "display_names": {
+        "ar": "فاطمة بنت أسد",
+        "en": "Fatima bint Asad"
+      },
+      "names": {
+        "ar": {
+          "name": "فاطمة",
+          "full_name": "فاطمة بنت أسد"
+        },
+        "en": {
+          "name": "Fatima",
+          "full_name": "Fatima bint Asad"
+        }
+      },
+      "verified": true,
+      "gender": "female",
+      "birth": {
+        "dates": []
+      },
+      "death": {
+        "dates": []
+      }
+    },
+    {
+      "id": "fatima-bint-al-hasan",
+      "display_names": {
+        "ar": "فاطمة بنت الحسن",
+        "en": "Fatima bint al-Hasan"
+      },
+      "names": {
+        "ar": {
+          "name": "فاطمة",
+          "full_name": "فاطمة بنت الحسن",
+          "kunya": [
+            "أم محمد",
+            "أم عبد الله",
+            "أم عبدة"
+          ]
+        },
+        "en": {
+          "name": "Fatima",
+          "full_name": "Fatima bint al-Hasan"
+        }
+      },
+      "verified": true,
+      "gender": "female",
+      "birth": {
+        "dates": []
+      },
+      "death": {
+        "dates": []
+      }
     }
   ],
   "parentages": [
@@ -3430,15 +3523,20 @@
       "id": "parentage-ali",
       "child_id": "ali-ibn-abi-talib",
       "father_id": "abu-talib",
-      "mother_id": null,
+      "mother_id": "fatima-bint-asad",
       "kind": "biological",
       "status": "accepted",
       "citations": [
         {
           "source_id": "wikishia-ali",
           "locator": "Father"
+        },
+        {
+          "source_id": "wikishia-fatima-bint-asad",
+          "locator": "Introduction"
         }
-      ]
+      ],
+      "union_id": "union-abu-talib-fatima"
     },
     {
       "id": "parentage-fatima",
@@ -3604,15 +3702,20 @@
       "id": "parentage-baqir",
       "child_id": "muhammad-al-baqir",
       "father_id": "ali-zayn-al-abidin",
-      "mother_id": null,
+      "mother_id": "fatima-bint-al-hasan",
       "kind": "biological",
       "status": "accepted",
       "citations": [
         {
           "source_id": "wikishia-baqir",
           "locator": "Father"
+        },
+        {
+          "source_id": "wikishia-fatima-bint-al-hasan",
+          "locator": "Introduction"
         }
-      ]
+      ],
+      "union_id": "union-sajjad-fatima"
     },
     {
       "id": "parentage-sadiq",
@@ -3899,6 +4002,49 @@
         "en": "Mother was Umm Ishaq bt. Talha; she is not in this dataset.",
         "ar": "أمها أم إسحاق بنت طلحة، وليست في هذه البيانات."
       }
+    },
+    {
+      "id": "parentage-aqil",
+      "child_id": "aqil-ibn-abi-talib",
+      "father_id": "abu-talib",
+      "mother_id": "fatima-bint-asad",
+      "kind": "biological",
+      "status": "accepted",
+      "citations": [
+        {
+          "source_id": "wikishia-aqil",
+          "locator": "Introduction"
+        }
+      ],
+      "union_id": "union-abu-talib-fatima"
+    },
+    {
+      "id": "parentage-muslim",
+      "child_id": "muslim-ibn-aqil",
+      "father_id": "aqil-ibn-abi-talib",
+      "mother_id": null,
+      "kind": "biological",
+      "status": "accepted",
+      "citations": [
+        {
+          "source_id": "wikishia-muslim-ar",
+          "locator": "نسبه"
+        }
+      ]
+    },
+    {
+      "id": "parentage-fatima-bint-al-hasan",
+      "child_id": "fatima-bint-al-hasan",
+      "father_id": "hasan-ibn-ali",
+      "mother_id": null,
+      "kind": "biological",
+      "status": "accepted",
+      "citations": [
+        {
+          "source_id": "wikishia-fatima-bint-al-hasan",
+          "locator": "Introduction"
+        }
+      ]
     }
   ],
   "unions": [
@@ -3959,6 +4105,36 @@
         {
           "source_id": "wikishia-umm-al-banin",
           "locator": "Marriage"
+        }
+      ]
+    },
+    {
+      "id": "union-abu-talib-fatima",
+      "partner_ids": [
+        "abu-talib",
+        "fatima-bint-asad"
+      ],
+      "kind": "marriage",
+      "status": "accepted",
+      "citations": [
+        {
+          "source_id": "wikishia-fatima-bint-asad",
+          "locator": "Introduction"
+        }
+      ]
+    },
+    {
+      "id": "union-sajjad-fatima",
+      "partner_ids": [
+        "ali-zayn-al-abidin",
+        "fatima-bint-al-hasan"
+      ],
+      "kind": "marriage",
+      "status": "accepted",
+      "citations": [
+        {
+          "source_id": "wikishia-fatima-bint-al-hasan",
+          "locator": "Introduction"
         }
       ]
     }
@@ -4368,6 +4544,30 @@
       "id": "shaaer-jumada",
       "title": "شعائر، مناسبات جمادى الأولى",
       "url": "https://saraer.org/675/446/"
+    },
+    {
+      "id": "wikishia-fatima-bint-asad",
+      "title": "فاطمة بنت أسد",
+      "url": "https://ar.wikishia.net/view/%D9%81%D8%A7%D8%B7%D9%85%D8%A9_%D8%A8%D9%86%D8%AA_%D8%A3%D8%B3%D8%AF",
+      "notes": "WikiShia"
+    },
+    {
+      "id": "wikishia-fatima-bint-al-hasan",
+      "title": "فاطمة بنت الحسن (ع)",
+      "url": "https://ar.wikishia.net/view/%D9%81%D8%A7%D8%B7%D9%85%D8%A9_%D8%A8%D9%86%D8%AA_%D8%A7%D9%84%D8%AD%D8%B3%D9%86_%28%D8%B9%29",
+      "notes": "WikiShia"
+    },
+    {
+      "id": "wikishia-muslim-ar",
+      "title": "مسلم بن عقيل",
+      "url": "https://ar.wikishia.net/view/%D9%85%D8%B3%D9%84%D9%85_%D8%A8%D9%86_%D8%B9%D9%82%D9%8A%D9%84",
+      "notes": "WikiShia"
+    },
+    {
+      "id": "wikishia-aqil",
+      "title": "عقيل بن أبي طالب",
+      "url": "https://ar.wikishia.net/view/%D8%B9%D9%82%D9%8A%D9%84_%D8%A8%D9%86_%D8%A3%D8%A8%D9%8A_%D8%B7%D8%A7%D9%84%D8%A8",
+      "notes": "WikiShia"
     }
   ]
 }

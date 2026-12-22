@@ -2,6 +2,7 @@ package com.aljaroudi.muntathir.ui.components
 
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.calculateEndPadding
@@ -11,6 +12,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -21,6 +23,8 @@ import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -44,6 +48,7 @@ fun ScreenScaffold(
     actions: @Composable RowScope.() -> Unit = {},
     snackbar: SnackbarHostState = remember { SnackbarHostState() },
     search: TopBarSearch? = null,
+    artworkBehindBar: Boolean = false,
     content: @Composable (PaddingValues) -> Unit,
 ) {
     val scroll = TopAppBarDefaults.pinnedScrollBehavior()
@@ -52,7 +57,22 @@ fun ScreenScaffold(
         modifier = modifier.nestedScroll(scroll.nestedScrollConnection),
         snackbarHost = { SnackbarHost(snackbar) },
         topBar = {
+            val surface = MaterialTheme.colorScheme.surface
             TopAppBar(
+                modifier =
+                    if (artworkBehindBar) {
+                        Modifier.background(
+                            Brush.verticalGradient(listOf(surface, surface.copy(alpha = 0.7f), Color.Transparent)),
+                        )
+                    } else {
+                        Modifier
+                    },
+                colors =
+                    if (artworkBehindBar) {
+                        TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
+                    } else {
+                        TopAppBarDefaults.topAppBarColors()
+                    },
                 title = {
                     if (search != null) {
                         TopBarSearchField(search)

@@ -20,6 +20,10 @@
           "id": {
             "type": "string"
           },
+          "sort_by_name": {
+            "type": "boolean",
+            "default": false
+          },
           "figure_ids": {
             "type": "array",
             "uniqueItems": true,

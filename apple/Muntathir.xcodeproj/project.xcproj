@@ -35,6 +35,7 @@
   ],
   "files": [
     { "kind": "folder", "path": "<PROJECT>/../shared/literature", "target-membership": [ "Muntathir" ] },
+    { "kind": "folder", "path": "<PROJECT>/../shared/figures/artwork", "target-membership": [ "Muntathir" ] },
     {
       "path": "<PROJECT>/../shared/fixtures/bilingual-poem.json",
       "target-membership": [

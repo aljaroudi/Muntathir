@@ -343,16 +343,34 @@ private struct FiguresUnavailable: View {
 
 private struct FigureBrowserLabel: View {
     @Environment(\.locale) private var locale
+    @State private var thumbnail: CGImage?
     let figure: Figure
 
     var body: some View {
         let title = figure.title(locale)
         let subtitle = (figure.names(.full, locale: locale) + figure.names(.kunya, locale: locale))
             .first { !$0.isEmpty && $0 != title }
-        VStack(alignment: .leading, spacing: 3) {
-            Text(verbatim: title).font(.headline)
-            if let subtitle {
-                Text(verbatim: subtitle).font(.subheadline).foregroundStyle(.secondary)
+        HStack(spacing: 12) {
+            if let url = FigureArtwork.url(for: figure.id) {
+                ZStack {
+                    if let thumbnail {
+                        Image(decorative: thumbnail, scale: 1)
+                            .resizable()
+                            .scaledToFill()
+                    }
+                }
+                .frame(width: 44, height: 44)
+                .clipShape(.rect(cornerRadius: 8))
+                .accessibilityHidden(true)
+                .task(id: url) {
+                    thumbnail = await FigureArtwork.load(url, thumbnail: true)
+                }
+            }
+            VStack(alignment: .leading, spacing: 3) {
+                Text(verbatim: title).font(.headline)
+                if let subtitle {
+                    Text(verbatim: subtitle).font(.subheadline).foregroundStyle(.secondary)
+                }
             }
         }
         .padding(.vertical, 3)

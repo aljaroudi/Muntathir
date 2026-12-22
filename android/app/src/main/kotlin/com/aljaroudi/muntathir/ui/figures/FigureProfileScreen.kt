@@ -2,14 +2,18 @@ package com.aljaroudi.muntathir.ui.figures
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,7 +36,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -92,7 +99,8 @@ fun FigureProfileScreen(
     val load by viewModel.library.collectAsStateWithLifecycle()
     val locale = currentLocale()
     val figure = load.library?.byID?.get(route.id)
-    ScreenScaffold(R.string.figures, onBack = onBack) { padding ->
+    val header = rememberFigureArtwork(figure?.id)
+    ScreenScaffold(stringResource(R.string.figures), onBack = onBack, artworkBehindBar = header != null) { padding ->
         FigureGate(load, padding) { library ->
             if (figure == null) {
                 FiguresUnavailable(padding)
@@ -106,8 +114,13 @@ fun FigureProfileScreen(
                     figure.age
                 }
             var laqabsExpanded by rememberSaveable(figure.id) { mutableStateOf(false) }
-            LazyColumn(Modifier.fillMaxSize().testTag("figure-profile-${figure.id}"), contentPadding = padding) {
-                profile(figure, library, locale, age, { open(FigureAncestorsRoute(figure.id)) }, laqabsExpanded, {
+            val insets = if (header == null) padding else PaddingValues(bottom = padding.calculateBottomPadding())
+            LazyColumn(Modifier.fillMaxSize().testTag("figure-profile-${figure.id}"), contentPadding = insets) {
+                profile(figure, library, locale, header, age, {
+                    open(
+                        FigureAncestorsRoute(figure.id),
+                    )
+                }, laqabsExpanded, {
                     laqabsExpanded =
                         !laqabsExpanded
                 }) {
@@ -122,6 +135,7 @@ private fun LazyListScope.profile(
     figure: Figure,
     library: FigureLibrary,
     locale: Locale,
+    header: ImageBitmap?,
     estimatedAge: FigureAge?,
     onAncestors: () -> Unit,
     laqabsExpanded: Boolean,
@@ -132,14 +146,42 @@ private fun LazyListScope.profile(
     val title = figure.title(locale)
     val fullName = figure.names(Figure.NameKind.Full, locale).firstOrNull { it.isNotBlank() && it != title }
     item(key = "identity") {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
-            fullName?.let {
-                Text(
-                    it,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val height = maxWidth * 9 / 16
+            if (header != null) {
+                val background = MaterialTheme.colorScheme.background
+                Image(
+                    header,
+                    contentDescription = null,
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .aspectRatio(16f / 9f)
+                            .testTag("figure-artwork")
+                            .drawWithCache {
+                                val fade =
+                                    Brush.verticalGradient(
+                                        0.48f to background.copy(alpha = 0f),
+                                        0.8f to background.copy(alpha = 0.78f),
+                                        1f to background,
+                                    )
+                                onDrawWithContent {
+                                    drawContent()
+                                    drawRect(fade)
+                                }
+                            },
                 )
+            }
+            val titleTop = if (header == null) 0.dp else height - minOf(88.dp, height * 0.38f)
+            Column(Modifier.padding(top = titleTop).padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
+                fullName?.let {
+                    Text(
+                        it,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
     }

@@ -2,6 +2,7 @@ package com.aljaroudi.muntathir.ui.figures
 
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -55,10 +56,21 @@ class FiguresTest {
         waitFor("figure-prophet-muhammad")
         compose.onNodeWithTag("search-field").performTextInput("Hasan")
         waitFor("figure-hasan-ibn-ali")
+        compose.waitUntil(10_000) {
+            compose
+                .onAllNodes(
+                    hasTestTag("figure-thumbnail-hasan-ibn-ali"),
+                    useUnmergedTree = true,
+                ).fetchSemanticsNodes()
+                .isNotEmpty()
+        }
+        compose.onNodeWithTag("figure-thumbnail-hasan-ibn-ali", useUnmergedTree = true).assertIsDisplayed()
         compose.onNodeWithTag("figure-hasan-ibn-ali").performClick()
 
         // Profile → the father among the relatives.
         waitFor("figure-profile-hasan-ibn-ali")
+        waitFor("figure-artwork")
+        compose.onNodeWithTag("figure-artwork").assertIsDisplayed()
         val profile = compose.onNodeWithTag("figure-profile-hasan-ibn-ali")
         profile.performScrollToNode(hasTestTag("figure-age"))
         profile.performScrollToNode(hasTestTag("figure-relative-ali-ibn-abi-talib"))

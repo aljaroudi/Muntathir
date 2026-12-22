@@ -41,6 +41,7 @@ room {
 android {
     sourceSets.getByName("main").assets.srcDir("../../shared/release-notes")
     sourceSets.getByName("main").assets.srcDir("../../shared/literature")
+    sourceSets.getByName("main").assets.srcDir("../../shared/figures/artwork")
     sourceSets.getByName("androidTest").assets.srcDir("../../shared/fixtures")
     namespace = "com.aljaroudi.muntathir"
     compileSdk = 37
