@@ -30168,36 +30168,6 @@
         }
       }
     },
-    "Preferably use your left hand. The foot must be dry enough for moisture to transfer." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الأفضل أن تمسح بيدك اليسرى. يجب أن تكون القدم جافة بما يكفي لتتأثر برطوبة اليد."
-          }
-        }
-      }
-    },
-    "Preferably use your right hand. As an obligatory precaution, do not wipe the left foot before the right. The foot must be dry enough for moisture to transfer." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الأفضل أن تمسح بيدك اليمنى. والأحوط وجوبًا ألّا تمسح القدم اليسرى قبل اليمنى. يجب أن تكون القدم جافة بما يكفي لتتأثر برطوبة اليد."
-          }
-        }
-      }
-    },
-    "Preferably use your right palm and wipe an area one finger long and three fingers wide. The surface must be dry enough for moisture to transfer." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الأفضل أن تمسح بباطن كفك اليمنى بمقدار طول إصبع وعرض ثلاثة أصابع. يجب أن يكون موضع المسح جافًا بما يكفي ليتأثر برطوبة اليد."
-          }
-        }
-      }
-    },
     "Prepare to rise" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -46794,12 +46764,32 @@
         }
       }
     },
+    "Use only the moisture left on your hand from wudhu. The area must be dry enough for moisture to transfer." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدم رطوبة الوضوء الباقية على يدك فقط. يجب أن يكون موضع المسح جافًا بما يكفي ليتأثر برطوبة اليد."
+          }
+        }
+      }
+    },
     "Use pure, unmixed water that you have permission to use." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "استخدم ماءً طاهرًا مطلقًا مباحًا."
+          }
+        }
+      }
+    },
+    "Use only the moisture left on your hand. Your foot must be dry enough for moisture to transfer." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدم الرطوبة الباقية على يدك فقط. يجب أن يكون ظاهر قدمك جافًا بما يكفي ليتأثر برطوبة اليد."
           }
         }
       }
@@ -47422,22 +47412,12 @@
         }
       }
     },
-    "Wash from the hairline to the bottom of the chin, covering the width between the tips of your thumb and middle finger. As an obligatory precaution, wash from top to bottom." : {
+    "Wash downward from your hairline to the bottom of your chin, covering the width between the tips of your thumb and middle finger." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اغسل وجهك من منبت الشعر إلى أسفل الذقن، وبعرض ما بين طرفي الإبهام والوسطى. والأحوط وجوبًا أن يكون الغسل من الأعلى إلى الأسفل."
-          }
-        }
-      }
-    },
-    "Wash the entire arm from the elbow down to the fingertips, including the elbow and both sides of the hand." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اغسل الذراع كاملةً من المرفق إلى أطراف الأصابع، بما في ذلك المرفق وظاهر الكف وباطنها."
+            "value" : "اغسل وجهك من الأعلى إلى الأسفل، من منبت الشعر إلى أسفل الذقن، وبعرض ما بين طرفي الإبهام والوسطى."
           }
         }
       }
@@ -47468,6 +47448,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "غسل الذراع اليمنى"
+          }
+        }
+      }
+    },
+    "Wash your entire arm from the elbow down to the fingertips, including the elbow, palm and back of your hand." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اغسل ذراعك كاملةً من المرفق نزولًا إلى أطراف الأصابع، بما في ذلك المرفق وباطن الكف وظاهرها."
           }
         }
       }
@@ -47914,16 +47904,6 @@
         }
       }
     },
-    "Wipe a small area in the front quarter of your head, just above the forehead. Use the moisture left on your hand from wudhu. Do not take fresh water." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "امسح جزءًا من الربع الأمامي من الرأس فوق الجبهة برطوبة الوضوء الباقية على يدك. لا تأخذ ماءً جديدًا."
-          }
-        }
-      }
-    },
     "Wipe the head" : {
       "localizations" : {
         "ar" : {
@@ -47954,12 +47934,32 @@
         }
       }
     },
-    "Wipe the top of the foot from the tip of a toe to the raised part of the foot. As an obligatory precaution, continue to the ankle joint. Use only the moisture left on your hand." : {
+    "With your left hand, wipe the top of your left foot from the tip of a toe, over the instep, to the ankle joint." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "امسح ظاهر القدم من طرف أحد الأصابع إلى قبّة القدم، والأحوط وجوبًا أن تواصل المسح إلى مفصل الساق والقدم. استخدم الرطوبة الباقية على يدك فقط."
+            "value" : "امسح بيدك اليسرى ظاهر قدمك اليسرى من طرف أحد الأصابع مرورًا بقبّة القدم إلى مفصل الساق والقدم."
+          }
+        }
+      }
+    },
+    "With your right hand, wipe the top of your right foot from the tip of a toe, over the instep, to the ankle joint." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "امسح بيدك اليمنى ظاهر قدمك اليمنى من طرف أحد الأصابع مرورًا بقبّة القدم إلى مفصل الساق والقدم."
+          }
+        }
+      }
+    },
+    "With your right palm, wipe an area one finger long and three fingers wide within the front quarter of your head, just above your forehead." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "امسح بباطن كفك اليمنى جزءًا من الربع الأمامي من رأسك فوق الجبهة مباشرةً، بطول إصبع وعرض ثلاثة أصابع."
           }
         }
       }

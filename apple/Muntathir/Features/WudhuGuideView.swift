@@ -17,13 +17,15 @@ enum WudhuStep: Int, CaseIterable {
     var instruction: LocalizedStringKey {
         switch self {
         case .face:
-            "Wash from the hairline to the bottom of the chin, covering the width between the tips of your thumb and middle finger. As an obligatory precaution, wash from top to bottom."
+            "Wash downward from your hairline to the bottom of your chin, covering the width between the tips of your thumb and middle finger."
         case .rightArm, .leftArm:
-            "Wash the entire arm from the elbow down to the fingertips, including the elbow and both sides of the hand."
+            "Wash your entire arm from the elbow down to the fingertips, including the elbow, palm and back of your hand."
         case .head:
-            "Wipe a small area in the front quarter of your head, just above the forehead. Use the moisture left on your hand from wudhu. Do not take fresh water."
-        case .rightFoot, .leftFoot:
-            "Wipe the top of the foot from the tip of a toe to the raised part of the foot. As an obligatory precaution, continue to the ankle joint. Use only the moisture left on your hand."
+            "With your right palm, wipe an area one finger long and three fingers wide within the front quarter of your head, just above your forehead."
+        case .rightFoot:
+            "With your right hand, wipe the top of your right foot from the tip of a toe, over the instep, to the ankle joint."
+        case .leftFoot:
+            "With your left hand, wipe the top of your left foot from the tip of a toe, over the instep, to the ankle joint."
         }
     }
 
@@ -32,11 +34,9 @@ enum WudhuStep: Int, CaseIterable {
         case .face, .rightArm, .leftArm:
             "One wash is required. A second is recommended. A third is forbidden."
         case .head:
-            "Preferably use your right palm and wipe an area one finger long and three fingers wide. The surface must be dry enough for moisture to transfer."
-        case .rightFoot:
-            "Preferably use your right hand. As an obligatory precaution, do not wipe the left foot before the right. The foot must be dry enough for moisture to transfer."
-        case .leftFoot:
-            "Preferably use your left hand. The foot must be dry enough for moisture to transfer."
+            "Use only the moisture left on your hand from wudhu. The area must be dry enough for moisture to transfer."
+        case .rightFoot, .leftFoot:
+            "Use only the moisture left on your hand. Your foot must be dry enough for moisture to transfer."
         }
     }
 

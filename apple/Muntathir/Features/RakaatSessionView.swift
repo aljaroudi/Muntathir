@@ -16,9 +16,7 @@
         @Environment(\.progressStore) private var history
         @State private var target: Int
         @State private var prayer: PrayerName?
-        /// Changing the session restarts counting; `resuming` keeps the previous calibration.
         @State private var session = 0
-        @State private var resuming = false
         @State private var recording = PrayerSessionRecording()
         @State private var update: RakaatCamera.Update?
         @State private var ended = false
@@ -48,8 +46,9 @@
                 .background { WindowScreenReader { screen = $0 }.allowsHitTesting(false) }
                 .toolbarColorScheme(.dark, for: .navigationBar)
                 .toolbar(.hidden, for: .tabBar)
-                .task(id: session) {
-                    await run(target: target, resuming: resuming)
+                .task(id: screen == nil ? nil : session) {
+                    guard let screen else { return }
+                    await run(target: target, screen: screen)
                 }
                 .task(id: ended) {
                     if ended {
@@ -164,6 +163,7 @@
                         .font(.headline)
                 }
                 .buttonStyle(.borderedProminent)
+                .disabled(dimmed != nil)
                 .accessibilityIdentifier("rakaat-next-prayer")
                 tasbihLink
                     .buttonStyle(.bordered)
@@ -269,15 +269,13 @@
             prayer = next
             target = PrayerProgress.rakaat(for: next)
             recording = PrayerSessionRecording()
-            // Keep showing a calibrated count so the calibration message doesn't flash before the first frame.
-            update = .init(preview: update?.preview, count: 0, calibrated: true, complete: false)
+            update = nil
             failed = false
             ended = false
-            resuming = true
             session += 1
         }
 
-        private func run(target: Int, resuming: Bool) async {
+        private func run(target: Int, screen: UIScreen) async {
             guard !ended else { return }
             let authorized: Bool
             #if DEBUG
@@ -290,10 +288,8 @@
                     return
                 }
                 if ProcessInfo.processInfo.arguments.contains("--ui-testing"), ProcessInfo.processInfo.arguments.contains("--rakaat-demo") {
-                    if !resuming {
-                        update = .init(preview: nil, count: 0, calibrated: false, complete: false)
-                        do { try await Task.sleep(for: .seconds(2)) } catch { return }
-                    }
+                    update = .init(preview: nil, count: 0, calibrated: false, complete: false)
+                    do { try await Task.sleep(for: .seconds(2)) } catch { return }
                     guard !ended else { return }
                     accept(.init(preview: nil, count: 2, calibrated: true, complete: false))
                     do { try await Task.sleep(for: .seconds(3)) } catch { return }
@@ -314,17 +310,10 @@
             UIApplication.shared.isIdleTimerDisabled = true
             // Dim before the camera locks exposure and measures its baseline; changing screen light after
             // calibration would shift the measured light.
-            if let screen {
-                dimmed = (screen, screen.brightness)
-                screen.brightness = min(screen.brightness, 0.2)
-            }
+            dimmed = (screen, screen.brightness)
+            screen.brightness = min(screen.brightness, 0.2)
             do {
-                // Resuming relies on the screen being dimmed as it was during calibration; fall back to recalibrating.
-                let stream = if resuming, let resumed = try? await camera.resume(target: target) {
-                    resumed
-                } else {
-                    try await camera.start(target: target)
-                }
+                let stream = try await camera.start(target: target)
                 for await value in stream {
                     guard !Task.isCancelled, !ended else { break }
                     accept(value)
@@ -336,8 +325,6 @@
                     failed = true; ended = true
                 }
             } catch { failed = true; ended = true }
-            await camera.stop()
-            restoreScreen()
         }
 
         private func accept(_ value: RakaatCamera.Update) {

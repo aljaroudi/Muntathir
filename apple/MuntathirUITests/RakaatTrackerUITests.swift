@@ -15,15 +15,23 @@ final class RakaatTrackerUITests: XCTestCase {
         app.chooseRakaat(target)
     }
 
-    @MainActor func testDhuhrOffersAsrWithoutRecalibrating() {
+    @MainActor func testDhuhrToAsrRecalibrates() {
+        checkNextPrayer(after: "dhuhr", nextTitle: "Asr")
+    }
+
+    @MainActor func testMaghribToIshaRecalibrates() {
+        checkNextPrayer(after: "maghrib", nextTitle: "Isha")
+    }
+
+    @MainActor private func checkNextPrayer(after prayer: String, nextTitle: String) {
         let app = open("--rakaat-demo")
-        app.buttons["rakaat-prayer-dhuhr"].tap()
+        app.buttons["rakaat-prayer-\(prayer)"].tap()
         let next = app.buttons["rakaat-next-prayer"]
         XCTAssertTrue(next.waitForExistence(timeout: 8))
-        XCTAssertEqual(next.label, "Start Asr")
+        XCTAssertEqual(next.label, "Start \(nextTitle)")
         XCTAssertTrue(app.buttons["rakaat-complete"].exists)
         next.tap()
-        XCTAssertFalse(app.staticTexts["Keep the camera uncovered in steady light while it calibrates."].exists)
+        XCTAssertTrue(app.staticTexts["Keep the camera uncovered in steady light while it calibrates."].waitForExistence(timeout: 3))
         XCTAssertTrue(app.descendants(matching: .any)["rakaat-complete"].waitForExistence(timeout: 8))
         XCTAssertEqual(app.staticTexts["rakaat-count"].label, "4 rakaat")
         XCTAssertFalse(app.buttons["rakaat-next-prayer"].exists)

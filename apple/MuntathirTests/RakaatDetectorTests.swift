@@ -26,9 +26,11 @@ struct RakaatDetectorTests {
         #expect(detector.sujoodCount == target * 2)
     }
 
-    @Test func resumedDetectorCountsWithoutRecalibrating() {
-        var detector = RakaatDetector(target: 4, baseline: 0.8)
+    @Test func freshPrayerCalibratesInLowerLight() {
+        var detector = RakaatDetector(target: 4)
         var time = 0.0
+        feed(0.3, seconds: 2, detector: &detector, time: &time)
+        #expect(detector.baseline != nil)
         #expect(detector.sujoodCount == 0)
         feed(0.1, seconds: 1, detector: &detector, time: &time)
         #expect(detector.sujoodCount == 1)
