@@ -11,7 +11,7 @@ iOS · Unreleased · macOS · Unreleased
 - See where the chain of narrators ends and the hadith itself begins.
 - Read poetry in the new Literature section, with notes on words and the people mentioned.
 - Search the sermons of Nahj al-Balagha, read them passage by passage, and highlight passages to revisit.
-- Prayer tracking now recalibrates for each prayer. We also fixed bugs and improved performance.
+- The Rakaat counter recalibrates for each prayer. This update also includes bug fixes and performance improvements.
 
 Android · Unreleased
 
