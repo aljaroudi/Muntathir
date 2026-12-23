@@ -114,6 +114,16 @@ class HadithLocalLibrary(
         return sizes
     }
 
+    internal suspend fun isNahjUpgrade(
+        installed: File,
+        candidate: File,
+    ): Boolean =
+        locked {
+            fun version(file: File) =
+                driver.use(file) { sql -> sql.query("PRAGMA user_version") { it.int(0) }.single() }
+            version(installed) < 9 && version(candidate) == 9
+        }
+
     /**
      * A validated copy of [source] in [root], keeping the current choices: books already removed stay removed,
      * except [restoring]; [removing] is removed too. The caller commits the returned file, or deletes it.
@@ -188,7 +198,9 @@ class HadithLocalLibrary(
         // Contentless indexes can't use ordinary DELETE: rebuild them from the retained text.
         sql.execute("DROP TABLE IF EXISTS hadith_partial")
         sql.execute("DROP TABLE IF EXISTS hadith_fts")
-        sql.execute("PRAGMA user_version=8")
+        if (sql.query("PRAGMA user_version") { it.int(0) }.single() == 7) {
+            sql.execute("PRAGMA user_version=8")
+        }
         sql.execute("INSERT INTO hadith_words(hadith_words) VALUES('delete-all')")
         // Bounded batches keep memory flat even for the largest libraries.
         var cursor = Long.MIN_VALUE

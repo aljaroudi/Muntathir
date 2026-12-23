@@ -261,3 +261,38 @@ extension QuranUserStoreTests {
         #expect(store.bookmark(for: "42")?.id == verse.id)
     }
 }
+
+extension QuranUserStoreTests {
+    @Test func nahjUpgradeMergesBookmarksAndKeepsSelections() async throws {
+        let fixture = try HadithFixture(count: 1)
+        defer { fixture.remove() }
+        let reader = HadithReader(database: HadithDatabase(url: fixture.url))
+        let store = QuranUserStore(configuration: configuration(), installationID: "A")
+        let book = "additional-Nahj-al-Balagha-Radi"
+        for number in [6, 7] {
+            let key = HadithSource(book: book, chapterFile: "32.json", number: number, sourceID: number).key
+            try store.save(ReadingBookmark(source: key, isHadith: true, excerpt: "old", reference: "old"))
+            let quote = number == 6 ? "intentions" : "00"
+            let range = try #require(HighlightRange(NSRange(location: 4, length: quote.count), in: "old " + quote))
+            try store.save(ReadingHighlight(source: key, isHadith: true, block: "english", ranges: [range],
+                                            excerpt: quote, reference: "old", note: String(number)))
+        }
+        try await store.migrateNahj(using: reader)
+        #expect(store.bookmarks.count == 2)
+        let write = try QuranConnection(path: fixture.url.path, flags: 2)
+        try write.execute("CREATE TABLE nahj_legacy(number INTEGER PRIMARY KEY, hadith_id INTEGER)")
+        try write.execute("INSERT INTO nahj_legacy VALUES(6,1),(7,1)")
+        try write.execute("PRAGMA user_version=9")
+        try await reader.install(fixture.url)
+        #expect(try await reader.resolveSearch(book: book, chapter: "32.json", number: 7) == 1)
+        try await store.migrateNahj(using: reader)
+        let saved = store.highlights
+        try await store.migrateNahj(using: reader)
+        #expect(saved == store.highlights)
+        #expect(store.bookmarks.count == 1)
+        #expect(Set(saved.map(\.note)) == ["6", "7"])
+        #expect(saved.allSatisfy { $0.source == store.bookmarks.first?.source })
+        #expect(saved.first { $0.note == "6" }?.ranges.first?.location == 0)
+        #expect(saved.first { $0.note == "7" }?.block == "legacy:english")
+    }
+}

@@ -108,7 +108,9 @@ def validate_hadith(pack_id="hadith", root=ROOT, manifests=MANIFESTS):
     with sqlite3.connect(source.as_uri() + '?mode=ro', uri=True) as db:
         assert db.execute('PRAGMA quick_check').fetchone() == ('ok',)
         assert db.execute('PRAGMA application_id').fetchone() == (1230262606,)
-        assert db.execute('PRAGMA user_version').fetchone() == (8,)
+        assert db.execute('PRAGMA user_version').fetchone()[0] == (9 if pack_id == 'hadith' else 8)
+        if pack_id == 'hadith':
+            assert db.execute('SELECT count(*), count(DISTINCT hadith_id) FROM nahj_legacy').fetchone() == (2260, 800)
         assert db.execute('SELECT count(*) FROM hadith').fetchone()[0] > 0
         assert not db.execute('PRAGMA foreign_key_check').fetchall()
         prayer_count = db.execute("SELECT count(*) FROM hadith h JOIN book b ON b.id=h.book_id WHERE b.collection_id='openiti-Sahifa-Sajjadiyya'").fetchone()[0]

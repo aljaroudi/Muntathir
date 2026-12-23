@@ -1,3 +1,4 @@
+import OSLog
 import SwiftUI
 
 @main
@@ -60,6 +61,11 @@ struct MuntathirApp: App {
         }
     }
 
+    private struct MigrationInput: Equatable {
+        let revision: Int
+        let keys: Set<String>
+    }
+
     var body: some Scene {
         WindowGroup {
             appData {
@@ -67,6 +73,14 @@ struct MuntathirApp: App {
                     ContentView().modifier(DictionaryLookupHost()).modifier(ReleaseNotesPrompt())
                 } else {
                     OnboardingView().modifier(FreshInstallReleaseMarker())
+                }
+            }
+            .task(id: MigrationInput(revision: AssetPackUpdates.shared.hadith.revision, keys: quranStore.legacyNahjKeys)) {
+                do {
+                    try await quranStore.migrateNahj(using: AssetPackUpdates.shared.hadith.reader)
+                } catch is CancellationError {
+                } catch {
+                    Logger().error("Could not migrate saved Nahj passages: \(error.localizedDescription)")
                 }
             }
             .task(id: "\(scenePhase)-\(locale.identifier)") {

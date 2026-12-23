@@ -22,12 +22,17 @@ class PackagingTests(unittest.TestCase):
             resources = root / 'apple/Muntathir/Resources'
             resources.mkdir(parents=True)
             manifest = root / 'hadith.json'
+            manifest.write_text('{}')
             archive = root / 'apple' / folder.removeprefix('container:') / 'hadith.aar'
 
             def package(arguments, check):
                 self.assertTrue(check)
-                self.assertEqual(arguments, ['xcrun', 'ba-package', 'package', str(manifest), '--output-path', str(archive)])
-                archive.write_bytes(b'test archive')
+                self.assertEqual(arguments[:-1], ['xcrun', 'ba-package', 'package', str(manifest), '--output-path'])
+                staged = Path(arguments[-1])
+                self.assertEqual(staged.name, archive.name)
+                self.assertEqual(staged.parent.parent, archive.parent)
+                self.assertFalse(archive.exists())
+                staged.write_bytes(b'test archive')
 
             with patch.object(assets, 'ROOT', root), patch.object(assets, 'validate_hadith', return_value=[manifest]), \
                  patch.object(assets.subprocess, 'run', side_effect=package), \
@@ -44,6 +49,7 @@ class PackagingTests(unittest.TestCase):
             sizes = resources / 'AssetDownloadSizes.json'
             sizes.write_text(json.dumps({'hadith': 123, 'supplications': 45}))
             manifest = root / 'rulings-v2.json'
+            manifest.write_text('{}')
             def package(arguments, check):
                 self.assertTrue(check)
                 Path(arguments[-1]).write_bytes(b'rulings archive')

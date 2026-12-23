@@ -420,7 +420,22 @@ actor HadithReader {
         }.first
     }
 
+    private func revisedNahj(_ source: HadithSource) throws -> Int? {
+        guard source.isLegacyNahj else { return nil }
+        let db = try sharedConnection()
+        guard try db.query("PRAGMA user_version", row: { sqlite3_column_int($0, 0) }).first == 9 else { return nil }
+        return try db.query("SELECT hadith_id FROM nahj_legacy WHERE number = ?", parameters: [source.number]) {
+            Int(sqlite3_column_int($0, 0))
+        }.first
+    }
+
+    func revisedNarration(_ source: HadithSource) throws -> Hadith? {
+        guard let id = try revisedNahj(source) else { return nil }
+        return try detail(id: id).narration
+    }
+
     func resolve(_ source: HadithSource) throws -> Int? {
+        if let id = try revisedNahj(source) { return id }
         let matches = try sharedConnection().query("""
         SELECT h.id \(Self.joins) WHERE b.id = ? AND c.file_name = ?
         AND h.id_in_book = CAST(? AS INTEGER)
@@ -433,6 +448,7 @@ actor HadithReader {
 
     /// Compact search references omit source IDs; ambiguous assets must never open the wrong narration.
     func resolveSearch(book: String, chapter: String, number: Int) throws -> Int? {
+        if let id = try revisedNahj(HadithSource(book: book, chapterFile: chapter, number: number, sourceID: nil)) { return id }
         let matches = try sharedConnection().query("""
         SELECT h.id \(Self.joins) WHERE b.id = ? AND c.file_name = ?
         AND h.id_in_book = CAST(? AS INTEGER) LIMIT 2

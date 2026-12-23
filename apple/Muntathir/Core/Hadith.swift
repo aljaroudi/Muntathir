@@ -261,6 +261,11 @@ struct HadithSource: Codable, Hashable, Sendable {
         try container.encodeIfPresent(sourceID, forKey: .sourceID)
     }
 
+    var isLegacyNahj: Bool {
+        book == "additional-Nahj-al-Balagha-Radi" && chapterFile == "32.json" &&
+            number > 0 && (sourceID == nil || sourceID == number)
+    }
+
     init?(key: String) {
         guard let data = Data(base64Encoded: key), let value = try? JSONDecoder().decode(Self.self, from: data) else { return nil }
         self = value

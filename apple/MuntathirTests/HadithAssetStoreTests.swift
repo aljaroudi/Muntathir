@@ -622,7 +622,7 @@ extension HadithAssetStoreTests {
         } else {
             // A future schema this app version cannot read.
             try FileManager.default.copyItem(at: fixture.url, to: bad)
-            try QuranConnection(path: bad.path, flags: 2).execute("PRAGMA user_version = 9")
+            try QuranConnection(path: bad.path, flags: 2).execute("PRAGMA user_version = 10")
         }
         let suite = "BrokenUpdates.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suite))

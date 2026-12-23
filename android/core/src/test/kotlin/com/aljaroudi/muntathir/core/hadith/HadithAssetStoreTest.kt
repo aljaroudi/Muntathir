@@ -401,6 +401,47 @@ class HadithAssetStoreTest {
         }
 
     @Test
+    fun legacyNahjStaysReadableOfflineAndUpdatesOnce() =
+        runBlocking<Unit> {
+            val fixture = fixture(2)
+            val book = "additional-Nahj-al-Balagha-Radi"
+            HadithFixture.script(
+                fixture.file,
+                """
+                UPDATE book SET id='$book' WHERE id='v1';
+                UPDATE chapter SET book_id='$book', file_name='32.json' WHERE id=1;
+                UPDATE hadith SET book_id='$book' WHERE chapter_id=1;
+                """,
+            )
+            val backend = FakeAssets(fixture.file)
+            val library = HadithLocalLibrary(temporaryDirectory(), JdbcDriver)
+            val store = store(backend, library = library)
+            store.download()
+            store.remove("other")
+            backend.failing = true
+            store.updateLegacyNahj()
+            assertEquals(LibraryStatus.Ready, store.status)
+            assertTrue(store.reader.hasLegacyNahj())
+            backend.failing = false
+            HadithFixture.script(
+                fixture.file,
+                """
+                UPDATE chapter SET file_name='nahj-sayings-6.json' WHERE id=1;
+                CREATE TABLE nahj_legacy(number INTEGER PRIMARY KEY, hadith_id INTEGER);
+                INSERT INTO nahj_legacy VALUES(6,1),(7,1);
+                PRAGMA user_version=9;
+                """,
+            )
+            store.updateLegacyNahj()
+            store.updateLegacyNahj()
+            assertEquals(3, backend.downloads)
+            assertEquals(LibraryStatus.Ready, store.status)
+            assertFalse(store.reader.hasLegacyNahj())
+            assertEquals(1, store.reader.resolveSearch(book, "32.json", 7))
+            assertFalse(library.books().single { it.id == "other" }.installed)
+        }
+
+    @Test
     fun managedPackMigratesAndRestoresOneTitle() =
         runBlocking<Unit> {
             val fixture = fixture(3)

@@ -1,5 +1,8 @@
 package com.aljaroudi.muntathir.core.highlight
 
+import com.aljaroudi.muntathir.core.hadith.HadithReader
+import com.aljaroudi.muntathir.core.hadith.HadithSource
+import com.aljaroudi.muntathir.core.hadith.highlightBlocks
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -190,6 +193,48 @@ class QuranUserStore(
             records.write(table, rows(records.all(table)))
         } finally {
             runCatching { receive() }
+        }
+    }
+
+    suspend fun migrateNahj(reader: HadithReader) {
+        val keys =
+            highlights.value.filter { it.isHadith }.map { it.source } +
+                bookmarks.value.filter { it.isHadith }.map { it.source }
+        for (key in keys.toSortedSet()) {
+            val source = HadithSource.fromKey(key)?.takeIf { it.isLegacyNahj } ?: continue
+            val detail = reader.revisedDetail(source) ?: continue
+            val target = detail.narration.source?.key ?: continue
+            val blocks = detail.highlightBlocks
+            if (highlights.value.any { it.source == key && it.isHadith }) {
+                update(UserRecords.Table.Highlights) { rows ->
+                    current(rows) { runCatching { json.decodeFromString<ReadingHighlight>(it) }.getOrNull() }
+                        .filter { it.source == key && it.isHadith }
+                        .map { old ->
+                            write(rows, old.id, false) { stamp, _ ->
+                                val moved = old.migratedNahj(target, blocks)
+                                json.encodeToString(moved.copy(modifiedAt = stamp)) to stamp
+                            }
+                        }
+                }
+            }
+            if (bookmark(key, true) != null) {
+                update(UserRecords.Table.Bookmarks) { rows ->
+                    val saved = current(rows) { runCatching { ReadingBookmark.decode(it) }.getOrNull() }
+                    val old = saved.firstOrNull { it.source == key && it.isHadith } ?: return@update emptyList()
+                    val moved = old.copy(source = target)
+                    buildList {
+                        if (saved.none { it.id == moved.id }) {
+                            add(
+                                write(rows, moved.id, false) { stamp, _ ->
+                                    moved.copy(modifiedAt = stamp).encode() to
+                                        stamp
+                                },
+                            )
+                        }
+                        add(write(rows, old.id, true) { stamp, _ -> old.copy(modifiedAt = stamp).encode() to stamp })
+                    }
+                }
+            }
         }
     }
 

@@ -227,6 +227,11 @@ data class HadithSource(
     val number: Int,
     val sourceID: Int? = null,
 ) {
+    val isLegacyNahj: Boolean
+        get() =
+            book == "additional-Nahj-al-Balagha-Radi" && chapterFile == "32.json" &&
+                number > 0 && (sourceID == null || sourceID == number)
+
     /** Base64 of the sorted-key JSON Swift's `JSONEncoder` writes (slashes escaped, nil omitted). */
     val key: String
         get() {

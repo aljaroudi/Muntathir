@@ -135,6 +135,24 @@ class HadithAssetStore(
         finishOperation()
     }
 
+    /** Play removes the delivered pack after copying it. Keep a working library open during the fetch. */
+    suspend fun updateLegacyNahj() {
+        if (library == null || packID != "hadith" || current.status != LibraryStatus.Ready || current.busy) return
+        val generation = downloadGeneration
+        try {
+            if (!reader.hasLegacyNahj()) return
+            if (managedFile() == null) {
+                if (generation != downloadGeneration || current.busy) return
+                pack.download()
+            }
+            if (generation == downloadGeneration) refresh()
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            // Offline. The current library stays ready and the next launch can retry.
+        }
+    }
+
     private suspend fun resolve() {
         if (flags.read().removed) {
             set { copy(status = LibraryStatus.Missing) }
@@ -147,6 +165,23 @@ class HadithAssetStore(
             if (library == null || local == null || flags.read().restoring != null) {
                 managedFile()?.let { managed ->
                     local = if (library != null) copyIntoLibrary(library, managed).also { prepared = true } else managed
+                }
+            }
+            val installed = local
+            if (library != null && installed != null && !prepared && packID == "hadith" && !flags.read().cleanup) {
+                // Also finish an update delivered while the app was closed.
+                managedFile()?.let { managed ->
+                    try {
+                        if (library.isNahjUpgrade(installed, managed)) {
+                            local = copyIntoLibrary(library, managed)
+                            prepared = true
+                        }
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (failure: Exception) {
+                        storageError(failure)
+                        updateFlags { copy(cleanup = true) }
+                    }
                 }
             }
             if (library != null) {

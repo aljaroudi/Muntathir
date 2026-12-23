@@ -25,13 +25,14 @@ sealed class HadithDatabaseException(
 /** Schema checks for hadith and supplication databases. Port of Swift `HadithDatabase.validate`. */
 object HadithDatabase {
     const val APPLICATION_ID = 1_230_262_606
-    val SUPPORTED_VERSIONS = 7..8
+    val SUPPORTED_VERSIONS = 7..9
 
     /** Identity, version and a probe of every table the reader uses, including both search indexes. */
     fun validate(sql: ContentSql) {
         val identity = sql.query("PRAGMA application_id") { it.int(0) }.firstOrNull()
         val version = sql.query("PRAGMA user_version") { it.int(0) }.firstOrNull()
         if (identity != APPLICATION_ID || version !in SUPPORTED_VERSIONS) throw HadithDatabaseException.Incompatible()
+        if (version == 9) sql.query("SELECT number, hadith_id FROM nahj_legacy LIMIT 1") { it.int(0) }
         sql.query(
             "SELECT h.id, h.source_id, c.file_name, g.grade_ar FROM hadith h JOIN chapter c ON c.id = h.chapter_id " +
                 "LEFT JOIN hadith_grading g ON g.hadith_id = h.id LIMIT 1",

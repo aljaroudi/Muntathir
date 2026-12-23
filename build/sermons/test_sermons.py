@@ -22,14 +22,17 @@ class SermonBuildTests(unittest.TestCase):
         with sqlite3.connect(here.parents[1] / "shared/sermons/sermons.db") as db:
             self.assertEqual(db.execute("PRAGMA integrity_check").fetchone(), ("ok",))
             self.assertEqual(list(db.execute("PRAGMA foreign_key_check")), [])
-            self.assertEqual(db.execute("SELECT id,title,speaker_id,source FROM sermon").fetchall(),
+            self.assertEqual(db.execute("SELECT id,title,speaker_id,source FROM sermon WHERE id='fadak'").fetchall(),
                              [tuple(sermon[k] for k in ("id", "title", "speaker_id", "source"))])
-            self.assertEqual(list(db.execute("SELECT id,section,kind,text FROM segment ORDER BY position")),
+            self.assertEqual(list(db.execute("SELECT id,section,kind,text FROM segment WHERE sermon='fadak' ORDER BY position")),
                              [tuple(s[k] for k in ("id", "section", "kind", "text")) for s in sermon["segments"]])
-            self.assertEqual(list(db.execute("SELECT id,language,kind,credit FROM edition ORDER BY position")),
+            self.assertEqual(list(db.execute("SELECT id,language,kind,credit FROM edition WHERE sermon='fadak' ORDER BY position")),
                              [tuple(e.get(k) for k in ("id", "language", "kind", "credit")) for e in sermon["editions"]])
+            for table, count in (("sermon", 241), ("segment", 964), ("translation", 964)):
+                key = "id" if table == "sermon" else "sermon"
+                self.assertEqual(db.execute(f"SELECT count(*) FROM {table} WHERE {key} LIKE 'nahj-%'").fetchone()[0], count)
             for edition in sermon["editions"]:
-                self.assertEqual(dict(db.execute("SELECT segment,text FROM translation WHERE edition=?", (edition["id"],))),
+                self.assertEqual(dict(db.execute("SELECT segment,text FROM translation WHERE sermon='fadak' AND edition=?", (edition["id"],))),
                                  edition["aligned"])
         figures = json.loads((here.parents[1] / "shared/figures/figures.json").read_text())["people"]
         self.assertIn(sermon["speaker_id"], {f["id"] for f in figures if f.get("verified")})

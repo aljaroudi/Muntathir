@@ -163,7 +163,9 @@ actor HadithLocalLibrary {
         // Contentless indexes cannot use ordinary DELETE. Rebuild from retained text.
         try db.execute("DROP TABLE IF EXISTS hadith_partial")
         try db.execute("DROP TABLE IF EXISTS hadith_fts")
-        try db.execute("PRAGMA user_version=8")
+        if try db.query("PRAGMA user_version", row: { sqlite3_column_int($0, 0) }).first == 7 {
+            try db.execute("PRAGMA user_version=8")
+        }
         for table in ["hadith_words"] {
             try db.execute("INSERT INTO \(table)(\(table)) VALUES('delete-all')")
         }

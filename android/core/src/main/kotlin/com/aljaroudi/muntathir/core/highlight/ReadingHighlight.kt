@@ -126,6 +126,24 @@ data class ReadingHighlight(
         return if (validated.size == ranges.size) validated else emptyList()
     }
 
+    fun migratedNahj(
+        key: String,
+        blocks: Map<String, String>,
+    ): ReadingHighlight {
+        if (block == null) return copy(source = key)
+        val text = blocks[block].orEmpty()
+        val moved =
+            ranges.map { range ->
+                val index = text.indexOf(range.quote)
+                if (range.quote.isEmpty() || index < 0 || index != text.lastIndexOf(range.quote)) {
+                    // Keep the excerpt and original offsets without marking an unrelated occurrence.
+                    return copy(source = key, block = "legacy:$block")
+                }
+                range.copy(location = index, length = range.quote.length)
+            }
+        return copy(source = key, ranges = moved)
+    }
+
     fun isAvailable(blocks: Map<String, String>): Boolean {
         val block = block ?: return true
         val text = blocks[block] ?: return false

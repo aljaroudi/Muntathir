@@ -102,6 +102,7 @@ import com.aljaroudi.muntathir.ui.settings.ReadingSettingsViewModel
 import com.aljaroudi.muntathir.ui.theme.HadithFont
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -132,7 +133,10 @@ private data class Edition(
     val aligned: Map<String, String>,
 )
 
-private fun loadSermons(context: Context): List<Sermon> {
+private fun loadSermons(
+    context: Context,
+    selected: String?,
+): List<Sermon> {
     val file = File(context.cacheDir, "sermons.db")
     val installed = context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
     if (!file.isFile || file.lastModified() < installed) {
@@ -145,7 +149,8 @@ private fun loadSermons(context: Context): List<Sermon> {
         }
     }
     return BundledContentSql.Driver.open(file, writable = false).use { db ->
-        db.query("SELECT id, title, speaker_id FROM sermon ORDER BY id", emptyList()) { row ->
+        val filter = if (selected == null) "" else " WHERE id = ?"
+        db.query("SELECT id, title, speaker_id FROM sermon$filter ORDER BY id", listOfNotNull(selected)) { row ->
             val id = row.text(0)
             val segments =
                 db.query("SELECT id, section, kind, text FROM segment WHERE sermon = ? ORDER BY position", listOf(id)) {
@@ -208,11 +213,11 @@ fun SermonsScreen(
     destination: SermonRoute? = null,
 ) {
     val context = LocalContext.current.applicationContext
-    val sermons by produceState<List<Sermon>?>(null, context) {
+    val sermons by produceState<List<Sermon>?>(null, context, id) {
         value =
             withContext(Dispatchers.IO) {
                 try {
-                    loadSermons(context)
+                    loadSermons(context, id)
                 } catch (_: IOException) {
                     emptyList()
                 } catch (_: SQLiteException) {
@@ -314,19 +319,22 @@ fun SermonsScreen(
 
             else -> {
                 val terms = remember(collectionQuery) { QuranSearchText.queryTerms(collectionQuery) }
-                val results =
-                    remember(sermons, terms) {
-                        if (terms.isEmpty()) {
-                            emptyList()
-                        } else {
-                            sermons.orEmpty().flatMap { sermon ->
+                val passageMatches by produceState<List<Pair<Sermon, SermonMatch>>?>(null, sermons, terms) {
+                    value = null
+                    val collection = sermons.orEmpty()
+                    value =
+                        withContext(Dispatchers.Default) {
+                            if (terms.isEmpty()) return@withContext emptyList()
+                            collection.flatMap { sermon ->
+                                ensureActive()
                                 sermon
                                     .matches(terms, sermon.editions)
                                     .distinctBy { it.segment to it.block }
                                     .map { sermon to it }
                             }
                         }
-                    }
+                }
+                val results = passageMatches.orEmpty()
                 Column(modifier) {
                     if (!saved) {
                         SearchField(
@@ -379,7 +387,7 @@ fun SermonsScreen(
                                     .filter {
                                         terms.isEmpty() || SearchMatch.ranges(it.title, terms).isNotEmpty()
                                     }.mapTo(HashSet()) { it.id }
-                            if (terms.isNotEmpty() && results.isEmpty() && titled.isEmpty()) {
+                            if (terms.isNotEmpty() && passageMatches != null && results.isEmpty() && titled.isEmpty()) {
                                 item { Text(stringResource(R.string.no_results), Modifier.padding(16.dp)) }
                             }
                             // One section per speaker, in the collection's order: each sermon's title, when it

@@ -30,6 +30,7 @@ apple/vendor/
 !/build/**/*.sh
 !/build/*/schema.sql
 !/build/hadith/data/supplications.json
+!/build/nahj/*.json
 
 # Python
 __pycache__

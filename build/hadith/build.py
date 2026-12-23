@@ -28,6 +28,7 @@ import zlib
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from nahj import revised_rows
 from import_collections import parse as parse_collection
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -765,6 +766,10 @@ def load_additional_books(folder: Path, db: sqlite3.Connection, *, four: bool = 
         order += 1
         chapters: dict[tuple, tuple[int, int]] = {}
         source_ids: set[int] = set()
+        if source_book == "Nahj-al-Balagha-Radi":
+            rows = revised_rows(rows)
+            db.execute("PRAGMA user_version=9")
+            db.execute("CREATE TABLE nahj_legacy(number INTEGER PRIMARY KEY, hadith_id INTEGER NOT NULL REFERENCES hadith(id))")
         for row in rows:
             number = row["id"]
             if not isinstance(number, int) or number <= 0 or number in source_ids:
@@ -784,7 +789,7 @@ def load_additional_books(folder: Path, db: sqlite3.Connection, *, four: bool = 
                 if not title or title == "Content":
                     _, title = volume_title(volume) if volume else (name_ar, name_en)
                 db.execute("INSERT INTO chapter (id, book_id, chapter_idx, file_name, name_ar, name_en) VALUES (?, ?, ?, ?, ?, ?)",
-                           (cid, book_id, chapter_idx, path.name, heading, title))
+                           (cid, book_id, chapter_idx, row.get("file", path.name), row.get("heading", heading), title))
             chapter_id, chapter_idx = chapters[key]
             hid += 1
             if chapter_name.lower() in {"introduction", "foreword", "translator’s introduction", "translator's introduction"}:
@@ -796,6 +801,8 @@ def load_additional_books(folder: Path, db: sqlite3.Connection, *, four: bool = 
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                 (hid, book_id, chapter_id, chapter_idx, number, number,
                  row.get("arabicText") or "", row.get("englishText") or "", row.get("URL") or ""))
+            if "legacy" in row:
+                db.executemany("INSERT INTO nahj_legacy VALUES (?,?)", ((n, hid) for n in row["legacy"]))
             imported += 1
         db.execute("UPDATE chapter SET hadith_count = (SELECT count(*) FROM hadith WHERE chapter_id = chapter.id) WHERE book_id = ?", (book_id,))
     missing = set(metadata) - seen_books

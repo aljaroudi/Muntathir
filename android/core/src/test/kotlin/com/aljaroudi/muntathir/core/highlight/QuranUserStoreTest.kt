@@ -1,5 +1,9 @@
 package com.aljaroudi.muntathir.core.highlight
 
+import com.aljaroudi.muntathir.core.hadith.HadithFixture
+import com.aljaroudi.muntathir.core.hadith.HadithReader
+import com.aljaroudi.muntathir.core.hadith.HadithSource
+import com.aljaroudi.muntathir.core.sql.JdbcDriver
 import com.aljaroudi.muntathir.core.text.TextRange
 import kotlinx.coroutines.runBlocking
 import java.io.IOException
@@ -159,6 +163,63 @@ class QuranUserStoreTest {
                     .single()
                     .note,
             )
+        }
+
+    @Test
+    fun nahjUpgradeMergesBookmarksAndKeepsSelections() =
+        runBlocking {
+            val fixture = HadithFixture(1)
+            val reader = HadithReader(JdbcDriver)
+            val user = store()
+            val book = "additional-Nahj-al-Balagha-Radi"
+            try {
+                reader.install(fixture.file)
+                for (number in 6..7) {
+                    val key = HadithSource(book, "32.json", number, number).key
+                    user.save(ReadingBookmark(key, true, "old", "old"))
+                    val quote = if (number == 6) "intentions" else "00"
+                    val range = HighlightRange(4, quote.length, quote)
+                    val old = highlight(key, number.toString(), true)
+                    user.save(listOf(old.copy(block = "english", ranges = listOf(range), excerpt = quote)))
+                }
+                user.migrateNahj(reader)
+                assertEquals(2, user.bookmarks.value.size)
+                HadithFixture.script(
+                    fixture.file,
+                    """
+                    CREATE TABLE nahj_legacy(number INTEGER PRIMARY KEY, hadith_id INTEGER);
+                    INSERT INTO nahj_legacy VALUES(6,1),(7,1);
+                    PRAGMA user_version=9;
+                    """,
+                )
+                reader.install(fixture.file)
+                assertEquals(1, reader.resolveSearch(book, "32.json", 7))
+                user.migrateNahj(reader)
+                val saved = user.highlights.value
+                user.migrateNahj(reader)
+                assertEquals(saved, user.highlights.value)
+                assertEquals(setOf("6", "7"), saved.map { it.note }.toSet())
+                assertTrue(
+                    saved.all {
+                        it.source ==
+                            user.bookmarks.value
+                                .single()
+                                .source
+                    },
+                )
+                assertEquals(
+                    0,
+                    saved
+                        .single { it.note == "6" }
+                        .ranges
+                        .single()
+                        .location,
+                )
+                assertEquals("legacy:english", saved.single { it.note == "7" }.block)
+            } finally {
+                reader.install(null)
+                fixture.remove()
+            }
         }
 
     @Test
