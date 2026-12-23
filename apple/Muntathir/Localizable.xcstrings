@@ -4956,6 +4956,84 @@
             "state" : "translated",
             "value" : "تحديث الموقع تلقائيًا"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Standort automatisch aktualisieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Actualizar ubicación automáticamente"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "به‌روزرسانی خودکار مکان"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Mettre à jour la position automatiquement"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Perbarui lokasi secara otomatis"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Aggiorna automaticamente la posizione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "位置情報を自動更新"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kemas kini lokasi secara automatik"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Автоматически обновлять местоположение"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Konumu otomatik güncelle"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "مقام خودکار طور پر اپ ڈیٹ کریں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "自动更新位置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "自動更新位置"
+          }
         }
       }
     },
@@ -5497,6 +5575,84 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "قبل البدء"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bevor du beginnst"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Antes de empezar"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "پیش از شروع"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Avant de commencer"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sebelum memulai"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Prima di iniziare"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "始める前に"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sebelum anda bermula"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Перед началом"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Başlamadan önce"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "شروع کرنے سے پہلے"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "开始前"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "開始前"
           }
         }
       }
@@ -7446,6 +7602,84 @@
             "state" : "translated",
             "value" : "يتحقق من تغيّر الموقع عند فتح التطبيق."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Prüft beim Öffnen der App, ob sich dein Standort geändert hat."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Comprueba si la ubicación ha cambiado al abrir la app."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "هنگام باز کردن برنامه، تغییر مکان بررسی می‌شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vérifie si votre position a changé à l’ouverture de l’app."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Memeriksa perubahan lokasi saat Anda membuka app."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Verifica se la posizione è cambiata quando apri l’app."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "アプリを開くと、位置情報に変化がないか確認します。"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Menyemak perubahan lokasi apabila anda membuka app."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Проверяет, изменилось ли местоположение, при открытии приложения."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Uygulamayı açtığınızda konum değişikliğini denetler."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ایپ کھولنے پر مقام میں تبدیلی کی جانچ کی جاتی ہے۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "打开 App 时检查位置是否有变化。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "開啟App時會檢查位置是否有變動。"
+          }
         }
       }
     },
@@ -8865,6 +9099,84 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الموقع الحالي"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Aktueller Standort"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ubicación actual"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "مکان فعلی"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Position actuelle"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lokasi saat ini"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Posizione attuale"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "現在地"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lokasi semasa"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Текущее местоположение"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Geçerli konum"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "موجودہ مقام"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "当前位置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "目前位置"
           }
         }
       }
@@ -10902,6 +11214,84 @@
             "state" : "translated",
             "value" : "فعّل الموقع في منتظر"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Standortzugriff in Muntathir aktivieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Activa la ubicación en Muntathir"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "دسترسی به مکان را در منتظر فعال کنید"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Activez la localisation dans Muntathir."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Aktifkan lokasi di Muntathir"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Consenti l’accesso alla posizione in Muntathir"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Muntathirで位置情報を有効にしてください"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Benarkan akses lokasi dalam Muntathir"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Разрешите доступ к геопозиции в Muntathir"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Muntathir’de konumu etkinleştirin"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "منتظر ایپ میں مقام فعال کریں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "在 Muntathir 中启用定位"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "在Muntathir中啟用定位"
+          }
         }
       }
     },
@@ -10911,6 +11301,84 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "فعّل الموقع في منتظر لعرض مواقيت الصلاة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Aktiviere den Standortzugriff in Muntathir, um die Gebetszeiten zu sehen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Activa la ubicación en Muntathir para ver los horarios de oración."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "برای دیدن اوقات نماز، دسترسی به مکان را در منتظر فعال کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Activez la localisation dans Muntathir pour consulter les horaires de prière."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Aktifkan lokasi di Muntathir untuk melihat waktu salat."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Consenti l’accesso alla posizione in Muntathir per vedere gli orari di preghiera."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "礼拝時刻を表示するには、Muntathirで位置情報を有効にしてください。"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Benarkan akses lokasi dalam Muntathir untuk melihat waktu solat."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Разрешите доступ к геопозиции в Muntathir, чтобы узнать время намазов."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Namaz vakitlerini görmek için Muntathir’de konumu etkinleştirin."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "نماز کے اوقات دیکھنے کے لیے منتظر ایپ میں مقام فعال کریں۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "在 Muntathir 中启用定位即可查看礼拜时间。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "若要查看禮拜時間，請在Muntathir中啟用定位。"
           }
         }
       }
@@ -13303,6 +13771,84 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "راعِ الترتيب والموالاة بين الخطوات. إذا توقفت قليلًا، فتأكد من بقاء الرطوبة على الأعضاء التي غسلتها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Führe die Schritte der Reihe nach und ohne lange Unterbrechungen aus. Achte bei einer kurzen Pause darauf, dass die bereits gewaschenen Stellen noch feucht sind."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sigue los pasos en orden, sin pausas largas. Si haces una pausa breve, asegúrate de que las partes que ya has lavado sigan húmedas."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "مراحل را به‌ترتیب و بدون وقفهٔ طولانی انجام دهید. اگر کمی مکث کردید، مطمئن شوید قسمت‌هایی که شسته‌اید هنوز مرطوب‌اند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Suivez les étapes dans l’ordre, sans interruption prolongée. Si vous faites une courte pause, assurez-vous que les parties déjà lavées sont encore humides."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ikuti langkah-langkah secara berurutan tanpa jeda panjang. Jika Anda berhenti sejenak, pastikan bagian yang sudah dibasuh masih lembap."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Segui i passaggi in ordine, senza lunghe pause. Se ti interrompi per poco, assicurati che le parti già lavate siano ancora umide."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "長い間隔を空けず、順番どおりに行ってください。短い中断を挟む場合は、すでに洗った部分がまだ湿っていることを確認してください。"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ikut langkah mengikut turutan tanpa jeda yang lama. Jika anda berhenti seketika, pastikan bahagian yang sudah dibasuh masih lembap."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Выполняйте действия по порядку и без длительных перерывов. После короткой паузы убедитесь, что уже омытые части тела ещё влажные."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Adımları uzun ara vermeden sırayla uygulayın. Kısa bir ara verirseniz yıkadığınız yerlerin hâlâ nemli olduğundan emin olun."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "تمام مراحل ترتیب سے اور لمبے وقفے کے بغیر پورے کریں۔ اگر تھوڑی دیر رکیں تو دیکھ لیں کہ پہلے سے دھوئے ہوئے اعضا اب بھی نم ہیں۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "按顺序完成各步骤，避免长时间中断。若短暂停顿，请确保已洗过的部位仍然湿润。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "請依序完成各步驟，避免中斷太久。如果短暫停頓，請確認已洗過的部位仍然濕潤。"
           }
         }
       }
@@ -17567,6 +18113,84 @@
             "state" : "translated",
             "value" : "انوِ الوضوء قربةً إلى الله تعالى."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fasse die Absicht, Wudhu um Allahs willen zu vollziehen und Seine Nähe zu suchen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Haz la ablución con la intención de complacer a Alá y acercarte a Él."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "نیت کنید که برای خدا و به قصد قربت وضو بگیرید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Formulez l’intention de faire les ablutions pour Allah, en cherchant à vous rapprocher de Lui."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Berniatlah untuk berwudu karena Allah dan untuk mendekatkan diri kepada-Nya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Formula l’intenzione di compiere l’abluzione per Allah, cercando di avvicinarti a Lui."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "アッラーに近づくため、アッラーのためにウドゥーを行うと心に決めてください。"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Berniatlah untuk berwuduk kerana Allah demi mendekatkan diri kepada-Nya."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Вознамерьтесь совершить малое омовение ради Аллаха, стремясь приблизиться к Нему."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Allah’a yakınlaşmak amacıyla O’nun rızası için abdest almaya niyet edin."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "اللہ کی رضا اور قربت حاصل کرنے کے لیے وضو کی نیت کریں۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "举意为真主做小净，以求亲近真主。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "舉意為真主做小淨，以求親近真主。"
+          }
         }
       }
     },
@@ -17576,6 +18200,84 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "النيّة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Absicht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Intención"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "نیت"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Intention"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Niat"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Intenzione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "意図（ニーヤ）"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Niat"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Намерение"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Niyet"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "نیت"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "举意"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "舉意"
           }
         }
       }
@@ -25279,6 +25981,84 @@
             "state" : "translated",
             "value" : "الغسلة الأولى واجبة، والثانية مستحبة، والثالثة محرّمة."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Einmaliges Waschen ist Pflicht. Ein zweites Mal ist empfohlen. Ein drittes Mal ist verboten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Es obligatorio lavar una vez. Se recomienda un segundo lavado. Un tercero está prohibido."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "یک بار شستن واجب است. بار دوم مستحب و بار سوم حرام است."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Un premier lavage est obligatoire. Un deuxième est recommandé. Un troisième est interdit."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Basuhan pertama wajib. Basuhan kedua dianjurkan. Basuhan ketiga dilarang."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Il primo lavaggio è obbligatorio. Il secondo è raccomandato. Il terzo è vietato."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "1回洗うことは義務です。2回目は推奨されますが、3回目は禁止されています。"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Basuhan pertama wajib. Basuhan kedua sunat. Basuhan ketiga haram."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Омыть один раз обязательно. Второй раз желательно. Третий раз запрещено."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bir kez yıkamak farzdır. İkinci kez yıkamak müstehaptır. Üçüncü kez yıkamak haramdır."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ایک بار دھونا واجب ہے۔ دوسری بار دھونا مستحب ہے۔ تیسری بار دھونا حرام ہے۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "必须洗一次，建议洗第二次，不得洗第三次。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "必須洗一次，建議再洗一次，禁止洗第三次。"
+          }
         }
       }
     },
@@ -32288,6 +33068,84 @@
             "state" : "translated",
             "value" : "أزل كل ما يمنع وصول الماء إلى البشرة، كالطلاء أو طلاء الأظافر أو طبقة سميكة من الكريم."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Entferne alles, was verhindert, dass Wasser an die Haut gelangt, etwa Farbe, Nagellack oder eine dicke Cremeschicht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Retira todo lo que impida que el agua llegue a la piel, como la pintura, el esmalte de uñas o una capa gruesa de crema."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "هر چیزی را که مانع رسیدن آب به پوست می‌شود، مانند رنگ، لاک ناخن یا لایه‌ای ضخیم از کرم، برطرف کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Retirez tout ce qui empêche l’eau d’atteindre la peau, comme la peinture, le vernis à ongles ou une couche épaisse de crème."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bersihkan apa pun yang menghalangi air mencapai kulit, seperti cat, cat kuku, atau lapisan krim yang tebal."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rimuovi tutto ciò che impedisce all’acqua di raggiungere la pelle, come vernice, smalto o uno spesso strato di crema."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "塗料、マニキュア、厚く塗ったクリームなど、肌に水が届くのを妨げるものは取り除いてください。"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Buang apa-apa yang menghalang air daripada sampai ke kulit, seperti cat, pengilat kuku atau lapisan krim yang tebal."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Удалите всё, что мешает воде попасть на кожу, например краску, лак для ногтей или толстый слой крема."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Boya, oje veya kalın bir krem tabakası gibi suyun cilde ulaşmasını engelleyen her şeyi giderin."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "جلد تک پانی پہنچنے میں رکاوٹ بننے والی ہر چیز ہٹا دیں، جیسے رنگ، نیل پالش یا کریم کی موٹی تہہ۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "去除任何阻碍水接触皮肤的物质，如油漆、指甲油或厚涂的乳霜。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "請去除會阻礙水接觸皮膚的物質，例如油漆、指甲油或厚厚的乳霜。"
+          }
         }
       }
     },
@@ -37513,6 +38371,84 @@
             "state" : "translated",
             "value" : "الخطوة %lld من %lld"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Schritt %lld von %lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Paso %lld de %lld"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "مرحلهٔ %lld از %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Étape %lld sur %lld"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Langkah %lld dari %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Passaggio %lld di %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "手順%lld/%lld"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Langkah %lld daripada %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Шаг %lld из %lld"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Adım %lld / %lld"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "مرحلہ %lld از %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "第%lld步，共%lld步"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "第%lld步（共%lld步）"
+          }
         }
       }
     },
@@ -40448,6 +41384,84 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يجب أن تكون أعضاء الغسل والمسح طاهرة. وعند الغسل بالماء الكثير (الكرّ) يمكن أن تطهر أثناء الغسل."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die Körperstellen, die du wäschst oder bestreichst, müssen rituell rein sein. Beim Waschen mit einer großen Wassermenge (Kurr) können sie während des Waschens rituell rein werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Las partes que laves o por las que pases la mano deben estar ritualmente puras. Si las lavas con agua abundante (kurr), pueden purificarse durante el lavado."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "قسمت‌هایی که می‌شویید یا مسح می‌کنید باید پاک باشند. اگر با آب کُر می‌شویید، این قسمت‌ها می‌توانند در حین شستن پاک شوند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Les parties que vous lavez ou sur lesquelles vous passez la main doivent être rituellement pures. Si vous les lavez avec une quantité d’eau suffisante (kurr), elles peuvent se purifier pendant le lavage."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bagian yang dibasuh atau diusap harus suci. Jika dibasuh dengan air yang melimpah (kurr), bagian tersebut boleh menjadi suci saat dibasuh."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Le parti da lavare o su cui passi la mano devono essere ritualmente pure. Se lavi con acqua abbondante (kurr), possono purificarsi durante il lavaggio."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "洗ったり、なでたりする部分は、儀礼上清浄でなければなりません。十分な量の水（クッル水）で洗う場合は、洗う間に清浄になってもかまいません。"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bahagian yang dibasuh atau disapu mestilah suci. Jika dibasuh dengan air yang banyak (kurr), bahagian itu boleh menjadi suci semasa dibasuh."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Части тела, которые Вы омываете или протираете, должны быть ритуально чистыми. При использовании большого объёма воды (курр) они могут очиститься во время омовения."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Yıkayacağınız veya mesh edeceğiniz yerler dinen temiz olmalıdır. Bol (kür) suyla yıkadığınızda bu yerler yıkama sırasında temizlenebilir."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "جن اعضا کو دھونا ہے یا جن پر مسح کرنا ہے، ان کا شرعاً پاک ہونا ضروری ہے۔ کُر (زیادہ مقدار) کے پانی سے دھوتے ہوئے وہ دھلائی کے دوران بھی پاک ہو سکتے ہیں۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "要洗或抹的部位必须符合礼仪上的洁净要求。若用足量的水（库尔水）冲洗，也可在冲洗过程中使该部位达到洁净。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "要洗或擦拭的部位必須符合禮儀潔淨要求。若用大量的水（kurr）清洗，這些部位可以在清洗過程中達到潔淨。"
           }
         }
       }
@@ -45680,6 +46694,84 @@
             "state" : "translated",
             "value" : "استخدم رطوبة الوضوء الباقية على يدك فقط. يجب أن يكون موضع المسح جافًا بما يكفي ليتأثر برطوبة اليد."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Verwende nur die Feuchtigkeit, die vom Wudhu an deiner Hand geblieben ist. Die Stelle muss trocken genug sein, um die Feuchtigkeit aufzunehmen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Usa solo la humedad que queda en la mano tras la ablución. La zona debe estar lo bastante seca para que la humedad se transfiera."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "فقط از رطوبت باقی‌مانده از وضو روی دست استفاده کنید. محل مسح باید به‌اندازه‌ای خشک باشد که رطوبت دست به آن منتقل شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Utilisez uniquement l’humidité des ablutions qui reste sur votre main. La zone doit être assez sèche pour que cette humidité s’y transmette."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gunakan hanya sisa air wudu di tangan Anda. Bagian yang diusap harus cukup kering agar sisa air dapat berpindah."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Usa solo l’umidità rimasta sulla mano dopo l’abluzione. La zona deve essere abbastanza asciutta da potersi inumidire al contatto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ウドゥーで手に残った水分だけを使ってください。なでる部分は、手の水分が移る程度に乾いている必要があります。"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gunakan hanya lembapan yang masih ada pada tangan anda selepas berwuduk. Bahagian yang disapu mestilah cukup kering agar lembapan dapat berpindah."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Используйте только влагу, оставшуюся на руке после омовения. Участок головы должен быть достаточно сухим, чтобы на нём осталась влага с руки."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Yalnızca abdestten elinizde kalan nemi kullanın. Mesh edeceğiniz yer, elinizdeki nemin oraya geçebileceği kadar kuru olmalıdır."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "صرف وضو سے ہاتھ پر باقی رہ جانے والی نمی استعمال کریں۔ مسح کی جگہ اتنی خشک ہو کہ ہاتھ کی نمی اس پر منتقل ہو سکے۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "只能用做小净时留在手上的水分。要抹的部位须足够干燥，以便沾上手上的水分。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "只能用做小淨時留在手上的水分擦拭。擦拭部位必須夠乾，才能沾上手上的水分。"
+          }
         }
       }
     },
@@ -45690,6 +46782,84 @@
             "state" : "translated",
             "value" : "استخدم الرطوبة الباقية على يدك فقط. يجب أن يكون ظاهر قدمك جافًا بما يكفي ليتأثر برطوبة اليد."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Verwende nur die Feuchtigkeit, die an deiner Hand geblieben ist. Dein Fuß muss trocken genug sein, um die Feuchtigkeit aufzunehmen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Usa solo la humedad que queda en la mano. El pie debe estar lo bastante seco para que la humedad se transfiera."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "فقط از رطوبت باقی‌مانده روی دست استفاده کنید. پا باید به‌اندازه‌ای خشک باشد که رطوبت دست به آن منتقل شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Utilisez uniquement l’humidité qui reste sur votre main. Votre pied doit être assez sec pour que cette humidité s’y transmette."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gunakan hanya sisa air di tangan Anda. Kaki Anda harus cukup kering agar sisa air dapat berpindah."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Usa solo l’umidità rimasta sulla mano. Il piede deve essere abbastanza asciutto da potersi inumidire al contatto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "手に残った水分だけを使ってください。足は、手の水分が移る程度に乾いている必要があります。"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gunakan hanya lembapan yang masih ada pada tangan anda. Kaki anda mestilah cukup kering agar lembapan dapat berpindah."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Используйте только влагу, оставшуюся на руке. Стопа должна быть достаточно сухой, чтобы на ней осталась влага с руки."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Yalnızca elinizde kalan nemi kullanın. Ayağınız, elinizdeki nemin ayağınıza geçebileceği kadar kuru olmalıdır."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "صرف ہاتھ پر باقی رہ جانے والی نمی استعمال کریں۔ پاؤں اتنا خشک ہو کہ ہاتھ کی نمی اس پر منتقل ہو سکے۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "只能用手上剩余的水分。脚须足够干燥，以便沾上手上的水分。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "只能用手上剩餘的水分擦拭。腳必須夠乾，才能沾上手上的水分。"
+          }
         }
       }
     },
@@ -45699,6 +46869,84 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "استخدم ماءً طاهرًا مطلقًا مباحًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Verwende reines, unvermischtes Wasser, das du benutzen darfst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Usa agua pura, sin mezclar, que tengas permiso de usar."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "از آب پاک، مطلق و مباح استفاده کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Utilisez de l’eau pure, sans mélange, que vous avez l’autorisation d’utiliser."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gunakan air suci yang tidak bercampur dengan zat lain dan boleh Anda gunakan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Usa acqua pura, non mescolata ad altre sostanze, che hai il permesso di usare."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "使用が許されている、清浄で混じり物のない水を使ってください。"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gunakan air yang suci, tidak bercampur dengan bahan lain dan diizinkan untuk anda gunakan."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Используйте чистую воду без примесей, которой Вам разрешено пользоваться."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kullanma izninizin olduğu, temiz ve karışımsız su kullanın."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ایسا پاک اور خالص پانی استعمال کریں جسے استعمال کرنے کی آپ کو اجازت ہو۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "使用获准取用、未混入其他物质的纯净水。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "請使用獲准使用的潔淨、未摻入其他物質的水。"
           }
         }
       }
@@ -46328,6 +47576,84 @@
             "state" : "translated",
             "value" : "اغسل وجهك من الأعلى إلى الأسفل، من منبت الشعر إلى أسفل الذقن، وبعرض ما بين طرفي الإبهام والوسطى."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wasche dein Gesicht von oben nach unten, vom Haaransatz bis zur Unterkante des Kinns. Wasche dabei die Breite zwischen den Spitzen von Daumen und Mittelfinger."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lávate la cara de arriba abajo, desde el nacimiento del pelo hasta la parte inferior de la barbilla. Abarca el ancho que hay entre las puntas del pulgar y del dedo medio."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "صورت را از محل رویش مو تا انتهای چانه، از بالا به پایین بشویید. پهنای شست‌وشو به‌اندازهٔ فاصلهٔ میان نوک انگشت شست و انگشت میانی باشد."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lavez votre visage de haut en bas, de la naissance des cheveux jusqu’au bas du menton, en couvrant la largeur comprise entre le bout du pouce et celui du majeur."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Basuh dari batas tumbuh rambut ke bawah hingga bagian bawah dagu, selebar jarak antara ujung ibu jari dan ujung jari tengah."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lava il viso dall’attaccatura dei capelli alla base del mento, procedendo verso il basso e coprendo la larghezza compresa tra le punte del pollice e del medio."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "髪の生え際からあごの下端まで、上から下へ洗ってください。横は親指の先から中指の先までの幅を洗います。"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Basuh dari garis rambut ke bawah hingga ke hujung bawah dagu, meliputi lebar antara hujung ibu jari dengan hujung jari tengah."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Омойте лицо сверху вниз, от линии роста волос до нижнего края подбородка. Захватите по ширине участок, равный расстоянию между кончиками большого и среднего пальцев."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Yüzünüzü saç çizginizden çenenizin altına kadar yukarıdan aşağıya yıkayın. Başparmağınızla orta parmağınızın uçları arasındaki genişliğin tamamını yıkayın."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "جہاں سے بال اُگنا شروع ہوتے ہیں وہاں سے ٹھوڑی کے نچلے کنارے تک اوپر سے نیچے کی طرف دھوئیں۔ چوڑائی میں انگوٹھے اور درمیانی انگلی کے سروں کے درمیان کی پوری چوڑائی دھوئیں۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "从发际线向下洗到下巴底部，洗过的范围须达到拇指尖与中指尖之间的宽度。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "從髮際線向下洗到下巴底部，清洗寬度為拇指與中指指尖之間的距離。"
+          }
         }
       }
     },
@@ -46337,6 +47663,84 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "غسل الوجه"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gesicht waschen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lávate la cara"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "شستن صورت"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lavez le visage"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Basuh wajah"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lava il viso"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "顔を洗う"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Basuh muka"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Омойте лицо"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Yüzünüzü yıkayın"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "چہرہ دھوئیں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "洗脸"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "洗臉"
           }
         }
       }
@@ -46348,6 +47752,84 @@
             "state" : "translated",
             "value" : "غسل الذراع اليسرى"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Linken Arm waschen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lávate el brazo izquierdo"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "شستن دست چپ"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lavez le bras gauche"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Basuh lengan kiri"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lava il braccio sinistro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "左腕を洗う"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Basuh lengan kiri"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Омойте левую руку"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sol kolunuzu yıkayın"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "بایاں بازو دھوئیں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "洗左臂"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "洗左手臂"
+          }
         }
       }
     },
@@ -46358,6 +47840,84 @@
             "state" : "translated",
             "value" : "غسل الذراع اليمنى"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rechten Arm waschen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lávate el brazo derecho"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "شستن دست راست"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lavez le bras droit"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Basuh lengan kanan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lava il braccio destro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "右腕を洗う"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Basuh lengan kanan"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Омойте правую руку"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sağ kolunuzu yıkayın"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "دایاں بازو دھوئیں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "洗右臂"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "洗右手臂"
+          }
         }
       }
     },
@@ -46367,6 +47927,84 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "اغسل ذراعك كاملةً من المرفق نزولًا إلى أطراف الأصابع، بما في ذلك المرفق وباطن الكف وظاهرها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wasche den gesamten Arm vom Ellenbogen abwärts bis zu den Fingerspitzen. Wasche dabei auch den Ellenbogen, die Handfläche und den Handrücken."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lávate todo el brazo desde el codo hasta la punta de los dedos. Incluye el codo, la palma y el dorso de la mano."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "دست را از آرنج تا نوک انگشتان، از بالا به پایین، به‌طور کامل بشویید. خود آرنج و کف و پشت دست را هم بشویید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lavez tout le bras en descendant du coude jusqu’au bout des doigts, sans oublier le coude, la paume et le dos de la main."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Basuh seluruh lengan dari siku ke bawah hingga ujung jari, termasuk siku, telapak tangan, dan punggung tangan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Lava tutto il braccio dal gomito fino alla punta delle dita, compresi il gomito, il palmo e il dorso della mano."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ひじから指先まで、上から下へ洗ってください。ひじ、手のひら、手の甲も洗います。"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Basuh seluruh lengan dari siku ke bawah hingga ke hujung jari, termasuk siku, tapak tangan dan belakang tangan."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Омойте руку от локтя вниз до кончиков пальцев, включая локоть, ладонь и тыльную сторону кисти."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dirseğiniz, avucunuz ve elinizin üstü de dahil olmak üzere kolunuzun tamamını dirsekten parmak uçlarına doğru yıkayın."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "پورا بازو کہنی سے نیچے انگلیوں کے سروں تک دھوئیں۔ کہنی، ہتھیلی اور ہاتھ کی پشت بھی دھوئیں۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "从肘部向下洗到指尖，洗遍整个范围，包括肘部、手掌和手背。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "從手肘向下洗到指尖，包括手肘、手掌和手背。"
           }
         }
       }
@@ -46820,6 +48458,84 @@
             "state" : "translated",
             "value" : "مسح الرأس"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kopf bestreichen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pasa la mano por la cabeza"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "مسح سر"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Passez la main sur la tête"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Usap kepala"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Passa la mano sulla testa"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "頭をなでる"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sapu kepala"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Протрите голову"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Başınızı mesh edin"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "سر کا مسح کریں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "抹头"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "擦拭頭部"
+          }
         }
       }
     },
@@ -46829,6 +48545,84 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مسح القدم اليسرى"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Linken Fuß bestreichen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pasa la mano por el pie izquierdo"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "مسح پای چپ"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Passez la main sur le pied gauche"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Usap kaki kiri"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Passa la mano sul piede sinistro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "左足をなでる"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sapu kaki kiri"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Протрите левую стопу"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sol ayağınızı mesh edin"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "بائیں پاؤں کا مسح کریں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "抹左脚"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "擦拭左腳"
           }
         }
       }
@@ -46840,6 +48634,84 @@
             "state" : "translated",
             "value" : "مسح القدم اليمنى"
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rechten Fuß bestreichen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pasa la mano por el pie derecho"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "مسح پای راست"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Passez la main sur le pied droit"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Usap kaki kanan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Passa la mano sul piede destro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "右足をなでる"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sapu kaki kanan"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Протрите правую стопу"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sağ ayağınızı mesh edin"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "دائیں پاؤں کا مسح کریں"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "抹右脚"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "擦拭右腳"
+          }
         }
       }
     },
@@ -46849,6 +48721,84 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "امسح بيدك اليسرى ظاهر قدمك اليسرى من طرف أحد الأصابع مرورًا بقبّة القدم إلى مفصل الساق والقدم."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Streiche mit der linken Hand über den Rücken deines linken Fußes, von einer Zehenspitze über den Spann bis zum Sprunggelenk."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pasa la mano izquierda por la parte superior del pie izquierdo, desde la punta de un dedo del pie hasta la articulación del tobillo, pasando por el empeine."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "با دست چپ، روی پای چپ را از نوک یکی از انگشتان، از روی برآمدگی پا تا مفصل مچ، مسح کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Passez votre main gauche sur le dessus du pied gauche, du bout d’un orteil jusqu’à l’articulation de la cheville, en passant par le cou-de-pied."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dengan tangan kiri, usap bagian atas kaki kiri dari ujung salah satu jari kaki, melewati punggung kaki, hingga sendi pergelangan kaki."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Passa la mano sinistra sul dorso del piede sinistro, dalla punta di un dito fino all’articolazione della caviglia, passando sul collo del piede."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "左手で、左足の指1本の先から足の甲を通って、足首の関節までなでてください。"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dengan tangan kiri, sapu bahagian atas kaki kiri dari hujung salah satu jari kaki, melintasi lengkung di atas kaki hingga ke sendi buku lali."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Левой рукой протрите верхнюю сторону левой стопы от кончика одного из пальцев через подъём стопы до голеностопного сустава."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sol elinizle sol ayağınızın üstünü, bir ayak parmağının ucundan başlayıp ayağın üst kısmından geçerek ayak bileği eklemine kadar mesh edin."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "بائیں ہاتھ سے بائیں پاؤں کی اوپری سطح پر مسح کریں۔ کسی انگلی کے سرے سے شروع کریں اور پاؤں کے ابھار سے گزرتے ہوئے ٹخنے کے جوڑ تک مسح کریں۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "用左手从左脚任一脚趾的趾尖起，沿脚背抹至踝关节。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "用左手從左腳任一腳趾的趾尖開始，沿腳背擦到腳踝關節。"
           }
         }
       }
@@ -46860,6 +48810,84 @@
             "state" : "translated",
             "value" : "امسح بيدك اليمنى ظاهر قدمك اليمنى من طرف أحد الأصابع مرورًا بقبّة القدم إلى مفصل الساق والقدم."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Streiche mit der rechten Hand über den Rücken deines rechten Fußes, von einer Zehenspitze über den Spann bis zum Sprunggelenk."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pasa la mano derecha por la parte superior del pie derecho, desde la punta de un dedo del pie hasta la articulación del tobillo, pasando por el empeine."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "با دست راست، روی پای راست را از نوک یکی از انگشتان، از روی برآمدگی پا تا مفصل مچ، مسح کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Passez votre main droite sur le dessus du pied droit, du bout d’un orteil jusqu’à l’articulation de la cheville, en passant par le cou-de-pied."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dengan tangan kanan, usap bagian atas kaki kanan dari ujung salah satu jari kaki, melewati punggung kaki, hingga sendi pergelangan kaki."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Passa la mano destra sul dorso del piede destro, dalla punta di un dito fino all’articolazione della caviglia, passando sul collo del piede."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "右手で、右足の指1本の先から足の甲を通って、足首の関節までなでてください。"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dengan tangan kanan, sapu bahagian atas kaki kanan dari hujung salah satu jari kaki, melintasi lengkung di atas kaki hingga ke sendi buku lali."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Правой рукой протрите верхнюю сторону правой стопы от кончика одного из пальцев через подъём стопы до голеностопного сустава."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sağ elinizle sağ ayağınızın üstünü, bir ayak parmağının ucundan başlayıp ayağın üst kısmından geçerek ayak bileği eklemine kadar mesh edin."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "دائیں ہاتھ سے دائیں پاؤں کی اوپری سطح پر مسح کریں۔ کسی انگلی کے سرے سے شروع کریں اور پاؤں کے ابھار سے گزرتے ہوئے ٹخنے کے جوڑ تک مسح کریں۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "用右手从右脚任一脚趾的趾尖起，沿脚背抹至踝关节。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "用右手從右腳任一腳趾的趾尖開始，沿腳背擦到腳踝關節。"
+          }
         }
       }
     },
@@ -46869,6 +48897,84 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "امسح بباطن كفك اليمنى جزءًا من الربع الأمامي من رأسك فوق الجبهة مباشرةً، بطول إصبع وعرض ثلاثة أصابع."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Bestreiche mit der rechten Handfläche eine fingerlange und drei Finger breite Stelle am vorderen Viertel deines Kopfes, direkt oberhalb der Stirn."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Pasa la palma derecha por una zona de un dedo de largo y tres dedos de ancho en el cuarto delantero de la cabeza, justo por encima de la frente."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "با کف دست راست، در یک‌چهارم جلویی سر، درست بالای پیشانی، بخشی به طول یک انگشت و عرض سه انگشت را مسح کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Passez la paume droite sur une zone d’un doigt de long et de trois doigts de large, dans le quart avant de la tête, juste au-dessus du front."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dengan telapak tangan kanan, usap bidang sepanjang satu jari dan selebar tiga jari di bagian seperempat depan kepala, tepat di atas dahi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Passa il palmo destro su una zona lunga un dito e larga tre dita, nel quarto anteriore della testa, appena sopra la fronte."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "右手のひらで、額のすぐ上にある頭の前方4分の1の範囲内を、縦に指1本分、横に指3本分の広さでなでてください。"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Dengan tapak tangan kanan, sapu kawasan sepanjang satu jari dan selebar tiga jari dalam suku hadapan kepala, betul-betul di atas dahi."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Правой ладонью протрите участок длиной в один палец и шириной в три пальца в передней четверти головы, чуть выше лба."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sağ avucunuzla başınızın ön dörtte birlik bölümünde, alnınızın hemen üstünde bir parmak uzunluğunda ve üç parmak genişliğinde bir alanı mesh edin."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "دائیں ہتھیلی سے پیشانی کے عین اوپر سر کے اگلے چوتھائی حصے میں ایک انگلی لمبی اور تین انگلی چوڑی جگہ پر مسح کریں۔"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "用右手掌在额头正上方、头部前四分之一的范围内，抹过一指长、三指宽的区域。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "用右手掌在額頭正上方、頭部前四分之一的範圍內，擦拭一塊長一指、寬三指的區域。"
           }
         }
       }
@@ -47055,6 +49161,84 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الوضوء"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wudhu"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ablución"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "وضو"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ablutions"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wudu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Abluzione rituale"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ウドゥー"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wuduk"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Малое омовение"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Abdest"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "وضو"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "小净"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "小淨"
           }
         }
       }
