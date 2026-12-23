@@ -50,10 +50,10 @@ if check_media
   assert(screens == screens.uniq.sort && screens.each_with_index.all? { |screen, i| screen.start_with?(format("%02d-", i + 1)) }, "Screens must use ordered, unique upload filenames")
   marketing_tests = File.read("MuntathirUITests/MarketingScreenshotTests.swift")
   assert(marketing_tests.scan(/snapshot\("([^"]+)"/).flatten.uniq.sort == screens, "Capture and screenshot config disagree")
-  assert(headlines.values.all? { |entries| entries.keys.sort == screens && entries.values.all? { |text| !text.strip.empty? } }, "Missing localized screenshot headline")
+  assert(headlines.values.all? { |entries| entries.keys.sort == (screens | MuntathirRelease::PLAY_SCREENS).sort && entries.values.all? { |text| !text.strip.empty? } }, "Missing localized screenshot headline")
   assert(!screenshot_config.fetch("brand").strip.empty?, "Screenshot brand is empty")
   store = screenshot_config.fetch("storeScreens")
-  assert(store == %w[01-Today 02-Quran 03-Hadith 05-Supplications 06-Tasbih 07-Rakaat 09-Calendar 10-Qibla], "Store scene order changed")
+  assert(store == %w[01-Today 02-Quran 03-Hadith 05-Supplications 06-PrayerGuide 07-Rakaat 09-Calendar 10-Qibla], "Store scene order changed")
   assert(MuntathirRelease::MAC_SCREENS == %w[01-Today 02-Quran 03-Hadith 05-Supplications 06-Tasbih 09-Calendar], "Mac store scene order changed")
   mac_tests = File.read("MuntathirMacUITests/MacMarketingScreenshotTests.swift")
   assert(mac_tests.scan(/capture\(app, "([^"]+)"/).flatten.sort == MuntathirRelease::MAC_SCREENS, "Mac capture and store gallery disagree")
@@ -81,7 +81,7 @@ if check_media
   listings = Dir.glob(File.join(__dir__, "../android/metadata/*/title.txt")).map { |path| File.basename(File.dirname(path)) }
   assert(play.keys.sort == listings.sort && play.values.sort == headlines.keys.sort, "Play locales must map every listing to its headlines")
   android_test = File.read(File.join(__dir__, "../../android/app/src/androidTest/kotlin/com/aljaroudi/muntathir/ui/MarketingScreenshotTest.kt"))
-  assert(android_test.scan(/capture\("([^"]+)"/).flatten.sort == store, "Android capture and store gallery disagree")
+  assert(android_test.scan(/capture\("([^"]+)"/).flatten.sort == MuntathirRelease::PLAY_SCREENS, "Android capture and store gallery disagree")
   Dir.mktmpdir do |root|
     gallery = File.join(root, "gallery")
     replace_gallery(gallery) { |stage| File.write(File.join(stage, "retired.png"), "previous") }

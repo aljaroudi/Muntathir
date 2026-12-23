@@ -33,8 +33,9 @@ module MuntathirRelease
 
   SCREENSHOT_LOCALES = SCREENSHOTS.fetch("headlines").keys.freeze
 
+  PLAY_SCREENS = %w[01-Today 02-Quran 03-Hadith 05-Supplications 06-Tasbih 07-Rakaat 09-Calendar 10-Qibla].freeze
   # Qibla and Rakaat need a compass and camera, so the Mac app has no such tools.
-  MAC_SCREENS = (SCREENSHOTS.fetch("storeScreens") - %w[07-Rakaat 10-Qibla]).freeze
+  MAC_SCREENS = (PLAY_SCREENS - %w[07-Rakaat 10-Qibla]).freeze
   MAC_SCREENSHOT_SIZE = [2880, 1800].freeze
   # Asset pack and build-upload APIs name platforms differently from fastlane.
   PLATFORM_NAMES = { "IOS" => "iOS", "MAC_OS" => "macOS" }.freeze

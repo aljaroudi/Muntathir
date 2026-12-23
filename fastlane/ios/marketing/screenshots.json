@@ -5,7 +5,7 @@
     "03-Hadith",
     "04-Highlights",
     "05-Supplications",
-    "06-Tasbih",
+    "06-PrayerGuide",
     "07-Rakaat",
     "08-Activity",
     "09-Calendar",
@@ -41,7 +41,8 @@
       "07-Rakaat": "Accurate rakaat tracking.",
       "08-Activity": "Track your daily activity.",
       "09-Calendar": "Hijri calendar and Islamic events.",
-      "10-Qibla": "Your direction to the Qibla."
+      "10-Qibla": "Your direction to the Qibla.",
+      "06-PrayerGuide": "Learn to pray step by step."
     },
     "ar-SA": {
       "01-Today": "مواقيت الصلاة وآية اليوم",
@@ -53,7 +54,8 @@
       "07-Rakaat": "تتبع دقيق للركعات",
       "08-Activity": "تابع نشاطك اليومي",
       "09-Calendar": "التقويم الهجري والمناسبات",
-      "10-Qibla": "وجهتك إلى القبلة"
+      "10-Qibla": "وجهتك إلى القبلة",
+      "06-PrayerGuide": "تعلّم الصلاة خطوة بخطوة"
     },
     "fr-FR": {
       "01-Today": "Horaires de prière et un verset du jour.",
@@ -65,7 +67,8 @@
       "07-Rakaat": "Suivi précis des rakats.",
       "08-Activity": "Suivez l'activité quotidienne.",
       "09-Calendar": "Calendrier hégirien et événements islamiques.",
-      "10-Qibla": "Direction vers la Qibla."
+      "10-Qibla": "Direction vers la Qibla.",
+      "06-PrayerGuide": "Apprenez à prier pas à pas."
     },
     "de-DE": {
       "01-Today": "Gebetszeiten und der Vers des Tages.",
@@ -77,7 +80,8 @@
       "07-Rakaat": "Präzise Erfassung der Raka.",
       "08-Activity": "Tägliche Aktivität verfolgen.",
       "09-Calendar": "Islamischer Kalender und Anlässe.",
-      "10-Qibla": "Richtung zur Qibla."
+      "10-Qibla": "Richtung zur Qibla.",
+      "06-PrayerGuide": "Schritt für Schritt beten lernen."
     },
     "id": {
       "01-Today": "Waktu salat dan ayat harian.",
@@ -89,7 +93,8 @@
       "07-Rakaat": "Pelacakan rakaat yang akurat.",
       "08-Activity": "Pantau aktivitas harian.",
       "09-Calendar": "Kalender Hijriah dan hari besar Islam.",
-      "10-Qibla": "Arah menuju kiblat."
+      "10-Qibla": "Arah menuju kiblat.",
+      "06-PrayerGuide": "Belajar salat langkah demi langkah."
     },
     "it": {
       "01-Today": "Orari di preghiera e versetto del giorno.",
@@ -101,7 +106,8 @@
       "07-Rakaat": "Conteggio preciso delle raka.",
       "08-Activity": "Segui l'attività quotidiana.",
       "09-Calendar": "Calendario islamico e ricorrenze.",
-      "10-Qibla": "Direzione verso la Qibla."
+      "10-Qibla": "Direzione verso la Qibla.",
+      "06-PrayerGuide": "Impara a pregare passo dopo passo."
     },
     "ja": {
       "01-Today": "礼拝時刻と今日の一節。",
@@ -113,7 +119,8 @@
       "07-Rakaat": "ラカア数を正確に記録。",
       "08-Activity": "毎日の活動を記録。",
       "09-Calendar": "ヒジュラ暦とイスラムの行事。",
-      "10-Qibla": "キブラへの方角。"
+      "10-Qibla": "キブラへの方角。",
+      "06-PrayerGuide": "礼拝の手順を一つずつ学ぶ。"
     },
     "ms": {
       "01-Today": "Waktu solat dan ayat harian.",
@@ -125,7 +132,8 @@
       "07-Rakaat": "Penjejakan rakaat yang tepat.",
       "08-Activity": "Pantau aktiviti harian.",
       "09-Calendar": "Kalendar Hijrah dan peristiwa Islam.",
-      "10-Qibla": "Arah ke kiblat."
+      "10-Qibla": "Arah ke kiblat.",
+      "06-PrayerGuide": "Belajar solat langkah demi langkah."
     },
     "ru": {
       "01-Today": "Время намаза и аят дня.",
@@ -137,7 +145,8 @@
       "07-Rakaat": "Точный подсчёт ракаатов.",
       "08-Activity": "Следите за ежедневной активностью.",
       "09-Calendar": "Календарь хиджры и исламские даты.",
-      "10-Qibla": "Направление к кибле."
+      "10-Qibla": "Направление к кибле.",
+      "06-PrayerGuide": "Учитесь совершать намаз шаг за шагом."
     },
     "es-ES": {
       "01-Today": "Horarios de oración y aleya del día.",
@@ -149,7 +158,8 @@
       "07-Rakaat": "Seguimiento preciso de las rakas.",
       "08-Activity": "Sigue la actividad diaria.",
       "09-Calendar": "Calendario islámico y fechas señaladas.",
-      "10-Qibla": "Dirección hacia la Alquibla."
+      "10-Qibla": "Dirección hacia la Alquibla.",
+      "06-PrayerGuide": "Aprende a rezar paso a paso."
     },
     "tr": {
       "01-Today": "Namaz vakitleri ve günlük ayet.",
@@ -161,7 +171,8 @@
       "07-Rakaat": "Rekât sayımında hassas takip.",
       "08-Activity": "Günlük etkinliği takip edin.",
       "09-Calendar": "Hicri takvim ve önemli günler.",
-      "10-Qibla": "Kıble yönü."
+      "10-Qibla": "Kıble yönü.",
+      "06-PrayerGuide": "Adım adım namaz kılmayı öğrenin."
     },
     "ur-PK": {
       "01-Today": "نماز کے اوقات اور یومیہ آیت۔",
@@ -173,7 +184,8 @@
       "07-Rakaat": "رکعتوں کا درست حساب۔",
       "08-Activity": "روزانہ سرگرمی دیکھیں۔",
       "09-Calendar": "ہجری تقویم اور اسلامی مناسبتیں۔",
-      "10-Qibla": "قبلے کی سمت۔"
+      "10-Qibla": "قبلے کی سمت۔",
+      "06-PrayerGuide": "مرحلہ وار نماز سیکھیں۔"
     },
     "zh-Hans": {
       "01-Today": "礼拜时间与当日经文。",
@@ -185,7 +197,8 @@
       "07-Rakaat": "精准记录礼拜拜数。",
       "08-Activity": "追踪每日活动。",
       "09-Calendar": "伊斯兰历与重要纪念日。",
-      "10-Qibla": "朝向克尔白的方向。"
+      "10-Qibla": "朝向克尔白的方向。",
+      "06-PrayerGuide": "一步步学习礼拜。"
     },
     "zh-Hant": {
       "01-Today": "禮拜時間與當日經文。",
@@ -197,7 +210,8 @@
       "07-Rakaat": "精準記錄禮拜拜數。",
       "08-Activity": "追蹤每日活動。",
       "09-Calendar": "伊斯蘭曆與重要紀念日。",
-      "10-Qibla": "朝向天房的方向。"
+      "10-Qibla": "朝向天房的方向。",
+      "06-PrayerGuide": "一步步學習禮拜。"
     },
     "fa": {
       "01-Today": "اوقات نماز و آیهٔ روز",
@@ -209,7 +223,8 @@
       "09-Calendar": "تقویم هجری قمری و مناسبت‌های اسلامی",
       "10-Qibla": "جهت قبله را پیدا کنید",
       "04-Highlights": "بخش‌های ارزشمند را نشان‌گذاری کنید",
-      "08-Activity": "فعالیت روزانهٔ خود را پیگیری کنید"
+      "08-Activity": "فعالیت روزانهٔ خود را پیگیری کنید",
+      "06-PrayerGuide": "آموزش گام‌به‌گام نماز"
     }
   },
   "storeScreens": [
@@ -217,7 +232,7 @@
     "02-Quran",
     "03-Hadith",
     "05-Supplications",
-    "06-Tasbih",
+    "06-PrayerGuide",
     "07-Rakaat",
     "09-Calendar",
     "10-Qibla"

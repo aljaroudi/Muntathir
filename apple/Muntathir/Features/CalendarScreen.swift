@@ -105,10 +105,8 @@ struct CalendarScreen: View {
                     scroll(to: Self.jumpTarget(day, eventDays: model.content.events.filter { $0.month == day.month.month }.map(\.day), engine: engine), proxy: proxy)
                     pendingDay = nil
                 }
-            }) {
-                if let month = pickerMonth {
-                    datePicker(month, engine: engine)
-                }
+            }) { [pickerMonth] in
+                datePicker(pickerMonth ?? currentMonth, engine: engine)
             }
         }
         .task { @MainActor in
