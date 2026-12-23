@@ -166,9 +166,13 @@ struct PoemReader: View {
     private struct Selection: Identifiable {
         let stanza: Int
         let id: Int
+        var anchor: CGRect?
+        var width: CGFloat = 300
     }
 
     @State private var selected: Selection?
+    @State private var sheetNote: Selection?
+    @Environment(\.dynamicTypeSize) private var noteTypeSize
     @State private var figures: FigureLibrary?
     @State private var profile: String?
     @AppStorage("showArabicDiacritics") private var showMarks = true
@@ -199,6 +203,12 @@ struct PoemReader: View {
     }
 
     #if !os(iOS)
+        /// Keep pointer movement out of the reader's rendering state.
+        private final class Pointer {
+            var location: CGPoint?
+        }
+
+        @State private var pointer = Pointer()
         @State private var columnWidth: CGFloat?
         @AppStorage("readingSizePercent") private var percent = 100
         @ScaledMetric(relativeTo: .title2) private var arabicSize = 28
@@ -329,8 +339,8 @@ struct PoemReader: View {
                         }
                         Group {
                             #if os(iOS)
-                                PoemPassage(text: text, language: edition.language, lines: lines, inset: inset) { index in
-                                    selected = Selection(stanza: stanza, id: index)
+                                PoemPassage(text: text, language: edition.language, lines: lines, inset: inset) { index, anchor, space in
+                                    presentNote(index, stanza: stanza, anchor: anchor, space: space)
                                 }
                             #else
                                 Text(justified(text, lines: lines, inset: inset))
@@ -338,9 +348,23 @@ struct PoemReader: View {
                                     .multilineTextAlignment(verseAlignment == .leading ? .leading : .trailing)
                                     .frame(maxWidth: .infinity, alignment: verseAlignment)
                                     .onGeometryChange(for: CGFloat.self) { $0.size.width + inset } action: { columnWidth = $0 }
+                                    .onContinuousHover { phase in
+                                        switch phase {
+                                        case let .active(point): pointer.location = point
+                                        case .ended: pointer.location = nil
+                                        }
+                                    }
                                     .environment(\.openURL, OpenURLAction { url in
                                         guard let index = Int(url.lastPathComponent) else { return .discarded }
-                                        selected = Selection(stanza: stanza, id: index)
+                                        if let point = pointer.location, let window = NSApp.keyWindow {
+                                            let frame = window.contentLayoutRect
+                                            let y = window.mouseLocationOutsideOfEventStream.y
+                                            let space = CGSize(width: frame.width, height: max(y - frame.minY, frame.maxY - y))
+                                            let anchor = CGRect(origin: point, size: .zero).insetBy(dx: -1, dy: -12)
+                                            presentNote(index, stanza: stanza, anchor: anchor, space: space)
+                                        } else {
+                                            sheetNote = Selection(stanza: stanza, id: index)
+                                        }
                                         return .handled
                                     })
                             #endif
@@ -351,8 +375,11 @@ struct PoemReader: View {
                             if selected?.stanza == stanza {
                                 selected = value
                             }
-                        })) { selection in
+                        }), attachmentAnchor: selected?.anchor.map { .rect(.rect($0)) } ?? .rect(.bounds)) { selection in
                             notes(at: selection.id)
+                                .frame(width: selection.width)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .presentationCompactAdaptation(.popover)
                         }
                         .padding(verseAlignment == .leading ? .leading : .trailing, inset)
                         .overlay(alignment: verseAlignment) {
@@ -430,39 +457,59 @@ struct PoemReader: View {
                 .readingSizePresentation(isPresented: $textSizePresented, compact: sizeClass != .regular)
             }
         }
+        .sheet(item: $sheetNote) { selection in
+            #if os(macOS)
+                VStack {
+                    ScrollView { notes(at: selection.id) }
+                    Button("Done") { sheetNote = nil }.keyboardShortcut(.cancelAction)
+                }.padding().frame(width: 360, height: 320)
+            #else
+                ScrollView { notes(at: selection.id) }
+                    .accessibilityIdentifier("poem-note-sheet")
+                    .presentationDetents([.medium, .large])
+                    .presentationDragIndicator(.visible)
+            #endif
+        }
         .navigationDestination(item: $profile) { FigureDestination(id: $0) }
+    }
+
+    private func presentNote(_ index: Int, stanza: Int, anchor: CGRect, space: CGSize) {
+        let width = min(300, max(1, space.width - 48))
+        let selection = Selection(stanza: stanza, id: index, anchor: anchor, width: width)
+        let content = notes(at: index)
+            .environment(\.dynamicTypeSize, noteTypeSize)
+            .environment(\.layoutDirection, layoutDirection)
+            .frame(width: width)
+        #if os(iOS)
+            let height = UIHostingController(rootView: content)
+                .sizeThatFits(in: CGSize(width: width, height: .greatestFiniteMagnitude)).height
+        #else
+            let height = NSHostingView(rootView: content).fittingSize.height
+        #endif
+        // Allow room for the popover arrow and the window edge.
+        if height + 36 <= space.height {
+            selected = selection
+        } else {
+            sheetNote = selection
+        }
     }
 
     private func notes(at index: Int) -> some View {
         let run = edition.runs[index]
-        return ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
-                HStack {
-                    Text(verbatim: wording(run)).font(.headline)
-                    Spacer()
-                    Button("Done", systemImage: "xmark", role: .close) { selected = nil }
-                        .labelStyle(.iconOnly)
-                        .accessibilityIdentifier("close-poem-note")
-                }
-                ForEach(run.noteIDs ?? [], id: \.self) { id in
-                    if let note = edition.notes[id] {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(note.kind.label).font(.caption).foregroundStyle(.secondary)
-                            if !note.body.isEmpty {
-                                Text(verbatim: note.body)
-                            }
-                            ForEach(poem.people(in: note)) { person in
-                                personView(person, inNote: true)
-                            }
+        return VStack(alignment: .leading, spacing: 12) {
+            ForEach(run.noteIDs ?? [], id: \.self) { id in
+                if let note = edition.notes[id] {
+                    VStack(alignment: .leading, spacing: 4) {
+                        if !note.body.isEmpty {
+                            Text(verbatim: note.body)
+                        }
+                        ForEach(poem.people(in: note)) { person in
+                            personView(person, inNote: true)
                         }
                     }
                 }
-            }.frame(maxWidth: .infinity, alignment: .leading).padding()
-        }
-        .frame(idealWidth: 320, idealHeight: 240)
-        .presentationDetents([.height(200), .medium, .large])
-        .presentationDragIndicator(.visible)
-        .presentationCompactAdaptation(.sheet)
+            }
+        }.frame(maxWidth: .infinity, alignment: .leading).padding()
     }
 
     private func speakerInk(_ personID: String) -> Color {
@@ -519,6 +566,7 @@ struct PoemReader: View {
             } else {
                 Button(title) {
                     selected = nil
+                    sheetNote = nil
                     profile = id
                 }
                 .accessibilityIdentifier("poem-figure-" + id)
@@ -562,16 +610,6 @@ private enum NoteInk {
     }
 }
 
-private extension Poem.Note.Kind {
-    var label: LocalizedStringKey {
-        switch self {
-        case .person: "Person"
-        case .meaning: "Word meaning"
-        case .general: "General note"
-        }
-    }
-}
-
 /// Every stanza of a poem shares its tiers; work them out once per width and text size.
 @MainActor private enum KashidaTiers {
     private static var last: (key: String, tiers: [CGFloat])?
@@ -600,7 +638,7 @@ private extension Poem.Note.Kind {
         let lines: [(text: String, inset: CGFloat)]
         /// How far a speaker's rule indents this passage from the column's edge.
         let inset: CGFloat
-        let select: (Int) -> Void
+        let select: (Int, CGRect, CGSize) -> Void
         @AppStorage("readingSizePercent") private var percent = 100
         @ScaledMetric(relativeTo: .body) private var bodySize = 17
         @ScaledMetric(relativeTo: .title2) private var arabicSize = 28
@@ -687,19 +725,31 @@ private extension Poem.Note.Kind {
         }
 
         final class Coordinator: NSObject, UITextViewDelegate {
-            var select: (Int) -> Void
+            var select: (Int, CGRect, CGSize) -> Void
             /// The width SwiftUI last laid the passage out at, and the justified text cached for it.
             var width: CGFloat?
             var source: NSAttributedString?
             var justifiedWidth: CGFloat?
             var justified: NSAttributedString?
-            init(select: @escaping (Int) -> Void) {
+            init(select: @escaping (Int, CGRect, CGSize) -> Void) {
                 self.select = select
             }
 
-            func textView(_: UITextView, primaryActionFor textItem: UITextItem, defaultAction: UIAction) -> UIAction? {
+            func textView(_ view: UITextView, primaryActionFor textItem: UITextItem, defaultAction: UIAction) -> UIAction? {
                 guard case let .link(url) = textItem.content, let index = Int(url.lastPathComponent) else { return defaultAction }
-                return UIAction { _ in self.select(index) }
+                let range = textItem.range
+                return UIAction { [weak view] _ in
+                    guard let view, let window = view.window,
+                          let start = view.position(from: view.beginningOfDocument, offset: range.location),
+                          let end = view.position(from: start, offset: range.length),
+                          let textRange = view.textRange(from: start, to: end) else { return }
+                    let anchor = view.selectionRects(for: textRange).reduce(CGRect.null) { $0.union($1.rect) }
+                    guard !anchor.isNull else { return }
+                    let bounds = view.convert(anchor, to: window)
+                    let safe = window.safeAreaLayoutGuide.layoutFrame
+                    let height = max(bounds.minY - safe.minY, safe.maxY - bounds.maxY)
+                    self.select(index, anchor, CGSize(width: safe.width, height: height))
+                }
             }
         }
     }

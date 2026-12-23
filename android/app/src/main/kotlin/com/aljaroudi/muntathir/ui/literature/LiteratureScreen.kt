@@ -29,10 +29,12 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -46,7 +48,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -64,10 +65,15 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
-import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntRect
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Popup
+import androidx.compose.ui.window.PopupPositionProvider
+import androidx.compose.ui.window.PopupProperties
 import androidx.core.text.layoutDirection
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -347,6 +353,7 @@ internal fun PoemReader(
                                 id: String,
                                 role: String,
                             ) {
+                                if (text.isEmpty()) return
                                 val figure = poem.person(id)?.figureID
                                 if (figure == null) {
                                     withStyle(caption) { append(text) }
@@ -403,18 +410,7 @@ internal fun PoemReader(
                 val dismiss = { selected = null }
                 val notes: @Composable () -> Unit = {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(run.text.readingDisplay(), style = MaterialTheme.typography.titleMedium)
                         edition.notesFor(run).forEach { note ->
-                            Text(
-                                stringResource(
-                                    when (note.kind) {
-                                        "person" -> R.string.person
-                                        "meaning" -> R.string.word_meaning
-                                        else -> R.string.general_note
-                                    },
-                                ),
-                                style = MaterialTheme.typography.labelLarge,
-                            )
                             if (note.body.isNotEmpty()) Text(note.body)
                             poem.peopleIn(note).forEach { person ->
                                 PersonLabel(person, figures) {
@@ -425,7 +421,24 @@ internal fun PoemReader(
                         }
                     }
                 }
-                if (maxWidth < 480.dp || LocalDensity.current.fontScale >= 1.8f) {
+                // Rebuilding caption links changes the layout object even when the phrase hasn't moved.
+                val anchor by remember(index, verse.text) {
+                    derivedStateOf {
+                        val result = layout ?: return@derivedStateOf null
+                        val text = result.layoutInput.text
+                        if (text.text != verse.text) return@derivedStateOf null
+                        val link =
+                            text.getLinkAnnotations(0, text.length).firstOrNull {
+                                (it.item as? LinkAnnotation.Clickable)?.tag == index.toString()
+                            } ?: return@derivedStateOf null
+                        val bounds = result.getPathForRange(link.start, link.end).getBounds()
+                        IntRect(bounds.left.toInt(), bounds.top.toInt(), bounds.right.toInt(), bounds.bottom.toInt())
+                    }
+                }
+                val phrase = anchor
+                val gap = with(density) { 12.dp.roundToPx() }
+                var needsSheet by remember(index, phrase, density) { mutableStateOf(false) }
+                if (phrase == null || needsSheet) {
                     ModalBottomSheet(
                         onDismissRequest = dismiss,
                         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
@@ -433,25 +446,17 @@ internal fun PoemReader(
                         Column(Modifier.verticalScroll(rememberScrollState())) { notes() }
                     }
                 } else {
-                    val start =
-                        verse
-                            .getLinkAnnotations(0, verse.length)
-                            .firstOrNull {
-                                (it.item as? LinkAnnotation.Clickable)?.tag == index.toString()
-                            }?.start
-                    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-                    val textLayout = layout
-                    val offset =
-                        with(LocalDensity.current) {
-                            if (start != null && textLayout != null && start < textLayout.layoutInput.text.length) {
-                                val bounds = textLayout.getBoundingBox(start)
-                                val inset = if (rtl) textLayout.size.width - bounds.right else bounds.left
-                                DpOffset(inset.toDp(), (bounds.bottom - textLayout.size.height).toDp())
-                            } else {
-                                DpOffset.Zero
-                            }
+                    val position = remember(index, phrase, gap) { NotePosition(phrase, gap) { needsSheet = true } }
+                    Popup(position, dismiss, properties = PopupProperties(focusable = true)) {
+                        Surface(
+                            modifier = Modifier.widthIn(max = minOf(340.dp, maxWidth)),
+                            shape = MaterialTheme.shapes.medium,
+                            tonalElevation = 4.dp,
+                            shadowElevation = 6.dp,
+                        ) {
+                            Column(Modifier.verticalScroll(rememberScrollState())) { notes() }
                         }
-                    DropdownMenu(true, dismiss, modifier = Modifier.widthIn(max = 340.dp), offset = offset) { notes() }
+                    }
                 }
             }
         }
@@ -490,6 +495,41 @@ internal fun PoemReader(
                 }
             }
         }
+    }
+}
+
+// Text layout already gives physical coordinates, including for RTL and justified lines.
+private class NotePosition(
+    val phrase: IntRect,
+    val gap: Int,
+    val onOverflow: () -> Unit,
+) : PopupPositionProvider {
+    override fun calculatePosition(
+        anchorBounds: IntRect,
+        windowSize: IntSize,
+        layoutDirection: LayoutDirection,
+        popupContentSize: IntSize,
+    ): IntOffset {
+        val bounds = phrase.translate(anchorBounds.topLeft)
+        val x = bounds.center.x - popupContentSize.width / 2
+        val below = bounds.bottom + gap
+        val above = bounds.top - gap - popupContentSize.height
+        val y =
+            when {
+                below >= gap && below + popupContentSize.height <= windowSize.height - gap -> {
+                    below
+                }
+
+                above >= gap && bounds.top <= windowSize.height -> {
+                    above
+                }
+
+                else -> {
+                    onOverflow()
+                    return IntOffset.Zero
+                }
+            }
+        return IntOffset(x.coerceIn(0, (windowSize.width - popupContentSize.width).coerceAtLeast(0)), y)
     }
 }
 

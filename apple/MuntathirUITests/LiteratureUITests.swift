@@ -39,8 +39,24 @@ final class LiteratureUITests: XCTestCase {
             link.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
             let body = app.staticTexts[explanation]
             XCTAssertTrue(body.waitForExistence(timeout: 5))
-            app.buttons["close-poem-note"].tap()
+            XCTAssertFalse(app.scrollViews["poem-note-sheet"].exists)
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.05, dy: 0.9)).tap()
         }
+    }
+
+    @MainActor func testLongNoteUsesScrollableSheet() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "-AppleLanguages", "(en)", "-showArabicDiacritics", "NO"]
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "bilingual-poem", withExtension: "json"))
+        let fixture = try String(contentsOf: url, encoding: .utf8)
+            .replacingOccurrences(of: "ضياء", with: String(repeating: "ضياء ", count: 500))
+        app.launchEnvironment["UITEST_POEM"] = Data(fixture.utf8).base64EncodedString()
+        app.launch()
+        app.openTool("literature")
+        app.buttons.containing(NSPredicate(format: "label CONTAINS %@", "Two voices")).firstMatch.tap()
+        app.links["نور"].firstMatch.tap()
+        XCTAssertTrue(app.scrollViews["poem-note-sheet"].waitForExistence(timeout: 5))
     }
 
     @MainActor func testSearchOpensMatchingLineInItsEdition() throws {
@@ -90,9 +106,11 @@ final class LiteratureUITests: XCTestCase {
         }
         XCTAssertTrue(note.waitForExistence(timeout: 5), app.debugDescription)
         note.tap()
-        XCTAssertTrue(app.staticTexts["Word meaning"].waitForExistence(timeout: 5), app.debugDescription)
-        XCTAssertTrue(app.staticTexts["General note"].exists)
-        app.buttons["close-poem-note"].tap()
+        XCTAssertTrue(app.staticTexts["ضياء"].waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(app.staticTexts["تكرار"].exists)
+        XCTAssertFalse(app.staticTexts["Word meaning"].exists)
+        XCTAssertFalse(app.staticTexts["General note"].exists)
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.05, dy: 0.9)).tap()
         app.buttons["poem-edition"].firstMatch.tap()
         app.buttons["English"].firstMatch.tap()
         app.links["Ali"].firstMatch.tap()
