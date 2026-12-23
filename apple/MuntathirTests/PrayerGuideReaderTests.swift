@@ -24,12 +24,8 @@ struct PrayerGuideReaderTests {
         }
     }
 
-    /// The `prayer-guide` pack's source folder; the simulator can read the checkout.
-    private let source = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-        .appending(path: "AssetPacks/PrayerGuide")
-
     @Test @MainActor func everyLessonLabelHasALocalization() throws {
-        let content = try PrayerGuideContent(directory: source)
+        let content = try #require(PrayerGuideContent.bundled)
         for steps in content.lessons.values {
             for step in steps {
                 #expect(step.localizedLabel?.key == step.label)
@@ -37,17 +33,17 @@ struct PrayerGuideReaderTests {
         }
     }
 
-    @Test func installsThePackFolder() async throws {
-        let reader = PrayerGuideReader()
-        try await reader.install(source)
-        let content = try #require(await reader.content)
-        #expect(content.lessons["fajr"]?.isEmpty == false)
+    @Test @MainActor func bundlesEveryPrayer() throws {
+        let content = try #require(PrayerGuideContent.bundled)
+        for prayer in PrayerName.allCases.filter(\.isPrayer) {
+            #expect(content.lessons[prayer.rawValue]?.isEmpty == false)
+        }
         #expect(content.clipURL(for: "Bow")?.lastPathComponent == "prayer-ruku.m4a")
         #expect(Bundle.main.url(forResource: "PrayerPostures", withExtension: "pdf") != nil)
     }
 
     @Test func playbackCoversEveryPrayer() async throws {
-        let content = try PrayerGuideContent(directory: source)
+        let content = try #require(PrayerGuideContent.bundled)
         for steps in content.lessons.values {
             let timeline = try await PrayerTimeline(steps: steps, content: content)
             let duration = try await timeline.audio.load(.duration)
@@ -64,29 +60,5 @@ struct PrayerGuideReaderTests {
             #expect(abs(opening.pose(at: 2.5 + opening.hold, reduceMotion: false) - 22.5) < 0.001)
             #expect(timeline.index(at: timeline.segments[2].start) == 2)
         }
-    }
-
-    @Test func rejectsAFolderMissingARecitation() async throws {
-        let copy = URL.temporaryDirectory.appending(path: "PrayerGuide-\(UUID().uuidString)")
-        try FileManager.default.copyItem(at: source, to: copy)
-        defer { try? FileManager.default.removeItem(at: copy) }
-        try FileManager.default.removeItem(at: copy.appending(path: "prayer-ruku.m4a"))
-        let reader = PrayerGuideReader()
-        await #expect(throws: HadithDatabaseError.incompatible) { try await reader.install(copy) }
-        #expect(await reader.content == nil)
-    }
-
-    @Test func replacesAnInstalledFolder() async throws {
-        let root = URL.temporaryDirectory.appending(path: "PrayerGuideSwap-\(UUID().uuidString)")
-        defer { try? FileManager.default.removeItem(at: root) }
-        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
-        let destination = root.appending(path: "PrayerGuide")
-        let staged = root.appending(path: "staging")
-        try FileManager.default.copyItem(at: source, to: destination)
-        try FileManager.default.copyItem(at: source, to: staged)
-        let reader = PrayerGuideReader()
-        try await reader.replace(destination, with: staged)
-        #expect(await reader.content?.directory == destination)
-        #expect(!FileManager.default.fileExists(atPath: staged.path))
     }
 }

@@ -177,7 +177,7 @@ extension LibraryPackStore where Reader == RulingsReader {
         return staged
     }
 
-    /// Folder packs (the prayer guide) have no file size of their own.
+    /// Folder packs have no file size of their own.
     @concurrent private nonisolated static func size(ofDirectory url: URL) async -> Int64 {
         let files = FileManager.default.enumerator(at: url, includingPropertiesForKeys: [.fileSizeKey])
         return files?.reduce(into: Int64(0)) { total, item in

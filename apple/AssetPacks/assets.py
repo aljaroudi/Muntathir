@@ -144,29 +144,6 @@ def validate_figures(root=ROOT, manifests=MANIFESTS):
     return [path]
 
 
-def validate_prayer_guide(root=ROOT, manifests=MANIFESTS):
-    path = manifests / 'prayer-guide.json'
-    pack = json.loads(path.read_text())
-    assert pack['assetPackID'] == 'prayer-guide'
-    assert pack['downloadPolicy'] == {
-        'essential': {'installationEventTypes': ['firstInstallation', 'subsequentUpdate']}
-    }, 'The prayer guide must install as an essential pack'
-    assert 'language' not in pack
-    assert pack['platforms'] == ['iOS', 'macOS']
-    folder = root / 'apple/AssetPacks/PrayerGuide'
-    sources = {(path.parent / pack['sourceRoot'] / s['fileSource']).resolve(): s['fileDestination'] for s in pack['fileSelectors']}
-    expected = {p.resolve() for p in folder.iterdir() if not p.name.startswith('.')}
-    assert set(sources) == expected, 'prayer-guide.json must list every file in AssetPacks/PrayerGuide'
-    assert all(destination == f'PrayerGuide/{source.name}' for source, destination in sources.items())
-    lessons = json.loads((folder / 'PrayerLessons.json').read_text())
-    assert lessons and all(lessons.values()), 'Every prayer needs lesson steps'
-    clips = json.loads((folder / 'PrayerAudio.json').read_text())
-    missing = {clip for clip in clips.values() if not (folder / f'prayer-{clip}.m4a').is_file()}
-    assert not missing, f'Missing prayer audio: {sorted(missing)}'
-    assert (folder / 'PrayerFigure.usdz').stat().st_size > 0
-    return [path]
-
-
 def validate_rulings(root=ROOT, manifests=MANIFESTS):
     path = manifests / 'rulings-v2.json'
     pack = json.loads(path.read_text())
@@ -201,7 +178,7 @@ def android_pack(manifest, root=ROOT):
     """Copy a validated pack's files into its Gradle asset-pack module, keeping the iOS folder layout."""
     pack = json.loads(Path(manifest).read_text())
     if pack['assetPackID'] not in ANDROID_PACKS:
-        return []  # Apple-only content, such as the prayer guide.
+        return []  # Apple-only content.
     name, delivery = ANDROID_PACKS[pack['assetPackID']]
     module = root / 'android/packs' / name
     build = module / 'build.gradle.kts'
@@ -250,10 +227,14 @@ def check_bundle(path):
     if path.suffix == '.ipa':
         with zipfile.ZipFile(path) as archive:
             size_file, = [f for f in files if f.endswith('.app/AssetDownloadSizes.json') and '/Watch/' not in f]
+            prefix = Path(size_file).parent
             sizes = json.loads(archive.read(size_file))
+            clips = json.loads(archive.read(str(prefix / 'PrayerAudio.json')))
     else:
+        prefix = resources.relative_to(path)
         sizes = json.loads((resources / 'AssetDownloadSizes.json').read_text())
-    assert all(isinstance(sizes.get(pack), int) and sizes[pack] > 0 for pack in ('hadith', 'supplications', 'quran-translations', 'rulings-v2', 'figures', 'prayer-guide')), 'Missing download size estimates'
+        clips = json.loads((resources / 'PrayerAudio.json').read_text())
+    assert all(isinstance(sizes.get(pack), int) and sizes[pack] > 0 for pack in ('hadith', 'supplications', 'quran-translations', 'rulings-v2', 'figures')), 'Missing download size estimates'
     info = metadata('Info.plist')
     downloader = metadata('Extensions/MuntathirAssetDownloader.appex/' + ('Contents/Info.plist' if mac else 'Info.plist'))
     assert downloader.get('CFBundleDisplayName'), 'Missing downloader display name required by App Store validation'
@@ -262,17 +243,18 @@ def check_bundle(path):
     assert info.get('BAAppGroupID') == 'group.com.aljaroudi.Muntathir'
 
     assert not any(Path(f).name in {'hadith.db', 'supplications.db', 'rijal.db', 'rulings.db'} for f in files if '.xctest/' not in f), 'Content DB bundled unexpectedly'
-    packed = {'figures.json', 'PrayerLessons.json', 'PrayerAudio.json', 'PrayerFigure.usdz'}
-    assert not any(Path(f).name in packed or (Path(f).name.startswith('prayer-') and f.endswith('.m4a'))
-                   for f in files if '.xctest/' not in f), 'Asset-pack content bundled unexpectedly'
-    print('Verified only Arabic and English are bundled in app and widget')
+    assert not any(Path(f).name in {'figures.json', 'PrayerFigure.usdz'} for f in files if '.xctest/' not in f), 'Unexpected figure resources'
+    required = {'PrayerPostures.pdf', 'PrayerLessons.json', 'PrayerAudio.json'} | {f'prayer-{clip}.m4a' for clip in clips.values()}
+    missing = {str(prefix / name) for name in required} - set(files)
+    assert not missing, f'Missing prayer resources: {sorted(missing)}'
+    print('Verified bundled databases and prayer resources')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command', choices=['validate', 'package', 'android', 'check-bundle'])
     parser.add_argument('path', nargs='?')
-    parser.add_argument('--content', choices=['hadith', 'supplications', 'quran', 'rulings', 'lexicon', 'figures', 'prayer-guide', 'all'], default='hadith')
+    parser.add_argument('--content', choices=['hadith', 'supplications', 'quran', 'rulings', 'lexicon', 'figures', 'all'], default='hadith')
     args = parser.parse_args()
     manifests = []
     if args.command != 'check-bundle':
@@ -286,7 +268,6 @@ def main():
             manifests.append(MANIFESTS / 'lexicon.json')
         if args.content in ('rulings', 'all'): manifests += validate_rulings()
         if args.content in ('figures', 'all'): manifests += validate_figures()
-        if args.content in ('prayer-guide', 'all'): manifests += validate_prayer_guide()
     if args.command == 'package':
         output = Path(args.path).resolve() if args.path else ROOT / 'apple/build/AssetPacks/archives'
         output.mkdir(parents=True, exist_ok=True)

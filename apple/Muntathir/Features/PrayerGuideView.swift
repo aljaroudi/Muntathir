@@ -14,7 +14,7 @@ struct PrayerGuideStep: Decodable {
     let speakAt: Double?
     let phrases: [Phrase]
 
-    /// The pack uses English labels as audio keys. Keep the localized literals visible to Xcode.
+    /// The guide uses English labels as audio keys. Keep the localized literals visible to Xcode.
     var localizedLabel: LocalizedStringResource? {
         switch label {
         case "Stand": "Stand"
@@ -49,9 +49,6 @@ struct PrayerGuideStep: Decodable {
 }
 
 struct PrayerGuideView: View {
-    private let assets = AssetPackUpdates.shared.prayerGuide
-    @State private var content: PrayerGuideContent?
-
     var body: some View {
         List {
             Section {
@@ -62,7 +59,7 @@ struct PrayerGuideView: View {
                 }
                 .accessibilityIdentifier("wudhu-guide")
             }
-            if assets.state == .ready, let content {
+            if let content = PrayerGuideContent.bundled {
                 ForEach(PrayerName.allCases.filter(\.isPrayer)) { prayer in
                     if let steps = content.lessons[prayer.rawValue], !steps.isEmpty {
                         NavigationLink {
@@ -73,59 +70,10 @@ struct PrayerGuideView: View {
                     }
                 }
             } else {
-                download
+                ContentUnavailableView("Learn to Pray", systemImage: AppTool.learnPrayer.symbol)
             }
         }
         .navigationTitle("Learn to Pray")
-        .task(id: assets.revision) { content = await assets.reader.content }
-        .task { await assets.refresh() }
-        .task { await assets.monitor() }
-    }
-
-    private var download: some View {
-        ContentUnavailableView {
-            Label("Learn to Pray", systemImage: AppTool.learnPrayer.symbol)
-        } description: {
-            switch assets.state {
-            case .failed: Text("Unable to download. Please try again.")
-            case .incompatible: Text("This download needs an update.")
-            case .checking, .downloading, .ready: EmptyView()
-            default: Text("Download the prayer lessons and recitations.")
-            }
-        } actions: {
-            if assets.state == .downloading {
-                AssetDownloadProgress(progress: assets.progress, preparing: assets.progress == nil)
-                    .frame(maxWidth: 300)
-            } else if assets.busy || assets.state == .checking || assets.state == .ready {
-                ProgressView()
-            } else {
-                AssetDownloadButton(pack: "prayer-guide", retry: assets.state == .failed || assets.state == .incompatible) {
-                    Task { await assets.download() }
-                }
-                .accessibilityIdentifier("prayer-guide-download")
-            }
-        }
-    }
-}
-
-/// Settings → Downloads row for the `prayer-guide` pack, which installs with the app and can be removed.
-struct PrayerGuideDownloadRow: View {
-    private let assets = AssetPackUpdates.shared.prayerGuide
-
-    var body: some View {
-        switch assets.state {
-        case .checking: ProgressView()
-        case .downloading: AssetProgressBar(progress: assets.progress)
-        case .ready:
-            LabeledContent { AssetSizeText(bytes: assets.installedBytes) } label: { Text("Learn to Pray") }
-                .removeDownloadControl("Remove download", id: "downloads-remove-prayer-guide") { Task { await assets.remove() } }
-        default:
-            LabeledContent {
-                AssetDownloadButton(pack: "prayer-guide", retry: assets.state == .failed || assets.state == .incompatible) {
-                    Task { await assets.download() }
-                }
-            } label: { Text("Learn to Pray") }
-        }
     }
 }
 

@@ -1,6 +1,6 @@
 # Asset packs
 
-The app bundles only Quran Arabic and English. Everything else is an Apple-hosted asset pack (and, except the prayer guide, a Play Asset Delivery pack on Android):
+The Apple app bundles Learn to Pray lessons, recitations and posture illustrations. The following content uses Apple-hosted asset packs:
 
 | Pack | Contents | Delivery |
 | --- | --- | --- |
@@ -9,7 +9,6 @@ The app bundles only Quran Arabic and English. Everything else is an Apple-hoste
 | `supplications` | `Supplications/supplications.db` | Essential (installed with the app) |
 | `rulings-v2` | `Rulings/rulings.db` (built from `rulings-apple.db`) | On demand |
 | `figures` | `Figures/figures.json` (from `shared/figures`) | Essential (Android: install-time) |
-| `prayer-guide` | `PrayerGuide/` (from `apple/AssetPacks/PrayerGuide`): Learn to Pray lessons, recitations and 3D figure | Essential (Apple only) |
 
 The app copies each validated pack into the shared App Group and reads only that copy, so iOS can't update it in place. Settings → Downloads removes content per language or library. Arabic and English can't be removed, and missing translations never trigger a download. Downloaded Quran files are excluded from backup.
 

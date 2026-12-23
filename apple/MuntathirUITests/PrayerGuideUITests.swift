@@ -1,19 +1,18 @@
 import XCTest
 
 final class PrayerGuideUITests: XCTestCase {
-    /// Without the `prayer-guide` pack (removed in Settings, or not yet installed), Learn to Pray offers the download instead of lessons.
-    @MainActor func testMissingPackOffersDownload() {
+    @MainActor func testBundledLessons() {
         let app = XCUIApplication()
-        app.launchArguments = ["--ui-testing", "--ui-testing-no-prayer-guide", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchArguments = ["--ui-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         app.openTool("learnPrayer")
-        XCTAssertTrue(app.buttons["prayer-guide-download"].waitForExistence(timeout: 10))
-        XCTAssertFalse(app.buttons["Fajr"].exists)
+        XCTAssertTrue(app.buttons["Fajr"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["prayer-guide-download"].exists)
     }
 
-    @MainActor func testWudhuWithoutPrayerPack() {
+    @MainActor func testWudhu() {
         let app = XCUIApplication()
-        app.launchArguments = ["--ui-testing", "--ui-testing-no-prayer-guide", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchArguments = ["--ui-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         app.openTool("learnPrayer")
         let guide = app.buttons["wudhu-guide"].firstMatch

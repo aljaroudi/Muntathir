@@ -9,7 +9,6 @@ struct DownloadsSettingsView: View {
     @State private var quran = QuranTranslationStore.shared
     @State private var freeBytes: Int64?
     private let dictionary = AssetPackUpdates.shared.dictionary
-    private let prayerGuide = AssetPackUpdates.shared.prayerGuide
 
     var body: some View {
         let entries = DownloadLibrary.allCases.compactMap(status)
@@ -79,8 +78,6 @@ struct DownloadsSettingsView: View {
         #endif
             .task { await dictionary.refresh() }
             .task { await dictionary.monitor() }
-            .task { await prayerGuide.refresh() }
-            .task { await prayerGuide.monitor() }
             .task { await quran.refresh() }
             .task(id: installed.map(\.bytes)) {
                 let bytes = await Self.freeSpace()
@@ -119,7 +116,6 @@ struct DownloadsSettingsView: View {
         case .supplications: supplications.map { LibraryStatus(library: library, hadith: $0) }
         case .rulings: rulings.map { LibraryStatus(library: library, pack: $0) }
         case .dictionary: LibraryStatus(library: library, pack: dictionary)
-        case .prayerGuide: LibraryStatus(library: library, pack: prayerGuide)
         case .translations:
             LibraryStatus(library: library, bytes: quran.installedSizes.isEmpty ? nil : quran.installedSizes.values.reduce(0, +),
                           downloading: quran.isDownloading, progress: quran.downloadProgress,
@@ -140,7 +136,6 @@ struct DownloadsSettingsView: View {
                     RulingsDownloadSection(assets: rulings)
                 }
             case .dictionary: Section { DictionaryDownloadRow() }
-            case .prayerGuide: Section { PrayerGuideDownloadRow() }
             case .translations: QuranTranslationDownloads(quran: quran)
             }
             if let status = status(library), status.bytes != nil {
@@ -167,7 +162,6 @@ struct DownloadsSettingsView: View {
             case .supplications: await supplications?.download()
             case .rulings: await rulings?.download()
             case .dictionary: await dictionary.download()
-            case .prayerGuide: await prayerGuide.download()
             case .translations: break
             }
         }
@@ -180,7 +174,6 @@ struct DownloadsSettingsView: View {
             case .supplications: await supplications?.remove()
             case .rulings: await rulings?.remove()
             case .dictionary: await dictionary.remove()
-            case .prayerGuide: await prayerGuide.remove()
             case .translations: await quran.remove(QuranTranslation.downloadable.map(\.id))
             }
         }
@@ -189,7 +182,7 @@ struct DownloadsSettingsView: View {
 
 /// A downloadable library as Settings → Downloads lists it.
 private enum DownloadLibrary: String, CaseIterable {
-    case hadith, supplications, rulings, dictionary, prayerGuide = "prayer-guide", translations
+    case hadith, supplications, rulings, dictionary, translations
 
     var tool: AppTool {
         switch self {
@@ -197,7 +190,6 @@ private enum DownloadLibrary: String, CaseIterable {
         case .supplications: .supplications
         case .rulings: .rulings
         case .dictionary: .dictionary
-        case .prayerGuide: .learnPrayer
         case .translations: .quran
         }
     }
@@ -223,7 +215,7 @@ private enum DownloadLibrary: String, CaseIterable {
 
     /// Essential packs: removable, and downloaded again on request.
     var installsWithApp: Bool {
-        self == .supplications || self == .prayerGuide
+        self == .supplications
     }
 }
 

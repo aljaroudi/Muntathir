@@ -12,9 +12,6 @@ import Foundation
     /// Essential: installed with the app, so it's normally ready at first launch.
     let figures = LibraryPackStore<FigureReader>(packID: "figures", filename: "figures/figures.json",
                                                  backend: AppleAssetPackBackend(identifier: "figures", resourcePath: "Figures/figures.json"))
-    /// Essential too; people can remove it in Settings → Downloads and download it again from Learn to Pray.
-    let prayerGuide = LibraryPackStore<PrayerGuideReader>(packID: "prayer-guide", filename: "prayer-guide/PrayerGuide",
-                                                          backend: AppleAssetPackBackend(identifier: "prayer-guide", resourcePath: "PrayerGuide"))
     private var current: Task<Void, Never>?
 
     private init() {
@@ -38,14 +35,12 @@ import Foundation
             await hadith.refresh()
             await supplications.refresh()
             await translations.refresh()
-            await prayerGuide.refresh()
             await figures.checkForUpdates(trigger: trigger)
             await dictionary.checkForUpdates(trigger: trigger)
             await rulings.checkForUpdates(trigger: trigger)
             await hadith.checkForUpdates(trigger: trigger)
             await supplications.checkForUpdates(trigger: trigger)
             await translations.checkForUpdates(trigger: trigger)
-            await prayerGuide.checkForUpdates(trigger: trigger)
         }
         current = task
         await withTaskCancellationHandler {

@@ -103,11 +103,9 @@ struct AppleAssetPackBackend: AssetPackBackend {
         /// UI tests read these packs from the source checkout, which the simulator can reach on the host.
         private static let checkoutPacks: [String: URL] = {
             let apple = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-            return ["figures": apple.appending(path: "../shared/figures/figures.json").standardizedFileURL,
-                    "prayer-guide": apple.appending(path: "AssetPacks/PrayerGuide")]
+            return ["figures": apple.appending(path: "../shared/figures/figures.json").standardizedFileURL]
         }()
 
-        /// Whether UI tests use the source checkout's copy of this pack (`--ui-testing-no-prayer-guide` hides it).
         private var usesCheckoutPack: Bool {
             let arguments = ProcessInfo.processInfo.arguments
             return Self.checkoutPacks[identifier] != nil && arguments.contains("--ui-testing") && !arguments.contains("--marketing-capture")
@@ -124,7 +122,7 @@ struct AppleAssetPackBackend: AssetPackBackend {
                 let marker = fixture.appending(path: "Removed")
                 return FileManager.default.fileExists(atPath: marker.path) ? nil : try HadithUITestFixture.url()
             }
-            // Capture builds stage Hadith, Supplications, Figures and the prayer guide at their pack paths;
+            // Capture builds stage Hadith, Supplications and Figures at their pack paths;
             // AssetPackManager traps without a managed pack.
             if ProcessInfo.processInfo.arguments.contains("--ui-testing"),
                ProcessInfo.processInfo.arguments.contains("--marketing-capture")
@@ -133,9 +131,6 @@ struct AppleAssetPackBackend: AssetPackBackend {
                 return FileManager.default.fileExists(atPath: staged.path) ? staged : nil
             }
             if usesCheckoutPack, let source = Self.checkoutPacks[identifier] {
-                guard !(identifier == "prayer-guide" && ProcessInfo.processInfo.arguments.contains("--ui-testing-no-prayer-guide")) else {
-                    return nil
-                }
                 return FileManager.default.fileExists(atPath: source.path) ? source : nil
             }
             if ProcessInfo.processInfo.arguments.contains("--ui-testing"),
