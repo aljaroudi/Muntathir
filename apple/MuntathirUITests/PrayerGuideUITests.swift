@@ -58,6 +58,12 @@ final class PrayerGuideUITests: XCTestCase {
         add(capture)
         playback.tap()
         XCTAssertTrue(app.staticTexts["Recite al-Fātiḥah"].waitForExistence(timeout: 20))
+        playback.tap()
+        let position = app.sliders["prayer-position"]
+        position.adjust(toNormalizedSliderPosition: 1)
+        XCTAssertTrue(app.staticTexts["Salām"].waitForExistence(timeout: 3))
+        playback.tap()
+        XCTAssertTrue(app.staticTexts["Opening takbīr"].waitForExistence(timeout: 6))
     }
 
     @MainActor func testArabicWudhu() {
@@ -79,8 +85,8 @@ final class PrayerGuideUITests: XCTestCase {
         app.launch()
         app.openTool("learnPrayer")
         app.buttons["الفجر"].firstMatch.tap()
-        XCTAssertTrue(app.staticTexts["القيام"].exists)
-        app.swipeRight()
-        XCTAssertTrue(app.staticTexts["تكبيرة الإحرام"].exists)
+        XCTAssertTrue(app.staticTexts["القيام"].waitForExistence(timeout: 6))
+        app.buttons["prayer-playback"].tap()
+        XCTAssertTrue(app.staticTexts["تكبيرة الإحرام"].waitForExistence(timeout: 6))
     }
 }

@@ -1,15 +1,11 @@
 import Foundation
 
-/// The Learn to Pray lessons, recitations and 3D figure from the essential `prayer-guide` asset pack.
+/// The Learn to Pray lessons and recitations from the essential `prayer-guide` asset pack.
 struct PrayerGuideContent: Sendable {
     let lessons: [String: [PrayerGuideStep]]
     /// Step label → recitation clip name (`prayer-<name>.m4a`).
     let clips: [String: String]
     let directory: URL
-
-    var figureURL: URL {
-        directory.appending(path: "PrayerFigure.usdz")
-    }
 
     func clipURL(for step: String) -> URL? {
         clips[step].map { directory.appending(path: "prayer-\($0).m4a") }
@@ -26,7 +22,7 @@ struct PrayerGuideContent: Sendable {
         }
         self.directory = directory
         let fm = FileManager.default
-        guard !lessons.isEmpty, fm.fileExists(atPath: figureURL.path),
+        guard !lessons.isEmpty,
               clips.keys.allSatisfy({ clipURL(for: $0).map { fm.fileExists(atPath: $0.path) } ?? false })
         else { throw HadithDatabaseError.incompatible }
     }

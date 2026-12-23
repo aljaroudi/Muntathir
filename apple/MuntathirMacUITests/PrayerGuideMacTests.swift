@@ -18,7 +18,7 @@ final class PrayerGuideMacTests: XCTestCase {
         XCTAssertTrue(fajr.waitForExistence(timeout: 5))
         fajr.click()
         XCTAssertTrue(app.descendants(matching: .any)["prayer-figure-ready"].firstMatch.waitForExistence(timeout: 20))
-        app.buttons["Next"].click()
-        XCTAssertTrue(app.staticTexts["Opening takbīr"].exists)
+        app.buttons["prayer-playback"].click()
+        XCTAssertTrue(app.staticTexts["Opening takbīr"].waitForExistence(timeout: 6))
     }
 }

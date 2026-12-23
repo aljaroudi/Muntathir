@@ -1,3 +1,4 @@
+import AVFoundation
 import Foundation
 @testable import Muntathir
 import SwiftUI
@@ -33,7 +34,27 @@ struct PrayerGuideReaderTests {
         let content = try #require(await reader.content)
         #expect(content.lessons["fajr"]?.isEmpty == false)
         #expect(content.clipURL(for: "Bow")?.lastPathComponent == "prayer-ruku.m4a")
-        #expect(FileManager.default.fileExists(atPath: content.figureURL.path))
+        #expect(Bundle.main.url(forResource: "PrayerPostures", withExtension: "pdf") != nil)
+    }
+
+    @Test func playbackCoversEveryPrayer() async throws {
+        let content = try PrayerGuideContent(directory: source)
+        for steps in content.lessons.values {
+            let timeline = try await PrayerTimeline(steps: steps, content: content)
+            let duration = try await timeline.audio.load(.duration)
+            #expect(abs(duration.seconds - timeline.duration) < 0.01)
+            #expect(timeline.segments.count == steps.count)
+            #expect(timeline.index(at: 0) == 0)
+            #expect(timeline.index(at: timeline.duration) == steps.count - 1)
+            let opening = timeline.segments[1]
+            #expect(opening.start == 1)
+            #expect(opening.hold > 0)
+            #expect(opening.pose(at: 1.5, reduceMotion: false) == 21.5)
+            #expect(opening.pose(at: 1.5, reduceMotion: true) == 22)
+            #expect(opening.pose(at: 2 + opening.hold / 2, reduceMotion: false) == 22)
+            #expect(abs(opening.pose(at: 2.5 + opening.hold, reduceMotion: false) - 22.5) < 0.001)
+            #expect(timeline.index(at: timeline.segments[2].start) == 2)
+        }
     }
 
     @Test func rejectsAFolderMissingARecitation() async throws {
