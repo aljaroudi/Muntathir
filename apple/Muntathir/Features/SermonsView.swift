@@ -289,58 +289,45 @@ private struct SermonReader: View {
     var body: some View {
         let hits = matches
         let active = finding && hits.indices.contains(matchIndex) ? hits[matchIndex] : nil
-        VStack(spacing: 0) {
-            if finding {
-                HStack {
-                    TextField("Find in sermon", text: $query)
-                    Text(hits.isEmpty ? "0" : "\(min(matchIndex + 1, hits.count)) / \(hits.count)")
-                    Button { move(-1) } label: { Label("Previous match", systemImage: "chevron.up") }
-                        .disabled(hits.isEmpty)
-                    Button { move(1) } label: { Label("Next match", systemImage: "chevron.down") }
-                        .disabled(hits.isEmpty)
-                    Button("Done", systemImage: "checkmark") { finding = false; query = "" }
-                }
-                .labelStyle(.iconOnly)
-                .padding()
-            }
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: 28) {
-                    header
-                    if content == nil {
-                        Group {
-                            if failed {
-                                Text("Sermons unavailable")
-                            } else {
-                                ProgressView()
-                            }
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 28) {
+                header
+                if content == nil {
+                    Group {
+                        if failed {
+                            Text("Sermons unavailable")
+                        } else {
+                            ProgressView()
                         }
-                        .frame(maxWidth: .infinity)
                     }
-                    ForEach(content?.segments ?? []) { segment in
-                        VStack(alignment: .leading, spacing: 14) {
-                            if segment.kind == "heading" {
-                                passage(segment.text, segment: segment.id, block: "arabic", language: "ar", centered: true, foreground: .accentColor, active: active)
-                                    .padding(.top, 12)
-                                    .accessibilityAddTraits(.isHeader)
-                                    .accessibilityIdentifier("arabic-\(segment.id)")
-                            } else {
-                                passage(segment.text, segment: segment.id, block: "arabic", language: "ar", foreground: segment.kind == "note" ? .secondary : nil, active: active)
-                                    .accessibilityIdentifier("arabic-\(segment.id)")
-                            }
-                            if let edition, let text = edition.aligned[segment.id] {
-                                passage(text, segment: segment.id, block: edition.id, language: edition.language, marked: true, foreground: .secondary, active: active)
-                            }
-                        }
-                        .id(segment.id)
-                    }
+                    .frame(maxWidth: .infinity)
                 }
-                .scrollTargetLayout()
-                .textSelection(.enabled)
-                .padding(20)
-                .readingColumn()
+                ForEach(content?.segments ?? []) { segment in
+                    VStack(alignment: .leading, spacing: 14) {
+                        if segment.kind == "heading" {
+                            passage(segment.text, segment: segment.id, block: "arabic", language: "ar", centered: true, foreground: .accentColor, active: active)
+                                .padding(.top, 12)
+                                .accessibilityAddTraits(.isHeader)
+                                .accessibilityIdentifier("arabic-\(segment.id)")
+                        } else {
+                            passage(segment.text, segment: segment.id, block: "arabic", language: "ar", foreground: segment.kind == "note" ? .secondary : nil, active: active)
+                                .accessibilityIdentifier("arabic-\(segment.id)")
+                        }
+                        if let edition, let text = edition.aligned[segment.id] {
+                            passage(text, segment: segment.id, block: edition.id, language: edition.language, marked: true, foreground: .secondary, active: active)
+                        }
+                    }
+                    .id(segment.id)
+                }
             }
-            .scrollPosition(id: $position, anchor: .top)
+            .scrollTargetLayout()
+            .textSelection(.enabled)
+            .padding(20)
+            .readingColumn()
         }
+        .scrollPosition(id: $position, anchor: .top)
+        .searchable(text: $query, isPresented: $finding, placement: .alwaysVisible, prompt: "Find in sermon")
+        .onSubmit(of: .search) { move(1) }
         .environment(\.searchMatchQuery, query)
         .onChange(of: query) {
             if finding {
@@ -393,7 +380,6 @@ private struct SermonReader: View {
                 }
                 .accessibilityIdentifier("sermon-edition")
                 Menu {
-                    Button("Find in sermon", systemImage: "magnifyingglass") { finding = true }
                     ReadingSizeMenu(isPresented: $textSizePresented)
                     ArabicDiacriticsToggle()
                 } label: {

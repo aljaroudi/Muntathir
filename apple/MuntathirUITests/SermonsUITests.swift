@@ -9,6 +9,7 @@ final class SermonsUITests: XCTestCase {
         app.buttons["sermon-fadak"].tap()
         let picker = app.buttons["sermon-edition"]
         XCTAssertTrue(picker.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.searchFields["Find in sermon"].firstMatch.waitForExistence(timeout: 5))
         // Attribution lives in the Settings app, not the reader.
         XCTAssertFalse(app.buttons["Source"].exists)
         XCTAssertTrue(app.textViews.matching(NSPredicate(format: "label BEGINSWITH %@", "روى عبد الله بن الحسن")).firstMatch.exists)
