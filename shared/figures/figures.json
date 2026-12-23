@@ -898,6 +898,22 @@
                 "quote": "Shawwal 25, 148/December 14, 765"
               }
             ]
+          },
+          {
+            "era": "AH",
+            "precision": "exact",
+            "year": 148,
+            "month": 7,
+            "day": 15,
+            "original": "النصف من رجب",
+            "status": "disputed",
+            "citations": [
+              {
+                "source_id": "qummi-muntaha-sadiq",
+                "locator": "ج ٢، ص ٢٤٣، الفصل السادس",
+                "quote": "وقيل انّ وفاته عليه السّلام كانت في النصف من رجب يوم الاثنين"
+              }
+            ]
           }
         ],
         "place": {
@@ -4529,6 +4545,11 @@
       "title": "عقيل بن أبي طالب",
       "url": "https://ar.wikishia.net/view/%D8%B9%D9%82%D9%8A%D9%84_%D8%A8%D9%86_%D8%A3%D8%A8%D9%8A_%D8%B7%D8%A7%D9%84%D8%A8",
       "notes": "WikiShia"
+    },
+    {
+      "id": "qummi-muntaha-sadiq",
+      "title": "الشيخ عباس القمي، منتهى الآمال في تواريخ النبي والآل، ج ٢",
+      "url": "https://ablibrary.net/book_content/b/8716/243?lang=ar"
     }
   ]
 }

@@ -4,10 +4,10 @@
 
 ## 1.3.0
 
-iOS · Unreleased · macOS · Unreleased
+iOS · Unreleased · macOS · Unreleased · Android · Unreleased
 
 - Read poetry in the new Literature section, with notes on words and the people mentioned.
-- Search sermons by their text.
+- Read and search the sermons of Nahj al-Balagha.
 - Move through a sermon passage by passage.
 - Highlight sermon passages and return to them later.
 

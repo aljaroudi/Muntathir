@@ -29,11 +29,13 @@ bundle install
 - Upload key: `android/local.properties` or Gradle properties (`UPLOAD_STORE_FILE`, `UPLOAD_STORE_PASSWORD`, `UPLOAD_KEY_ALIAS`, `UPLOAD_KEY_PASSWORD`).
 - Play service account JSON: `~/.android/muntathir-upload/play-publisher.json`, or set `SUPPLY_JSON_KEY`.
 
-Enable Wear OS and configure open testing in Play Console first. Both lanes stage asset packs and build both signed bundles before uploading either. They leave listing metadata and screenshots unchanged.
+Enable Wear OS and configure open testing in Play Console first. Both lanes check that both destination tracks exist before building. They stage asset packs and build both signed bundles before uploading either.
+
+Include `android` in the version’s platforms in `shared/release-notes/changelog.json`. Fastlane uses the same localized notes on both tracks, maps the 15 Play locales via `playLocales`, and rejects notes over 500 characters. Listing metadata and screenshots stay unchanged.
 
 - `beta` uploads to `beta` and `wear:beta`. `release` uploads to `production` and `wear:production` without a prior beta.
-- Both lanes reject `aab:` and `track:`. The phone version code is one above the highest internal, alpha, beta or production code (1 for an empty app). Wear OS adds 100000.
-- Use `validate_only:true` to validate without publishing or `draft:true` to save drafts. Both flags apply to both bundles.
+- Both lanes reject `aab:` and `track:`. Fastlane subtracts the Wear OS offset of 100000 from Wear codes before choosing the next shared code across tracks (1 for an empty app).
+- Use `validate_only:true` to upload for validation without publishing or `draft:true` to save drafts. Both flags apply to both bundles.
 - Run one Android publisher at a time. Uploads are separate. If Wear OS fails after the phone upload, check Play Console before retrying because the phone release may already be committed.
 
 ```sh

@@ -409,96 +409,97 @@
     "version": "1.3.0",
     "platforms": [
       "ios",
-      "macos"
+      "macos",
+      "android"
     ],
     "notes": {
       "en-US": [
         "Read poetry in the new Literature section, with notes on words and the people mentioned.",
-        "Search sermons by their text.",
+        "Read and search the sermons of Nahj al-Balagha.",
         "Move through a sermon passage by passage.",
         "Highlight sermon passages and return to them later."
       ],
       "ar-SA": [
         "اقرأ الشعر في قسم الأدب الجديد، مع شروح للمفردات وللأشخاص المذكورين.",
-        "ابحث في نصوص الخطب.",
+        "اقرأ خطب نهج البلاغة وابحث في نصوصها.",
         "تنقّل في الخطبة مقطعًا مقطعًا.",
         "ظلّل مقاطع من الخطب وارجع إليها لاحقًا."
       ],
       "de-DE": [
         "Lies Gedichte im neuen Bereich „Literatur“, mit Erläuterungen zu Wörtern und erwähnten Personen.",
-        "Durchsuche die Texte der Predigten.",
+        "Lies und durchsuche die Predigten aus Nahj al-Balagha.",
         "Gehe eine Predigt Abschnitt für Abschnitt durch.",
         "Markiere Passagen aus Predigten und kehre später zu ihnen zurück."
       ],
       "es-ES": [
         "Lee poesía en la nueva sección Literatura, con notas sobre palabras y las personas mencionadas.",
-        "Busca en el texto de los sermones.",
+        "Lee los sermones de Nahj al-Balagha y busca en sus textos.",
         "Recorre un sermón pasaje a pasaje.",
         "Resalta pasajes de los sermones y vuelve a ellos más tarde."
       ],
       "fa": [
         "در بخش تازهٔ ادبیات شعر بخوانید، همراه با توضیح واژه‌ها و اشخاص یادشده.",
-        "در متن خطبه‌ها جستجو کنید.",
+        "خطبه‌های نهج‌البلاغه را بخوانید و در متن آن‌ها جست‌وجو کنید.",
         "خطبه را بند به بند بخوانید.",
         "بخش‌هایی از خطبه‌ها را برجسته کنید و بعداً به آن‌ها برگردید."
       ],
       "fr-FR": [
         "Lisez de la poésie dans la nouvelle section Littérature, avec des notes sur les mots et les personnes mentionnées.",
-        "Recherchez dans le texte des sermons.",
+        "Lisez les sermons du Nahj al-Balagha et recherchez des passages dans leur texte.",
         "Parcourez un sermon passage par passage.",
         "Surlignez des passages de sermons et retrouvez-les plus tard."
       ],
       "id": [
         "Baca puisi di bagian Sastra yang baru, dengan catatan tentang kata dan tokoh yang disebut.",
-        "Cari di dalam teks khotbah.",
+        "Baca dan telusuri teks khotbah Nahjul Balaghah.",
         "Telusuri khotbah bagian demi bagian.",
         "Sorot bagian khotbah dan buka kembali nanti."
       ],
       "it": [
         "Leggi poesie nella nuova sezione Letteratura, con note sulle parole e sulle persone citate.",
-        "Cerca nel testo dei sermoni.",
+        "Leggi i sermoni del Nahj al-Balagha e cerca nel testo.",
         "Scorri un sermone passo dopo passo.",
         "Evidenzia passi dei sermoni e ritrovali in seguito."
       ],
       "ja": [
         "新しい「文学」セクションで、語句や登場人物の注釈とともに詩を読めます。",
-        "説教の本文を検索できます。",
+        "『ナフジュ・アル・バラーガ』の説教を読み、本文を検索できます。",
         "説教を一節ずつ読み進められます。",
         "説教の一節をハイライトして、後で読み返せます。"
       ],
       "ms": [
         "Baca puisi dalam bahagian Sastera yang baharu, dengan nota tentang perkataan dan tokoh yang disebut.",
-        "Cari dalam teks khutbah.",
+        "Baca dan cari teks khutbah dalam Nahjul Balaghah.",
         "Terokai khutbah petikan demi petikan.",
         "Serlahkan petikan khutbah dan kembali kepadanya kemudian."
       ],
       "ru": [
         "Читайте поэзию в новом разделе «Литература» с пояснениями к словам и упомянутым людям.",
-        "Ищите по тексту проповедей.",
+        "Читайте проповеди из «Нахдж аль-Балага» и ищите по их тексту.",
         "Переходите по проповеди от отрывка к отрывку.",
         "Выделяйте отрывки проповедей и возвращайтесь к ним позже."
       ],
       "tr": [
         "Yeni Edebiyat bölümünde, sözcüklere ve adı geçen kişilere dair notlarla şiir okuyun.",
-        "Hutbe metinlerinde arama yapın.",
+        "Nehcü’l-Belâğa hutbelerini okuyun ve metinlerinde arama yapın.",
         "Bir hutbede bölüm bölüm ilerleyin.",
         "Hutbe bölümlerini vurgulayın ve sonra onlara dönün."
       ],
       "ur-PK": [
         "ادب کے نئے حصے میں شاعری پڑھیں، الفاظ اور مذکورہ شخصیات کی تشریحات کے ساتھ۔",
-        "خطبات کے متن میں تلاش کریں۔",
+        "نہج البلاغہ کے خطبات پڑھیں اور ان کے متن میں تلاش کریں۔",
         "خطبے کو اقتباس بہ اقتباس پڑھیں۔",
         "خطبات کے اقتباسات نمایاں کریں اور بعد میں ان کی طرف لوٹیں۔"
       ],
       "zh-Hans": [
         "在新的“文学”版块阅读诗歌，并查看词语和所提人物的注释。",
-        "按正文搜索讲道词。",
+        "阅读《辞章之道》中的演讲并搜索全文。",
         "逐段浏览讲道词。",
         "高亮标记讲道段落，方便日后重读。"
       ],
       "zh-Hant": [
         "在全新的「文學」專區閱讀詩歌，並查看詞語和所提人物的註解。",
-        "依內文搜尋講道詞。",
+        "閱讀《辭章之道》中的演講並搜尋全文。",
         "逐段瀏覽講道詞。",
         "標示講道段落，方便日後重讀。"
       ]

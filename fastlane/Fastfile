@@ -345,11 +345,29 @@ platform :android do
     end
   end
 
-  private_lane :next_play_version_code do |options|
-    codes = %w[internal alpha beta production].flat_map do |track|
-      google_play_track_version_codes(package_name: options.fetch(:package_name), json_key: options.fetch(:json_key), track: track)
+  private_lane :play_tracks do |options|
+    require "supply"
+    config = FastlaneCore::Configuration.create(Supply::Options.available_options, options)
+    client = Supply::Client.make_from_config(params: config)
+    client.begin_edit(package_name: options.fetch(:package_name))
+    begin
+      client.tracks.to_h do |track|
+        [track.track, Array(track.releases).flat_map { |release| Array(release.version_codes).map(&:to_i) }]
+      end
+    ensure
+      client.abort_current_edit
     end
-    (codes.max || 0) + 1
+  end
+
+  private_lane :next_play_version_code do |options|
+    tracks = play_tracks(options.fetch(:play))
+    track = options.fetch(:track)
+    missing = [track, "wear:#{track}"] - tracks.keys
+    UI.user_error!("Configure missing Play tracks before publishing: #{missing.join(', ')}") unless missing.empty?
+    codes = tracks.flat_map do |name, values|
+      name.start_with?("wear:") ? values.map { |code| code - 100_000 } : values
+    end
+    [0, *codes].max + 1
   end
 
   private_lane :publish_play do |options|
@@ -366,7 +384,9 @@ platform :android do
       File.file?(credentials) && File.readable?(credentials)
 
     play = { package_name: "com.aljaroudi.muntathir", json_key: credentials }
-    version_code = next_play_version_code(play)
+    version_code = next_play_version_code(play: play, track: track)
+    version = File.read(File.join(root, "Version.xcconfig"))[/^MARKETING_VERSION\s*=\s*(\S+)/, 1]
+    notes = MuntathirRelease.release_notes(version, platform: "android")
     android = File.join(root, "android")
     # Wear adds 100000 to the shared phone version code in Gradle.
     sh("python3", File.join(root, "build/build.py"), "--assets-only")
@@ -385,13 +405,31 @@ platform :android do
       skip_upload_apk: true,
       skip_upload_aab: false,
       skip_upload_metadata: true,
-      skip_upload_changelogs: true,
+      skip_upload_changelogs: false,
       skip_upload_images: true,
       skip_upload_screenshots: true
     )
-    bundles.each do |destination, path|
-      upload_to_play_store(**upload, track: destination, aab: path)
-      UI.success("Google Play #{destination}: #{flags[:validate_only] ? 'validated' : 'uploaded'} #{path}")
+    Dir.mktmpdir("play-notes") do |metadata|
+      # The shared 1.3.0 notes describe phone features, including on the Wear track.
+      phone_labels = {
+        "ar" => "على الهاتف", "de-DE" => "Auf dem Smartphone", "en-US" => "On your phone",
+        "es-ES" => "En el teléfono", "fa" => "در تلفن همراه", "fr-FR" => "Sur votre téléphone",
+        "id" => "Di ponsel", "it-IT" => "Sul telefono", "ja-JP" => "スマートフォン版",
+        "ms-MY" => "Pada telefon", "ru-RU" => "На телефоне", "tr-TR" => "Telefonda",
+        "ur" => "فون پر", "zh-CN" => "手机版", "zh-TW" => "手機版"
+      }
+      MuntathirRelease::SCREENSHOTS.fetch("playLocales").each do |locale, source|
+        text = notes.fetch(source)
+        text = "#{phone_labels.fetch(locale)}\n#{text}" if version == "1.3.0"
+        UI.user_error!("Expected 1–500 characters for #{locale}") unless (1..500).cover?(text.length)
+        directory = File.join(metadata, locale, "changelogs")
+        FileUtils.mkdir_p(directory)
+        File.write(File.join(directory, "default.txt"), text)
+      end
+      bundles.each do |destination, path|
+        upload_to_play_store(**upload, track: destination, aab: path, metadata_path: metadata)
+        UI.success("Google Play #{destination}: #{flags[:validate_only] ? 'validated' : 'uploaded'} #{path}")
+      end
     end
   end
 

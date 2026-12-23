@@ -298,6 +298,7 @@ Dir.mktmpdir do |dir|
   # Resolve Fastfile paths against a temporary checkout, never real build outputs.
   FileUtils.mkdir_p(File.join(dir, "fastlane"))
   File.symlink(__dir__, File.join(dir, "fastlane/ios"))
+  FileUtils.cp(File.join(MuntathirRelease::ROOT, "../Version.xcconfig"), dir)
   android.load_lanes(fastfile, File.join(dir, "fastlane/Fastfile"))
   phone, wear = %w[app wear].map do |mod|
     path = File.join(dir, "android", mod, "build/outputs/bundle/release/#{mod}-release.aab")
@@ -311,16 +312,27 @@ Dir.mktmpdir do |dir|
   begin
     ENV["SUPPLY_JSON_KEY"] = key
     tracks = { "internal" => [5], "alpha" => [], "beta" => [2], "production" => [3, 4] }
-    android.define_singleton_method(:google_play_track_version_codes) do |track:, json_key:, package_name:|
-      raise "Wrong Play app or credentials" unless package_name == "com.aljaroudi.muntathir" && json_key == key
-      tracks.fetch(track)
+    android.define_singleton_method(:play_tracks) do |options|
+      raise "Wrong Play app or credentials" unless options[:package_name] == "com.aljaroudi.muntathir" && options[:json_key] == key
+      tracks
+    end
+    android.define_singleton_method(:upload_to_play_store) do |**options|
+      raise "Skipped notes" if options.fetch(:skip_upload_changelogs)
+      files = Dir.glob(File.join(options.fetch(:metadata_path), "*/changelogs/default.txt"))
+      raise "Missing Play translations" unless files.size == 15 && files.all? { |file| (1..500).cover?(File.read(file).length) }
+      @calls << [:upload_to_play_store, options]
     end
     play = { package_name: "com.aljaroudi.muntathir", json_key: key }
-    assert(android.next_play_version_code(play) == 6, "Play build 5 must advance to 6")
+    rejects("Missing Wear track accepted") { android.release }
+    tracks["wear:production"] = []
+    tracks["wear:beta"] = [100005]
+    assert(android.next_play_version_code(play: play, track: "production") == 6, "Play build 5 must advance to 6")
     tracks["production"] = [9]
-    assert(android.next_play_version_code(play) == 10, "Use the highest version code across tracks")
+    assert(android.next_play_version_code(play: play, track: "production") == 10, "Use the highest version code across tracks")
+    tracks["wear:beta"] = [100011]
+    assert(android.next_play_version_code(play: play, track: "beta") == 12, "Avoid reusing a Wear code")
     tracks.each_key { |track| tracks[track] = [] }
-    assert(android.next_play_version_code(play) == 1, "Start an empty Play app at 1")
+    assert(android.next_play_version_code(play: play, track: "production") == 1, "Start an empty Play app at 1")
     rejects("Prebuilt AAB accepted") { android.beta(aab: phone) }
     rejects("Track override accepted") { android.release(track: "alpha") }
     rejects("Misspelled validation flag accepted") { android.release(validate_onyl: true) }
