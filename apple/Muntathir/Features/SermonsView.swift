@@ -207,8 +207,7 @@ struct SermonsView: View {
             guard sermons == nil else { return }
             do { sermons = try await Sermon.load() } catch { failed = true }
         }
-        // Speakers are named from the figures pack, which can be installed or updated while the list is open.
-        .task(id: AssetPackUpdates.shared.figures.revision) {
+        .task {
             let library = try? await FigureStore.shared.load().get()
             guard !Task.isCancelled else { return }
             figures = library

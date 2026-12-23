@@ -144,8 +144,6 @@ module MuntathirRelease
     FileUtils.cp("../build/hadith/dist/hadith.db", File.join(resources, "Hadith/hadith.db"))
     FileUtils.mkdir_p(File.join(resources, "Supplications"))
     FileUtils.cp("../build/hadith/dist/supplications.db", File.join(resources, "Supplications/supplications.db"))
-    FileUtils.mkdir_p(File.join(resources, "Figures"))
-    FileUtils.cp("../shared/figures/figures.json", File.join(resources, "Figures/figures.json"))
     FileUtils.mkdir_p(File.join(resources, "MarketingQuran"))
     Dir.glob("Muntathir/Resources/Quran/*.db").reject { |path| %w[quran.db en.qarai.db].include?(File.basename(path)) }.each do |path|
       FileUtils.cp(path, File.join(resources, "MarketingQuran", File.basename(path)))

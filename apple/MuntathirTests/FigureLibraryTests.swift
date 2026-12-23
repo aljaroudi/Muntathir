@@ -60,56 +60,26 @@ struct FigureLibraryTests {
         #expect(throws: FigureLibrary.Failure.invalidRelationships) { try FigureLibrary(data: invalid, verifiedOnly: false) }
     }
 
-    @Test func packReaderLoadsWithoutNetwork() async throws {
-        let reader = FigureReader()
-        try await reader.install(#require(Bundle(for: BundleToken.self).url(forResource: "figures", withExtension: "json")))
-        let library = try #require(await reader.library)
+    @Test func bundledProfilesAndArtworkLoadOffline() async throws {
+        let library = try await FigureStore.shared.load().get()
+        let imageURL = try #require(FigureArtwork.url(for: "prophet-muhammad"))
+        let image = await FigureArtwork.load(imageURL)
+        #expect(image != nil)
         #expect(!library.people.isEmpty)
         #expect(library.people.allSatisfy { $0.verified == true })
         #expect(library.byID["abbas-ibn-ali"]?.deathPlace?["en"] == "Karbala")
     }
 
-    @Test func packReaderInstallsCachedDatesWithNestedComponents() async throws {
+    @Test func readsNestedDateComponents() throws {
         let data = """
         {"schema_version":1,"people":[{"id":"example","verified":true,"display_names":{"en":"Example"},
         "names":{},"birth_dates":[{"calendar":"hijri","era":"BH","precision":"exact",
         "start":{"year":53,"month":3,"day":17},"original":"17 Rabi I 53 BH","status":"accepted"}],
         "death_dates":[]}],"parentages":[],"unions":[],"sources":[]}
         """
-        let url = URL.temporaryDirectory.appending(path: "figures-\(UUID().uuidString).json")
-        try Data(data.utf8).write(to: url)
-        defer { try? FileManager.default.removeItem(at: url) }
-        let reader = FigureReader()
-        try await reader.install(url)
-        let birth = try #require(await reader.library?.byID["example"]?.birthDates.first)
+        let library = try FigureLibrary(data: Data(data.utf8))
+        let birth = try #require(library.byID["example"]?.birthDates.first)
         #expect(birth.year == 53 && birth.month == 3 && birth.day == 17 && birth.era == .bh)
-    }
-
-    @Test func incompatibleUpdateKeepsWorkingFigures() async throws {
-        let directory = URL.temporaryDirectory.appending(path: UUID().uuidString)
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
-        defer { try? FileManager.default.removeItem(at: directory) }
-        let current = directory.appending(path: "current.json")
-        let staged = directory.appending(path: "staged.json")
-        let data = try Data(contentsOf: #require(Bundle(for: BundleToken.self).url(forResource: "figures", withExtension: "json")))
-        try data.write(to: current)
-        let reader = FigureReader()
-        try await reader.install(current)
-        var future = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
-        future["schema_version"] = 3
-        try JSONSerialization.data(withJSONObject: future).write(to: staged)
-        await #expect(throws: HadithDatabaseError.incompatible) { try await reader.replace(current, with: staged) }
-        #expect(try Data(contentsOf: current) == data)
-        #expect(await reader.library?.byID["muhammad-al-mahdi"]?.birthDates.first?.calendar == .hijri)
-    }
-
-    @Test func packReaderRejectsUnreadableFigures() async throws {
-        let url = URL.temporaryDirectory.appending(path: "figures-\(UUID().uuidString).json")
-        try Data("{\"people\": 1}".utf8).write(to: url)
-        defer { try? FileManager.default.removeItem(at: url) }
-        let reader = FigureReader()
-        await #expect(throws: HadithDatabaseError.incompatible) { try await reader.install(url) }
-        #expect(await reader.library == nil)
     }
 
     @Test func unverifiedPeopleAndTheirRelationshipsAreExcluded() throws {

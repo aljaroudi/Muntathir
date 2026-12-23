@@ -118,7 +118,7 @@ struct FigureBrowser: View {
                     }
                 }
             case .failure:
-                FiguresUnavailable()
+                ContentUnavailableView("Figures unavailable", systemImage: "exclamationmark.triangle")
             case nil:
                 ProgressView()
             }
@@ -129,12 +129,10 @@ struct FigureBrowser: View {
         .intentSearch(.figures) { query = $0; submitted = $0 }
         .onChange(of: LocalFilter(query: submitted, locale: locale), initial: true) { refreshLocalMatches() }
         .navigationTitle("Figures")
-        .task(id: AssetPackUpdates.shared.figures.revision) {
+        .task {
             let loaded = await FigureStore.shared.load()
-            // A cancelled load reports a failure that isn't one; the task loads again when the list reappears.
             guard !Task.isCancelled else { return }
             library = loaded
-            // Matches come from the library, so a pack that just arrived or updated lists its figures.
             refreshLocalMatches()
         }
     }
@@ -160,14 +158,13 @@ struct FigureDestination: View {
                     ContentUnavailableView("Figures unavailable", systemImage: "exclamationmark.triangle")
                 }
             case .failure:
-                FiguresUnavailable()
+                ContentUnavailableView("Figures unavailable", systemImage: "exclamationmark.triangle")
             case nil:
                 ProgressView()
             }
         }
-        .task(id: AssetPackUpdates.shared.figures.revision) {
+        .task {
             let loaded = await FigureStore.shared.load()
-            // A cancelled load reports a failure that isn't one; the task loads again when the profile reappears.
             guard !Task.isCancelled else { return }
             library = loaded
         }
@@ -313,42 +310,14 @@ private struct ObservanceFigurePicker: View {
                     .accessibilityIdentifier("figure-\(figure.id)")
                 }
             case .failure:
-                FiguresUnavailable()
+                ContentUnavailableView("Figures unavailable", systemImage: "exclamationmark.triangle")
             case nil:
                 ProgressView()
             }
         }
         .navigationTitle("Figures")
-        .task(id: AssetPackUpdates.shared.figures.revision) {
+        .task {
             library = await FigureStore.shared.load()
-        }
-    }
-}
-
-/// The essential `figures` pack can still be missing after a network dropout, so offer to fetch it.
-private struct FiguresUnavailable: View {
-    private let assets = AssetPackUpdates.shared.figures
-
-    var body: some View {
-        ContentUnavailableView {
-            Label("Figures unavailable", systemImage: "exclamationmark.triangle")
-        } description: {
-            if assets.state == .incompatible {
-                Text("This download needs an update.")
-            }
-        } actions: {
-            switch assets.state {
-            case .downloading:
-                AssetDownloadProgress(progress: assets.progress, preparing: assets.progress == nil)
-                    .frame(maxWidth: 300)
-            case .missing, .failed, .incompatible:
-                AssetDownloadButton(pack: "figures", retry: assets.state != .missing) {
-                    Task { await assets.download() }
-                }
-                .disabled(assets.busy)
-            case .checking, .ready:
-                EmptyView()
-            }
         }
     }
 }

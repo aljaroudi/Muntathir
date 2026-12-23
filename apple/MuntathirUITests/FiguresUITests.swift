@@ -1,11 +1,11 @@
 import XCTest
 
 final class FiguresUITests: XCTestCase {
-    @MainActor func testBrowserCardsBecomeCompactSearchResults() throws {
+    @MainActor func testBrowserCardsBecomeCompactSearchResults() {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-        try launchWithFigures(app)
+        launchWithFigures(app)
         app.openTool("figures")
         let prophet = app.buttons["figure-prophet-muhammad"]
         XCTAssertTrue(prophet.waitForExistence(timeout: 10))
@@ -33,7 +33,7 @@ final class FiguresUITests: XCTestCase {
     {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "-AppleLanguages", "(\(language))", "-AppleLocale", locale]
-        try launchWithFigures(app)
+        launchWithFigures(app)
         app.openTool("figures")
         // Split view exposes the row's text, while compact navigation exposes a button.
         let rows = app.descendants(matching: .any).matching(NSPredicate(
@@ -95,7 +95,7 @@ final class FiguresUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "-AppleLanguages", "(\(language))", "-AppleLocale", locale,
                                "-UIPreferredContentSizeCategoryName", textSize]
-        try launchWithFigures(app)
+        launchWithFigures(app)
         app.openTool("figures")
         let prophet = app.buttons["figure-prophet-muhammad"]
         XCTAssertTrue(prophet.waitForExistence(timeout: 10))
@@ -116,13 +116,13 @@ final class FiguresUITests: XCTestCase {
         XCTAssertTrue(app.buttons["figure-relative-abu-talib"].exists)
     }
 
-    @MainActor func testViewAncestorsAndOpenProfile() throws {
+    @MainActor func testViewAncestorsAndOpenProfile() {
         let app = XCUIApplication()
         let originalOrientation = XCUIDevice.shared.orientation
         XCUIDevice.shared.orientation = .portrait
         defer { XCUIDevice.shared.orientation = originalOrientation.isLandscape ? originalOrientation : .portrait }
         app.launchArguments = ["--ui-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-        try launchWithFigures(app)
+        launchWithFigures(app)
         app.openTool("figures")
         let person = app.buttons["figure-ali-zayn-al-abidin"]
         for _ in 0 ..< 4 where !person.isHittable {
@@ -170,7 +170,7 @@ final class FiguresUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "--sky-date", date.ISO8601Format(),
                                "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-        try launchWithFigures(app)
+        launchWithFigures(app)
         app.buttons["Calendar"].firstMatch.tap()
         let marriage = app.buttons["observance-prophet-khadija-marriage"]
         XCTAssertTrue(marriage.waitForExistence(timeout: 5))
@@ -189,9 +189,7 @@ final class FiguresUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["figure-profile-prophet-muhammad"].firstMatch.waitForExistence(timeout: 5), app.debugDescription)
     }
 
-    @MainActor private func launchWithFigures(_ app: XCUIApplication) throws {
-        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "figures", withExtension: "json"))
-        app.launchEnvironment["UITEST_FIGURES"] = try Data(contentsOf: url).base64EncodedString()
+    @MainActor private func launchWithFigures(_ app: XCUIApplication) {
         app.launchArguments += ["--ui-testing-hadith-fixture", "--ui-testing-supplications-fixture"]
         app.launch()
     }

@@ -87,7 +87,6 @@ struct ContentView: View {
             .task { await rulingsAssets.monitor() }
             .task { await hadithAssets.monitor() }
             .task { await supplicationAssets.monitor() }
-            .task { await AssetPackUpdates.shared.figures.monitor() }
             .task { await QuranTranslationStore.shared.monitor() }
             .task { await AssetPackUpdates.shared.run(.launch) }
             .task { await MuntathirShortcuts.refresh() }

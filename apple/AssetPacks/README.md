@@ -8,7 +8,7 @@ The Apple app bundles Learn to Pray lessons, recitations and posture illustratio
 | `hadith` | `Hadith/hadith.db` | On demand |
 | `supplications` | `Supplications/supplications.db` | Essential (installed with the app) |
 | `rulings-v2` | `Rulings/rulings.db` (built from `rulings-apple.db`) | On demand |
-| `figures` | `Figures/figures.json` (from `shared/figures`) | Essential (Android: install-time) |
+| `figures` | `Figures/figures.json` (from `shared/figures`) | Android install-time only. Apple bundles the profiles and artwork directly. |
 
 The app copies each validated pack into the shared App Group and reads only that copy, so iOS can't update it in place. Settings → Downloads removes content per language or library. Arabic and English can't be removed, and missing translations never trigger a download. Downloaded Quran files are excluded from backup.
 

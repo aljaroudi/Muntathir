@@ -234,7 +234,7 @@ def check_bundle(path):
         prefix = resources.relative_to(path)
         sizes = json.loads((resources / 'AssetDownloadSizes.json').read_text())
         clips = json.loads((resources / 'PrayerAudio.json').read_text())
-    assert all(isinstance(sizes.get(pack), int) and sizes[pack] > 0 for pack in ('hadith', 'supplications', 'quran-translations', 'rulings-v2', 'figures')), 'Missing download size estimates'
+    assert all(isinstance(sizes.get(pack), int) and sizes[pack] > 0 for pack in ('hadith', 'supplications', 'quran-translations', 'rulings-v2')), 'Missing download size estimates'
     info = metadata('Info.plist')
     downloader = metadata('Extensions/MuntathirAssetDownloader.appex/' + ('Contents/Info.plist' if mac else 'Info.plist'))
     assert downloader.get('CFBundleDisplayName'), 'Missing downloader display name required by App Store validation'
@@ -243,11 +243,13 @@ def check_bundle(path):
     assert info.get('BAAppGroupID') == 'group.com.aljaroudi.Muntathir'
 
     assert not any(Path(f).name in {'hadith.db', 'supplications.db', 'rijal.db', 'rulings.db'} for f in files if '.xctest/' not in f), 'Content DB bundled unexpectedly'
-    assert not any(Path(f).name in {'figures.json', 'PrayerFigure.usdz'} for f in files if '.xctest/' not in f), 'Unexpected figure resources'
+    assert not any(Path(f).name == 'PrayerFigure.usdz' for f in files if '.xctest/' not in f), 'Unexpected figure resources'
     required = {'PrayerPostures.pdf', 'PrayerLessons.json', 'PrayerAudio.json'} | {f'prayer-{clip}.m4a' for clip in clips.values()}
+    artwork = json.loads((ROOT / 'shared/figures/artwork/figure-artwork.json').read_text())
+    required.update({'figures.json', 'figure-artwork.json', *artwork.values()})
     missing = {str(prefix / name) for name in required} - set(files)
-    assert not missing, f'Missing prayer resources: {sorted(missing)}'
-    print('Verified bundled databases and prayer resources')
+    assert not missing, f'Missing bundled resources: {sorted(missing)}'
+    print('Verified bundled databases, prayer resources and figure artwork')
 
 
 def main():
@@ -267,7 +269,7 @@ def main():
             builder['validate'](builder['PACK'])
             manifests.append(MANIFESTS / 'lexicon.json')
         if args.content in ('rulings', 'all'): manifests += validate_rulings()
-        if args.content in ('figures', 'all'): manifests += validate_figures()
+        if args.command != 'package' and args.content in ('figures', 'all'): manifests += validate_figures()
     if args.command == 'package':
         output = Path(args.path).resolve() if args.path else ROOT / 'apple/build/AssetPacks/archives'
         output.mkdir(parents=True, exist_ok=True)

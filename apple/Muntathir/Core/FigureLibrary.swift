@@ -523,34 +523,17 @@ struct FigureLibrary: Sendable {
     }
 }
 
-/// The figures every screen shares, from the essential `figures` asset pack (see `AssetPackUpdates.figures`).
 actor FigureStore {
     static let shared = FigureStore()
 
-    func load() async -> Result<FigureLibrary, any Error> {
-        #if DEBUG
-            if ProcessInfo.processInfo.arguments.contains("--ui-testing"),
-               let fixture = ProcessInfo.processInfo.environment["UITEST_FIGURES"],
-               let data = Data(base64Encoded: fixture)
-            {
-                return Result { try FigureLibrary(data: data, events: FigureLibrary.bundledEvents) }
-            }
-        #endif
-        let library = await Self.packLibrary()
-        guard !Task.isCancelled else { return .failure(CancellationError()) }
-        guard let library else { return .failure(CocoaError(.fileNoSuchFile)) }
-        return .success(library)
+    private lazy var bundled = Result {
+        guard let url = Bundle.main.url(forResource: "figures", withExtension: "json") else {
+            throw CocoaError(.fileNoSuchFile)
+        }
+        return try FigureLibrary(data: Data(contentsOf: url), events: FigureLibrary.bundledEvents)
     }
 
-    /// Waits out the first check, which a launch refresh may already be running.
-    @MainActor private static func packLibrary() async -> FigureLibrary? {
-        let assets = AssetPackUpdates.shared.figures
-        while assets.state == .checking, !Task.isCancelled {
-            await assets.refresh()
-            if assets.state == .checking {
-                try? await Task.sleep(for: .milliseconds(20))
-            }
-        }
-        return await assets.reader.library
+    func load() -> Result<FigureLibrary, any Error> {
+        bundled
     }
 }

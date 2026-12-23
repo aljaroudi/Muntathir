@@ -30,11 +30,9 @@ final class SermonsUITests: XCTestCase {
         XCTAssertTrue(app.buttons["sermon-fadak"].exists)
     }
 
-    @MainActor func testSpeakerOpensFigureProfile() throws {
+    @MainActor func testSpeakerOpensFigureProfile() {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "figures", withExtension: "json"))
-        app.launchEnvironment["UITEST_FIGURES"] = try Data(contentsOf: url).base64EncodedString()
         app.launch()
         app.openTool("sermons")
         let row = app.buttons["sermon-fadak"]
