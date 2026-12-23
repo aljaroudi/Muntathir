@@ -13,9 +13,8 @@ bundle install
 | `just version X.Y.Z` | Set the shared marketing version |
 | `just lane ios beta` | Upload a build to the Public TestFlight group |
 | `just lane ios release` | Submit an existing TestFlight build for App Review |
-| `just lane android beta` | Upload a build to Play closed testing |
-
-Promote Android builds to production manually in Play Console.
+| `just lane android beta` | Publish phone and Wear OS builds to Play open testing |
+| `just lane android release` | Publish both builds directly to Play production |
 
 **Production tags:** once a version is live, push an annotated tag `ios/vX.Y.Z` or `android/vX.Y.Z` on the commit that produced the shipped binary (both may share a commit). Beta builds are identified by TestFlight build number or Play version code.
 
@@ -30,16 +29,17 @@ Promote Android builds to production manually in Play Console.
 - Upload key: `android/local.properties` or Gradle properties (`UPLOAD_STORE_FILE`, `UPLOAD_STORE_PASSWORD`, `UPLOAD_KEY_ALIAS`, `UPLOAD_KEY_PASSWORD`).
 - Play service account JSON: `~/.android/muntathir-upload/play-publisher.json`, or set `SUPPLY_JSON_KEY`.
 
-`beta` stages the asset packs, builds a signed AAB and publishes it to the closed testing track (`alpha`, Play's default closed track; pass `track:<name>` for a custom closed track or `track:internal`). It skips listing metadata and screenshots (listing text is in `fastlane/android/metadata/`).
+Enable Wear OS and configure open testing in Play Console first. Both lanes stage asset packs and build both signed bundles before uploading either. They leave listing metadata and screenshots unchanged.
+
+- `beta` uploads to `beta` and `wear:beta`. `release` uploads to `production` and `wear:production` without a prior beta.
+- Both lanes reject `aab:` and `track:`. The phone version code is one above the highest internal, alpha, beta or production code (1 for an empty app). Wear OS adds 100000.
+- Use `validate_only:true` to validate without publishing or `draft:true` to save drafts. Both flags apply to both bundles.
+- Run one Android publisher at a time. Uploads are separate. If Wear OS fails after the phone upload, check Play Console before retrying because the phone release may already be committed.
 
 ```sh
-just lane android beta aab:/absolute/path/app-release.aab validate_only:true
-just lane android beta aab:/absolute/path/app-release.aab draft:true
+just lane android beta validate_only:true
+just lane android release draft:true
 ```
-
-- `aab:` reuses a signed bundle and keeps its embedded version code. Otherwise the version code is the highest across internal, alpha, beta and production plus one (1 for an empty app).
-- `validate_only:true` validates only; `draft:true` saves a draft.
-- Run one Android publisher at a time.
 
 ### Store screenshots
 

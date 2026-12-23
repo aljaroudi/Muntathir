@@ -82,5 +82,5 @@ The phased port (P0–P8) is done; the checklist was retired. For new work:
 - **Complications and the tile render timelines** (`core/wear/WatchTimeline`): one entry per prayer or local day, so nothing runs at each boundary. The countdown is a `TimeDifferenceComplicationText` the watch face ticks itself.
 - **The tile is ProtoLayout Material 3**, not Glance Wear widgets (Wear OS 6+, alpha). iOS has no tile; it fills the Smart Stack role. No live countdown on the tile (the complication has one).
 - **"Open on phone" opens the Play listing** on the phone (`RemoteActivityHelper`), which shows Open or Install.
-- **Release:** `fastlane android wear_beta` after `beta` uploads `:wear:bundleRelease` to the Wear OS internal track; version code = 100000 + the phone's. Enable the Wear OS form factor in Play Console first.
+- **Release:** Enable Wear OS in Play Console. [Android release lanes](../../fastlane/SETUP.md#android) build both apps together. Use `just lane android beta` for open testing or `just lane android release` for production. Wear OS adds 100000 to the phone version code.
 - **Not yet checked on a Wear emulator or watch:** sync with a paired phone, complications on a watch face, tile rendering, RTL. Compose previews render.

@@ -352,35 +352,36 @@ platform :android do
     (codes.max || 0) + 1
   end
 
-  desc "Build and publish a signed AAB to Google Play closed testing (alpha track; override with track:)"
-  lane :beta do |options|
+  private_lane :publish_play do |options|
+    track = options.fetch(:track)
+    flags = options.fetch(:flags)
+    flags.each do |key, value|
+      UI.user_error!("Unsupported Play option: #{key}") unless %i[draft validate_only].include?(key)
+      UI.user_error!("Expected #{key}:true or #{key}:false") unless [true, false].include?(value)
+    end
+
     root = File.expand_path("..", __dir__)
     credentials = File.expand_path(ENV.fetch("SUPPLY_JSON_KEY", "~/.android/muntathir-upload/play-publisher.json"), root)
     UI.user_error!("Set SUPPLY_JSON_KEY to a readable Google credentials JSON file") unless
       File.file?(credentials) && File.readable?(credentials)
 
-    package_name = "com.aljaroudi.muntathir"
-    if options[:aab]
-      bundle = File.expand_path(options[:aab].to_s, root)
-    else
-      android = File.join(root, "android")
-      version_code = next_play_version_code(package_name: package_name, json_key: credentials)
-      # Packs ship inside the AAB, so rebuild data first; android-packs only stages what's already in build/*/dist.
-      sh("python3", File.join(root, "build/build.py"), "--assets-only")
-      sh("just", "--justfile", File.join(root, "justfile"), "android-packs")
-      sh(File.join(android, "gradlew"), "-p", android, ":app:bundleRelease", "-PrequireUploadSigning=true",
-         "-PplayVersionCode=#{version_code}")
-      bundle = File.join(android, "app/build/outputs/bundle/release/app-release.aab")
-    end
-    UI.user_error!("Expected a signed AAB at #{bundle}") unless File.file?(bundle) && File.extname(bundle) == ".aab"
+    play = { package_name: "com.aljaroudi.muntathir", json_key: credentials }
+    version_code = next_play_version_code(play)
+    android = File.join(root, "android")
+    # Wear adds 100000 to the shared phone version code in Gradle.
+    sh("python3", File.join(root, "build/build.py"), "--assets-only")
+    sh("just", "--justfile", File.join(root, "justfile"), "android-packs")
+    sh(File.join(android, "gradlew"), "-p", android, ":app:bundleRelease", ":wear:bundleRelease",
+       "-PrequireUploadSigning=true", "-PplayVersionCode=#{version_code}")
 
-    upload_to_play_store(
-      package_name: package_name,
-      json_key: credentials,
-      aab: bundle,
-      track: options[:track] || "alpha", # "alpha" is Play's default closed testing track
-      release_status: options[:draft] == true ? "draft" : "completed",
-      validate_only: options[:validate_only] == true,
+    bundles = { track => "app", "wear:#{track}" => "wear" }.transform_values do |mod|
+      path = File.join(android, mod, "build/outputs/bundle/release/#{mod}-release.aab")
+      UI.user_error!("Expected a signed AAB at #{path}") unless File.file?(path)
+      path
+    end
+    upload = play.merge(
+      release_status: flags[:draft] ? "draft" : "completed",
+      validate_only: flags.fetch(:validate_only, false),
       skip_upload_apk: true,
       skip_upload_aab: false,
       skip_upload_metadata: true,
@@ -388,40 +389,19 @@ platform :android do
       skip_upload_images: true,
       skip_upload_screenshots: true
     )
+    bundles.each do |destination, path|
+      upload_to_play_store(**upload, track: destination, aab: path)
+      UI.success("Google Play #{destination}: #{flags[:validate_only] ? 'validated' : 'uploaded'} #{path}")
+    end
   end
 
-  # The Wear OS app shares the phone's listing (same package and key) on the Wear OS form factor track, which must
-  # be enabled in Play Console first. Its version code is 100000 + the phone's (android/wear/build.gradle.kts), so
-  # run this after `beta` with the same release, or pass `version_code:` (the phone's code).
-  desc "Build and publish the signed Wear OS AAB to the Wear OS internal testing track"
-  lane :wear_beta do |options|
-    root = File.expand_path("..", __dir__)
-    credentials = File.expand_path(ENV.fetch("SUPPLY_JSON_KEY", "~/.android/muntathir-upload/play-publisher.json"), root)
-    UI.user_error!("Set SUPPLY_JSON_KEY to a readable Google credentials JSON file") unless
-      File.file?(credentials) && File.readable?(credentials)
+  desc "Build and upload phone and Wear OS bundles to Google Play open testing"
+  lane :beta do |options|
+    publish_play(track: "beta", flags: options)
+  end
 
-    package_name = "com.aljaroudi.muntathir"
-    android = File.join(root, "android")
-    # The phone release just uploaded holds the newest code.
-    version_code = options[:version_code] || next_play_version_code(package_name: package_name, json_key: credentials) - 1
-    sh(File.join(android, "gradlew"), "-p", android, ":wear:bundleRelease", "-PrequireUploadSigning=true",
-       "-PplayVersionCode=#{version_code}")
-    bundle = File.join(android, "wear/build/outputs/bundle/release/wear-release.aab")
-    UI.user_error!("Expected a signed AAB at #{bundle}") unless File.file?(bundle)
-
-    upload_to_play_store(
-      package_name: package_name,
-      json_key: credentials,
-      aab: bundle,
-      track: "wear:internal",
-      release_status: options[:draft] == true ? "draft" : "completed",
-      validate_only: options[:validate_only] == true,
-      skip_upload_apk: true,
-      skip_upload_aab: false,
-      skip_upload_metadata: true,
-      skip_upload_changelogs: true,
-      skip_upload_images: true,
-      skip_upload_screenshots: true
-    )
+  desc "Build and upload phone and Wear OS bundles directly to Google Play production"
+  lane :release do |options|
+    publish_play(track: "production", flags: options)
   end
 end

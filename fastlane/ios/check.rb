@@ -272,6 +272,7 @@ class LaneCheck
     @platform = platform
     @calls = []
   end
+  def load_lanes(source, filename = source) = instance_eval(File.read(source), filename)
   def default_platform(*) = nil
   def desc(*) = nil
   def sh(*args) = @calls << [:sh, args]
@@ -291,12 +292,20 @@ end
 check = LaneCheck.new
 fastfile = File.expand_path("../Fastfile", __dir__)
 android = LaneCheck.new(:android)
-[check, android].each { |runner| runner.instance_eval(File.read(fastfile), fastfile) }
+check.load_lanes(fastfile)
 
 Dir.mktmpdir do |dir|
-  bundle = File.join(dir, "app release.aab")
+  # Resolve Fastfile paths against a temporary checkout, never real build outputs.
+  FileUtils.mkdir_p(File.join(dir, "fastlane"))
+  File.symlink(__dir__, File.join(dir, "fastlane/ios"))
+  android.load_lanes(fastfile, File.join(dir, "fastlane/Fastfile"))
+  phone, wear = %w[app wear].map do |mod|
+    path = File.join(dir, "android", mod, "build/outputs/bundle/release/#{mod}-release.aab")
+    FileUtils.mkdir_p(File.dirname(path))
+    path
+  end
   key = File.join(dir, "play key.json")
-  File.write(bundle, "")
+  File.write(phone, "")
   File.write(key, "{}")
   previous_key = ENV["SUPPLY_JSON_KEY"]
   begin
@@ -312,17 +321,31 @@ Dir.mktmpdir do |dir|
     assert(android.next_play_version_code(play) == 10, "Use the highest version code across tracks")
     tracks.each_key { |track| tracks[track] = [] }
     assert(android.next_play_version_code(play) == 1, "Start an empty Play app at 1")
-    rejects("Missing AAB accepted") { android.beta(aab: File.join(dir, "missing.aab")) }
-    android.beta(aab: bundle)
-    action, upload = android.calls.pop
-    assert(action == :upload_to_play_store && upload[:aab] == bundle && upload[:json_key] == key &&
-           upload[:track] == "alpha" && upload[:release_status] == "completed" && !upload[:validate_only],
-           "Android closed testing lane must publish by default")
-    android.beta(aab: bundle, validate_only: true)
-    assert(android.calls.pop.last[:validate_only], "Explicit validation must prevent publishing")
-    android.beta(aab: bundle, draft: true)
-    draft = android.calls.pop.last
-    assert(draft[:release_status] == "draft" && !draft[:validate_only], "Explicit Android draft must save a draft")
+    rejects("Prebuilt AAB accepted") { android.beta(aab: phone) }
+    rejects("Track override accepted") { android.release(track: "alpha") }
+    rejects("Misspelled validation flag accepted") { android.release(validate_onyl: true) }
+    rejects("Invalid validation value accepted") { android.release(validate_only: "tru") }
+    assert(android.calls.empty?, "Reject invalid options before building")
+    rejects("Missing Wear bundle accepted") { android.release }
+    assert(!android.calls.assoc(:upload_to_play_store), "Missing Wear bundle must block both uploads")
+    File.write(wear, "")
+    tracks["beta"] = [12]
+    { beta: "beta", release: "production" }.each do |name, track|
+      [{}, { validate_only: true }, { draft: true }].each do |options|
+        android.calls.clear
+        android.public_send(name, options)
+        gradle = android.calls.select { |action, args| action == :sh && args.first.end_with?("/gradlew") }
+        required = %w[:app:bundleRelease :wear:bundleRelease -PrequireUploadSigning=true -PplayVersionCode=13]
+        assert(gradle.size == 1 && (required - gradle.first.last).empty?, "Build both signed bundles together")
+        uploads = android.calls.filter_map { |action, args| args if action == :upload_to_play_store }
+        assert(uploads.map { |u| [u[:track], u[:aab]] } == [[track, phone], ["wear:#{track}", wear]],
+               "Wrong Play destinations for #{name}")
+        uploads.each do |upload|
+          assert(upload.slice(*play.keys) == play && upload[:validate_only] == options.fetch(:validate_only, false) &&
+                 upload[:release_status] == (options[:draft] ? "draft" : "completed"), "Incorrect Play upload settings")
+        end
+      end
+    end
   ensure
     ENV["SUPPLY_JSON_KEY"] = previous_key
   end
@@ -717,4 +740,4 @@ assert(deliveries.last[:build_number] == build.version && deliveries.all? { |opt
 assert(check.calls.select { |name, _| name == :precheck }.map { |_, options| options[:platform] } == %w[ios osx], "Precheck must cover both platforms")
 assert(submitted_packs == [["ios", ["pack-v2"]], ["osx", []]], "Pack versions must join only the iOS review submission")
 
-puts "Metadata, screenshots, build selection and the combined iOS and Mac release lanes passed offline checks."
+puts "Offline checks passed for metadata, build selection, and Apple and Google Play release lanes."
