@@ -418,7 +418,7 @@
         "See where the chain of narrators ends and the hadith itself begins.",
         "Read poetry in the new Literature section, with notes on words and the people mentioned.",
         "Search the sermons of Nahj al-Balagha, read them passage by passage, and highlight passages to revisit.",
-        "The Rakaat counter recalibrates for each prayer. This update also includes bug fixes and performance improvements."
+        "Bug fixes and performance improvements."
       ],
       "ar-SA": [
         "تعلّم الصلاة بخطوات متحركة، وتابع شرح الوضوء بالصور.",
@@ -426,7 +426,7 @@
         "ميّز بسهولة بين سند الحديث ومتنه بفضل التنسيق الجديد.",
         "اقرأ الشعر في قسم الأدب الجديد، مع شروح للمفردات وللأشخاص المذكورين.",
         "ابحث في خطب نهج البلاغة، واقرأها مقطعًا مقطعًا، وظلّل ما تودّ الرجوع إليه لاحقًا.",
-        "يُعاد ضبط عدّاد الركعات مع كل صلاة. ويشمل التحديث أيضًا إصلاحات للأخطاء وتحسينات في الأداء."
+        "إصلاحات للأخطاء وتحسينات في الأداء."
       ],
       "de-DE": [
         "Lerne das Gebet mit Animationen und folge der bebilderten Anleitung zur Gebetswaschung.",
@@ -434,7 +434,7 @@
         "Die neue Formatierung hebt den Hadith-Text von der Überliefererkette ab.",
         "Lies Gedichte im neuen Bereich „Literatur“, mit Erläuterungen zu Wörtern und erwähnten Personen.",
         "Durchsuche die Predigten aus Nahj al-Balagha, lies sie Abschnitt für Abschnitt und markiere Stellen zum späteren Nachlesen.",
-        "Der Rakat-Zähler kalibriert sich bei jedem Gebet neu. Das Update enthält außerdem Fehlerbehebungen und Leistungsverbesserungen."
+        "Fehlerbehebungen und Leistungsverbesserungen."
       ],
       "es-ES": [
         "Aprende a rezar con lecciones animadas y sigue la guía ilustrada de la ablución.",
@@ -442,7 +442,7 @@
         "El nuevo formato permite distinguir la cadena de transmisores del texto del hadiz.",
         "Lee poesía en la nueva sección Literatura, con notas sobre palabras y las personas mencionadas.",
         "Busca en los sermones de Nahj al-Balagha, léelos pasaje a pasaje y resalta los fragmentos que quieras releer.",
-        "El contador de rakats se recalibra en cada oración. La actualización también incluye correcciones de errores y mejoras de rendimiento."
+        "Correcciones de errores y mejoras de rendimiento."
       ],
       "fa": [
         "با آموزش‌های متحرک نماز یاد بگیرید و مراحل وضو را با راهنمای تصویری دنبال کنید.",
@@ -450,7 +450,7 @@
         "با قالب‌بندی تازه، سند حدیث را به‌آسانی از متن آن تشخیص دهید.",
         "در بخش تازهٔ ادبیات شعر بخوانید، همراه با توضیح واژه‌ها و اشخاص یادشده.",
         "در خطبه‌های نهج‌البلاغه جست‌وجو کنید، آن‌ها را بند به بند بخوانید و بخش‌هایی را برای بازخوانی برجسته کنید.",
-        "شمارندهٔ رکعت‌ها برای هر نماز دوباره تنظیم می‌شود. برخی خطاها نیز برطرف شده و عملکرد برنامه بهبود یافته است."
+        "رفع برخی خطاها و بهبود عملکرد."
       ],
       "fr-FR": [
         "Apprenez à prier avec des leçons animées et suivez le guide illustré des ablutions.",
@@ -458,7 +458,7 @@
         "La nouvelle mise en page distingue la chaîne de transmission du texte du hadith.",
         "Lisez de la poésie dans la nouvelle section Littérature, avec des notes sur les mots et les personnes mentionnées.",
         "Recherchez des passages dans les sermons du Nahj al-Balagha, lisez-les passage par passage et surlignez les extraits à relire.",
-        "Le compteur de rakats se recalibre à chaque prière. Cette mise à jour corrige aussi des bugs et améliore les performances."
+        "Corrections de bugs et améliorations des performances."
       ],
       "id": [
         "Pelajari salat lewat animasi dan ikuti panduan wudu bergambar.",
@@ -466,7 +466,7 @@
         "Format baru memudahkan Anda membedakan sanad dari matan hadis.",
         "Baca puisi di bagian Sastra yang baru, dengan catatan tentang kata dan tokoh yang disebut.",
         "Cari teks dalam khotbah Nahjul Balaghah, baca bagian demi bagian, dan sorot kutipan untuk dibaca kembali.",
-        "Penghitung rakaat dikalibrasi ulang setiap kali salat. Pembaruan ini juga mencakup perbaikan bug dan peningkatan kinerja."
+        "Perbaikan bug dan peningkatan kinerja."
       ],
       "it": [
         "Impara a pregare con lezioni animate e segui la guida illustrata alle abluzioni.",
@@ -474,7 +474,7 @@
         "La nuova impaginazione distingue la catena dei trasmettitori dal testo dell’hadith.",
         "Leggi poesie nella nuova sezione Letteratura, con note sulle parole e sulle persone citate.",
         "Cerca nei sermoni del Nahj al-Balagha, leggili un brano alla volta ed evidenzia i passi da rileggere.",
-        "Il contatore delle rak‘at si ricalibra a ogni preghiera. L’aggiornamento include anche correzioni di bug e miglioramenti delle prestazioni."
+        "Correzioni di bug e miglioramenti delle prestazioni."
       ],
       "ja": [
         "アニメーションで礼拝を学び、イラストでウドゥーの手順を確認できます。",
@@ -482,7 +482,7 @@
         "伝承者の連鎖とハディース本文の区切りが見やすくなりました。",
         "新しい「文学」セクションで、語句や登場人物の注釈とともに詩を読めます。",
         "『ナフジュ・アル・バラーガ』の説教を検索し、一節ずつ読み進め、後で読み返したい箇所をハイライトできます。",
-        "礼拝のたびにラカア数のカウンターが再調整されます。不具合の修正とパフォーマンスの改善も含まれます。"
+        "不具合の修正とパフォーマンスの改善。"
       ],
       "ms": [
         "Belajar solat dengan animasi dan ikuti panduan wuduk bergambar.",
@@ -490,7 +490,7 @@
         "Format baharu memudahkan anda membezakan sanad daripada matan hadis.",
         "Baca puisi dalam bahagian Sastera yang baharu, dengan nota tentang perkataan dan tokoh yang disebut.",
         "Cari teks dalam khutbah Nahjul Balaghah, baca petikan demi petikan dan serlahkan bahagian untuk dibaca semula.",
-        "Pengira rakaat ditentukur semula setiap kali solat. Kemas kini ini turut merangkumi pembetulan pepijat dan peningkatan prestasi."
+        "Pembetulan pepijat dan peningkatan prestasi."
       ],
       "ru": [
         "Учитесь совершать намаз с помощью анимации и следуйте иллюстрированной инструкции по омовению.",
@@ -498,7 +498,7 @@
         "Новое оформление помогает отличить цепочку передатчиков от текста хадиса.",
         "Читайте поэзию в новом разделе «Литература» с пояснениями к словам и упомянутым людям.",
         "Ищите по тексту проповедей из «Нахдж аль-Балага», читайте их по частям и выделяйте отрывки, чтобы перечитать их позже.",
-        "Счётчик ракаатов заново калибруется перед каждым намазом. Также исправлены ошибки и повышена производительность."
+        "Исправлены ошибки и повышена производительность."
       ],
       "tr": [
         "Animasyonlu derslerle namaz kılmayı öğrenin ve görsellerle abdest adımlarını takip edin.",
@@ -506,7 +506,7 @@
         "Yeni düzen sayesinde hadisin senedini metninden kolayca ayırt edin.",
         "Yeni Edebiyat bölümünde, sözcüklere ve adı geçen kişilere dair notlarla şiir okuyun.",
         "Nehcü’l-Belâğa hutbelerinde arama yapın, hutbeleri bölüm bölüm okuyun ve tekrar okumak istediğiniz kısımları vurgulayın.",
-        "Rekât sayacı her namazda yeniden ayarlanır. Ayrıca hatalar giderildi ve performans iyileştirildi."
+        "Hatalar giderildi ve performans iyileştirildi."
       ],
       "ur-PK": [
         "متحرک اسباق سے نماز سیکھیں اور تصویری رہنمائی سے وضو کے مراحل دیکھیں۔",
@@ -514,7 +514,7 @@
         "نئی ترتیب سے حدیث کی سند اور متن میں فرق کرنا آسان ہو گیا ہے۔",
         "ادب کے نئے حصے میں شاعری پڑھیں، الفاظ اور مذکورہ شخصیات کی تشریحات کے ساتھ۔",
         "نہج البلاغہ کے خطبات میں تلاش کریں، انہیں حصہ بہ حصہ پڑھیں اور دوبارہ پڑھنے کے لیے اقتباسات نمایاں کریں۔",
-        "ہر نماز کے لیے رکعتوں کا کاؤنٹر ازسرنو ترتیب پاتا ہے۔ اس کے علاوہ خامیاں دور کی گئی ہیں اور کارکردگی بہتر ہوئی ہے۔"
+        "خامیاں دور کی گئی ہیں اور کارکردگی بہتر ہوئی ہے۔"
       ],
       "zh-Hans": [
         "通过动画课程学习礼拜，跟着图解一步步学做小净。",
@@ -522,7 +522,7 @@
         "新版排版让圣训的传述链和正文更容易区分。",
         "在新的“文学”版块阅读诗歌，并查看词语和所提人物的注释。",
         "搜索《辞章之道》中的讲道，逐段阅读并高亮标记想要重读的段落。",
-        "每次礼拜都会重新校准拜数计数器。此更新还修复了部分问题并提升了性能。"
+        "修复了部分问题并提升了性能。"
       ],
       "zh-Hant": [
         "透過動畫課程學習禮拜，跟著圖解一步步學做小淨。",
@@ -530,7 +530,7 @@
         "新版排版讓聖訓的傳述鏈和正文更容易區分。",
         "在全新的「文學」專區閱讀詩歌，並查看詞語和所提人物的註解。",
         "搜尋《辭章之道》中的講道，逐段閱讀並標示想要重讀的段落。",
-        "每次禮拜都會重新校準拜數計數器。此更新也修正了部分問題並提升效能。"
+        "修正了部分問題並提升效能。"
       ]
     }
   },
