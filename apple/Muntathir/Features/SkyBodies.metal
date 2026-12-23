@@ -23,7 +23,7 @@ static float angularNoise(float angle, float count, float seed) {
 
 /// Sun disc with limb darkening, corona and soft rays; the disc spans the middle quarter of `bounds`.
 /// `time` should wrap at a multiple of 120 seconds so every motion period stays seamless.
-[[ stitchable ]] half4 sunGlow(float2 position, float4 bounds, float elevation, float time) {
+[[ stitchable ]] half4 sunGlow(float2 position, float4 bounds, float elevation, float time, float hdr) {
     float2 center = bounds.xy + bounds.zw * 0.5f;
     float radius = min(bounds.z, bounds.w) * 0.125f;
     float2 offset = (position - center) / radius;
@@ -41,6 +41,13 @@ static float angularNoise(float angle, float count, float seed) {
     float corona = 0.8f * exp(-outside * 3.5f);
     float bloom = 0.45f / (1 + 2.5f * outside * outside);
     float streaks = 0.4f * rays * rays * rays * exp(-outside * 0.9f) * smoothstep(0.0f, 0.3f, outside);
+    if (hdr > 0.5f) {
+        // Spread the halo beyond the HDR highlight while keeping the rays visible.
+        glowColor = mix(float3(1.0, 0.91, 0.67), float3(1.0, 0.59, 0.27), warmth);
+        corona = 0.62f * exp(-outside * 3.5f);
+        bloom = 0.5f / (1 + 1.35f * outside * outside);
+        breath = mix(1.0f, breath, 0.5f);
+    }
     float glow = (corona + bloom + streaks) * breath * (1 - smoothstep(2.4f, 3.95f, distance));
     glow = clamp(glow, 0.0f, 1.0f);
 
