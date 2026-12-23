@@ -1,9 +1,15 @@
 package com.aljaroudi.muntathir.ui.figures
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -17,9 +23,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -85,6 +97,7 @@ fun FiguresScreen(
                             FigureRow(
                                 figure,
                                 locale,
+                                card = section.id == "infallibles" && query.isBlank() && remote == null,
                                 modifier =
                                     Modifier
                                         .clickable {
@@ -152,15 +165,60 @@ private fun FigureRow(
     figure: Figure,
     locale: Locale,
     modifier: Modifier,
+    card: Boolean = false,
 ) {
     val title = figure.title(locale)
     val subtitle =
         (figure.names(Figure.NameKind.Full, locale) + figure.names(Figure.NameKind.Kunya, locale))
             .firstOrNull { it.isNotBlank() && it != title }
-    val thumbnail = rememberFigureArtwork(figure.id, thumbnail = true)
+    val artwork = rememberFigureArtwork(figure.id, thumbnail = !card)
+    if (card) {
+        val shadow =
+            with(LocalDensity.current) { Shadow(Color.Black.copy(alpha = 0.65f), Offset(0f, 1.dp.toPx()), 2.dp.toPx()) }
+        Box(
+            Modifier
+                .padding(horizontal = 16.dp, vertical = 6.dp)
+                .fillMaxWidth()
+                .clip(MaterialTheme.shapes.large)
+                .background(Color.DarkGray)
+                .then(modifier),
+        ) {
+            Spacer(Modifier.fillMaxWidth().aspectRatio(16f / 9f))
+            artwork?.let {
+                Image(
+                    it,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.matchParentSize().testTag("figure-card-${figure.id}"),
+                )
+            }
+            Column(
+                Modifier
+                    .align(Alignment.BottomStart)
+                    .fillMaxWidth()
+                    .background(
+                        Brush.verticalGradient(
+                            0f to Color.Transparent,
+                            0.32f to Color.Black.copy(alpha = 0.18f),
+                            1f to Color.Black.copy(alpha = 0.6f),
+                        ),
+                    ).padding(start = 16.dp, end = 16.dp, top = 44.dp, bottom = 16.dp),
+            ) {
+                Text(title, color = Color.White, style = MaterialTheme.typography.titleLarge.copy(shadow = shadow))
+                subtitle?.let {
+                    Text(
+                        it,
+                        color = Color.White.copy(alpha = 0.9f),
+                        style = MaterialTheme.typography.bodyMedium.copy(shadow = shadow),
+                    )
+                }
+            }
+        }
+        return
+    }
     ListItem(
         leadingContent =
-            thumbnail?.let { image ->
+            artwork?.let { image ->
                 {
                     Image(
                         image,

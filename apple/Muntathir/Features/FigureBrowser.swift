@@ -1,3 +1,4 @@
+import CoreImage.CIFilterBuiltins
 import SwiftUI
 
 enum FigureRoute: Hashable, Codable {
@@ -70,9 +71,20 @@ struct FigureBrowser: View {
                     ForEach(sections) { section in
                         Section {
                             ForEach(section.figures) { person in
+                                #if os(iOS)
+                                    let card = section.id == "infallibles" && submitted.isEmpty && remote == nil
+                                #else
+                                    let card = false
+                                #endif
                                 AdaptiveLink(route: .profile(person.id), search: (submitted, .figures)) {
-                                    FigureBrowserLabel(figure: person)
+                                    FigureBrowserLabel(figure: person, card: card)
                                 }
+                                #if os(iOS)
+                                .navigationLinkIndicatorVisibility(card ? .hidden : .automatic)
+                                .listRowInsets(card ? EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0) : nil)
+                                .listRowSeparator(card ? .hidden : .automatic)
+                                .listRowBackground(card ? Color.clear : nil)
+                                #endif
                                 .accessibilityIdentifier("figure-\(person.id)")
                             }
                         }
@@ -345,35 +357,118 @@ private struct FigureBrowserLabel: View {
     @Environment(\.locale) private var locale
     @State private var thumbnail: CGImage?
     let figure: Figure
+    var card = false
 
     var body: some View {
         let title = figure.title(locale)
         let subtitle = (figure.names(.full, locale: locale) + figure.names(.kunya, locale: locale))
             .first { !$0.isEmpty && $0 != title }
-        HStack(spacing: 12) {
-            if let url = FigureArtwork.url(for: figure.id) {
-                ZStack {
-                    if let thumbnail {
-                        Image(decorative: thumbnail, scale: 1)
-                            .resizable()
-                            .scaledToFill()
+        if card {
+            FigureCard(figure: figure, title: title, subtitle: subtitle)
+        } else {
+            HStack(spacing: 12) {
+                if let url = FigureArtwork.url(for: figure.id) {
+                    ZStack {
+                        if let thumbnail {
+                            Image(decorative: thumbnail, scale: 1)
+                                .resizable()
+                                .scaledToFill()
+                        }
+                    }
+                    .frame(width: 44, height: 44)
+                    .clipShape(.rect(cornerRadius: 8))
+                    .accessibilityHidden(true)
+                    .task(id: url) {
+                        thumbnail = await FigureArtwork.load(url, thumbnail: true)
                     }
                 }
-                .frame(width: 44, height: 44)
-                .clipShape(.rect(cornerRadius: 8))
-                .accessibilityHidden(true)
-                .task(id: url) {
-                    thumbnail = await FigureArtwork.load(url, thumbnail: true)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(verbatim: title).font(.headline)
+                    if let subtitle {
+                        Text(verbatim: subtitle).font(.subheadline).foregroundStyle(.secondary)
+                    }
                 }
             }
+            .padding(.vertical, 3)
+        }
+    }
+}
+
+private struct FigureCard: View {
+    let figure: Figure
+    let title: String
+    let subtitle: String?
+    @Environment(\.displayScale) private var scale
+    @State private var image: CGImage?
+
+    var body: some View {
+        ZStack(alignment: .bottomLeading) {
+            Color.clear.aspectRatio(16 / 9, contentMode: .fit)
             VStack(alignment: .leading, spacing: 3) {
-                Text(verbatim: title).font(.headline)
+                Text(verbatim: title).font(.title3.bold())
                 if let subtitle {
-                    Text(verbatim: subtitle).font(.subheadline).foregroundStyle(.secondary)
+                    Text(verbatim: subtitle).font(.subheadline).foregroundStyle(.white.opacity(0.9))
                 }
+            }
+            .foregroundStyle(.white)
+            .shadow(color: .black.opacity(0.65), radius: 2, y: 1)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(16)
+            .padding(.top, 28)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background {
+                LinearGradient(stops: [
+                    .init(color: .clear, location: 0),
+                    .init(color: .black.opacity(0.18), location: 0.32),
+                    .init(color: .black.opacity(0.6), location: 1),
+                ], startPoint: .top, endPoint: .bottom)
             }
         }
-        .padding(.vertical, 3)
+        .background {
+            GeometryReader { proxy in
+                let width = Int((proxy.size.width * scale).rounded(.up))
+                Color(white: 0.2)
+                    .overlay {
+                        if let image {
+                            Image(decorative: image, scale: scale).resizable().scaledToFill()
+                        }
+                    }
+                    .task(id: width) {
+                        guard width > 0, let url = FigureArtwork.url(for: figure.id) else { return }
+                        let result = await FigureCardRenderer.shared.image(url, width: width)
+                        if !Task.isCancelled { image = result }
+                    }
+            }
+        }
+        .clipShape(.rect(cornerRadius: 18))
+    }
+}
+
+private actor FigureCardRenderer {
+    static let shared = FigureCardRenderer()
+    private let context = CIContext()
+    private let cache = NSCache<NSString, CGImage>()
+
+    func image(_ url: URL, width: Int) -> CGImage? {
+        let key = "\(url.lastPathComponent)-\(width)" as NSString
+        if let image = cache.object(forKey: key) { return image }
+        guard !Task.isCancelled, let source = CIImage(contentsOf: url) else { return nil }
+        let scale = min(1, CGFloat(width) / source.extent.width)
+        let input = source.transformed(by: .init(scaleX: scale, y: scale))
+        let bounds = input.extent.integral
+        // Core Image's origin is at the bottom. White applies the maximum radius.
+        let mask = CIFilter.smoothLinearGradient()
+        mask.point0 = CGPoint(x: 0, y: bounds.height * 0.48)
+        mask.point1 = .zero
+        mask.color0 = .black
+        mask.color1 = .white
+        let blur = CIFilter.maskedVariableBlur()
+        blur.inputImage = input.clampedToExtent()
+        blur.mask = mask.outputImage?.cropped(to: bounds)
+        blur.radius = Float(bounds.height * 0.009)
+        guard let image = context.createCGImage(blur.outputImage ?? input, from: bounds) else { return nil }
+        cache.setObject(image, forKey: key, cost: image.bytesPerRow * image.height)
+        return image
     }
 }
 

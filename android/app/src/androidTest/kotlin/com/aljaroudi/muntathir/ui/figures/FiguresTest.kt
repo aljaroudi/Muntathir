@@ -10,6 +10,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import com.aljaroudi.muntathir.FakeLocator
 import com.aljaroudi.muntathir.MainActivity
@@ -54,7 +55,23 @@ class FiguresTest {
         compose.onNodeWithTag("tab-tools").performClick()
         compose.onNodeWithTag("figures").performClick()
         waitFor("figure-prophet-muhammad")
-        compose.onNodeWithTag("search-field").performTextInput("Hasan")
+
+        fun waitForCard() =
+            compose.waitUntil(10_000) {
+                compose
+                    .onAllNodes(hasTestTag("figure-card-prophet-muhammad"), useUnmergedTree = true)
+                    .fetchSemanticsNodes()
+                    .isNotEmpty()
+            }
+
+        val search = compose.onNodeWithTag("search-field")
+        waitForCard()
+        search.performTextInput("Hasan")
+        waitFor("figure-hasan-ibn-ali")
+        search.performTextClearance()
+        compose.onNodeWithTag("figures-list").performScrollToNode(hasTestTag("figure-prophet-muhammad"))
+        waitForCard()
+        search.performTextInput("Hasan")
         waitFor("figure-hasan-ibn-ali")
         compose.waitUntil(10_000) {
             compose

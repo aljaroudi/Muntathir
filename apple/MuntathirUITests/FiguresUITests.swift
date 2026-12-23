@@ -1,6 +1,28 @@
 import XCTest
 
 final class FiguresUITests: XCTestCase {
+    @MainActor func testBrowserCardsBecomeCompactSearchResults() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        try launchWithFigures(app)
+        app.openTool("figures")
+        let prophet = app.buttons["figure-prophet-muhammad"]
+        XCTAssertTrue(prophet.waitForExistence(timeout: 10))
+        XCTAssertGreaterThan(prophet.frame.height, 150)
+        let field = app.searchFields.firstMatch
+        if !field.isHittable { app.buttons["Search"].firstMatch.tap() }
+        field.tap()
+        field.typeText("Hasan\n")
+        let hasan = app.buttons["figure-hasan-ibn-ali"]
+        XCTAssertTrue(hasan.waitForExistence(timeout: 5))
+        XCTAssertLessThan(hasan.frame.height, 120)
+        field.tap()
+        field.buttons["Clear text"].tap()
+        XCTAssertTrue(prophet.waitForExistence(timeout: 5))
+        XCTAssertGreaterThan(prophet.frame.height, 150)
+    }
+
     @MainActor func testLaqabDisclosureInArabic() throws {
         try checkLaqabDisclosure(language: "ar", locale: "ar_SA",
                                  more: "عرض المزيد", fewer: "عرض أقل")
@@ -18,7 +40,11 @@ final class FiguresUITests: XCTestCase {
             format: "elementType IN %@", [XCUIElement.ElementType.button.rawValue, XCUIElement.ElementType.staticText.rawValue]
         ))
         let hasan = rows["figure-hasan-ibn-ali"].firstMatch
-        XCTAssertTrue(hasan.waitForExistence(timeout: 10))
+        XCTAssertTrue(rows["figure-prophet-muhammad"].firstMatch.waitForExistence(timeout: 10))
+        for _ in 0 ..< 4 where !hasan.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertTrue(hasan.isHittable)
         hasan.tap()
 
         let showMore = app.buttons[more]
@@ -45,6 +71,10 @@ final class FiguresUITests: XCTestCase {
         if !husayn.exists || !husayn.isHittable {
             app.navigationBars.buttons.firstMatch.tap()
         }
+        for _ in 0 ..< 4 where !husayn.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertTrue(husayn.isHittable)
         husayn.tap()
         XCTAssertTrue(app.descendants(matching: .any)["figure-profile-husayn-ibn-ali"].firstMatch.waitForExistence(timeout: 5))
         for _ in 0 ..< 10 where !showMore.isHittable {
