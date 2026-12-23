@@ -201,6 +201,7 @@
     <string name="month_starts">مہینے کی ابتدا</string>
     <string name="month_starts_must_preserve_29_or_30_day_months">مہینوں کی ابتدا ایسی ہو کہ ہر مہینہ ۲۹ یا ۳۰ دن کا رہے۔</string>
     <string name="mother">والدہ</string>
+    <string name="mother_of_x">%s کی والدہ</string>
     <string name="muntathir">منتظر</string>
     <string name="mushaf">مصحف</string>
     <string name="mute">خاموش کریں</string>

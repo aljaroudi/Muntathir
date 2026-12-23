@@ -52,7 +52,7 @@ nonisolated struct TodayPageGeometry: Equatable, Sendable {
         var result = Self()
         if #available(iOS 27.1, macOS 27.1, *),
            let region = proxy.reservedRegions(kind: .division, options: .includeInactive)
-           .first(where: { $0.frame.height > $0.frame.width && $0.frame.width > 0 })
+               .first(where: { $0.frame.height > $0.frame.width && $0.frame.width > 0 })
         {
             // Scrolling changes vertical coordinates, but only the horizontal fold affects these columns.
             result.division = CGRect(x: region.frame.minX, y: 0, width: region.frame.width, height: 0)
@@ -91,7 +91,7 @@ nonisolated struct HorizontalFold: Equatable, Sendable {
         var result = Self()
         if #available(iOS 27.1, macOS 27.1, *),
            let region = proxy.reservedRegions(kind: .division, options: .includeInactive)
-           .first(where: { $0.frame.width > $0.frame.height && $0.frame.height > 0 })
+               .first(where: { $0.frame.width > $0.frame.height && $0.frame.height > 0 })
         {
             result.span = region.frame.minY ... region.frame.maxY
             result.active = region.isActive

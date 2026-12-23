@@ -109,8 +109,9 @@ final class ReadingAppearanceUITests: XCTestCase {
     }
 }
 
+@MainActor
 extension ReadingAppearanceUITests {
-    @MainActor func testContentsAndSizePanelFitViewport() {
+    func testContentsAndSizePanelFitViewport() {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "--ui-testing-hadith-fixture", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()

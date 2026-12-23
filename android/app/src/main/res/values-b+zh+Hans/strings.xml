@@ -200,6 +200,7 @@
     <string name="month_starts">月份开始日期</string>
     <string name="month_starts_must_preserve_29_or_30_day_months">月份起始日期必须确保每月为 29 或 30 天。</string>
     <string name="mother">母亲</string>
+    <string name="mother_of_x">%s的母亲</string>
     <string name="muntathir">Muntathir</string>
     <string name="mushaf">穆斯哈夫</string>
     <string name="mute">关闭提醒</string>

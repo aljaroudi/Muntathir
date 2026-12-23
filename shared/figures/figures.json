@@ -39,8 +39,15 @@
         "amina-bint-wahb",
         "fatima-bint-asad",
         "khadija-bint-khuwaylid",
-        "fatima-bint-al-hasan",
-        "umm-al-banin"
+        "umm-al-banin",
+        "fatima-bint-al-hasan"
+      ],
+      "mother_of": [
+        "prophet-muhammad",
+        "ali-ibn-abi-talib",
+        "fatima-al-zahra",
+        "abbas-ibn-ali",
+        "muhammad-al-baqir"
       ]
     },
     {
@@ -93,8 +100,7 @@
       "id": "otherCompanions",
       "figure_ids": [
         "hani-ibn-urwa",
-        "jabir-ibn-abdullah",
-        "ali-ibn-muhammad-al-samarri"
+        "jabir-ibn-abdullah"
       ],
       "sort_by_name": true
     }
@@ -3329,51 +3335,6 @@
                 "source_id": "wikishia-fatima-husayn",
                 "locator": "Infobox",
                 "quote": "Demise Around 117 /735-6"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "ali-ibn-muhammad-al-samarri",
-      "verified": true,
-      "display_names": {
-        "ar": "علي بن محمد السمري",
-        "en": "Ali ibn Muhammad al-Samarri"
-      },
-      "names": {
-        "en": {
-          "title": [
-            "Fourth Deputy"
-          ],
-          "name": "Ali"
-        },
-        "ar": {
-          "title": [
-            "السفير الرابع"
-          ],
-          "name": "علي"
-        }
-      },
-      "gender": "male",
-      "birth": {
-        "dates": []
-      },
-      "death": {
-        "dates": [
-          {
-            "era": "AH",
-            "precision": "exact",
-            "year": 329,
-            "month": 8,
-            "day": 15,
-            "original": "Sha’ban 15, 329 AH",
-            "status": "accepted",
-            "citations": [
-              {
-                "source_id": "sistani-1447",
-                "locator": "p. 21, 15 Sha’ban, death of the Fourth Deputy"
               }
             ]
           }

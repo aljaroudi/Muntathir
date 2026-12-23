@@ -77,7 +77,7 @@ struct FigureBrowser: View {
                                     let card = false
                                 #endif
                                 AdaptiveLink(route: .profile(person.id), search: (submitted, .figures)) {
-                                    FigureBrowserLabel(figure: person, card: card)
+                                    FigureBrowserLabel(figure: person, card: card, child: section.childByMother[person.id])
                                 }
                                 #if os(iOS)
                                 .navigationLinkIndicatorVisibility(card ? .hidden : .automatic)
@@ -358,10 +358,12 @@ private struct FigureBrowserLabel: View {
     @State private var thumbnail: CGImage?
     let figure: Figure
     var card = false
+    var child: Figure?
 
     var body: some View {
         let title = figure.title(locale)
-        let subtitle = (figure.names(.full, locale: locale) + figure.names(.kunya, locale: locale))
+        let subtitle = child.map { String(localized: "Mother of \($0.title(locale))", locale: locale) }
+            ?? (figure.names(.full, locale: locale) + figure.names(.kunya, locale: locale))
             .first { !$0.isEmpty && $0 != title }
         if card {
             FigureCard(figure: figure, title: title, subtitle: subtitle)

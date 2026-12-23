@@ -91,7 +91,7 @@ struct Figure: Decodable, Identifiable, Sendable {
         displayNames = try data.decode([String: String].self, forKey: .displayNames)
         names = try data.decode([String: Names].self, forKey: .names)
         notes = try data.decodeIfPresent([String: String].self, forKey: .notes)
-        /// Installed asset packs may still have separate date and place fields.
+        // Installed asset packs may still have separate date and place fields.
         func event(_ key: CodingKeys, _ dates: CodingKeys, _ place: CodingKeys) throws -> LifeEvent {
             try data.decodeIfPresent(LifeEvent.self, forKey: key) ?? LifeEvent(
                 dates: data.decode([FigureDate].self, forKey: dates),
@@ -283,11 +283,13 @@ struct FigureLibrary: Sendable {
         let id: String
         let figureIds: [String]
         var sortByName: Bool?
+        var motherOf: [String]?
     }
 
     struct BrowserSection: Identifiable {
         let id: String
         let figures: [Figure]
+        var childByMother: [String: Figure] = [:]
     }
 
     private struct Source: Decodable, Sendable {
@@ -385,7 +387,15 @@ struct FigureLibrary: Sendable {
             if group.sortByName == true {
                 figures.sort { $0.title(locale).compare($1.title(locale), locale: locale) == .orderedAscending }
             }
-            return BrowserSection(id: group.id, figures: figures)
+            var section = BrowserSection(id: group.id, figures: figures)
+            for childID in group.motherOf ?? [] {
+                for claim in parents[childID, default: []] where claim.isDefault {
+                    if let mother = claim.motherId {
+                        section.childByMother[mother] = byID[childID]
+                    }
+                }
+            }
+            return section
         }
     }
 

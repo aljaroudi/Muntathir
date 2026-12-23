@@ -206,6 +206,7 @@
     <string name="month_starts">Month starts</string>
     <string name="month_starts_must_preserve_29_or_30_day_months">Month starts must preserve 29 or 30 day months.</string>
     <string name="mother">Mother</string>
+    <string name="mother_of_x">Mother of %s</string>
     <string name="muntathir">Muntathir</string>
     <string name="mushaf">Mushaf</string>
     <string name="mute">Mute</string>

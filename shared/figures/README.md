@@ -15,6 +15,7 @@ Keep additive fields optional. For incompatible changes, bump the version and sh
 
 - Give each person a permanent, unique ID (for example `prophet-muhammad`). Names are never identifiers.
 - Set `verified: true` after review. Unverified people, and any relationships that involve them, are hidden from the app and the web feed.
+- For mother subtitles, list the featured child IDs in the group’s `mother_of`. Apps match each child to her or his mother by parentage, independent of row position.
 - Add every figure's ID to exactly one `browser_groups[].figure_ids`. The group order sets the section order. Within a section, the apps follow the listed IDs unless `sort_by_name` is true, in which case they sort by localized display name.
 - Add relatives even when little is known about them. Use empty arrays for unknown values, and never invent them.
 - `display_names`, `notes`, `birth.place`, and `death.place` map language tags to text.

@@ -440,8 +440,9 @@ extension CalendarTests {
     }
 }
 
+@MainActor
 extension CalendarTests {
-    @MainActor @Test func futureCalendarDatesRequireMatchingConfirmation() throws {
+    @Test func futureCalendarDatesRequireMatchingConfirmation() throws {
         for zoneID in ["Asia/Riyadh", "America/New_York"] {
             let zone = try #require(TimeZone(identifier: zoneID))
             let base = try CalendarEngine(timeZone: zone)
@@ -459,7 +460,7 @@ extension CalendarTests {
         }
     }
 
-    @MainActor @Test func calendarInitialPositionStaysInsideSelectedYear() {
+    @Test func calendarInitialPositionStaysInsideSelectedYear() {
         let month = HijriMonth(year: 1448, month: 12)
         let next = ResolvedDay(month: month, day: 18, provenance: .calculated, sourceID: nil)
         let nextYear = ResolvedDay(month: month.advanced(1), day: 2, provenance: .calculated, sourceID: nil)
@@ -469,7 +470,7 @@ extension CalendarTests {
         #expect(CalendarScreen.initialTarget(year: 1447, currentMonth: month, nextDay: next) == "calendar-month-1447-1")
     }
 
-    @MainActor @Test func calendarJumpUsesNextEventOrMonthHeading() throws {
+    @Test func calendarJumpUsesNextEventOrMonthHeading() throws {
         let engine = try CalendarEngine(timeZone: zone)
         let month = HijriMonth(year: 1448, month: 9)
         let day = ResolvedDay(month: month, day: 2, provenance: .calculated, sourceID: nil)

@@ -73,7 +73,7 @@
                 let glyph = layout.glyphIndex(for: location, in: container)
                 guard glyph < layout.numberOfGlyphs,
                       layout.boundingRect(forGlyphRange: NSRange(location: glyph, length: 1), in: container)
-                      .insetBy(dx: -2, dy: -2).contains(location) else { return [] }
+                          .insetBy(dx: -2, dy: -2).contains(location) else { return [] }
                 let offset = layout.characterIndexForGlyph(at: glyph)
                 return parent.highlights.filter { highlight in
                     parent.ranges(for: highlight).contains { NSLocationInRange(offset, $0) }

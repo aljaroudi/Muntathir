@@ -54,8 +54,9 @@ private final class FeedURLProtocol: URLProtocol, @unchecked Sendable {
     }
 }
 
+@MainActor
 extension FeedClientTests {
-    @MainActor @Test func backgroundRefreshAppliesSampleJSONAndRecoversCache() async throws {
+    @Test func backgroundRefreshAppliesSampleJSONAndRecoversCache() async throws {
         let fixture = try #require(Bundle(for: FixtureBundle.self).url(forResource: "corrections-v1", withExtension: "json"))
         let good = try Data(contentsOf: fixture)
         let row = try #require(CorrectionsFeed.decode(good).announcements.first)
@@ -103,8 +104,9 @@ extension FeedClientTests {
 
 private final class FixtureBundle: NSObject {}
 
+@MainActor
 extension FeedClientTests {
-    @MainActor @Test func conflictingRefreshPreservesLastAppliedCalendar() async throws {
+    @Test func conflictingRefreshPreservesLastAppliedCalendar() async throws {
         let suite = "FeedConflict.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
@@ -133,8 +135,9 @@ extension FeedClientTests {
     }
 }
 
+@MainActor
 extension FeedClientTests {
-    @MainActor @Test func staleResponseCannotOverwriteChangedPreferences() async throws {
+    @Test func staleResponseCannotOverwriteChangedPreferences() async throws {
         let suite = "FeedStale.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suite))
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -165,8 +168,9 @@ extension FeedClientTests {
     }
 }
 
+@MainActor
 extension FeedClientTests {
-    @MainActor @Test func incompatibleAdjustmentKeepsSavedCalendar() async throws {
+    @Test func incompatibleAdjustmentKeepsSavedCalendar() async throws {
         let suite = "SourceConflict.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }

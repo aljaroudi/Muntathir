@@ -210,6 +210,7 @@
     <string name="month_starts">بداية الشهر</string>
     <string name="month_starts_must_preserve_29_or_30_day_months">يجب أن تحافظ بدايات الشهور على طول ٢٩ أو ٣٠ يومًا.</string>
     <string name="mother">الأم</string>
+    <string name="mother_of_x">أم %s</string>
     <string name="muntathir">منتظِر</string>
     <string name="mushaf">المصحف</string>
     <string name="mute">كتم</string>

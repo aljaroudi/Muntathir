@@ -74,8 +74,9 @@ struct HadithTextTests {
 
 private final class HadithLayoutFixtures {}
 
+@MainActor
 extension HadithTextTests {
-    @MainActor @Test func narrationLayoutKeepsSourceOffsets() throws {
+    @Test func narrationLayoutKeepsSourceOffsets() throws {
         let url = try #require(Bundle(for: HadithLayoutFixtures.self).url(forResource: "hadith-layout", withExtension: "json"))
         for row in try JSONDecoder().decode([[String]].self, from: Data(contentsOf: url)) {
             let source = row[0], layout = HadithLayout(source)

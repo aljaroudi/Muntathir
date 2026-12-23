@@ -201,6 +201,7 @@
     <string name="month_starts">آغاز ماه</string>
     <string name="month_starts_must_preserve_29_or_30_day_months">آغاز ماه‌ها باید طول هر ماه را ۲۹ یا ۳۰ روز نگه دارد.</string>
     <string name="mother">مادر</string>
+    <string name="mother_of_x">مادر %s</string>
     <string name="muntathir">منتظر</string>
     <string name="mushaf">مصحف</string>
     <string name="mute">بی‌صدا</string>

@@ -1,20 +1,21 @@
 import XCTest
 
+@MainActor
 extension XCUIApplication {
     /// System overflow menus can expose just the localized label on iOS 27.
     /// These reader tests explicitly launch with English as the app language.
-    @MainActor func readerMenuButton(_ identifier: String, label: String) -> XCUIElement {
+    func readerMenuButton(_ identifier: String, label: String) -> XCUIElement {
         buttons.matching(NSPredicate(format: "identifier == %@ OR label == %@", identifier, label)).firstMatch
     }
 
     /// A narration's actions: the system overflow menu from iOS 27, or the reader's own menu before it.
-    @MainActor var hadithActions: XCUIElement {
+    var hadithActions: XCUIElement {
         buttons.matching(NSPredicate(format: "identifier IN %@", ["hadith-actions", "TopOverflowBarButtonItem"])).firstMatch
     }
 
     /// With a tab sidebar (iPad, unfolded Duo), tabs and tools are sidebar rows and there is no Tools tab.
     /// The floating tab bar shows `ToggleSideBar`; the open sidebar shows `ToggleSidebar`.
-    @MainActor var usesTabSidebar: Bool {
+    var usesTabSidebar: Bool {
         // Poll for either layout's marker; the Settings sheet hides the tab bar but shows Done.
         let deadline = Date.now.addingTimeInterval(15)
         repeat {
@@ -28,14 +29,14 @@ extension XCUIApplication {
         return false
     }
 
-    @MainActor func showTabSidebar() {
+    func showTabSidebar() {
         let hide = buttons["ToggleSidebar"]
         guard !hide.exists else { return }
         buttons["ToggleSideBar"].tap()
         XCTAssertTrue(hide.waitForExistence(timeout: 5))
     }
 
-    @MainActor private func selectMainTab(_ identifier: String) {
+    private func selectMainTab(_ identifier: String) {
         let labels = [
             "square.grid.2x2": ["الأدوات", "Werkzeuge", "Tools", "Herramientas", "ابزارها", "Outils", "Alat", "Strumenti", "ツール", "Alatan", "Инструменты", "Araçlar", "اوزار", "工具"],
             "sun.max": ["اليوم", "Heute", "Today", "Hoy", "امروز", "Aujourd’hui", "Hari ini", "Oggi", "今日", "Сегодня", "Bugün", "آج", "今天"],
@@ -48,7 +49,7 @@ extension XCUIApplication {
     }
 
     /// Reveals a tool in the sidebar or the Tools tab, including in short landscape windows.
-    @MainActor func revealTool(_ identifier: String) -> XCUIElement {
+    func revealTool(_ identifier: String) -> XCUIElement {
         let row: XCUIElement
         let list: XCUIElement
         if usesTabSidebar {
@@ -74,11 +75,11 @@ extension XCUIApplication {
         return row
     }
 
-    @MainActor func openTool(_ identifier: String) {
+    func openTool(_ identifier: String) {
         revealTool(identifier).tap()
     }
 
-    @MainActor func openSettingsFromTools() {
+    func openSettingsFromTools() {
         // With a sidebar, Settings is its own tab, opened from the sidebar's bottom bar.
         if usesTabSidebar {
             showTabSidebar()
@@ -98,7 +99,7 @@ extension XCUIApplication {
     }
 
     /// Opens a page of Settings, such as `settings-prayers`, from either settings layout.
-    @MainActor func openSettingsPage(_ identifier: String) {
+    func openSettingsPage(_ identifier: String) {
         openSettingsFromTools()
         // The split layout labels page rows with static texts; the single list uses buttons.
         let page = usesTabSidebar ? staticTexts[identifier] : buttons[identifier]
@@ -111,7 +112,7 @@ extension XCUIApplication {
     }
 
     /// Dismisses the Settings sheet from any of its pages; with a sidebar, Settings is a tab and stays open.
-    @MainActor func closeSettings() {
+    func closeSettings() {
         guard !usesTabSidebar else { return }
         let done = buttons["settings-done"]
         let back = navigationBars.buttons["BackButton"]
@@ -124,7 +125,7 @@ extension XCUIApplication {
         }
     }
 
-    @MainActor func leaveSettings(for tab: String = "sun.max") {
+    func leaveSettings(for tab: String = "sun.max") {
         closeSettings()
         selectMainTab(tab)
     }

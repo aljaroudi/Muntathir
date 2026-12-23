@@ -47,8 +47,7 @@ import WidgetKit
             attemptedAt = nil
             isLoading = false
         }
-        guard !isLoading, force || fetchedAt == nil || now.timeIntervalSince(fetchedAt!) >= 900 else { return }
-        guard force || attemptedAt == nil || now.timeIntervalSince(attemptedAt!) >= 300 else { return }
+        guard !isLoading, force || fetchedAt == nil || now.timeIntervalSince(fetchedAt!) >= 900, force || attemptedAt == nil || now.timeIntervalSince(attemptedAt!) >= 300 else { return }
         attemptedAt = now
         let id = UUID()
         requestID = id

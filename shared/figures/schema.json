@@ -24,6 +24,12 @@
             "type": "boolean",
             "default": false
           },
+          "mother_of": {
+            "description": "Child IDs whose accepted biological mothers receive a relationship subtitle.",
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string" }
+          },
           "figure_ids": {
             "type": "array",
             "uniqueItems": true,

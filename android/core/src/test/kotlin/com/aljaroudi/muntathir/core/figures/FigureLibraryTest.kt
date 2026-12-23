@@ -255,6 +255,17 @@ class FigureLibraryTest {
                 val names = group.figures.map { it.title(locale) }
                 assertEquals(names.sortedWith(collator), names)
             }
+            val mothers = groups.single { it.id == "mothersOfInfallibles" }
+            assertEquals(
+                listOf(
+                    "prophet-muhammad",
+                    "ali-ibn-abi-talib",
+                    "fatima-al-zahra",
+                    "abbas-ibn-ali",
+                    "muhammad-al-baqir",
+                ),
+                mothers.figures.map { mothers.childByMother[it.id]?.id },
+            )
             val curated = groups.filterNot { it.id in alphabetical }
             assertEquals(
                 listOf(
@@ -278,8 +289,8 @@ class FigureLibraryTest {
                         "amina-bint-wahb",
                         "fatima-bint-asad",
                         "khadija-bint-khuwaylid",
-                        "fatima-bint-al-hasan",
                         "umm-al-banin",
+                        "fatima-bint-al-hasan",
                     ),
                     listOf("prophet-ibrahim", "prophet-isa", "prophet-musa", "prophet-nuh"),
                 ),

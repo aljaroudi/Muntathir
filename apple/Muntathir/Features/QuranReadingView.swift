@@ -82,8 +82,7 @@ struct QuranReadingView: View {
     }
 
     private func updatePosition(_ surah: Int, _ verse: Int) {
-        guard !showingResults else { return }
-        guard position?.surah != surah || position?.verse != verse else { return }
+        guard !showingResults, position?.surah != surah || position?.verse != verse else { return }
         position = (surah, verse)
     }
 }

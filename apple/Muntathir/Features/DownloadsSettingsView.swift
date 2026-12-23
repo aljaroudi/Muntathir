@@ -241,14 +241,15 @@ private struct LibraryStatus: Identifiable {
     }
 }
 
+@MainActor
 extension LibraryStatus {
-    @MainActor init(library: DownloadLibrary, hadith: HadithAssetStore) {
+    init(library: DownloadLibrary, hadith: HadithAssetStore) {
         self.init(library: library, bytes: hadith.hasLocalAsset ? hadith.installedBytes : nil, downloading: hadith.isDownloading,
                   progress: hadith.downloadProgress, busy: hadith.busy || hadith.state == .checking,
                   failed: hadith.state == .failed || hadith.state == .incompatible)
     }
 
-    @MainActor init(library: DownloadLibrary, pack: LibraryPackStore<some LibraryPackReader>) {
+    init(library: DownloadLibrary, pack: LibraryPackStore<some LibraryPackReader>) {
         self.init(library: library, bytes: pack.state == .ready ? pack.installedBytes : nil, downloading: pack.state == .downloading,
                   progress: pack.progress, busy: pack.busy || pack.state == .checking,
                   failed: pack.state == .failed || pack.state == .incompatible)

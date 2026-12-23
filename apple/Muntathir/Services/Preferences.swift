@@ -169,9 +169,8 @@ struct Preferences: Codable, Equatable, Sendable {
     }
 
     func receiveSyncedPreferences(_ data: Data) {
-        guard let incoming = try? JSONDecoder().decode(Preferences.self, from: data), incoming.isValid else { return }
-        guard (try? CalendarEngine(timeZone: location?.timeZone ?? .current,
-                                   offsets: incoming.monthOffsets, confirmed: confirmations.map(\.correction))) != nil else { return }
+        guard let incoming = try? JSONDecoder().decode(Preferences.self, from: data), incoming.isValid, (try? CalendarEngine(timeZone: location?.timeZone ?? .current,
+                                                                                                                             offsets: incoming.monthOffsets, confirmed: confirmations.map(\.correction))) != nil else { return }
         calendarRevision += 1
         preferences = incoming
         if let normalized = try? JSONEncoder().encode(incoming) {

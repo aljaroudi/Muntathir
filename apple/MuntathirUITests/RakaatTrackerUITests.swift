@@ -131,8 +131,9 @@ final class RakaatTrackerUITests: XCTestCase {
     }
 }
 
+@MainActor
 extension RakaatTrackerUITests {
-    @MainActor func testPlacementDiagramLayouts() {
+    func testPlacementDiagramLayouts() {
         for (name, arguments) in [
             ("System appearance", []),
             ("Arabic", ["-AppleLanguages", "(ar)", "-AppleLocale", "ar_SA"]),
@@ -149,10 +150,11 @@ extension RakaatTrackerUITests {
     }
 }
 
+@MainActor
 extension XCUIApplication {
     /// Picks a rakaat count from the Other menu. Menu items lose their identifiers on iOS 27,
     /// so this also matches the item's title: the count in the app's locale.
-    @MainActor func chooseRakaat(_ target: Int) {
+    func chooseRakaat(_ target: Int) {
         buttons["rakaat-other"].tap()
         let locale = Locale(identifier: launchArguments.contains("(ar)") ? "ar_SA" : "en_US")
         let item = buttons.matching(NSPredicate(format: "identifier == %@ OR label CONTAINS %@",

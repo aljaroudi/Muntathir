@@ -205,8 +205,9 @@ private actor RulingsTestBackend: AssetPackBackend {
     }
 }
 
+@MainActor
 extension RulingsTests {
-    @MainActor @Test func lateUpdateCannotRestoreRemovedLibrary() async throws {
+    @Test func lateUpdateCannotRestoreRemovedLibrary() async throws {
         let fixture = try RulingsFixture()
         defer { fixture.remove() }
         let root = URL.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
@@ -230,7 +231,7 @@ extension RulingsTests {
         #expect(reopened.state == .ready)
     }
 
-    @MainActor @Test func brokenRulingsUpdateIsSkippedAndCopyKept() async throws {
+    @Test func brokenRulingsUpdateIsSkippedAndCopyKept() async throws {
         let fixture = try RulingsFixture()
         defer { fixture.remove() }
         let root = URL.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)

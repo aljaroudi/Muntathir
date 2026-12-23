@@ -13,6 +13,39 @@ struct PrayerGuideStep: Decodable {
     let from, to: Double
     let speakAt: Double?
     let phrases: [Phrase]
+
+    /// The pack uses English labels as audio keys. Keep the localized literals visible to Xcode.
+    var localizedLabel: LocalizedStringResource? {
+        switch label {
+        case "Stand": "Stand"
+        case "Opening takbīr": "Opening takbīr"
+        case "Recite al-Fātiḥah": "Recite al-Fātiḥah"
+        case "Example sūrah · Al-Ikhlāṣ (112)": "Example sūrah · Al-Ikhlāṣ (112)"
+        case "Takbīr": "Takbīr"
+        case "Bow": "Bow"
+        case "Stand upright": "Stand upright"
+        case "First prostration": "First prostration"
+        case "Sit upright": "Sit upright"
+        case "Second prostration": "Second prostration"
+        case "Sit after prostration": "Sit after prostration"
+        case "Rise to stand": "Rise to stand"
+        case "Qunūt": "Qunūt"
+        case "Final tashahhud": "Final tashahhud"
+        case "Salām": "Salām"
+        case "Tashahhud": "Tashahhud"
+        case "Prepare to rise": "Prepare to rise"
+        case "Recite the four tasbīḥāt": "Recite the four tasbīḥāt"
+        default: nil
+        }
+    }
+
+    var labelText: Text {
+        if let localizedLabel {
+            Text(localizedLabel)
+        } else {
+            Text(verbatim: label)
+        }
+    }
 }
 
 struct PrayerGuideView: View {
@@ -260,7 +293,7 @@ private struct PrayerPlayer: View {
             }
             .labelsHidden()
             .accessibilityIdentifier("prayer-position")
-            .accessibilityValue(Text(LocalizedStringKey(timeline.segments[index].step.label)))
+            .accessibilityValue(timeline.segments[index].step.labelText)
 
             Text(Duration.seconds((position - timeline.duration).rounded(.down)).formatted(.time(pattern: .minuteSecond)))
                 .monospacedDigit()
@@ -369,7 +402,7 @@ private struct PrayerCaption: View {
                 Text("Rakʿah \(step.round) of \(rounds)")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                Text(LocalizedStringKey(step.label))
+                step.labelText
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(step.recommended ? Color.secondary : .primary)
                     .underline(differentiate && step.recommended)

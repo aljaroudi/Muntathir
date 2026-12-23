@@ -201,6 +201,7 @@
     <string name="month_starts">Ay başlangıcı</string>
     <string name="month_starts_must_preserve_29_or_30_day_months">Ay başlangıçları, ayların 29 veya 30 gün olmasını korumalıdır.</string>
     <string name="mother">Anne</string>
+    <string name="mother_of_x">%s adlı kişinin annesi</string>
     <string name="muntathir">Muntathir</string>
     <string name="mushaf">Mushaf</string>
     <string name="mute">Uyarıyı kapat</string>

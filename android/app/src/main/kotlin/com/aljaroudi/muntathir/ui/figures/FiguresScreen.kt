@@ -97,6 +97,7 @@ fun FiguresScreen(
                             FigureRow(
                                 figure,
                                 locale,
+                                child = section.childByMother[figure.id],
                                 card = section.id == "infallibles" && query.isBlank() && remote == null,
                                 modifier =
                                     Modifier
@@ -166,11 +167,13 @@ private fun FigureRow(
     locale: Locale,
     modifier: Modifier,
     card: Boolean = false,
+    child: Figure? = null,
 ) {
     val title = figure.title(locale)
     val subtitle =
-        (figure.names(Figure.NameKind.Full, locale) + figure.names(Figure.NameKind.Kunya, locale))
-            .firstOrNull { it.isNotBlank() && it != title }
+        child?.let { stringResource(R.string.mother_of_x, it.title(locale)) }
+            ?: (figure.names(Figure.NameKind.Full, locale) + figure.names(Figure.NameKind.Kunya, locale))
+                .firstOrNull { it.isNotBlank() && it != title }
     val artwork = rememberFigureArtwork(figure.id, thumbnail = !card)
     if (card) {
         val shadow =

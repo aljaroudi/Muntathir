@@ -200,6 +200,7 @@
     <string name="month_starts">月の開始日</string>
     <string name="month_starts_must_preserve_29_or_30_day_months">各月が29日または30日になるように月初を設定してください。</string>
     <string name="mother">母</string>
+    <string name="mother_of_x">%sの母</string>
     <string name="muntathir">Muntathir</string>
     <string name="mushaf">ムスハフ</string>
     <string name="mute">通知をオフ</string>

@@ -180,8 +180,9 @@ final class MuntathirUITests: XCTestCase {
     }
 }
 
+@MainActor
 extension MuntathirUITests {
-    @MainActor func testPrayerContextMenuPreservesRequiredVisibility() {
+    func testPrayerContextMenuPreservesRequiredVisibility() {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()

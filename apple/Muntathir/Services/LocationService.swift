@@ -74,8 +74,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         #endif
         guard CLLocationManager.headingAvailable() else {
             message = String(
-                localized:
-                "Compass unavailable. Use the bearing from true north."
+                localized: "Compass unavailable. Use the bearing from true north."
             )
             return
         }

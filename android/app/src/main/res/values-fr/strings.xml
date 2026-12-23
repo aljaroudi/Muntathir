@@ -201,6 +201,7 @@
     <string name="month_starts">Début du mois</string>
     <string name="month_starts_must_preserve_29_or_30_day_months">Les débuts de mois doivent conserver des mois de 29 ou 30 jours.</string>
     <string name="mother">Mère</string>
+    <string name="mother_of_x">Mère de %s</string>
     <string name="muntathir">Muntathir</string>
     <string name="mushaf">Mushaf</string>
     <string name="mute">Désactiver l’alerte</string>

@@ -3,6 +3,10 @@ import SwiftUI
 struct HadithLibraryView: View {
     @Bindable var assets: HadithAssetStore
     var supplications = false
+    private var libraryTitle: LocalizedStringKey {
+        supplications ? "Supplications" : "Hadith"
+    }
+
     @Environment(\.hadithSession) private var session
     @Environment(\.splitState) private var splitState
     @State private var operation: Task<Void, Never>?
@@ -54,7 +58,7 @@ struct HadithLibraryView: View {
             }
         } else {
             ContentUnavailableView {
-                Label(LocalizedStringKey(supplications ? "Supplications" : "Hadith"), systemImage: "books.vertical")
+                Label(libraryTitle, systemImage: "books.vertical")
             } description: {
                 switch assets.state {
                 case .checking:
@@ -95,7 +99,7 @@ struct HadithLibraryView: View {
                     .accessibilityIdentifier(supplications ? "supplications-download" : "hadith-download")
                 }
             }
-            .navigationTitle(LocalizedStringKey(supplications ? "Supplications" : "Hadith"))
+            .navigationTitle(libraryTitle)
             .alert("Unable to finish storage cleanup", isPresented: $assets.storageError) {
                 Button("OK", role: .cancel) {}
             } message: { Text(assets.storageErrorMessage) }

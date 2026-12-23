@@ -498,8 +498,9 @@ final class QuranUITests: XCTestCase {
     }
 }
 
+@MainActor
 extension QuranUITests {
-    @MainActor func testSurahHeadingsInBothDirections() {
+    func testSurahHeadingsInBothDirections() {
         for (language, _, largeText) in [
             ("en", "Tools", false),
             ("ar", "الأدوات", true),

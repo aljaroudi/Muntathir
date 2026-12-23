@@ -1710,32 +1710,6 @@
     ]
   },
   {
-    "id": "fourth-deputy-death",
-    "month": 8,
-    "day": 15,
-    "year": 329,
-    "title": {
-      "ar": "وفاة السفير الرابع",
-      "de": "Tod des vierten Gesandten",
-      "en": "Death of the Fourth Deputy",
-      "es": "Muerte de el cuarto diputado",
-      "fa": "وفات نائب چهارم",
-      "fr": "Décès de le quatrième député",
-      "id": "Wafat Wakil Keempat",
-      "it": "Morte di il quarto deputato",
-      "ja": "第四代代理人の死去",
-      "ms": "Kewafatan Wakil Keempat",
-      "ru": "Кончина четвёртого посланца",
-      "tr": "dördüncü sefir’nın vefatı",
-      "ur": "وفاتِ چوتھا سفیر",
-      "zh-Hans": "第四代特使逝世",
-      "zh-Hant": "第四代特使逝世"
-    },
-    "figure_ids": [
-      "ali-ibn-muhammad-al-samarri"
-    ]
-  },
-  {
     "id": "major-occultation",
     "month": 8,
     "day": 15,

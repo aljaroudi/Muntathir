@@ -201,6 +201,7 @@
     <string name="month_starts">Monatsbeginn</string>
     <string name="month_starts_must_preserve_29_or_30_day_months">Die Monatsanfänge müssen Monate mit 29 oder 30 Tagen erhalten.</string>
     <string name="mother">Mutter</string>
+    <string name="mother_of_x">Mutter von %s</string>
     <string name="muntathir">Muntathir</string>
     <string name="mushaf">Mushaf</string>
     <string name="mute">Alarm ausschalten</string>

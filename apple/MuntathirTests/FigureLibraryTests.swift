@@ -163,6 +163,10 @@ struct FigureLibraryTests {
                 let names = group.figures.map { $0.title(language) }
                 #expect(names == names.sorted { $0.compare($1, locale: language) == .orderedAscending })
             }
+            let mothers = try #require(groups.first { $0.id == "mothersOfInfallibles" })
+            #expect(mothers.figures.compactMap { mothers.childByMother[$0.id]?.id } == [
+                "prophet-muhammad", "ali-ibn-abi-talib", "fatima-al-zahra", "abbas-ibn-ali", "muhammad-al-baqir",
+            ])
             let curated = groups.filter { !alphabetical.contains($0.id) }
             #expect(curated.map { $0.figures.map(\.id) } == [
                 [
@@ -170,7 +174,7 @@ struct FigureLibraryTests {
                     "husayn-ibn-ali", "ali-zayn-al-abidin", "muhammad-al-baqir", "jafar-al-sadiq",
                     "musa-al-kadhim", "ali-al-ridha", "muhammad-al-jawad", "ali-al-hadi", "hasan-al-askari", "muhammad-al-mahdi",
                 ],
-                ["amina-bint-wahb", "fatima-bint-asad", "khadija-bint-khuwaylid", "fatima-bint-al-hasan", "umm-al-banin"],
+                ["amina-bint-wahb", "fatima-bint-asad", "khadija-bint-khuwaylid", "umm-al-banin", "fatima-bint-al-hasan"],
                 ["prophet-ibrahim", "prophet-isa", "prophet-musa", "prophet-nuh"],
             ])
         }

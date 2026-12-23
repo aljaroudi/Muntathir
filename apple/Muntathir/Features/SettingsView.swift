@@ -160,8 +160,7 @@ struct MonthConfirmationsSection: View {
                                 }
                             } else {
                                 model.error = String(
-                                    localized:
-                                    "Notifications are disabled. Enable them in system Settings."
+                                    localized: "Notifications are disabled. Enable them in system Settings."
                                 )
                             }
                         }

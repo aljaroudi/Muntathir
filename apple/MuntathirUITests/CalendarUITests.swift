@@ -236,8 +236,9 @@ final class CalendarUITests: XCTestCase {
     }
 }
 
+@MainActor
 extension CalendarUITests {
-    @MainActor func testCalendarSettingsOnlyExposeManualAdjustments() {
+    func testCalendarSettingsOnlyExposeManualAdjustments() {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
@@ -253,8 +254,9 @@ extension CalendarUITests {
     }
 }
 
+@MainActor
 extension CalendarUITests {
-    @MainActor func testMonthAdjustmentAtAccessibilityTextSize() {
+    func testMonthAdjustmentAtAccessibilityTextSize() {
         // German has the longest labels; Arabic large text is covered by testCalendarEventDatesAtAccessibilityTextSize.
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "-AppleLanguages", "(de)", "-AppleLocale", "de",

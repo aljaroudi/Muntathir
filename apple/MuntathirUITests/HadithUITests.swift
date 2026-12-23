@@ -246,8 +246,9 @@ final class HadithUITests: XCTestCase {
     }
 }
 
+@MainActor
 extension HadithUITests {
-    @MainActor func testHighlightsAndRestorationAfterTermination() {
+    func testHighlightsAndRestorationAfterTermination() {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "--ui-testing-hadith-fixture", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
@@ -305,7 +306,7 @@ extension HadithUITests {
         XCTAssertTrue(app.staticTexts["Saved Hadith note"].waitForExistence(timeout: 5))
     }
 
-    @MainActor func testHadithSharingOffersTextOrImage() {
+    func testHadithSharingOffersTextOrImage() {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "--ui-testing-hadith-fixture", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
@@ -335,8 +336,9 @@ extension HadithUITests {
     }
 }
 
+@MainActor
 extension HadithUITests {
-    @MainActor func testArabicFixtureAtAccessibilitySize() {
+    func testArabicFixtureAtAccessibilitySize() {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "--ui-testing-hadith-fixture", "-AppleLanguages", "(ar)", "-AppleLocale", "ar_SA", "-AppleInterfaceStyle", "Dark", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
         app.launch()
@@ -364,8 +366,9 @@ extension HadithUITests {
     }
 }
 
+@MainActor
 extension HadithUITests {
-    @MainActor func testLibrarySavedRowMatchesQuranPlacement() {
+    func testLibrarySavedRowMatchesQuranPlacement() {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "--ui-testing-hadith-fixture", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
@@ -382,8 +385,9 @@ extension HadithUITests {
     }
 }
 
+@MainActor
 extension HadithUITests {
-    @MainActor func testPartialHighlightReopensAtTheSavedPassage() {
+    func testPartialHighlightReopensAtTheSavedPassage() {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "--ui-testing-hadith-fixture", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
@@ -429,16 +433,18 @@ extension HadithUITests {
     }
 }
 
+@MainActor
 extension XCUIApplication {
-    @MainActor func openFirstHadithChapter() {
+    func openFirstHadithChapter() {
         let chapter = buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "hadith-chapter-")).firstMatch
         XCTAssertTrue(chapter.waitForExistence(timeout: 10))
         chapter.tap()
     }
 }
 
+@MainActor
 extension HadithUITests {
-    @MainActor func testContentsSearchBackNavigationAndNumberLookup() {
+    func testContentsSearchBackNavigationAndNumberLookup() {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "--ui-testing-hadith-fixture", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
@@ -506,8 +512,9 @@ extension HadithUITests {
     }
 }
 
+@MainActor
 extension HadithUITests {
-    @MainActor func testNativeRowsPreviewIntroductionAndNumberTitle() {
+    func testNativeRowsPreviewIntroductionAndNumberTitle() {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "--ui-testing-hadith-fixture", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
@@ -552,8 +559,9 @@ extension HadithUITests {
     }
 }
 
+@MainActor
 extension HadithUITests {
-    @MainActor func testListRestoresVisibleNarrationAfterRelaunch() throws {
+    func testListRestoresVisibleNarrationAfterRelaunch() throws {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "--ui-testing-hadith-fixture", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()

@@ -28,6 +28,15 @@ struct PrayerGuideReaderTests {
     private let source = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         .appending(path: "AssetPacks/PrayerGuide")
 
+    @Test @MainActor func everyLessonLabelHasALocalization() throws {
+        let content = try PrayerGuideContent(directory: source)
+        for steps in content.lessons.values {
+            for step in steps {
+                #expect(step.localizedLabel?.key == step.label)
+            }
+        }
+    }
+
     @Test func installsThePackFolder() async throws {
         let reader = PrayerGuideReader()
         try await reader.install(source)

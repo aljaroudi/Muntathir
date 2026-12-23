@@ -312,6 +312,7 @@ class FigureLibrary(
     data class BrowserSection(
         val id: String,
         val figures: List<Figure>,
+        val childByMother: Map<String, Figure> = emptyMap(),
     )
 
     @Serializable
@@ -319,6 +320,7 @@ class FigureLibrary(
         val id: String,
         @SerialName("figure_ids") val figureIds: List<String>,
         @SerialName("sort_by_name") val sortByName: Boolean = false,
+        @SerialName("mother_of") val motherOf: List<String> = emptyList(),
     )
 
     @Serializable
@@ -435,7 +437,16 @@ class FigureLibrary(
             val figures = group.figureIds.filter { it in matches }.mapNotNull { byID[it] }
             if (figures.isEmpty()) return@mapNotNull null
             val ordered = if (group.sortByName) figures.sortedWith(byName) else figures
-            BrowserSection(group.id, ordered)
+            val childByMother =
+                buildMap {
+                    for (childId in group.motherOf) {
+                        val child = byID[childId] ?: continue
+                        for (claim in parents[childId].orEmpty()) {
+                            if (claim.isDefault) claim.motherId?.let { put(it, child) }
+                        }
+                    }
+                }
+            BrowserSection(group.id, ordered, childByMother)
         }
     }
 

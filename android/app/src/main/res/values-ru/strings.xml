@@ -203,6 +203,7 @@
     <string name="month_starts">Начало месяца</string>
     <string name="month_starts_must_preserve_29_or_30_day_months">Начала месяцев должны сохранять длительность каждого месяца в 29 или 30 дней.</string>
     <string name="mother">Мать</string>
+    <string name="mother_of_x">Мать — %s</string>
     <string name="muntathir">Muntathir</string>
     <string name="mushaf">Мусхаф</string>
     <string name="mute">Отключить оповещение</string>

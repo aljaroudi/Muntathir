@@ -774,7 +774,15 @@ struct HadithLoadError: View {
     let retry: () -> Void
     var body: some View {
         ContentUnavailableView {
-            Label(LocalizedStringKey(supplications ? "Unable to load supplications" : "Unable to load Hadith"), systemImage: "exclamationmark.triangle")
+            Label {
+                if supplications {
+                    Text("Unable to load supplications")
+                } else {
+                    Text("Unable to load Hadith")
+                }
+            } icon: {
+                Image(systemName: "exclamationmark.triangle")
+            }
         } description: {
             Text("Please try again.")
         } actions: {

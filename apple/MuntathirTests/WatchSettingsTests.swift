@@ -43,7 +43,7 @@ struct WatchSettingsTests {
         #expect(watch.prayers.nextPrayer(after: maghrib.date)?.name == .fajr)
     }
 
-    @Test func invalidLocationIsRejected() throws {
+    @Test func invalidLocationIsRejected() {
         var settings = WatchSettings(prayers: .init(location: location, method: .tehran, hiddenPrayers: []), calendar: .init())
         settings.prayers.location = .init(latitude: 100, longitude: 39, countryCode: "SA", timeZoneID: "Asia/Riyadh")
         #expect(throws: (any Error).self) { try WatchSettings.decode(settings.encoded()) }
