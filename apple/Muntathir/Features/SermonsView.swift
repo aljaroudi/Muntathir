@@ -444,11 +444,12 @@ private struct SermonReader: View {
 
     /// Lays out text in its own direction; `marked` adds a leading accent bar that sets translations apart from the Arabic.
     private func passage(_ text: String, segment: String, block: String, language: String, centered: Bool = false, marked: Bool = false, foreground: Color? = nil, active: SermonMatch?) -> some View {
-        HighlightText(text: text, source: "sermon/\(sermon.id)/\(segment)", block: block, isHadith: true,
-                      reference: sermon.title, arabic: language == "ar", centered: centered, heading: centered ? 2 : nil,
-                      emphasizedMatch: active.flatMap {
-                          $0.segment == segment && $0.block == block ? $0.range : nil
-                      }, textColor: foreground)
+        let rtl = Locale.Language(identifier: language).characterDirection == .rightToLeft
+        return HighlightText(text: text, source: "sermon/\(sermon.id)/\(segment)", block: block, isHadith: true,
+                             reference: sermon.title, arabic: language == "ar", centered: centered, heading: centered ? 2 : nil,
+                             emphasizedMatch: active.flatMap {
+                                 $0.segment == segment && $0.block == block ? $0.range : nil
+                             }, textColor: foreground, direction: rtl ? .rightToLeft : .leftToRight)
             .multilineTextAlignment(centered ? .center : .leading)
             .frame(maxWidth: .infinity, alignment: centered ? .center : .leading)
             .padding(.leading, marked ? 14 : 0)
@@ -459,7 +460,7 @@ private struct SermonReader: View {
                         .frame(width: 2)
                 }
             }
-            .environment(\.layoutDirection, Locale.Language(identifier: language).characterDirection == .rightToLeft ? .rightToLeft : .leftToRight)
+            .environment(\.layoutDirection, rtl ? .rightToLeft : .leftToRight)
     }
 }
 

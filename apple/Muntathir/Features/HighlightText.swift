@@ -36,15 +36,15 @@ enum HighlightTextContent {
         return rendered
     }
 
-    static func attributed(text: String, markdown: AttributedString?, arabic: Bool, hadith: Bool = false, heading: Int? = nil, size: CGFloat, alignment: NSTextAlignment) -> NSMutableAttributedString {
+    static func attributed(text: String, markdown: AttributedString?, arabic: Bool, hadith: Bool = false, heading: Int? = nil, size: CGFloat, alignment: NSTextAlignment, direction: NSWritingDirection = .natural) -> NSMutableAttributedString {
         var font = arabic ? PlatformFont(name: hadith ? "ScheherazadeNew-Regular" : "KFGQPCHAFSUthmanicScript-Regula", size: size) ?? .systemFont(ofSize: size) : .systemFont(ofSize: size)
         if let heading {
             // Matches the markdown heading scale below for plain-text headings.
             font = font.with(bold: true, size: size * (heading <= 2 ? 1.3 : 1.1))
         }
         let style = NSMutableParagraphStyle()
-        style.alignment = alignment
-        style.baseWritingDirection = arabic ? .rightToLeft : .natural
+        style.alignment = alignment == .natural && direction != .natural ? (direction == .rightToLeft ? .right : .left) : alignment
+        style.baseWritingDirection = arabic ? .rightToLeft : direction
         style.lineSpacing = max(0, size * 1.75 - font.lineHeight)
         let result = NSMutableAttributedString(string: text, attributes: [.font: font, .foregroundColor: PlatformColor.label, .paragraphStyle: style])
         if let markdown {
@@ -188,6 +188,7 @@ struct HighlightText: View {
     var offset = 0
     var emphasizedMatch: NSRange?
     var textColor: Color?
+    var direction: NSWritingDirection = .natural
     @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiate
     @Environment(\.quranUserStore) private var store
     @Environment(\.focusedHighlight) private var focused
@@ -204,7 +205,7 @@ struct HighlightText: View {
         let size = (arabic ? arabicSize : bodySize) * CGFloat(min(160, max(80, percent))) / 100
         let highlights = store?.highlights(for: source, isHadith: isHadith, ruling: ruling) ?? []
         let passage = HighlightTextContent.attributed(text: text, markdown: markdown, arabic: arabic, hadith: isHadith || ruling != nil,
-                                                      heading: heading, size: size, alignment: centered ? .center : .natural)
+                                                      heading: heading, size: size, alignment: centered ? .center : .natural, direction: direction)
         let display = displayText(passage)
         let ranges = Dictionary(uniqueKeysWithValues: highlights.map { ($0.id, displayRanges(of: $0, display: display)) })
         SelectableHighlightText(
