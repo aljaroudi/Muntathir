@@ -1,6 +1,6 @@
-import CoreGraphics
 import Foundation
 @testable import Muntathir
+import SwiftUI
 import Testing
 
 struct PrayerGuideReaderTests {
@@ -11,12 +11,16 @@ struct PrayerGuideReaderTests {
         #expect(GuideLoop<GuideFrame>.position(elapsed: 3.6, duration: 2) == 1)
     }
 
-    @Test @MainActor func wudhuClipsCoverEveryStep() throws {
+    @Test @MainActor func wudhuIllustrationsCoverEveryStep() {
         #expect(WudhuStep.allCases == [.face, .rightArm, .leftArm, .head, .rightFoot, .leftFoot])
-        #expect(WudhuStep.allCases.map(\.clip) == [0, 1, 1, 2, 3, 3])
-        let url = try #require(Bundle.main.url(forResource: "Wudhu", withExtension: "pdf"))
-        let pdf = try #require(CGPDFDocument(url as CFURL))
-        #expect(pdf.numberOfPages == 4 * 49)
+        #expect(WudhuStep.allCases.map(\.artwork) == [
+            .wudhuFace, .wudhuArm, .wudhuArm, .wudhuHead, .wudhuFoot, .wudhuFoot,
+        ])
+        #expect(WudhuStep.allCases.filter(\.mirrored) == [.leftArm, .leftFoot])
+        for step in WudhuStep.allCases {
+            #expect((step.coverage != nil) == (step != .head))
+            #expect(step.stroke.end.y > step.stroke.start.y)
+        }
     }
 
     /// The `prayer-guide` pack's source folder; the simulator can read the checkout.
