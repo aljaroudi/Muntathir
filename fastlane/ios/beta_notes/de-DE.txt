@@ -1,5 +1,2 @@
-Aktiviere nach der Installation vor dem ersten Start den Flugmodus. Prüfe unter „Beten lernen“, ob bei allen fünf Gebeten die Gebetshaltungen angezeigt und die Rezitationen ohne Download abgespielt werden.
-Öffne im Flugmodus das Profil des Propheten Muhammad und prüfe, ob Text und Bild ohne Download erscheinen.
-Öffne „Literatur“ und prüfe, ob die Gedichte nach Autor gruppiert sind.
-Öffne ein Gedicht und sieh dir Beschreibung, Rezitatoren und die Verse an, die aus der Sicht einer anderen Person gesprochen werden.
-Lies ein arabisches Gedicht in verschiedenen Schriftgrößen, prüfe den gleichmäßigen Blocksatz und tippe auf unterstrichene Wörter.
+Suche in Literatur nach einem Gedicht und teste die Filter für Kategorie und Thema.
+Prüfe im Kalender, ob alle Ereignisse desselben Tages zusammen angezeigt werden.

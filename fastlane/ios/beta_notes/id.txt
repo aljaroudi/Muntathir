@@ -1,5 +1,2 @@
-Setelah instalasi, aktifkan mode pesawat sebelum membuka aplikasi. Di menu Belajar Salat, pastikan gambar gerakan dan audio bacaan untuk kelima salat tersedia tanpa perlu mengunduh apa pun.
-Dalam mode pesawat, buka profil Nabi Muhammad dan pastikan teks dan gambarnya muncul tanpa unduhan.
-Buka Sastra dan pastikan puisi dikelompokkan menurut penulisnya.
-Buka sebuah puisi, lalu periksa deskripsi, pembacanya, dan bait yang diucapkan dengan suara tokoh lain.
-Baca puisi berbahasa Arab dengan berbagai ukuran teks, pastikan barisnya rata, dan ketuk kata bergaris bawah.
+Di Sastra, cari puisi dan coba filter kategori dan topik.
+Buka Kalender dan pastikan acara pada hari yang sama ditampilkan bersama.
