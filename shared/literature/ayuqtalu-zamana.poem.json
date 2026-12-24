@@ -9,8 +9,47 @@
       "name": "محمود أسيري"
     }
   ],
+  "category": "ritha",
   "subjectIDs": [
     "husayn-ibn-ali"
+  ],
+  "mentionedIDs": [
+    "husayn-ibn-ali",
+    "fatima-al-zahra",
+    "ali-ibn-abi-talib",
+    "ali-zayn-al-abidin",
+    "hasan-al-askari",
+    "prophet-muhammad",
+    "shimr",
+    "yazid",
+    "hurr",
+    "khansa",
+    "sakhr",
+    "ibnziyad",
+    "umar-ibn-sad",
+    "sinan",
+    "muhammad-al-mahdi",
+    "prophet-isa",
+    "khidr",
+    "ali-al-hadi",
+    "muhammad-al-jawad",
+    "ali-al-ridha",
+    "musa-al-kadhim",
+    "jafar-al-sadiq",
+    "muhammad-al-baqir",
+    "hasan-ibn-ali",
+    "adam",
+    "prophet-nuh",
+    "prophet-ibrahim",
+    "yaqub",
+    "ayyub",
+    "prophet-dawud",
+    "prophet-sulayman",
+    "prophet-musa",
+    "pharaoh",
+    "maryam",
+    "lazarus",
+    "arandas"
   ],
   "people": [
     {
@@ -48,6 +87,114 @@
     {
       "id": "hurr",
       "name": "الحر بن يزيد الرياحي"
+    },
+    {
+      "id": "khansa",
+      "name": "الخنساء"
+    },
+    {
+      "id": "sakhr",
+      "name": "صخر بن عمرو"
+    },
+    {
+      "id": "ibnziyad",
+      "name": "عبيد الله بن زياد"
+    },
+    {
+      "id": "umar-ibn-sad",
+      "name": "عمر بن سعد"
+    },
+    {
+      "id": "sinan",
+      "name": "سنان بن أنس"
+    },
+    {
+      "id": "muhammad-al-mahdi",
+      "figureID": "muhammad-al-mahdi"
+    },
+    {
+      "id": "prophet-isa",
+      "figureID": "prophet-isa"
+    },
+    {
+      "id": "khidr",
+      "name": "الخضر"
+    },
+    {
+      "id": "ali-al-hadi",
+      "figureID": "ali-al-hadi"
+    },
+    {
+      "id": "muhammad-al-jawad",
+      "figureID": "muhammad-al-jawad"
+    },
+    {
+      "id": "ali-al-ridha",
+      "figureID": "ali-al-ridha"
+    },
+    {
+      "id": "musa-al-kadhim",
+      "figureID": "musa-al-kadhim"
+    },
+    {
+      "id": "jafar-al-sadiq",
+      "figureID": "jafar-al-sadiq"
+    },
+    {
+      "id": "muhammad-al-baqir",
+      "figureID": "muhammad-al-baqir"
+    },
+    {
+      "id": "hasan-ibn-ali",
+      "figureID": "hasan-ibn-ali"
+    },
+    {
+      "id": "adam",
+      "name": "آدم"
+    },
+    {
+      "id": "prophet-nuh",
+      "figureID": "prophet-nuh"
+    },
+    {
+      "id": "prophet-ibrahim",
+      "figureID": "prophet-ibrahim"
+    },
+    {
+      "id": "yaqub",
+      "name": "يعقوب"
+    },
+    {
+      "id": "ayyub",
+      "name": "أيوب"
+    },
+    {
+      "id": "prophet-dawud",
+      "name": "داوود"
+    },
+    {
+      "id": "prophet-sulayman",
+      "name": "سليمان"
+    },
+    {
+      "id": "prophet-musa",
+      "figureID": "prophet-musa"
+    },
+    {
+      "id": "pharaoh",
+      "name": "فرعون"
+    },
+    {
+      "id": "maryam",
+      "name": "مريم"
+    },
+    {
+      "id": "lazarus",
+      "name": "عازر"
+    },
+    {
+      "id": "arandas",
+      "name": "صالح بن عبد الوهاب بن العرندس الحلي"
     }
   ],
   "editions": [

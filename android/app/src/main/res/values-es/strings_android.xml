@@ -37,4 +37,6 @@
     <string name="other_books">Otros libros</string>
     <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">Usa la opción de marcador en las acciones de una aleya o narración para guardarla.</string>
     <string name="vertical_layout">Diseño vertical</string>
+    <string name="next_sermon_match">Siguiente coincidencia</string>
+    <string name="previous_sermon_match">Coincidencia anterior</string>
 </resources>

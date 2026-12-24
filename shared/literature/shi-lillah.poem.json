@@ -2,8 +2,17 @@
   "id": "shi-lillah",
   "title": "شي لله يا أبا الحسن",
   "authors": [],
+  "category": "madh",
   "subjectIDs": [
     "ali-ibn-abi-talib"
+  ],
+  "mentionedIDs": [
+    "ali-ibn-abi-talib",
+    "prophet-muhammad",
+    "fatima-al-zahra",
+    "marhab",
+    "hasan-ibn-ali",
+    "husayn-ibn-ali"
   ],
   "people": [
     {
@@ -21,6 +30,14 @@
     {
       "id": "marhab",
       "name": "مرحب"
+    },
+    {
+      "id": "hasan-ibn-ali",
+      "figureID": "hasan-ibn-ali"
+    },
+    {
+      "id": "husayn-ibn-ali",
+      "figureID": "husayn-ibn-ali"
     }
   ],
   "editions": [

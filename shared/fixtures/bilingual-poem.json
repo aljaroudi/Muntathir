@@ -1,6 +1,8 @@
 {
   "id": "reader-fixture",
   "title": "Two voices",
+  "category": "ritha",
+  "mentionedIDs": ["ali", "traveller"],
   "authors": [
     "First poet",
     "Second poet"

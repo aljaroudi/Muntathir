@@ -9,8 +9,16 @@
       "name": "الملا حمزة الصغير"
     }
   ],
+  "category": "madh",
   "subjectIDs": [
     "husayn-ibn-ali"
+  ],
+  "mentionedIDs": [
+    "husayn-ibn-ali",
+    "prophet-muhammad",
+    "futrus",
+    "jibril",
+    "prophet-isa"
   ],
   "people": [
     {

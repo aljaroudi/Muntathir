@@ -4,8 +4,13 @@
   "authors": [
     "حيدر بن سليمان الحلي"
   ],
+  "category": "ritha",
   "subjectIDs": [
     "husayn-ibn-ali"
+  ],
+  "mentionedIDs": [
+    "husayn-ibn-ali",
+    "ali-ibn-abi-talib"
   ],
   "people": [
     {

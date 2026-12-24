@@ -4,9 +4,22 @@
   "authors": [
     "علي بن فايز"
   ],
+  "category": "ritha",
   "subjectIDs": [
     "husayn-ibn-ali",
     "fatima-al-zahra"
+  ],
+  "mentionedIDs": [
+    "fatima-al-zahra",
+    "husayn-ibn-ali",
+    "hasan-ibn-ali",
+    "ali-ibn-abi-talib",
+    "ibn-muljam",
+    "ali-al-ridha",
+    "musa-al-kadhim",
+    "muhammad-al-jawad",
+    "ali-al-hadi",
+    "hasan-al-askari"
   ],
   "people": [
     {
@@ -28,6 +41,26 @@
     {
       "id": "ibn-muljam",
       "name": "ابن ملجم"
+    },
+    {
+      "id": "ali-al-ridha",
+      "figureID": "ali-al-ridha"
+    },
+    {
+      "id": "musa-al-kadhim",
+      "figureID": "musa-al-kadhim"
+    },
+    {
+      "id": "muhammad-al-jawad",
+      "figureID": "muhammad-al-jawad"
+    },
+    {
+      "id": "ali-al-hadi",
+      "figureID": "ali-al-hadi"
+    },
+    {
+      "id": "hasan-al-askari",
+      "figureID": "hasan-al-askari"
     }
   ],
   "editions": [

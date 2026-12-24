@@ -36,7 +36,13 @@ export function save() {
 }
 
 export function load(file: DocumentFile) {
-  const next = validate("poem" in file ? file.poem : file, false);
+  const data = "poem" in file ? file.poem : file;
+  // Restore drafts saved before categories and verse mentions were introduced.
+  if (!Object.hasOwn(data, "category") && !Object.hasOwn(data, "mentionedIDs")) {
+    data.category = "ritha";
+    data.mentionedIDs = [...(data.subjectIDs ?? [])];
+  }
+  const next = validate(data, false);
   const c = ("cursor" in file && file.cursor) || {};
   app.view?.destroy();
   app.poem = next;

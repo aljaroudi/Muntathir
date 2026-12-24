@@ -37,4 +37,6 @@
     <string name="other_books">كتب أخرى</string>
     <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">استخدم خيار الإشارة المرجعية في إجراءات الآية أو الرواية لحفظها.</string>
     <string name="vertical_layout">تخطيط عمودي</string>
+    <string name="next_sermon_match">النتيجة التالية</string>
+    <string name="previous_sermon_match">النتيجة السابقة</string>
 </resources>

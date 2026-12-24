@@ -4,8 +4,14 @@
   "authors": [
     "دعبل بن علي الخزاعي"
   ],
+  "category": "madh",
   "subjectIDs": [
     "husayn-ibn-ali"
+  ],
+  "mentionedIDs": [
+    "husayn-ibn-ali",
+    "jafar-al-tayyar",
+    "ali-ibn-abi-talib"
   ],
   "people": [
     {

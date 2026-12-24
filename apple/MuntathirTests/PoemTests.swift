@@ -35,7 +35,7 @@ struct PoemTests {
 
     @Test func addresseesAndSubjectsAreOptional() throws {
         let json = """
-        {"id": "p", "title": "T", "authors": ["A"], "people": [{"id": "x", "name": "X"}, {"id": "y", "name": "Y"}],
+        {"category":"ritha","mentionedIDs":["x","y"],"id": "p", "title": "T", "authors": ["A"], "people": [{"id": "x", "name": "X"}, {"id": "y", "name": "Y"}],
          "editions": [{"language": "en", "translator": "", "source": "", "notes": {}, "runs": [
            {"text": "Plain\\n"}, {"text": "Said\\n", "speakerID": "x"}, {"text": "To Y\\n", "speakerID": "x", "addresseeID": "y"}]}]}
         """
@@ -64,12 +64,13 @@ struct PoemTests {
         #expect(poem.lineMatches([]).isEmpty)
     }
 
-    @Test func sectionsByAuthor() {
-        func poem(_ id: String, _ authors: [String]) -> Poem {
-            Poem(id: id, title: id, authors: authors, reciters: nil, subjectIDs: nil, people: [], editions: [])
-        }
-        let groups = Poem.byAuthor([poem("a", ["Zayd"]), poem("b", ["Amr", "Zayd"]), poem("c", ["Zayd"]), poem("d", ["Amr"])])
-        #expect(groups.map(\.byline) == ["Amr", ["Amr", "Zayd"].formatted(.list(type: .and)), "Zayd"])
-        #expect(groups.map { $0.poems.map(\.id) } == [["d"], ["b"], ["a", "c"]])
+    @Test func aboutUsesOnlyIntendedSubjects() throws {
+        let file = try #require(Bundle(for: BundleToken.self).url(forResource: "bilingual-poem", withExtension: "json"))
+        let poem = try JSONDecoder().decode(Poem.self, from: Data(contentsOf: file))
+        #expect(poem.category == .ritha)
+        let ali = "ali-ibn-abi-talib"
+        #expect(poem.isAbout(nil))
+        #expect(poem.isAbout(ali))
+        #expect(!poem.isAbout(poem.mentions[1].filterKey))
     }
 }

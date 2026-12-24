@@ -4,6 +4,19 @@
   "authors": [
     "مهدي جناح الكاظمي"
   ],
+  "category": "ritha",
+  "subjectIDs": [
+    "husayn-ibn-ali"
+  ],
+  "mentionedIDs": [
+    "fatima-al-zahra",
+    "husayn-ibn-ali",
+    "zaynab-bint-ali",
+    "abbas-ibn-ali",
+    "jun",
+    "abis-ibn-shabib",
+    "habib-ibn-muzahir"
+  ],
   "people": [
     {
       "id": "fatima-al-zahra",
@@ -20,10 +33,6 @@
     {
       "id": "abbas-ibn-ali",
       "figureID": "abbas-ibn-ali"
-    },
-    {
-      "id": "ali-ibn-abi-talib",
-      "figureID": "ali-ibn-abi-talib"
     },
     {
       "id": "jun",

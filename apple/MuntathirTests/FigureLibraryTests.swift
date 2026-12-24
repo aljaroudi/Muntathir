@@ -126,6 +126,7 @@ struct FigureLibraryTests {
         #expect(sections.map(\.id) == [
             "infallibles", "otherInfallibles", "mothersOfInfallibles", "messengers", "prophetRelatives", "companions", "otherCompanions",
         ])
+        #expect(library.infallibleIDs == sections[0].figures.map(\.id))
         let alphabetical = ["otherInfallibles", "prophetRelatives", "companions", "otherCompanions"]
         for language in [locale, Locale(identifier: "ar")] {
             let groups = library.browserSections(matching: "", locale: language)

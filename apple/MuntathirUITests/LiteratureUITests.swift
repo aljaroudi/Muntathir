@@ -1,13 +1,36 @@
 import XCTest
 
 final class LiteratureUITests: XCTestCase {
+    @MainActor func testAboutResetsWhenSubjectIsUnavailable() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "--marketing-capture", "-AppleLanguages", "(en)"]
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "bilingual-poem", withExtension: "json"))
+        app.launchEnvironment["UITEST_POEM"] = try Data(contentsOf: url).base64EncodedString()
+        app.launch()
+        app.openTool("literature")
+        let filter = app.buttons["poem-filters"]
+        XCTAssertTrue(filter.waitForExistence(timeout: 5))
+        filter.tap()
+        XCTAssertFalse(app.buttons["The traveller"].exists)
+        let option = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Ali'")).firstMatch
+        let name = option.label
+        option.tap()
+        XCTAssertEqual(filter.label, name)
+        app.buttons["Praise"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["No results"].waitForExistence(timeout: 5))
+        XCTAssertEqual(filter.label, "About")
+        app.buttons["Elegies"].firstMatch.tap()
+        XCTAssertTrue(app.buttons.containing(NSPredicate(format: "label CONTAINS %@", "First poet")).firstMatch.waitForExistence(timeout: 5))
+    }
+
     @MainActor func testBundledArabicReaderAndReadingOptions() {
         let app = XCUIApplication()
-        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "-AppleLanguages", "(en)"]
+        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "--marketing-capture", "-AppleLanguages", "(en)"]
         app.launch()
         app.openTool("literature")
         let title = "مدارس آيات"
-        let poem = app.buttons[title]
+        let poem = app.buttons.containing(NSPredicate(format: "label CONTAINS %@", title)).firstMatch
         for _ in 0 ..< 8 where !poem.isHittable {
             app.swipeUp()
         }
@@ -26,7 +49,7 @@ final class LiteratureUITests: XCTestCase {
     @MainActor func testAdjacentNotesInArabicLayout() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "-AppleLanguages", "(ar)",
+        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "--marketing-capture", "-AppleLanguages", "(ar)",
                                "-AppleLocale", "ar_SA", "-showArabicDiacritics", "NO"]
         let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "bilingual-poem", withExtension: "json"))
         app.launchEnvironment["UITEST_POEM"] = try Data(contentsOf: url).base64EncodedString()
@@ -47,7 +70,7 @@ final class LiteratureUITests: XCTestCase {
     @MainActor func testLongNoteUsesScrollableSheet() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "-AppleLanguages", "(en)", "-showArabicDiacritics", "NO"]
+        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "--marketing-capture", "-AppleLanguages", "(en)", "-showArabicDiacritics", "NO"]
         let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "bilingual-poem", withExtension: "json"))
         let fixture = try String(contentsOf: url, encoding: .utf8)
             .replacingOccurrences(of: "ضياء", with: String(repeating: "ضياء ", count: 500))
@@ -62,7 +85,7 @@ final class LiteratureUITests: XCTestCase {
     @MainActor func testSearchOpensMatchingLineInItsEdition() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "--marketing-capture", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "bilingual-poem", withExtension: "json"))
         app.launchEnvironment["UITEST_POEM"] = try Data(contentsOf: url).base64EncodedString()
         app.launch()
@@ -85,7 +108,7 @@ final class LiteratureUITests: XCTestCase {
     @MainActor func testBilingualPoemNotesAndFigure() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "--marketing-capture", "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
                                "-showArabicDiacritics", "NO", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryXL"]
         let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "bilingual-poem", withExtension: "json"))
         app.launchEnvironment["UITEST_POEM"] = try Data(contentsOf: url).base64EncodedString()

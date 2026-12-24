@@ -4,8 +4,14 @@
   "authors": [
     "مهدي البكاء"
   ],
+  "category": "madh",
   "subjectIDs": [
     "husayn-ibn-ali"
+  ],
+  "mentionedIDs": [
+    "husayn-ibn-ali",
+    "prophet-sulayman",
+    "hurr"
   ],
   "people": [
     {
@@ -15,6 +21,10 @@
     {
       "id": "prophet-sulayman",
       "name": "سليمان"
+    },
+    {
+      "id": "hurr",
+      "name": "الحر بن يزيد الرياحي"
     }
   ],
   "editions": [

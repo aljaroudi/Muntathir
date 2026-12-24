@@ -247,6 +247,7 @@ class FigureLibraryTest {
             ),
             sections.map { it.id },
         )
+        assertEquals(sections.first().figures.map { it.id }, library.infallibleIDs)
         val alphabetical = setOf("otherInfallibles", "prophetRelatives", "companions", "otherCompanions")
         for (locale in listOf(en, Locale.forLanguageTag("ar"))) {
             val groups = library.browserSections("", locale)

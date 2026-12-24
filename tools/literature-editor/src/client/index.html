@@ -39,12 +39,27 @@
                 >One per line, a recording link after the name if there is one</span
               >
             </label>
+            <label class="field wide">
+              <span class="name">Category</span>
+              <select id="category" lang="ar" dir="rtl">
+                <option value="ritha">رثاء</option>
+                <option value="madh">مدح</option>
+              </select>
+            </label>
             <div class="field wide" id="aboutField">
               <span class="name" id="aboutLabel">About</span>
               <div class="people" id="subjects" role="group" aria-labelledby="aboutLabel"></div>
               <span class="help"
                 >Who the poem is about. Type a name or Figure; ⌫ in the empty field removes the
                 last.</span
+              >
+            </div>
+            <div class="field wide">
+              <span class="name" id="mentionsLabel">Other people mentioned</span>
+              <div class="people" id="mentions" role="group" aria-labelledby="mentionsLabel"></div>
+              <span class="help"
+                >About entries count automatically. Include indirect references in the verses and
+                skip names found only in notes.</span
               >
             </div>
           </fieldset>

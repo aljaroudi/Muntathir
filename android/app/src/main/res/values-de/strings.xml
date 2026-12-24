@@ -104,6 +104,7 @@
     <string name="camera_capture_ended_start_a_new_session_to_try">Die Kameraaufnahme wurde beendet. Starte eine neue Sitzung, um es erneut zu versuchen.</string>
     <string name="camera_unavailable">Kamera nicht verfügbar</string>
     <string name="cancel">Abbrechen</string>
+    <string name="category">Kategorie</string>
     <string name="chapter_note">Kapitelnotiz</string>
     <string name="checking_hadith_download">Hadith-Download wird geprüft…</string>
     <string name="checking_supplications_download">Bittgebete-Download wird geprüft…</string>
@@ -142,12 +143,12 @@
     <string name="done">Fertig</string>
     <string name="download">Herunterladen</string>
     <string name="download_x">%s herunterladen</string>
-    <string name="download_the_prayer_lessons_and_recitations">Gebetslektionen und Rezitationen herunterladen.</string>
     <string name="download_translations_to_read_offline">Übersetzungen zum Offline-Lesen herunterladen.</string>
     <string name="downloading">Wird geladen…</string>
     <string name="downloads">Downloads</string>
     <string name="drag_colors_to_reorder_them_the_first_colors_app">Ziehe die Farben, um sie neu anzuordnen. Die ersten Farben erscheinen in der Auswahl.</string>
     <string name="edit_highlight">Markierung bearbeiten</string>
+    <string name="elegies">Klagelieder</string>
     <string name="enable_location_in_muntathir">Standortzugriff in Muntathir aktivieren</string>
     <string name="enable_location_in_muntathir_to_see_prayer_times">Aktiviere den Standortzugriff in Muntathir, um die Gebetszeiten zu sehen.</string>
     <string name="enable_notifications">Benachrichtigungen aktivieren</string>
@@ -182,7 +183,6 @@
     <string name="full_siblings">Vollgeschwister</string>
     <string name="future_dates_are_estimates_until_the_month_s_moo">Zukünftige Daten sind Schätzungen, bis die Mondsichtung für den Monat bestätigt ist oder der Monat beginnt.</string>
     <string name="general">Allgemein</string>
-    <string name="general_note">Allgemeine Anmerkung</string>
     <string name="get_started">Loslegen</string>
     <string name="government_announcement">Staatliche Bekanntgabe</string>
     <string name="grading">Einstufung</string>
@@ -285,7 +285,6 @@
     <string name="next_islamic_event">Nächstes islamisches Ereignis</string>
     <string name="next_prayer_2c9dd3">Nächstes Gebet</string>
     <string name="next_prayer_time">Nächste Gebetszeit</string>
-    <string name="next_sermon_match">Nächster Treffer</string>
     <string name="next_month">Nächster Monat</string>
     <string name="next_prayer">Nächstes Gebet</string>
     <string name="next_prayer_time_and_a_live_countdown">Nächste Gebetszeit mit laufendem Countdown.</string>
@@ -341,13 +340,13 @@
     <string name="pause">Pausieren</string>
     <string name="pearl">Perle</string>
     <string name="people_mentioned">Erwähnte Personen</string>
-    <string name="person">Person</string>
     <string name="personal_names">Vornamen</string>
     <string name="pink">Rosa</string>
     <string name="place_the_phone_screen_up_with_the_front_camera">Lege das Telefon mit dem Bildschirm nach oben hin. Die Frontkamera liegt bei der Niederwerfung knapp hinter der Position deines Mundes, sodass dein Gesicht sie bedeckt.</string>
     <string name="play">Abspielen</string>
     <string name="please_try_again">Bitte versuche es erneut.</string>
     <string name="practice">Praxis</string>
+    <string name="praise">Lobgedichte</string>
     <string name="prayer">Gebet</string>
     <string name="prayer_times_b7eef1">Gebetszeiten</string>
     <string name="prayer_times_unavailable_2f8f47">Gebetszeiten nicht verfügbar</string>
@@ -367,7 +366,6 @@
     <string name="press_and_hold_a_prayer_time_to_mute_its_alert_o">Halte eine Gebetszeit gedrückt, um ihre Benachrichtigung stummzuschalten. Optionale Zeiten lassen sich auch ausblenden.</string>
     <string name="preview_sound">Ton testen</string>
     <string name="previous">Zurück</string>
-    <string name="previous_sermon_match">Vorheriger Treffer</string>
     <string name="previous_month">Vorheriger Monat</string>
     <string name="previous_year">Vorheriges Jahr</string>
     <string name="prostration">Niederwerfung</string>
@@ -445,7 +443,7 @@
     <string name="shows_today_s_verse_the_same_one_as_the_daily_ay">Zeigt den heutigen Vers, denselben wie im Widget „Vers des Tages“.</string>
     <string name="siblings">Geschwister</string>
     <string name="silent">Lautlos</string>
-    <string name="silent_reminders_at_sunset_for_observances_begin">Stille Erinnerungen zum Maghrib an Gedenktage, die heute Abend beginnen.</string>
+    <string name="silent_reminders_at_maghrib_for_observances_begi">Stille Erinnerungen zum Maghrib an Gedenktage, die heute Abend beginnen.</string>
     <string name="simplified">Vereinfacht</string>
     <string name="sit_after_prostration">Nach der Niederwerfung sitzen</string>
     <string name="sit_upright">Zwischen den Niederwerfungen sitzen</string>
@@ -512,7 +510,6 @@
     <string name="today_s_prayer_times">Heutige Gebetszeiten</string>
     <string name="today_s_verse_from_the_quran">Der heutige Vers aus dem Koran.</string>
     <string name="today_x">Heute: %s</string>
-    <string name="tomorrow_x">Morgen: %s</string>
     <string name="tonight">Heute Abend</string>
     <string name="tonight_x">Heute Abend: %s</string>
     <string name="too_dark_to_count_reliably">Zu dunkel für zuverlässiges Zählen</string>
@@ -546,6 +543,7 @@
     <string name="unable_to_save_or_load_prayer_history">Gebetsverlauf konnte nicht gespeichert oder geladen werden.</string>
     <string name="unable_to_sync_settings_open_muntathir_on_your_i">Einstellungen konnten nicht synchronisiert werden. Öffne Muntathir auf deinem iPhone.</string>
     <string name="unable_to_update">Aktualisierung nicht möglich</string>
+    <string name="unknown_poet">Unbekannter Dichter</string>
     <string name="upcoming_prayer">Anstehendes Gebet</string>
     <string name="update_location">Standort aktualisieren</string>
     <string name="use_bookmark_to_save_a_passage">Speichere eine Textstelle mit einem Lesezeichen.</string>
@@ -576,7 +574,6 @@
     <string name="with_your_left_hand_wipe_the_top_of_your_left_fo">Streiche mit der linken Hand über den Rücken deines linken Fußes, von einer Zehenspitze über den Spann bis zum Sprunggelenk.</string>
     <string name="with_your_right_hand_wipe_the_top_of_your_right">Streiche mit der rechten Hand über den Rücken deines rechten Fußes, von einer Zehenspitze über den Spann bis zum Sprunggelenk.</string>
     <string name="with_your_right_palm_wipe_an_area_one_finger_lon">Bestreiche mit der rechten Handfläche eine fingerlange und drei Finger breite Stelle am vorderen Viertel deines Kopfes, direkt oberhalb der Stirn.</string>
-    <string name="word_meaning">Wortbedeutung</string>
     <string name="words">Wörter</string>
     <string name="wudhu">Wudhu</string>
     <string name="yellow">Gelb</string>

@@ -104,6 +104,7 @@
     <string name="camera_capture_ended_start_a_new_session_to_try">دریافت تصویر دوربین پایان یافت. برای تلاش دوباره، جلسهٔ جدیدی شروع کنید.</string>
     <string name="camera_unavailable">دوربین در دسترس نیست</string>
     <string name="cancel">لغو</string>
+    <string name="category">دسته‌بندی</string>
     <string name="chapter_note">یادداشت فصل</string>
     <string name="checking_hadith_download">در حال بررسی دانلود حدیث…</string>
     <string name="checking_supplications_download">در حال بررسی دانلود دعاها…</string>
@@ -142,12 +143,12 @@
     <string name="done">انجام شد</string>
     <string name="download">بارگیری</string>
     <string name="download_x">بارگیری %s</string>
-    <string name="download_the_prayer_lessons_and_recitations">درس‌های نماز و قرائت‌ها را بارگیری کنید.</string>
     <string name="download_translations_to_read_offline">ترجمه‌ها را برای مطالعهٔ آفلاین بارگیری کنید.</string>
     <string name="downloading">در حال دریافت…</string>
     <string name="downloads">بارگیری‌ها</string>
     <string name="drag_colors_to_reorder_them_the_first_colors_app">برای تغییر ترتیب، رنگ‌ها را بکشید. رنگ‌های اول در انتخابگر نمایش داده می‌شوند.</string>
     <string name="edit_highlight">ویرایش برجسته‌سازی</string>
+    <string name="elegies">مرثیه</string>
     <string name="enable_location_in_muntathir">دسترسی به مکان را در منتظر فعال کنید</string>
     <string name="enable_location_in_muntathir_to_see_prayer_times">برای دیدن اوقات نماز، دسترسی به مکان را در منتظر فعال کنید.</string>
     <string name="enable_notifications">فعال‌کردن اعلان‌ها</string>
@@ -182,7 +183,6 @@
     <string name="full_siblings">خواهران و برادران تنی</string>
     <string name="future_dates_are_estimates_until_the_month_s_moo">تاریخ‌های آینده تخمینی هستند تا رؤیت هلال ماه تأیید شود یا ماه آغاز شود.</string>
     <string name="general">عمومی</string>
-    <string name="general_note">یادداشت عمومی</string>
     <string name="get_started">شروع</string>
     <string name="government_announcement">اعلام رسمی دولت</string>
     <string name="grading">ارزیابی سند</string>
@@ -285,7 +285,6 @@
     <string name="next_islamic_event">رویداد اسلامی بعدی</string>
     <string name="next_prayer_2c9dd3">نماز بعدی</string>
     <string name="next_prayer_time">زمان نماز بعدی</string>
-    <string name="next_sermon_match">مورد بعدی</string>
     <string name="next_month">ماه بعد</string>
     <string name="next_prayer">نماز بعدی</string>
     <string name="next_prayer_time_and_a_live_countdown">زمان نماز بعدی و شمارش معکوس زنده.</string>
@@ -341,13 +340,13 @@
     <string name="pause">مکث</string>
     <string name="pearl">مرواریدی</string>
     <string name="people_mentioned">افراد ذکرشده</string>
-    <string name="person">شخص</string>
     <string name="personal_names">نام‌های شخصی</string>
     <string name="pink">صورتی</string>
     <string name="place_the_phone_screen_up_with_the_front_camera">گوشی را با صفحه رو به بالا قرار دهید، طوری که دوربین جلو کمی پشت محل دهان شما هنگام سجده باشد و صورتتان آن را بپوشاند.</string>
     <string name="play">پخش</string>
     <string name="please_try_again">لطفاً دوباره تلاش کنید.</string>
     <string name="practice">عبادت</string>
+    <string name="praise">مدح</string>
     <string name="prayer">نماز</string>
     <string name="prayer_times_b7eef1">اوقات نماز</string>
     <string name="prayer_times_unavailable_2f8f47">اوقات نماز در دسترس نیست</string>
@@ -367,7 +366,6 @@
     <string name="press_and_hold_a_prayer_time_to_mute_its_alert_o">برای بی‌صدا کردن هشدار، زمان نماز را نگه دارید. زمان‌های اختیاری را نیز می‌توان پنهان کرد.</string>
     <string name="preview_sound">پیش‌نمایش صدا</string>
     <string name="previous">قبلی</string>
-    <string name="previous_sermon_match">مورد قبلی</string>
     <string name="previous_month">ماه قبل</string>
     <string name="previous_year">سال قبل</string>
     <string name="prostration">سجده</string>
@@ -445,7 +443,7 @@
     <string name="shows_today_s_verse_the_same_one_as_the_daily_ay">آیه امروز را نشان می‌دهد، همان که در ویجت آیه روز است.</string>
     <string name="siblings">خواهران و برادران</string>
     <string name="silent">بی‌صدا</string>
-    <string name="silent_reminders_at_sunset_for_observances_begin">یادآوری‌های بی‌صدا هنگام مغرب برای مناسبت‌هایی که امشب آغاز می‌شوند.</string>
+    <string name="silent_reminders_at_maghrib_for_observances_begi">یادآوری‌های بی‌صدا هنگام مغرب برای مناسبت‌هایی که امشب آغاز می‌شوند.</string>
     <string name="simplified">ساده</string>
     <string name="sit_after_prostration">نشستن پس از سجده</string>
     <string name="sit_upright">نشستن بین دو سجده</string>
@@ -512,7 +510,6 @@
     <string name="today_s_prayer_times">اوقات نماز امروز</string>
     <string name="today_s_verse_from_the_quran">آیهٔ امروز از قرآن.</string>
     <string name="today_x">امروز: %s</string>
-    <string name="tomorrow_x">فردا: %s</string>
     <string name="tonight">امشب</string>
     <string name="tonight_x">امشب: %s</string>
     <string name="too_dark_to_count_reliably">برای شمارش دقیق بیش از حد تاریک است</string>
@@ -546,6 +543,7 @@
     <string name="unable_to_save_or_load_prayer_history">ذخیره یا بارگیری سابقهٔ نماز ممکن نیست.</string>
     <string name="unable_to_sync_settings_open_muntathir_on_your_i">همگام‌سازی تنظیمات ممکن نیست. منتظر را در آیفون باز کنید.</string>
     <string name="unable_to_update">به‌روزرسانی ممکن نیست</string>
+    <string name="unknown_poet">شاعر ناشناس</string>
     <string name="upcoming_prayer">نماز پیش رو</string>
     <string name="update_location">به‌روزرسانی مکان</string>
     <string name="use_bookmark_to_save_a_passage">برای ذخیره یک بخش از نشانک استفاده کنید.</string>
@@ -576,7 +574,6 @@
     <string name="with_your_left_hand_wipe_the_top_of_your_left_fo">با دست چپ، روی پای چپ را از نوک یکی از انگشتان، از روی برآمدگی پا تا مفصل مچ، مسح کنید.</string>
     <string name="with_your_right_hand_wipe_the_top_of_your_right">با دست راست، روی پای راست را از نوک یکی از انگشتان، از روی برآمدگی پا تا مفصل مچ، مسح کنید.</string>
     <string name="with_your_right_palm_wipe_an_area_one_finger_lon">با کف دست راست، در یک‌چهارم جلویی سر، درست بالای پیشانی، بخشی به طول یک انگشت و عرض سه انگشت را مسح کنید.</string>
-    <string name="word_meaning">معنی واژه</string>
     <string name="words">واژه‌ها</string>
     <string name="wudhu">وضو</string>
     <string name="yellow">زرد</string>

@@ -229,6 +229,7 @@ main {
   color: var(--muted);
 }
 #details input,
+#details select,
 #details textarea,
 #figureEditor input:not([type="checkbox"]),
 #figureEditor textarea,
@@ -248,6 +249,7 @@ main {
   min-height: 2.3rem;
 }
 #details input:focus,
+#details select:focus,
 #details textarea:focus,
 #details .people:focus-within {
   outline: none;

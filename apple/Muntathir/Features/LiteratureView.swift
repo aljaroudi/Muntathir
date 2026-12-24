@@ -1,7 +1,16 @@
 import SwiftUI
 
+private extension Poem {
+    var authorLabel: Text {
+        authors.isEmpty ? Text("Unknown poet") : Text(verbatim: byline)
+    }
+}
+
 struct LiteratureView: View {
     @State private var poems: [Poem]?
+    @State private var category = Poem.Category.ritha
+    @State private var subject: String?
+    @State private var figures: FigureLibrary?
     @State private var failed = false
     @State private var query = ""
     /// Matches for `query`, found once per search instead of on every render.
@@ -15,8 +24,7 @@ struct LiteratureView: View {
         var terms: [String] = []
         var titles: Set<String> = []
         var lines: [String: [Poem.LineMatch]] = [:]
-        /// The poems that show, sectioned by author, so rendering doesn't filter and group.
-        var groups: [(byline: String, poems: [Poem])] = []
+        var results: [Poem] = []
 
         /// Searches off the main actor; returns nil if cancelled part-way.
         @concurrent static func find(_ query: String, in poems: [Poem]) async -> Matches? {
@@ -25,20 +33,19 @@ struct LiteratureView: View {
                 if Task.isCancelled {
                     return nil
                 }
-                if poem.titleMatches(found.terms) {
+                let showTitle = found.terms.isEmpty || poem.titleMatches(found.terms)
+                if showTitle {
                     found.titles.insert(poem.id)
                 }
                 let lines = poem.lineMatches(found.terms)
                 if !lines.isEmpty {
                     found.lines[poem.id] = lines
                 }
+                if showTitle || !lines.isEmpty {
+                    found.results.append(poem)
+                }
             }
-            found.groups = Poem.byAuthor(poems.filter(found.shows))
             return found
-        }
-
-        func shows(_ poem: Poem) -> Bool {
-            terms.isEmpty || titles.contains(poem.id) || lines[poem.id] != nil
         }
     }
 
@@ -50,7 +57,7 @@ struct LiteratureView: View {
     var body: some View {
         Group {
             if let poems, !poems.isEmpty, !failed {
-                AdaptiveSplit(restorationKey: "literature", defaultSelection: poems.first.map { .poem($0.id) }) { selection in
+                AdaptiveSplit(restorationKey: "literature", defaultSelection: poems.first(where: { $0.category == category && $0.isAbout(subject) }).map { .poem($0.id) }) { selection in
                     list(poems, selection: selection)
                         // On the list itself, so the split's list column has a title.
                         .navigationTitle("Literature")
@@ -79,30 +86,90 @@ struct LiteratureView: View {
         }
     }
 
-    private func list(_: [Poem], selection: Binding<FigureRoute?>) -> some View {
-        let groups = matches.groups
+    private func list(_ poems: [Poem], selection: Binding<FigureRoute?>) -> some View {
+        let names = Dictionary(poems.filter { $0.category == category }.flatMap(\.subjects).map { person in
+            let title = person.figureID.flatMap { figures?.byID[$0]?.title(locale) }
+            return (person.filterKey, title ?? person.name ?? person.id)
+        }, uniquingKeysWith: { first, _ in first })
+        let order = figures?.infallibleIDs ?? []
+        let infallibles = order.filter { names[$0] != nil }
+        let others = names.filter { !order.contains($0.key) }.sorted {
+            $0.value.compare($1.value, locale: locale) == .orderedAscending
+        }
+        let shown = matches.results.filter { $0.category == category && $0.isAbout(subject) }
         return AdaptiveList(selection: selection) {
-            // Wait for the search to catch up with the field, so typing never flashes "no results".
-            if groups.isEmpty, matches.query == query {
-                ContentUnavailableView.search(text: query)
+            ForEach(shown) { poem in
+                row(poem)
             }
-            ForEach(groups, id: \.byline) { group in
-                Section {
-                    ForEach(group.poems) { poem in
-                        row(poem)
-                    }
-                } header: {
-                    Text(verbatim: group.byline)
+        }
+        #if os(iOS)
+        .listStyle(.plain)
+        #endif
+        .overlay {
+            // Wait for the search to catch up with the field, so typing never flashes "no results".
+            if shown.isEmpty, matches.query == query {
+                if query.isEmpty {
+                    ContentUnavailableView("No results", systemImage: "line.3.horizontal.decrease")
+                } else {
+                    ContentUnavailableView.search(text: query)
                 }
             }
+        }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            Picker("Category", selection: $category) {
+                Text("Elegies").tag(Poem.Category.ritha)
+                Text("Praise").tag(Poem.Category.madh)
+            }
+            .pickerStyle(.segmented)
+            .padding(.horizontal)
+            .padding(.vertical, 8)
+            .background(.bar)
+        }
+        .onChange(of: category) { _, next in
+            if !poems.contains(where: { $0.category == next && $0.isAbout(subject) }) {
+                subject = nil
+            }
+        }
+        .task { figures = try? await FigureStore.shared.load().get() }
+        .toolbar {
+            Menu {
+                subjectOption(nil, label: Text("All"))
+                ForEach(infallibles, id: \.self) { key in
+                    subjectOption(key, label: Text(verbatim: names[key] ?? key))
+                }
+                if !infallibles.isEmpty, !others.isEmpty { Divider() }
+                ForEach(others, id: \.key) { key, name in
+                    subjectOption(key, label: Text(verbatim: name))
+                }
+            } label: {
+                if let subject, let name = names[subject] {
+                    Text(verbatim: name)
+                } else {
+                    Text("About")
+                }
+            }
+            .accessibilityIdentifier("poem-filters")
         }
         .searchable(text: $query, placement: .alwaysVisible, prompt: "Search literature")
     }
 
+    private func subjectOption(_ key: String?, label: Text) -> some View {
+        Toggle(isOn: Binding(get: { subject == key }, set: { _ in subject = key })) {
+            label
+        }
+    }
+
     /// A poem's title, unless only its lines match, followed by its matching lines.
     @ViewBuilder private func row(_ poem: Poem) -> some View {
-        if matches.terms.isEmpty || matches.titles.contains(poem.id) {
-            AdaptiveLink(route: .poem(poem.id)) { Text(verbatim: poem.title) }
+        if matches.titles.contains(poem.id) {
+            AdaptiveLink(route: .poem(poem.id)) {
+                VStack(alignment: .leading) {
+                    Text(verbatim: poem.title)
+                    poem.authorLabel
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+            }
         }
         ForEach(matches.lines[poem.id] ?? []) { match in
             let language = poem.editions[match.edition].language
@@ -305,7 +372,7 @@ struct PoemReader: View {
     var body: some View {
         List {
             Section {
-                Text(verbatim: poem.byline)
+                poem.authorLabel
                     .font(.subheadline).foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: verseAlignment)
                     .listRowBackground(Color.clear)

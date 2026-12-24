@@ -3,6 +3,7 @@ package com.aljaroudi.muntathir.ui.literature
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -19,6 +20,7 @@ import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.unit.Density
 import androidx.test.espresso.Espresso
 import androidx.test.platform.app.InstrumentationRegistry
+import com.aljaroudi.muntathir.R
 import com.aljaroudi.muntathir.core.literature.Poem
 import com.aljaroudi.muntathir.ui.reader.LocalShowArabicDiacritics
 import kotlinx.serialization.json.Json
@@ -38,6 +40,20 @@ class PoemReaderTest {
             .open("bilingual-poem.json")
             .bufferedReader()
             .use { Json.decodeFromString<Poem>(it.readText()) }
+    }
+
+    @Test
+    fun aboutOffersOnlySubjectsAndResets() {
+        val app = InstrumentationRegistry.getInstrumentation().targetContext
+        var subject by mutableStateOf<String?>(null)
+        compose.setContent { AboutMenu(listOf(poem), null, subject) { subject = it } }
+        compose.onNodeWithText(app.getString(R.string.about)).performClick()
+        compose.onNodeWithText("The traveller").assertDoesNotExist()
+        compose.onNodeWithText("ali-ibn-abi-talib").performClick()
+        compose.runOnIdle { assertEquals("ali-ibn-abi-talib", subject) }
+        compose.onNodeWithText("ali-ibn-abi-talib").performClick()
+        compose.onNodeWithText(app.getString(R.string.all)).performClick()
+        compose.runOnIdle { assertEquals(null, subject) }
     }
 
     @Test

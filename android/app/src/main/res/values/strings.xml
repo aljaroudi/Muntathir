@@ -111,6 +111,7 @@
     <string name="camera_capture_ended_start_a_new_session_to_try">Camera capture ended. Start a new session to try again.</string>
     <string name="camera_unavailable">Camera unavailable</string>
     <string name="cancel">Cancel</string>
+    <string name="category">Category</string>
     <string name="chapter_note">Chapter note</string>
     <string name="checking_hadith_download">Checking Hadith download…</string>
     <string name="checking_supplications_download">Checking supplications download…</string>
@@ -149,12 +150,12 @@
     <string name="done">Done</string>
     <string name="download">Download</string>
     <string name="download_x">Download %s</string>
-    <string name="download_the_prayer_lessons_and_recitations">Download the prayer lessons and recitations.</string>
     <string name="download_translations_to_read_offline">Download translations to read offline.</string>
     <string name="downloading">Downloading…</string>
     <string name="downloads">Downloads</string>
     <string name="drag_colors_to_reorder_them_the_first_colors_app">Drag colors to reorder them. The first colors appear in the picker.</string>
     <string name="edit_highlight">Edit highlight</string>
+    <string name="elegies">Elegies</string>
     <string name="enable_location_in_muntathir">Enable location in Muntathir</string>
     <string name="enable_location_in_muntathir_to_see_prayer_times">Enable location in Muntathir to see prayer times.</string>
     <string name="enable_notifications">Enable notifications</string>
@@ -189,7 +190,6 @@
     <string name="full_siblings">Full siblings</string>
     <string name="future_dates_are_estimates_until_the_month_s_moo">Future dates are estimates until the month’s moonsighting is confirmed or the month begins.</string>
     <string name="general">General</string>
-    <string name="general_note">General note</string>
     <string name="get_started">Get started</string>
     <string name="government_announcement">Government announcement</string>
     <string name="grading">Grading</string>
@@ -292,7 +292,6 @@
     <string name="next_islamic_event">Next Islamic Event</string>
     <string name="next_prayer_2c9dd3">Next Prayer</string>
     <string name="next_prayer_time">Next Prayer Time</string>
-    <string name="next_sermon_match">Next match</string>
     <string name="next_month">Next month</string>
     <string name="next_prayer">Next prayer</string>
     <string name="next_prayer_time_and_a_live_countdown">Next prayer time and a live countdown.</string>
@@ -348,13 +347,13 @@
     <string name="pause">Pause</string>
     <string name="pearl">Pearl</string>
     <string name="people_mentioned">People mentioned</string>
-    <string name="person">Person</string>
     <string name="personal_names">Personal names</string>
     <string name="pink">Pink</string>
     <string name="place_the_phone_screen_up_with_the_front_camera">Place the phone screen-up, with the front camera just behind your mouth’s position during sujood, so your face covers it.</string>
     <string name="play">Play</string>
     <string name="please_try_again">Please try again.</string>
     <string name="practice">Practice</string>
+    <string name="praise">Praise</string>
     <string name="prayer">Prayer</string>
     <string name="prayer_times_b7eef1">Prayer Times</string>
     <string name="prayer_times_unavailable_2f8f47">Prayer Times Unavailable</string>
@@ -374,7 +373,6 @@
     <string name="press_and_hold_a_prayer_time_to_mute_its_alert_o">Press and hold a prayer time to mute its alert. Optional times can also be hidden.</string>
     <string name="preview_sound">Preview sound</string>
     <string name="previous">Previous</string>
-    <string name="previous_sermon_match">Previous match</string>
     <string name="previous_month">Previous month</string>
     <string name="previous_year">Previous year</string>
     <string name="prostration">Prostration</string>
@@ -452,7 +450,7 @@
     <string name="shows_today_s_verse_the_same_one_as_the_daily_ay">Shows today\'s verse, the same one as the Daily Ayah widget.</string>
     <string name="siblings">Siblings</string>
     <string name="silent">Silent</string>
-    <string name="silent_reminders_at_sunset_for_observances_begin">Silent reminders at Maghrib for observances beginning this evening.</string>
+    <string name="silent_reminders_at_maghrib_for_observances_begi">Silent reminders at Maghrib for observances beginning this evening.</string>
     <string name="simplified">Simplified</string>
     <string name="sit_after_prostration">Sit after prostration</string>
     <string name="sit_upright">Sit upright</string>
@@ -519,7 +517,6 @@
     <string name="today_s_prayer_times">Today\'s Prayer Times</string>
     <string name="today_s_verse_from_the_quran">Today\'s verse from the Quran.</string>
     <string name="today_x">Today: %s</string>
-    <string name="tomorrow_x">Tomorrow: %s</string>
     <string name="tonight">Tonight</string>
     <string name="tonight_x">Tonight: %s</string>
     <string name="too_dark_to_count_reliably">Too dark to count reliably</string>
@@ -553,6 +550,7 @@
     <string name="unable_to_save_or_load_prayer_history">Unable to save or load prayer history.</string>
     <string name="unable_to_sync_settings_open_muntathir_on_your_i">Unable to sync settings. Open Muntathir on your iPhone.</string>
     <string name="unable_to_update">Unable to update</string>
+    <string name="unknown_poet">Unknown poet</string>
     <string name="upcoming_prayer">Upcoming prayer</string>
     <string name="update_location">Update location</string>
     <string name="use_bookmark_to_save_a_passage">Use Bookmark to save a passage.</string>
@@ -583,7 +581,6 @@
     <string name="with_your_left_hand_wipe_the_top_of_your_left_fo">With your left hand, wipe the top of your left foot from the tip of a toe, over the instep, to the ankle joint.</string>
     <string name="with_your_right_hand_wipe_the_top_of_your_right">With your right hand, wipe the top of your right foot from the tip of a toe, over the instep, to the ankle joint.</string>
     <string name="with_your_right_palm_wipe_an_area_one_finger_lon">With your right palm, wipe an area one finger long and three fingers wide within the front quarter of your head, just above your forehead.</string>
-    <string name="word_meaning">Word meaning</string>
     <string name="words">Words</string>
     <string name="wudhu">Wudhu</string>
     <string name="yellow">Yellow</string>

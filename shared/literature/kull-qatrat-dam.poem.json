@@ -4,8 +4,15 @@
   "authors": [
     "جابر الكاظمي"
   ],
+  "category": "ritha",
   "subjectIDs": [
     "husayn-ibn-ali"
+  ],
+  "mentionedIDs": [
+    "husayn-ibn-ali",
+    "ali-al-akbar",
+    "prophet-dawud",
+    "abis-ibn-shabib"
   ],
   "people": [
     {
@@ -19,6 +26,10 @@
     {
       "id": "prophet-dawud",
       "name": "داوود"
+    },
+    {
+      "id": "abis-ibn-shabib",
+      "name": "عابس بن شبيب"
     }
   ],
   "editions": [

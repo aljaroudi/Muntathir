@@ -104,6 +104,7 @@
     <string name="camera_capture_ended_start_a_new_session_to_try">La ripresa è terminata. Avvia una nuova sessione per riprovare.</string>
     <string name="camera_unavailable">Fotocamera non disponibile</string>
     <string name="cancel">Annulla</string>
+    <string name="category">Categoria</string>
     <string name="chapter_note">Nota del capitolo</string>
     <string name="checking_hadith_download">Verifica del download degli hadith…</string>
     <string name="checking_supplications_download">Verifica del download delle suppliche…</string>
@@ -142,12 +143,12 @@
     <string name="done">Fine</string>
     <string name="download">Scarica</string>
     <string name="download_x">Scarica %s</string>
-    <string name="download_the_prayer_lessons_and_recitations">Scarica le lezioni di preghiera e le recitazioni.</string>
     <string name="download_translations_to_read_offline">Scarica le traduzioni per leggere offline.</string>
     <string name="downloading">Download…</string>
     <string name="downloads">Download</string>
     <string name="drag_colors_to_reorder_them_the_first_colors_app">Trascina i colori per riordinarli. I primi colori appaiono nel selettore.</string>
     <string name="edit_highlight">Modifica evidenziazione</string>
+    <string name="elegies">Elegie</string>
     <string name="enable_location_in_muntathir">Consenti l’accesso alla posizione in Muntathir</string>
     <string name="enable_location_in_muntathir_to_see_prayer_times">Consenti l’accesso alla posizione in Muntathir per vedere gli orari di preghiera.</string>
     <string name="enable_notifications">Abilita notifiche</string>
@@ -182,7 +183,6 @@
     <string name="full_siblings">Fratelli e sorelle germani</string>
     <string name="future_dates_are_estimates_until_the_month_s_moo">Le date future sono stime finché non viene confermato l’avvistamento lunare del mese o il mese ha inizio.</string>
     <string name="general">Generali</string>
-    <string name="general_note">Nota generale</string>
     <string name="get_started">Inizia</string>
     <string name="government_announcement">Annuncio governativo</string>
     <string name="grading">Classificazione</string>
@@ -285,7 +285,6 @@
     <string name="next_islamic_event">Prossimo evento islamico</string>
     <string name="next_prayer_2c9dd3">Prossima preghiera</string>
     <string name="next_prayer_time">Orario della prossima preghiera</string>
-    <string name="next_sermon_match">Risultato successivo</string>
     <string name="next_month">Mese successivo</string>
     <string name="next_prayer">Prossima preghiera</string>
     <string name="next_prayer_time_and_a_live_countdown">Ora della prossima preghiera e conto alla rovescia in tempo reale.</string>
@@ -341,13 +340,13 @@
     <string name="pause">Pausa</string>
     <string name="pearl">Perla</string>
     <string name="people_mentioned">Persone menzionate</string>
-    <string name="person">Persona</string>
     <string name="personal_names">Nomi personali</string>
     <string name="pink">Rosa</string>
     <string name="place_the_phone_screen_up_with_the_front_camera">Posiziona il telefono con lo schermo verso l’alto e la fotocamera anteriore appena dietro la posizione della bocca durante la prostrazione, affinché il viso la copra.</string>
     <string name="play">Riproduci</string>
     <string name="please_try_again">Riprova.</string>
     <string name="practice">Pratica</string>
+    <string name="praise">Lodi</string>
     <string name="prayer">Preghiera</string>
     <string name="prayer_times_b7eef1">Orari di preghiera</string>
     <string name="prayer_times_unavailable_2f8f47">Orari di preghiera non disponibili</string>
@@ -367,7 +366,6 @@
     <string name="press_and_hold_a_prayer_time_to_mute_its_alert_o">Tieni premuto un orario di preghiera per silenziarne l’avviso. Puoi anche nascondere gli orari facoltativi.</string>
     <string name="preview_sound">Ascolta il suono</string>
     <string name="previous">Precedente</string>
-    <string name="previous_sermon_match">Risultato precedente</string>
     <string name="previous_month">Mese precedente</string>
     <string name="previous_year">Anno precedente</string>
     <string name="prostration">Prostrazione</string>
@@ -445,7 +443,7 @@
     <string name="shows_today_s_verse_the_same_one_as_the_daily_ay">Mostra il versetto di oggi, lo stesso del widget Versetto del giorno.</string>
     <string name="siblings">Fratelli e sorelle</string>
     <string name="silent">Silenzioso</string>
-    <string name="silent_reminders_at_sunset_for_observances_begin">Promemoria silenziosi al Maghrib per le ricorrenze che iniziano questa sera.</string>
+    <string name="silent_reminders_at_maghrib_for_observances_begi">Promemoria silenziosi al Maghrib per le ricorrenze che iniziano questa sera.</string>
     <string name="simplified">Semplificata</string>
     <string name="sit_after_prostration">Siediti dopo la prosternazione</string>
     <string name="sit_upright">Siediti tra le prosternazioni</string>
@@ -512,7 +510,6 @@
     <string name="today_s_prayer_times">Orari di preghiera di oggi</string>
     <string name="today_s_verse_from_the_quran">Il versetto del Corano di oggi.</string>
     <string name="today_x">Oggi: %s</string>
-    <string name="tomorrow_x">Domani: %s</string>
     <string name="tonight">Stasera</string>
     <string name="tonight_x">Stasera: %s</string>
     <string name="too_dark_to_count_reliably">Troppo buio per contare con precisione</string>
@@ -546,6 +543,7 @@
     <string name="unable_to_save_or_load_prayer_history">Impossibile salvare o caricare la cronologia delle preghiere.</string>
     <string name="unable_to_sync_settings_open_muntathir_on_your_i">Impossibile sincronizzare le impostazioni. Apri Muntathir sul tuo iPhone.</string>
     <string name="unable_to_update">Impossibile aggiornare</string>
+    <string name="unknown_poet">Poeta sconosciuto</string>
     <string name="upcoming_prayer">Preghiera in arrivo</string>
     <string name="update_location">Aggiorna posizione</string>
     <string name="use_bookmark_to_save_a_passage">Usa un segnalibro per salvare un brano.</string>
@@ -576,7 +574,6 @@
     <string name="with_your_left_hand_wipe_the_top_of_your_left_fo">Passa la mano sinistra sul dorso del piede sinistro, dalla punta di un dito fino all’articolazione della caviglia, passando sul collo del piede.</string>
     <string name="with_your_right_hand_wipe_the_top_of_your_right">Passa la mano destra sul dorso del piede destro, dalla punta di un dito fino all’articolazione della caviglia, passando sul collo del piede.</string>
     <string name="with_your_right_palm_wipe_an_area_one_finger_lon">Passa il palmo destro su una zona lunga un dito e larga tre dita, nel quarto anteriore della testa, appena sopra la fronte.</string>
-    <string name="word_meaning">Significato della parola</string>
     <string name="words">Parole</string>
     <string name="wudhu">Abluzione rituale</string>
     <string name="yellow">Giallo</string>

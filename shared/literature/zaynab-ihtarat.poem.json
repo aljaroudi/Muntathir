@@ -2,10 +2,22 @@
   "id": "zaynab-ihtarat",
   "title": "زينب احتارت",
   "authors": [
-    "عطية الجمري"
+    "الملا عطية الجمري"
   ],
+  "category": "ritha",
   "subjectIDs": [
     "zaynab-bint-ali"
+  ],
+  "mentionedIDs": [
+    "zaynab-bint-ali",
+    "husayn-ibn-ali",
+    "sukayna-bint-al-husayn",
+    "abbas-ibn-ali",
+    "ali-al-akbar",
+    "qasim-ibn-al-hasan",
+    "prophet-muhammad",
+    "ali-ibn-abi-talib",
+    "ali-zayn-al-abidin"
   ],
   "people": [
     {
@@ -35,6 +47,14 @@
     {
       "id": "prophet-muhammad",
       "figureID": "prophet-muhammad"
+    },
+    {
+      "id": "ali-ibn-abi-talib",
+      "figureID": "ali-ibn-abi-talib"
+    },
+    {
+      "id": "ali-zayn-al-abidin",
+      "figureID": "ali-zayn-al-abidin"
     }
   ],
   "editions": [

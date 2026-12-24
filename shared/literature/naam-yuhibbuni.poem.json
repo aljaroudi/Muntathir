@@ -9,8 +9,16 @@
       "name": "محمد الخاقاني"
     }
   ],
+  "category": "madh",
   "subjectIDs": [
-    "hasan-ibn-ali"
+    "husayn-ibn-ali"
+  ],
+  "mentionedIDs": [
+    "husayn-ibn-ali",
+    "zuhayr-ibn-al-qayn",
+    "ali-al-akbar",
+    "82377a30-6fd9-40b5-a6bd-c1c97a21f30b",
+    "jufi"
   ],
   "people": [
     {
@@ -30,8 +38,8 @@
       "name": "جون"
     },
     {
-      "id": "hasan-ibn-ali",
-      "figureID": "hasan-ibn-ali"
+      "id": "jufi",
+      "name": "عبيد الله بن الحر الجعفي"
     }
   ],
   "editions": [

@@ -5,7 +5,7 @@
   "description": "One *.poem.json file. The literature editor also checks what a schema can't: note and person references, speaker parts on whole lines, addressees only on speaker parts, and verified Figures.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "title", "authors", "people", "editions"],
+  "required": ["id", "title", "authors", "category", "mentionedIDs", "people", "editions"],
   "properties": {
     "id": { "type": "string", "pattern": "^[a-zA-Z0-9_-]+$" },
     "title": { "type": "string" },
@@ -23,6 +23,13 @@
         }
       }
     },
+    "category": { "enum": ["ritha", "madh"] },
+    "mentionedIDs": {
+      "description": "People referenced in the verses, including subjects and indirect references. Excludes annotation-only references.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/filled" }
+    },
     "subjectIDs": {
       "description": "Who the poem is about: ids in people.",
       "type": "array",
@@ -31,7 +38,7 @@
       "items": { "$ref": "#/$defs/filled" }
     },
     "people": {
-      "description": "Everyone the poem's notes, speaker parts, addressees and subjects refer to.",
+      "description": "Everyone the poem's notes, speaker parts, addressees, mentions and subjects refer to.",
       "type": "array",
       "items": {
         "type": "object",

@@ -37,4 +37,6 @@
     <string name="other_books">Другие книги</string>
     <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">Чтобы сохранить аят или предание, добавьте закладку в меню действий.</string>
     <string name="vertical_layout">Вертикальный вид</string>
+    <string name="next_sermon_match">Следующее совпадение</string>
+    <string name="previous_sermon_match">Предыдущее совпадение</string>
 </resources>

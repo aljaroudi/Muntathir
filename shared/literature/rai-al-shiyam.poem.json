@@ -4,8 +4,19 @@
   "authors": [
     "مهدي عباس العبايچي"
   ],
+  "category": "ritha",
   "subjectIDs": [
     "abbas-ibn-ali"
+  ],
+  "mentionedIDs": [
+    "abbas-ibn-ali",
+    "zaynab-bint-ali",
+    "husayn-ibn-ali",
+    "ali-ibn-abi-talib",
+    "a39e2129-102d-47f2-ab99-6f3f53dc6936",
+    "shimr",
+    "zajr",
+    "hasan-ibn-ali"
   ],
   "people": [
     {
@@ -27,6 +38,18 @@
     {
       "id": "a39e2129-102d-47f2-ab99-6f3f53dc6936",
       "name": "حرملة بن كاهل الأسدي"
+    },
+    {
+      "id": "shimr",
+      "name": "شمر بن ذي الجوشن"
+    },
+    {
+      "id": "zajr",
+      "name": "زجر بن قيس"
+    },
+    {
+      "id": "hasan-ibn-ali",
+      "figureID": "hasan-ibn-ali"
     }
   ],
   "editions": [

@@ -43,7 +43,8 @@ class PoemTest {
         val poem =
             Json.decodeFromString<Poem>(
                 """
-                {"id": "p", "title": "T", "authors": [], "people": [{"id": "a"}, {"id": "b"}],
+                {"id": "p", "title": "T", "authors": [], "category": "madh", "mentionedIDs": ["b"],
+                 "people": [{"id": "a", "name": "A"}, {"id": "b", "name": "B"}],
                  "editions": [{"language": "en", "source": "", "translator": "", "notes": {},
                    "runs": [{"text": "x\n", "speakerID": "a"}, {"text": "y\n", "speakerID": "a", "addresseeID": "b"}]}]}
                 """.trimIndent(),
@@ -57,8 +58,18 @@ class PoemTest {
                 .runs
                 .map { it.addresseeID },
         )
-        // The addressee counts as a mention, after the speaker who addresses them.
-        assertEquals(listOf("a", "b"), poem.mentions.map { it.id })
+        assertEquals(Poem.Category.Madh, poem.category)
+        assertEquals(listOf("b"), poem.mentions.map { it.id })
+        assertTrue(poem.isAbout(null))
+        assertFalse(poem.isAbout("b"))
+    }
+
+    @Test
+    fun aboutMatchesOnlyIntendedSubjects() {
+        val poem = Json.decodeFromString<Poem>(Fixtures.text("bilingual-poem.json"))
+        assertTrue(poem.isAbout("ali-ibn-abi-talib"))
+        assertFalse(poem.isAbout("The traveller"))
+        assertTrue(poem.copy(subjectIDs = listOf("ali", "traveller")).isAbout("The traveller"))
     }
 
     @Test
@@ -78,24 +89,5 @@ class PoemTest {
         assertEquals(listOf("Light for Ali and the traveller"), poem.lineMatches(terms("traveller")).map { it.text })
         assertEquals(emptyList(), poem.lineMatches(terms("zzz")))
         assertEquals(emptyList(), poem.lineMatches(emptyList()))
-    }
-
-    @Test
-    fun sectionsByAuthor() {
-        fun poem(
-            id: String,
-            vararg authors: String,
-        ) = Poem(id, id, authors.toList(), people = emptyList(), editions = emptyList())
-        val groups =
-            Poem.byAuthor(listOf(poem("a", "Zayd"), poem("b", "Amr", "Zayd"), poem("c", "Zayd"), poem("d", "Amr"))) {
-                it.joinToString(" and ")
-            }
-        assertEquals(listOf("Amr", "Amr and Zayd", "Zayd"), groups.map { it.first })
-        assertEquals(
-            listOf(listOf("d"), listOf("b"), listOf("a", "c")),
-            groups.map { (_, poems) ->
-                poems.map { it.id }
-            },
-        )
     }
 }

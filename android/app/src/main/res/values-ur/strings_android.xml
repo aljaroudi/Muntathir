@@ -37,4 +37,6 @@
     <string name="other_books">دیگر کتابیں</string>
     <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">آیت یا روایت کو محفوظ کرنے کے لیے اس کے اقدامات میں بک مارک کا اختیار استعمال کریں۔</string>
     <string name="vertical_layout">عمودی ترتیب</string>
+    <string name="next_sermon_match">اگلا نتیجہ</string>
+    <string name="previous_sermon_match">پچھلا نتیجہ</string>
 </resources>

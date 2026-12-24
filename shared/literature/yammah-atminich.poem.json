@@ -9,9 +9,23 @@
       "name": "باسم الكربلائي"
     }
   ],
+  "category": "ritha",
   "subjectIDs": [
     "abbas-ibn-ali",
     "umm-al-banin"
+  ],
+  "mentionedIDs": [
+    "umm-al-banin",
+    "abbas-ibn-ali",
+    "husayn-ibn-ali",
+    "zaynab-bint-ali",
+    "fatima-al-zahra",
+    "ali-ibn-abi-talib",
+    "prophet-muhammad",
+    "jafar-ibn-ali",
+    "uthman-ibn-ali",
+    "abdullah-ibn-ali",
+    "aqil-ibn-abi-talib"
   ],
   "people": [
     {
@@ -41,6 +55,22 @@
     {
       "id": "prophet-muhammad",
       "figureID": "prophet-muhammad"
+    },
+    {
+      "id": "jafar-ibn-ali",
+      "figureID": "jafar-ibn-ali"
+    },
+    {
+      "id": "uthman-ibn-ali",
+      "figureID": "uthman-ibn-ali"
+    },
+    {
+      "id": "abdullah-ibn-ali",
+      "figureID": "abdullah-ibn-ali"
+    },
+    {
+      "id": "aqil-ibn-abi-talib",
+      "figureID": "aqil-ibn-abi-talib"
     }
   ],
   "editions": [

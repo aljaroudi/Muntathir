@@ -96,6 +96,7 @@
     <string name="camera_capture_ended_start_a_new_session_to_try">相機擷取已結束。請開始新的工作階段重試。</string>
     <string name="camera_unavailable">相機無法使用</string>
     <string name="cancel">取消</string>
+    <string name="category">類別</string>
     <string name="chapter_note">章節註釋</string>
     <string name="checking_hadith_download">正在檢查聖訓下載…</string>
     <string name="checking_supplications_download">正在檢查祈禱下載…</string>
@@ -134,12 +135,12 @@
     <string name="done">完成</string>
     <string name="download">下載</string>
     <string name="download_x">下載%s</string>
-    <string name="download_the_prayer_lessons_and_recitations">下載禮拜課程和誦讀音訊。</string>
     <string name="download_translations_to_read_offline">下載譯本以離線閱讀。</string>
     <string name="downloading">正在下載…</string>
     <string name="downloads">下載項目</string>
     <string name="drag_colors_to_reorder_them_the_first_colors_app">拖移顏色以調整順序。列表開頭的顏色將顯示在選色器中。</string>
     <string name="edit_highlight">編輯標記</string>
+    <string name="elegies">輓歌</string>
     <string name="enable_location_in_muntathir">在Muntathir中啟用定位</string>
     <string name="enable_location_in_muntathir_to_see_prayer_times">若要查看禮拜時間，請在Muntathir中啟用定位。</string>
     <string name="enable_notifications">啟用通知</string>
@@ -174,7 +175,6 @@
     <string name="full_siblings">同父同母的兄弟姊妹</string>
     <string name="future_dates_are_estimates_until_the_month_s_moo">未來日期為估計日期，直到該月的新月觀測獲得確認或該月開始。</string>
     <string name="general">一般</string>
-    <string name="general_note">一般註解</string>
     <string name="get_started">開始使用</string>
     <string name="government_announcement">政府公告</string>
     <string name="grading">評級</string>
@@ -277,7 +277,6 @@
     <string name="next_islamic_event">下一個伊斯蘭事件</string>
     <string name="next_prayer_2c9dd3">下一次禮拜</string>
     <string name="next_prayer_time">下一次禮拜時間</string>
-    <string name="next_sermon_match">下一個相符項目</string>
     <string name="next_month">下個月</string>
     <string name="next_prayer">下次禮拜</string>
     <string name="next_prayer_time_and_a_live_countdown">下次禮拜時間及即時倒數計時。</string>
@@ -333,13 +332,13 @@
     <string name="pause">暫停</string>
     <string name="pearl">珍珠</string>
     <string name="people_mentioned">提及的人物</string>
-    <string name="person">人物</string>
     <string name="personal_names">個人名</string>
     <string name="pink">粉紅色</string>
     <string name="place_the_phone_screen_up_with_the_front_camera">將手機螢幕朝上放置，讓前置相機位於叩頭時嘴部位置稍後方，以便臉部遮住相機。</string>
     <string name="play">播放</string>
     <string name="please_try_again">請再試一次。</string>
     <string name="practice">功修</string>
+    <string name="praise">讚詩</string>
     <string name="prayer">禮拜</string>
     <string name="prayer_times_b7eef1">禮拜時間</string>
     <string name="prayer_times_unavailable_2f8f47">禮拜時間無法使用</string>
@@ -359,7 +358,6 @@
     <string name="press_and_hold_a_prayer_time_to_mute_its_alert_o">長按禮拜時間可將其提醒靜音。也可以隱藏選用時間。</string>
     <string name="preview_sound">試聽聲音</string>
     <string name="previous">上一頁</string>
-    <string name="previous_sermon_match">上一個相符項目</string>
     <string name="previous_month">上個月</string>
     <string name="previous_year">上一年</string>
     <string name="prostration">叩頭</string>
@@ -437,7 +435,7 @@
     <string name="shows_today_s_verse_the_same_one_as_the_daily_ay">顯示今日經文，與每日經文小工具相同。</string>
     <string name="siblings">兄弟姊妹</string>
     <string name="silent">靜音</string>
-    <string name="silent_reminders_at_sunset_for_observances_begin">昏禮時靜音提醒今晚開始的紀念日。</string>
+    <string name="silent_reminders_at_maghrib_for_observances_begi">昏禮時靜音提醒今晚開始的紀念日。</string>
     <string name="simplified">簡明譯文</string>
     <string name="sit_after_prostration">叩頭後端坐</string>
     <string name="sit_upright">兩叩之間端坐</string>
@@ -504,7 +502,6 @@
     <string name="today_s_prayer_times">今日禮拜時間</string>
     <string name="today_s_verse_from_the_quran">今天的《古蘭經》經文。</string>
     <string name="today_x">今天：%s</string>
-    <string name="tomorrow_x">明天：%s</string>
     <string name="tonight">今晚</string>
     <string name="tonight_x">今晚：%s</string>
     <string name="too_dark_to_count_reliably">光線太暗，無法準確計數</string>
@@ -538,6 +535,7 @@
     <string name="unable_to_save_or_load_prayer_history">無法儲存或載入禮拜歷史記錄。</string>
     <string name="unable_to_sync_settings_open_muntathir_on_your_i">無法同步設定。請在 iPhone 上打開 Muntathir。</string>
     <string name="unable_to_update">無法更新</string>
+    <string name="unknown_poet">佚名</string>
     <string name="upcoming_prayer">即將到來的禮拜</string>
     <string name="update_location">更新位置</string>
     <string name="use_bookmark_to_save_a_passage">使用書籤儲存段落。</string>
@@ -568,7 +566,6 @@
     <string name="with_your_left_hand_wipe_the_top_of_your_left_fo">用左手從左腳任一腳趾的趾尖開始，沿腳背擦到腳踝關節。</string>
     <string name="with_your_right_hand_wipe_the_top_of_your_right">用右手從右腳任一腳趾的趾尖開始，沿腳背擦到腳踝關節。</string>
     <string name="with_your_right_palm_wipe_an_area_one_finger_lon">用右手掌在額頭正上方、頭部前四分之一的範圍內，擦拭一塊長一指、寬三指的區域。</string>
-    <string name="word_meaning">詞義</string>
     <string name="words">單字</string>
     <string name="wudhu">小淨</string>
     <string name="yellow">黃色</string>

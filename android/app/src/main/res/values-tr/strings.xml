@@ -104,6 +104,7 @@
     <string name="camera_capture_ended_start_a_new_session_to_try">Kamera çekimi sona erdi. Tekrar denemek için yeni bir oturum başlatın.</string>
     <string name="camera_unavailable">Kamera kullanılamıyor</string>
     <string name="cancel">İptal</string>
+    <string name="category">Kategori</string>
     <string name="chapter_note">Bölüm notu</string>
     <string name="checking_hadith_download">Hadis indirmesi kontrol ediliyor…</string>
     <string name="checking_supplications_download">Dua indirmesi kontrol ediliyor…</string>
@@ -142,12 +143,12 @@
     <string name="done">Bitti</string>
     <string name="download">İndir</string>
     <string name="download_x">%s indir</string>
-    <string name="download_the_prayer_lessons_and_recitations">Namaz derslerini ve kıraatleri indirin.</string>
     <string name="download_translations_to_read_offline">Çevrimdışı okumak için çevirileri indirin.</string>
     <string name="downloading">İndiriliyor…</string>
     <string name="downloads">İndirilenler</string>
     <string name="drag_colors_to_reorder_them_the_first_colors_app">Renkleri sürükleyerek sıralayın. İlk renkler seçicide görünür.</string>
     <string name="edit_highlight">Vurguyu düzenle</string>
+    <string name="elegies">Mersiyeler</string>
     <string name="enable_location_in_muntathir">Muntathir’de konumu etkinleştirin</string>
     <string name="enable_location_in_muntathir_to_see_prayer_times">Namaz vakitlerini görmek için Muntathir’de konumu etkinleştirin.</string>
     <string name="enable_notifications">Bildirimleri etkinleştir</string>
@@ -182,7 +183,6 @@
     <string name="full_siblings">Öz kardeşler</string>
     <string name="future_dates_are_estimates_until_the_month_s_moo">Gelecekteki tarihler, ayın hilal gözlemi doğrulanana veya ay başlayana kadar tahminidir.</string>
     <string name="general">Genel</string>
-    <string name="general_note">Genel not</string>
     <string name="get_started">Başla</string>
     <string name="government_announcement">Resmî duyuru</string>
     <string name="grading">Derecelendirme</string>
@@ -285,7 +285,6 @@
     <string name="next_islamic_event">Sonraki İslami Olay</string>
     <string name="next_prayer_2c9dd3">Sonraki Namaz</string>
     <string name="next_prayer_time">Sonraki Namaz Vakti</string>
-    <string name="next_sermon_match">Sonraki eşleşme</string>
     <string name="next_month">Sonraki ay</string>
     <string name="next_prayer">Sonraki namaz</string>
     <string name="next_prayer_time_and_a_live_countdown">Sonraki namaz vakti ve canlı geri sayım.</string>
@@ -341,13 +340,13 @@
     <string name="pause">Duraklat</string>
     <string name="pearl">İnci</string>
     <string name="people_mentioned">Adı geçen kişiler</string>
-    <string name="person">Kişi</string>
     <string name="personal_names">Kişisel adlar</string>
     <string name="pink">Pembe</string>
     <string name="place_the_phone_screen_up_with_the_front_camera">Telefonu ekranı yukarı bakacak şekilde, ön kamera secde sırasında ağzınızın bulunduğu yerin hemen gerisinde kalacak ve yüzünüz kamerayı örtecek biçimde yerleştirin.</string>
     <string name="play">Oynat</string>
     <string name="please_try_again">Lütfen tekrar deneyin.</string>
     <string name="practice">İbadet</string>
+    <string name="praise">Methiyeler</string>
     <string name="prayer">Namaz</string>
     <string name="prayer_times_b7eef1">Namaz Vakitleri</string>
     <string name="prayer_times_unavailable_2f8f47">Namaz Vakitleri Kullanılamıyor</string>
@@ -367,7 +366,6 @@
     <string name="press_and_hold_a_prayer_time_to_mute_its_alert_o">Bildirimini sessize almak için namaz vaktine basılı tutun. İsteğe bağlı vakitler de gizlenebilir.</string>
     <string name="preview_sound">Sesi dene</string>
     <string name="previous">Önceki</string>
-    <string name="previous_sermon_match">Önceki eşleşme</string>
     <string name="previous_month">Önceki ay</string>
     <string name="previous_year">Önceki yıl</string>
     <string name="prostration">Secde</string>
@@ -445,7 +443,7 @@
     <string name="shows_today_s_verse_the_same_one_as_the_daily_ay">Günün ayetini gösterir; Günün Ayeti widget\'ıyla aynıdır.</string>
     <string name="siblings">Kardeşler</string>
     <string name="silent">Sessiz</string>
-    <string name="silent_reminders_at_sunset_for_observances_begin">Bu akşam başlayan anmalar için akşam ezanında sessiz hatırlatmalar.</string>
+    <string name="silent_reminders_at_maghrib_for_observances_begi">Bu akşam başlayan anmalar için akşam ezanında sessiz hatırlatmalar.</string>
     <string name="simplified">Sadeleştirilmiş</string>
     <string name="sit_after_prostration">Secdeden sonra otur</string>
     <string name="sit_upright">İki secde arasında otur</string>
@@ -512,7 +510,6 @@
     <string name="today_s_prayer_times">Bugünün Namaz Vakitleri</string>
     <string name="today_s_verse_from_the_quran">Kur’an’dan günün ayeti.</string>
     <string name="today_x">Bugün: %s</string>
-    <string name="tomorrow_x">Yarın: %s</string>
     <string name="tonight">Bu gece</string>
     <string name="tonight_x">Bu gece: %s</string>
     <string name="too_dark_to_count_reliably">Güvenilir sayım için çok karanlık</string>
@@ -546,6 +543,7 @@
     <string name="unable_to_save_or_load_prayer_history">Namaz geçmişi kaydedilemiyor veya yüklenemiyor.</string>
     <string name="unable_to_sync_settings_open_muntathir_on_your_i">Ayarlar eşzamanlanamadı. iPhone’unuzda Muntathir’i açın.</string>
     <string name="unable_to_update">Güncellenemedi</string>
+    <string name="unknown_poet">Şair bilinmiyor</string>
     <string name="upcoming_prayer">Yaklaşan namaz</string>
     <string name="update_location">Konumu güncelle</string>
     <string name="use_bookmark_to_save_a_passage">Bir metin bölümünü kaydetmek için yer imi kullanın.</string>
@@ -576,7 +574,6 @@
     <string name="with_your_left_hand_wipe_the_top_of_your_left_fo">Sol elinizle sol ayağınızın üstünü, bir ayak parmağının ucundan başlayıp ayağın üst kısmından geçerek ayak bileği eklemine kadar mesh edin.</string>
     <string name="with_your_right_hand_wipe_the_top_of_your_right">Sağ elinizle sağ ayağınızın üstünü, bir ayak parmağının ucundan başlayıp ayağın üst kısmından geçerek ayak bileği eklemine kadar mesh edin.</string>
     <string name="with_your_right_palm_wipe_an_area_one_finger_lon">Sağ avucunuzla başınızın ön dörtte birlik bölümünde, alnınızın hemen üstünde bir parmak uzunluğunda ve üç parmak genişliğinde bir alanı mesh edin.</string>
-    <string name="word_meaning">Sözcük anlamı</string>
     <string name="words">Kelimeler</string>
     <string name="wudhu">Abdest</string>
     <string name="yellow">Sarı</string>

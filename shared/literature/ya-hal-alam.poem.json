@@ -4,8 +4,16 @@
   "authors": [
     "أحمد الهلباوي"
   ],
+  "category": "ritha",
   "subjectIDs": [
     "husayn-ibn-ali"
+  ],
+  "mentionedIDs": [
+    "fatima-al-zahra",
+    "husayn-ibn-ali",
+    "abdullah-al-radi",
+    "zaynab-bint-ali",
+    "prophet-muhammad"
   ],
   "people": [
     {
@@ -18,7 +26,8 @@
     },
     {
       "id": "abdullah-al-radi",
-      "name": "عبد الله الرضيع"
+      "name": "عبد الله الرضيع",
+      "figureID": "abdullah-al-radi"
     },
     {
       "id": "zaynab-bint-ali",

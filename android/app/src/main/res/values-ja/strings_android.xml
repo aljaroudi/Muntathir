@@ -37,4 +37,6 @@
     <string name="other_books">その他の書籍</string>
     <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">節や伝承の操作メニューからブックマークに追加して保存できます。</string>
     <string name="vertical_layout">縦並びレイアウト</string>
+    <string name="next_sermon_match">次の一致</string>
+    <string name="previous_sermon_match">前の一致</string>
 </resources>

@@ -4,8 +4,14 @@
   "authors": [
     "علي السقاي"
   ],
+  "category": "ritha",
   "subjectIDs": [
     "husayn-ibn-ali"
+  ],
+  "mentionedIDs": [
+    "husayn-ibn-ali",
+    "zaynab-bint-ali",
+    "abbas-ibn-ali"
   ],
   "people": [
     {

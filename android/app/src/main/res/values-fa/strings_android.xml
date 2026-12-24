@@ -37,4 +37,6 @@
     <string name="other_books">کتاب‌های دیگر</string>
     <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">برای ذخیرهٔ آیه یا روایت، از گزینهٔ نشانک در منوی آن استفاده کنید.</string>
     <string name="vertical_layout">چیدمان عمودی</string>
+    <string name="next_sermon_match">مورد بعدی</string>
+    <string name="previous_sermon_match">مورد قبلی</string>
 </resources>

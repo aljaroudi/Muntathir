@@ -104,6 +104,7 @@
     <string name="camera_capture_ended_start_a_new_session_to_try">کیمرے کی عکس بندی ختم ہو گئی۔ دوبارہ کوشش کے لیے نیا سیشن شروع کریں۔</string>
     <string name="camera_unavailable">کیمرہ دستیاب نہیں</string>
     <string name="cancel">منسوخ</string>
+    <string name="category">زمرہ</string>
     <string name="chapter_note">باب کا حاشیہ</string>
     <string name="checking_hadith_download">حدیث کے ڈاؤن لوڈ کی جانچ ہو رہی ہے…</string>
     <string name="checking_supplications_download">دعاؤں کے ڈاؤن لوڈ کی جانچ ہو رہی ہے…</string>
@@ -142,12 +143,12 @@
     <string name="done">مکمل</string>
     <string name="download">ڈاؤن لوڈ</string>
     <string name="download_x">%s ڈاؤن لوڈ کریں</string>
-    <string name="download_the_prayer_lessons_and_recitations">نماز کے اسباق اور تلاوتیں ڈاؤن لوڈ کریں۔</string>
     <string name="download_translations_to_read_offline">آف لائن پڑھنے کے لیے تراجم ڈاؤن لوڈ کریں۔</string>
     <string name="downloading">ڈاؤن لوڈ ہو رہا ہے…</string>
     <string name="downloads">ڈاؤن لوڈز</string>
     <string name="drag_colors_to_reorder_them_the_first_colors_app">ترتیب بدلنے کے لیے رنگوں کو گھسیٹیں۔ ابتدائی رنگ انتخاب میں دکھائی دیتے ہیں۔</string>
     <string name="edit_highlight">نمایاں حصے میں ترمیم</string>
+    <string name="elegies">مرثیہ</string>
     <string name="enable_location_in_muntathir">منتظر ایپ میں مقام فعال کریں</string>
     <string name="enable_location_in_muntathir_to_see_prayer_times">نماز کے اوقات دیکھنے کے لیے منتظر ایپ میں مقام فعال کریں۔</string>
     <string name="enable_notifications">اطلاعات فعال کریں</string>
@@ -182,7 +183,6 @@
     <string name="full_siblings">سگے بہن بھائی</string>
     <string name="future_dates_are_estimates_until_the_month_s_moo">مستقبل کی تاریخیں تخمینی ہیں، جب تک اس مہینے کی رؤیتِ ہلال کی تصدیق نہ ہو جائے یا مہینہ شروع نہ ہو جائے۔</string>
     <string name="general">عمومی</string>
-    <string name="general_note">عمومی نوٹ</string>
     <string name="get_started">شروع کریں</string>
     <string name="government_announcement">حکومتی اعلان</string>
     <string name="grading">درجہ بندی</string>
@@ -285,7 +285,6 @@
     <string name="next_islamic_event">اگلا اسلامی واقعہ</string>
     <string name="next_prayer_2c9dd3">اگلی نماز</string>
     <string name="next_prayer_time">اگلی نماز کا وقت</string>
-    <string name="next_sermon_match">اگلا نتیجہ</string>
     <string name="next_month">اگلا مہینہ</string>
     <string name="next_prayer">اگلی نماز</string>
     <string name="next_prayer_time_and_a_live_countdown">اگلی نماز کا وقت اور رواں الٹی گنتی۔</string>
@@ -341,13 +340,13 @@
     <string name="pause">وقفہ دیں</string>
     <string name="pearl">موتی</string>
     <string name="people_mentioned">مذکورہ شخصیات</string>
-    <string name="person">شخص</string>
     <string name="personal_names">ذاتی نام</string>
     <string name="pink">گلابی</string>
     <string name="place_the_phone_screen_up_with_the_front_camera">فون کو اسکرین اوپر کی طرف رکھیں، سامنے والا کیمرہ سجدے کے دوران آپ کے منہ کی جگہ سے ذرا پیچھے ہو تاکہ چہرہ اسے ڈھانپ لے۔</string>
     <string name="play">چلائیں</string>
     <string name="please_try_again">براہ کرم دوبارہ کوشش کریں۔</string>
     <string name="practice">عبادت</string>
+    <string name="praise">مدح</string>
     <string name="prayer">نماز</string>
     <string name="prayer_times_b7eef1">نماز کے اوقات</string>
     <string name="prayer_times_unavailable_2f8f47">نماز کے اوقات دستیاب نہیں</string>
@@ -367,7 +366,6 @@
     <string name="press_and_hold_a_prayer_time_to_mute_its_alert_o">اطلاع خاموش کرنے کے لیے نماز کے وقت کو دبا کر رکھیں۔ اختیاری اوقات کو چھپایا بھی جا سکتا ہے۔</string>
     <string name="preview_sound">آواز سنیں</string>
     <string name="previous">پچھلا</string>
-    <string name="previous_sermon_match">پچھلا نتیجہ</string>
     <string name="previous_month">پچھلا مہینہ</string>
     <string name="previous_year">پچھلا سال</string>
     <string name="prostration">سجدہ</string>
@@ -445,7 +443,7 @@
     <string name="shows_today_s_verse_the_same_one_as_the_daily_ay">آج کی آیت دکھاتا ہے، وہی جو روزانہ آیت ویجٹ میں ہے۔</string>
     <string name="siblings">بہن بھائی</string>
     <string name="silent">خاموش</string>
-    <string name="silent_reminders_at_sunset_for_observances_begin">آج شام شروع ہونے والی مناسبتوں کے لیے مغرب پر خاموش یاددہانیاں۔</string>
+    <string name="silent_reminders_at_maghrib_for_observances_begi">آج شام شروع ہونے والی مناسبتوں کے لیے مغرب پر خاموش یاددہانیاں۔</string>
     <string name="simplified">آسان</string>
     <string name="sit_after_prostration">سجدے کے بعد بیٹھیں</string>
     <string name="sit_upright">دو سجدوں کے درمیان بیٹھیں</string>
@@ -512,7 +510,6 @@
     <string name="today_s_prayer_times">آج کے نماز کے اوقات</string>
     <string name="today_s_verse_from_the_quran">آج کی قرآنی آیت۔</string>
     <string name="today_x">آج: %s</string>
-    <string name="tomorrow_x">کل: %s</string>
     <string name="tonight">آج رات</string>
     <string name="tonight_x">آج رات: %s</string>
     <string name="too_dark_to_count_reliably">درست گنتی کے لیے بہت اندھیرا ہے</string>
@@ -546,6 +543,7 @@
     <string name="unable_to_save_or_load_prayer_history">نماز کی تاریخ محفوظ یا لوڈ نہیں ہو سکی۔</string>
     <string name="unable_to_sync_settings_open_muntathir_on_your_i">ترتیبات ہم وقت نہیں ہو سکیں۔ آئی فون پر منتظر کھولیں۔</string>
     <string name="unable_to_update">تازہ نہیں ہو سکا</string>
+    <string name="unknown_poet">نامعلوم شاعر</string>
     <string name="upcoming_prayer">آنے والی نماز</string>
     <string name="update_location">مقام اپ ڈیٹ کریں</string>
     <string name="use_bookmark_to_save_a_passage">عبارت محفوظ کرنے کے لیے بک مارک استعمال کریں۔</string>
@@ -576,7 +574,6 @@
     <string name="with_your_left_hand_wipe_the_top_of_your_left_fo">بائیں ہاتھ سے بائیں پاؤں کی اوپری سطح پر مسح کریں۔ کسی انگلی کے سرے سے شروع کریں اور پاؤں کے ابھار سے گزرتے ہوئے ٹخنے کے جوڑ تک مسح کریں۔</string>
     <string name="with_your_right_hand_wipe_the_top_of_your_right">دائیں ہاتھ سے دائیں پاؤں کی اوپری سطح پر مسح کریں۔ کسی انگلی کے سرے سے شروع کریں اور پاؤں کے ابھار سے گزرتے ہوئے ٹخنے کے جوڑ تک مسح کریں۔</string>
     <string name="with_your_right_palm_wipe_an_area_one_finger_lon">دائیں ہتھیلی سے پیشانی کے عین اوپر سر کے اگلے چوتھائی حصے میں ایک انگلی لمبی اور تین انگلی چوڑی جگہ پر مسح کریں۔</string>
-    <string name="word_meaning">لفظ کا مطلب</string>
     <string name="words">الفاظ</string>
     <string name="wudhu">وضو</string>
     <string name="yellow">پیلا</string>

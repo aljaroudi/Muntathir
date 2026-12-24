@@ -1,10 +1,15 @@
 import Foundation
 
 struct Poem: Decodable, Identifiable {
+    enum Category: String, Decodable { case ritha, madh }
+
     struct Person: Decodable, Identifiable {
         let id: String
         let name: String?
         let figureID: String?
+
+        /// Local person IDs only identify someone within one poem.
+        var filterKey: String { figureID ?? name ?? id }
     }
 
     /// Someone who recited the poem, with an optional link to the recording.
@@ -43,6 +48,8 @@ struct Poem: Decodable, Identifiable {
     }
 
     let id, title: String
+    let category: Category
+    let mentionedIDs: [String]
     let authors: [String]
     let reciters: [Reciter]?
     /// Who the poem is about: ids in `people`.
@@ -71,11 +78,9 @@ struct Poem: Decodable, Identifiable {
         authors.formatted(.list(type: .and))
     }
 
-    /// Poems sectioned by byline, sorted by name; a co-written poem sits under its joint byline, once.
-    static func byAuthor(_ poems: [Self]) -> [(byline: String, poems: [Self])] {
-        Dictionary(grouping: poems, by: \.byline)
-            .map { (byline: $0.key, poems: $0.value) }
-            .sorted { $0.byline.localizedStandardCompare($1.byline) == .orderedAscending }
+    func isAbout(_ subject: String?) -> Bool {
+        guard let subject else { return true }
+        return subjects.contains { $0.filterKey == subject }
     }
 
     /// A line of verse matching a search, in one edition.
@@ -109,18 +114,8 @@ struct Poem: Decodable, Identifiable {
         }
     }
 
-    /// People named in person notes, speaking a part of the poem or addressed in one, in reading order.
     var mentions: [Person] {
-        var seen: Set<String> = []
-        return editions.flatMap { edition in
-            edition.runs.flatMap { run in
-                let named = edition.notes(for: run).filter { $0.kind == .person }.flatMap { $0.personIDs ?? [] }
-                return ([run.speakerID, run.addresseeID].compactMap(\.self) + named).compactMap { id -> Person? in
-                    guard seen.insert(id).inserted else { return nil }
-                    return people.first { $0.id == id }
-                }
-            }
-        }
+        mentionedIDs.compactMap { id in people.first { $0.id == id } }
     }
 
     @concurrent static func collection() async throws -> [Self] {

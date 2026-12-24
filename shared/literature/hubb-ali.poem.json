@@ -4,13 +4,22 @@
   "authors": [
     "إسماعيل بن عباد"
   ],
+  "category": "madh",
   "subjectIDs": [
     "ali-ibn-abi-talib"
+  ],
+  "mentionedIDs": [
+    "ali-ibn-abi-talib",
+    "abu-talib"
   ],
   "people": [
     {
       "id": "ali-ibn-abi-talib",
       "figureID": "ali-ibn-abi-talib"
+    },
+    {
+      "id": "abu-talib",
+      "figureID": "abu-talib"
     }
   ],
   "editions": [

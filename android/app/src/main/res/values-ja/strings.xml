@@ -96,6 +96,7 @@
     <string name="camera_capture_ended_start_a_new_session_to_try">カメラの撮影が終了しました。新しいセッションを開始して再試行してください。</string>
     <string name="camera_unavailable">カメラを利用できません</string>
     <string name="cancel">キャンセル</string>
+    <string name="category">カテゴリ</string>
     <string name="chapter_note">章の注記</string>
     <string name="checking_hadith_download">ハディースのダウンロードを確認中…</string>
     <string name="checking_supplications_download">祈願のダウンロードを確認中…</string>
@@ -134,12 +135,12 @@
     <string name="done">完了</string>
     <string name="download">ダウンロード</string>
     <string name="download_x">%sをダウンロード</string>
-    <string name="download_the_prayer_lessons_and_recitations">礼拝のレッスンと朗誦をダウンロードします。</string>
     <string name="download_translations_to_read_offline">翻訳をダウンロードするとオフラインで読めます。</string>
     <string name="downloading">ダウンロード中…</string>
     <string name="downloads">ダウンロード</string>
     <string name="drag_colors_to_reorder_them_the_first_colors_app">色をドラッグして並べ替えます。先頭の色から選択画面に表示されます。</string>
     <string name="edit_highlight">ハイライトを編集</string>
+    <string name="elegies">哀歌</string>
     <string name="enable_location_in_muntathir">Muntathirで位置情報を有効にしてください</string>
     <string name="enable_location_in_muntathir_to_see_prayer_times">礼拝時刻を表示するには、Muntathirで位置情報を有効にしてください。</string>
     <string name="enable_notifications">通知を有効にする</string>
@@ -174,7 +175,6 @@
     <string name="full_siblings">同父母のきょうだい</string>
     <string name="future_dates_are_estimates_until_the_month_s_moo">将来の日付は、その月の新月の目視が確認されるか、その月が始まるまでは推定です。</string>
     <string name="general">一般</string>
-    <string name="general_note">一般注釈</string>
     <string name="get_started">始める</string>
     <string name="government_announcement">政府の発表</string>
     <string name="grading">評価</string>
@@ -277,7 +277,6 @@
     <string name="next_islamic_event">次のイスラム行事</string>
     <string name="next_prayer_2c9dd3">次の礼拝</string>
     <string name="next_prayer_time">次の礼拝時刻</string>
-    <string name="next_sermon_match">次の一致</string>
     <string name="next_month">次の月</string>
     <string name="next_prayer">次の礼拝</string>
     <string name="next_prayer_time_and_a_live_countdown">次の礼拝時刻とリアルタイムのカウントダウン。</string>
@@ -333,13 +332,13 @@
     <string name="pause">一時停止</string>
     <string name="pearl">パール</string>
     <string name="people_mentioned">登場人物</string>
-    <string name="person">人物</string>
     <string name="personal_names">個人名</string>
     <string name="pink">ピンク</string>
     <string name="place_the_phone_screen_up_with_the_front_camera">画面を上にして電話を置き、サジダの際に口が来る位置の少し手前に前面カメラが来るようにして、顔でカメラを覆ってください。</string>
     <string name="play">再生</string>
     <string name="please_try_again">もう一度お試しください。</string>
     <string name="practice">実践</string>
+    <string name="praise">賛歌</string>
     <string name="prayer">礼拝</string>
     <string name="prayer_times_b7eef1">礼拝時刻</string>
     <string name="prayer_times_unavailable_2f8f47">礼拝時刻を利用できません</string>
@@ -359,7 +358,6 @@
     <string name="press_and_hold_a_prayer_time_to_mute_its_alert_o">礼拝時刻を長押しすると通知をミュートできます。任意の時刻は非表示にもできます。</string>
     <string name="preview_sound">サウンドを試す</string>
     <string name="previous">前へ</string>
-    <string name="previous_sermon_match">前の一致</string>
     <string name="previous_month">前の月</string>
     <string name="previous_year">前年</string>
     <string name="prostration">サジダ</string>
@@ -437,7 +435,7 @@
     <string name="shows_today_s_verse_the_same_one_as_the_daily_ay">今日のアーヤを表示します。今日のアーヤウィジェットと同じものです。</string>
     <string name="siblings">きょうだい</string>
     <string name="silent">消音</string>
-    <string name="silent_reminders_at_sunset_for_observances_begin">今晩始まる行事について、マグリブの時刻に音なしで通知します。</string>
+    <string name="silent_reminders_at_maghrib_for_observances_begi">今晩始まる行事について、マグリブの時刻に音なしで通知します。</string>
     <string name="simplified">平易な訳</string>
     <string name="sit_after_prostration">平伏後に座る</string>
     <string name="sit_upright">平伏の間に座る</string>
@@ -504,7 +502,6 @@
     <string name="today_s_prayer_times">今日の礼拝時刻</string>
     <string name="today_s_verse_from_the_quran">今日のクルアーンの聖句。</string>
     <string name="today_x">今日：%s</string>
-    <string name="tomorrow_x">明日：%s</string>
     <string name="tonight">今夜</string>
     <string name="tonight_x">今夜：%s</string>
     <string name="too_dark_to_count_reliably">暗すぎて正確に数えられません</string>
@@ -538,6 +535,7 @@
     <string name="unable_to_save_or_load_prayer_history">礼拝履歴を保存または読み込めません。</string>
     <string name="unable_to_sync_settings_open_muntathir_on_your_i">設定を同期できません。iPhoneでMuntathirを開いてください。</string>
     <string name="unable_to_update">更新できません</string>
+    <string name="unknown_poet">作者不詳</string>
     <string name="upcoming_prayer">まもなく始まる礼拝</string>
     <string name="update_location">位置情報を更新</string>
     <string name="use_bookmark_to_save_a_passage">ブックマークで本文を保存できます。</string>
@@ -568,7 +566,6 @@
     <string name="with_your_left_hand_wipe_the_top_of_your_left_fo">左手で、左足の指1本の先から足の甲を通って、足首の関節までなでてください。</string>
     <string name="with_your_right_hand_wipe_the_top_of_your_right">右手で、右足の指1本の先から足の甲を通って、足首の関節までなでてください。</string>
     <string name="with_your_right_palm_wipe_an_area_one_finger_lon">右手のひらで、額のすぐ上にある頭の前方4分の1の範囲内を、縦に指1本分、横に指3本分の広さでなでてください。</string>
-    <string name="word_meaning">語の意味</string>
     <string name="words">単語</string>
     <string name="wudhu">ウドゥー</string>
     <string name="yellow">黄色</string>

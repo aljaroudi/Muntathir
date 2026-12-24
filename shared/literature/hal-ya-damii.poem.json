@@ -4,8 +4,15 @@
   "authors": [
     "عبود غفلة"
   ],
+  "category": "ritha",
   "subjectIDs": [
     "husayn-ibn-ali"
+  ],
+  "mentionedIDs": [
+    "husayn-ibn-ali",
+    "fatima-al-zahra",
+    "prophet-muhammad",
+    "ali-ibn-abi-talib"
   ],
   "people": [
     {
@@ -15,6 +22,14 @@
     {
       "id": "fatima-al-zahra",
       "figureID": "fatima-al-zahra"
+    },
+    {
+      "id": "prophet-muhammad",
+      "figureID": "prophet-muhammad"
+    },
+    {
+      "id": "ali-ibn-abi-talib",
+      "figureID": "ali-ibn-abi-talib"
     }
   ],
   "editions": [

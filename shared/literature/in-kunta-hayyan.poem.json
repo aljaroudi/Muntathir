@@ -9,7 +9,14 @@
       "name": "محمود أسيري"
     }
   ],
+  "category": "ritha",
   "subjectIDs": [
+    "husayn-ibn-ali",
+    "zaynab-bint-ali"
+  ],
+  "mentionedIDs": [
+    "abbas-ibn-ali",
+    "prophet-muhammad",
     "husayn-ibn-ali",
     "zaynab-bint-ali"
   ],

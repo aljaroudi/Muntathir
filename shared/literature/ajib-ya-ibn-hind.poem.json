@@ -9,8 +9,19 @@
       "name": "باسم الكربلائي"
     }
   ],
+  "category": "ritha",
   "subjectIDs": [
     "zaynab-bint-ali"
+  ],
+  "mentionedIDs": [
+    "zaynab-bint-ali",
+    "yazid",
+    "husayn-ibn-ali",
+    "hasan-ibn-ali",
+    "ali-ibn-abi-talib",
+    "prophet-muhammad",
+    "hind",
+    "abusufyan"
   ],
   "people": [
     {
@@ -36,6 +47,14 @@
     {
       "id": "prophet-muhammad",
       "figureID": "prophet-muhammad"
+    },
+    {
+      "id": "hind",
+      "name": "هند بنت عتبة"
+    },
+    {
+      "id": "abusufyan",
+      "name": "أبو سفيان بن حرب"
     }
   ],
   "editions": [

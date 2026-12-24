@@ -54,11 +54,12 @@ private struct FigureHeader: ViewModifier {
     let id: String
     @State private var offset: CGFloat = 0
     @State private var image: CGImage?
+    @State private var artworkWidth: CGFloat?
 
     func body(content: Content) -> some View {
         if let url = FigureArtwork.url(for: id) {
             GeometryReader { pane in
-                let height = pane.size.width * 9 / 16
+                let height = (artworkWidth ?? pane.size.width) * 9 / 16
                 let titleTop = max(pane.safeAreaInsets.top, height - min(88, height * 0.38))
                 content
                     .scrollContentBackground(.hidden)
@@ -70,7 +71,7 @@ private struct FigureHeader: ViewModifier {
                         if let image {
                             Image(decorative: image, scale: 1)
                                 .resizable()
-                                .frame(width: pane.size.width, height: height)
+                                .frame(height: height)
                                 .mask {
                                     LinearGradient(stops: [
                                         .init(color: .black, location: 0.48),
@@ -79,6 +80,8 @@ private struct FigureHeader: ViewModifier {
                                     ], startPoint: .top, endPoint: .bottom)
                                 }
                                 .offset(y: -offset)
+                                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { artworkWidth = $0 }
+                                .ignoresSafeArea(.container, edges: .horizontal)
                                 .allowsHitTesting(false)
                         }
                     }
@@ -88,6 +91,7 @@ private struct FigureHeader: ViewModifier {
                             LinearGradient(colors: [.groupedBackground.opacity(0.8), .clear],
                                            startPoint: .top, endPoint: .bottom)
                                 .frame(height: pane.safeAreaInsets.top)
+                                .ignoresSafeArea(.container, edges: .horizontal)
                                 .allowsHitTesting(false)
                         }
                     }
