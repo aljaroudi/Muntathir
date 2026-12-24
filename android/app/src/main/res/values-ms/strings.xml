@@ -53,7 +53,6 @@
     <string name="aligned_with_kaaba">Menghadap Kaabah</string>
     <string name="all">Semua</string>
     <string name="all_books">Semua Kitab</string>
-    <string name="allow_time_sensitive_alerts_in_settings_and_focu">Benarkan amaran peka masa dalam Tetapan dan Fokus. Bunyi mengikut mod Senyap dan kelantangan Nada Dering dan Amaran.</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">Benarkan akses kamera dalam Tetapan untuk mengira sujud.</string>
     <string name="allow_location_access_and_precise_location_in_se">Benarkan akses lokasi dan Lokasi Tepat dalam Tetapan untuk mencari kiblat.</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">Benarkan akses lokasi untuk melihat waktu solat di tempat anda. Lokasi anda kekal pada peranti ini.</string>
@@ -309,6 +308,7 @@
     <string name="on_time_prayers">Solat tepat waktu</string>
     <string name="on_time_totals">Jumlah solat tepat waktu</string>
     <string name="one_wash_is_required_a_second_is_recommended_a_t">Basuhan pertama wajib. Basuhan kedua sunat. Basuhan ketiga haram.</string>
+    <string name="only_the_five_daily_prayers_use_time_sensitive_a">Hanya pemberitahuan untuk solat lima waktu yang peka masa. Benarkan amaran peka masa dalam Tetapan dan Fokus. Bunyi mengikut mod Senyap dan kelantangan Nada Dering dan Amaran.</string>
     <string name="open">Buka</string>
     <string name="open_target">Buka ${target}</string>
     <string name="open_ayah">Buka Ayat</string>

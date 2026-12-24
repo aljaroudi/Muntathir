@@ -8,15 +8,8 @@ struct EventsView: View {
         events.filter { $0.month == month }.sorted { $0.day < $1.day }
     }
 
-    private var monthNames: [String] {
-        let formatter = DateFormatter()
-        formatter.locale = locale
-        formatter.calendar = Calendar(identifier: .islamicUmmAlQura)
-        return formatter.monthSymbols
-    }
-
     var body: some View {
-        let months = monthNames
+        let months = HijriMonth.names(locale: locale)
         List {
             ForEach(1 ... 12, id: \.self) { month in
                 Section {

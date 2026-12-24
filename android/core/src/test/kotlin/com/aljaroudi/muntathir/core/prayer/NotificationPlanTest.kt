@@ -88,6 +88,13 @@ class NotificationPlanTest {
         assertEquals(listOf("a", "b"), plan.first().events.map { it.id })
         val sunset = WidgetPrayerSettings(mecca, enabled.prayerMethod).sunset(LocalDate.of(2026, 10, 18))!!
         assertEquals(sunset, plan.first().time)
+        val both = enabled.copy(enabledPrayers = setOf(PrayerName.Sunset))
+        val merged = NotificationPlan.alerts(now, both, mecca, engine, events)
+        assertEquals(NotificationPlan.make(now, both, mecca).map { it.id }, merged.map { it.id })
+        assertEquals(plan.first().events, merged.first().events)
+        assertTrue(merged.last().events.isEmpty())
+        val eventsOnly = enabled.copy(enabledPrayers = emptySet())
+        assertEquals(plan, NotificationPlan.alerts(now, eventsOnly, mecca, engine, events))
         assertTrue(NotificationPlan.events(sunset, enabled, mecca, engine, events).isEmpty())
         assertNotEquals(sunset, NotificationPlan.events(now, enabled, mecca, base, events).firstOrNull()?.time)
     }

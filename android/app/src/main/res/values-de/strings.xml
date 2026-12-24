@@ -61,7 +61,6 @@
     <string name="aligned_with_kaaba">Zur Kaaba ausgerichtet</string>
     <string name="all">Alle</string>
     <string name="all_books">Alle Bücher</string>
-    <string name="allow_time_sensitive_alerts_in_settings_and_focu">Erlaube zeitkritische Hinweise in Einstellungen und Fokus. Der Ton richtet sich nach Stummmodus und Klingel- und Hinweislautstärke.</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">Erlaube den Kamerazugriff in den Einstellungen, um Niederwerfungen zu zählen.</string>
     <string name="allow_location_access_and_precise_location_in_se">Erlaube den Standortzugriff und den genauen Standort in den Einstellungen, um die Qibla zu finden.</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">Erlaube den Standortzugriff, um die Gebetszeiten für deinen Ort zu sehen. Dein Standort bleibt auf diesem Gerät.</string>
@@ -317,6 +316,7 @@
     <string name="on_time_prayers">Pünktliche Gebete</string>
     <string name="on_time_totals">Pünktliche Gebete insgesamt</string>
     <string name="one_wash_is_required_a_second_is_recommended_a_t">Einmaliges Waschen ist Pflicht. Ein zweites Mal ist empfohlen. Ein drittes Mal ist verboten.</string>
+    <string name="only_the_five_daily_prayers_use_time_sensitive_a">Nur die fünf täglichen Gebete erhalten zeitkritische Hinweise. Erlaube zeitkritische Hinweise in Einstellungen und Fokus. Der Ton richtet sich nach Stummmodus und Klingel- und Hinweislautstärke.</string>
     <string name="open">Öffnen</string>
     <string name="open_target">${target} öffnen</string>
     <string name="open_ayah">Vers öffnen</string>

@@ -68,7 +68,6 @@
     <string name="aligned_with_kaaba">Aligned with Kaaba</string>
     <string name="all">All</string>
     <string name="all_books">All Books</string>
-    <string name="allow_time_sensitive_alerts_in_settings_and_focu">Allow Time Sensitive alerts in Settings and Focus. Sound follows Silent mode and your Ringtone and Alerts volume.</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">Allow camera access in Settings to count sujood.</string>
     <string name="allow_location_access_and_precise_location_in_se">Allow location access and Precise Location in Settings to find Qibla.</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">Allow location access to see prayer times for where you are. Your location stays on this device.</string>
@@ -324,6 +323,7 @@
     <string name="on_time_prayers">On-time prayers</string>
     <string name="on_time_totals">On-time totals</string>
     <string name="one_wash_is_required_a_second_is_recommended_a_t">One wash is required. A second is recommended. A third is forbidden.</string>
+    <string name="only_the_five_daily_prayers_use_time_sensitive_a">Only the five daily prayers use Time Sensitive alerts. Allow Time Sensitive alerts in Settings and Focus. Sound follows Silent mode and your Ringtone and Alerts volume.</string>
     <string name="open">Open</string>
     <string name="open_target">Open ${target}</string>
     <string name="open_ayah">Open Ayah</string>

@@ -54,6 +54,12 @@ The second command submits the entire matching beta release, including its local
 
 Check **Publishing overview** before submitting or retrying. Play can cancel an ongoing review and resubmit pending changes together. With managed publishing off, approval triggers publication. Fastlane reports an error if Play requires manual submission.
 
+### Launcher and Play artwork
+
+Run `just lane android branding` with ImageMagick installed to regenerate phone and Wear OS adaptive foregrounds from `fastlane/android/Muntathir-1024.png`. Android scales the xxxhdpi master for lower densities. The vector backgrounds match the master’s emerald gradient.
+
+The same command exports `icon.png` (512 × 512) and `featureGraphic.png` (1024 × 500) in each Play locale’s `images` directory. All locales share the text-free App Store header design. The command runs locally and release lanes skip image uploads.
+
 ### Store screenshots
 
 Start a dedicated Pixel 10 emulator at its native 1080 × 2424 and run `just android-packs`. The capture lane installs the debug and instrumentation APKs and copies the Hadith and Supplications libraries onto the emulator. `style` uses Android Studio's Pixel 10 skin and exports 1080 × 1920 Play images. Set `ANDROID_SERIAL` when several emulators are connected.

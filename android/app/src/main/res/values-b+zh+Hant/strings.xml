@@ -53,7 +53,6 @@
     <string name="aligned_with_kaaba">已對準克爾白</string>
     <string name="all">全部</string>
     <string name="all_books">所有書籍</string>
-    <string name="allow_time_sensitive_alerts_in_settings_and_focu">請在設定和專注模式中允許即時通知。聲音遵循靜音模式以及鈴聲和提示音量。</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">請在設定中允許相機存取，以計算叩頭次數。</string>
     <string name="allow_location_access_and_precise_location_in_se">請在設定中允許位置存取和精確位置，以確定朝向。</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">允許存取位置以查看你所在地的禮拜時間。你的位置僅保存在此裝置上。</string>
@@ -309,6 +308,7 @@
     <string name="on_time_prayers">按時禮拜</string>
     <string name="on_time_totals">按時禮拜總數</string>
     <string name="one_wash_is_required_a_second_is_recommended_a_t">必須洗一次，建議再洗一次，禁止洗第三次。</string>
+    <string name="only_the_five_daily_prayers_use_time_sensitive_a">只有每日五次禮拜使用即時通知。請在設定和專注模式中允許即時通知。聲音遵循靜音模式以及鈴聲和提示音量。</string>
     <string name="open">開啟</string>
     <string name="open_target">開啟${target}</string>
     <string name="open_ayah">開啟經文</string>

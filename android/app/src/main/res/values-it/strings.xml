@@ -61,7 +61,6 @@
     <string name="aligned_with_kaaba">Allineato con la Kaaba</string>
     <string name="all">Tutti</string>
     <string name="all_books">Tutti i libri</string>
-    <string name="allow_time_sensitive_alerts_in_settings_and_focu">Consenti gli avvisi urgenti in Impostazioni e Full immersion. L’audio segue la modalità Silenzioso e il volume Suoneria e avvisi.</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">Consenti l’accesso alla fotocamera in Impostazioni per contare le prostrazioni.</string>
     <string name="allow_location_access_and_precise_location_in_se">Consenti l’accesso alla posizione e la posizione esatta nelle Impostazioni per trovare la Qibla.</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">Consenti l’accesso alla posizione per vedere gli orari di preghiera dove ti trovi. La tua posizione resta su questo dispositivo.</string>
@@ -317,6 +316,7 @@
     <string name="on_time_prayers">Preghiere in orario</string>
     <string name="on_time_totals">Totale preghiere in orario</string>
     <string name="one_wash_is_required_a_second_is_recommended_a_t">Il primo lavaggio è obbligatorio. Il secondo è raccomandato. Il terzo è vietato.</string>
+    <string name="only_the_five_daily_prayers_use_time_sensitive_a">Solo le cinque preghiere quotidiane usano le notifiche urgenti. Consenti gli avvisi urgenti in Impostazioni e Full immersion. L’audio segue la modalità Silenzioso e il volume Suoneria e avvisi.</string>
     <string name="open">Apri</string>
     <string name="open_target">Apri ${target}</string>
     <string name="open_ayah">Apri versetto</string>

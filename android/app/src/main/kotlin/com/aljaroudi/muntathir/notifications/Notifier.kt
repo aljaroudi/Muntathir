@@ -116,7 +116,11 @@ class Notifier
         ) = NotificationChannel(
             channelID(category, sound),
             strings.getString(category.title),
-            NotificationManager.IMPORTANCE_HIGH,
+            if (category == Category.Prayers) {
+                NotificationManager.IMPORTANCE_HIGH
+            } else {
+                NotificationManager.IMPORTANCE_DEFAULT
+            },
         ).apply {
             group = GROUP_TIMES
             val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).build()
@@ -148,7 +152,6 @@ class Notifier
                 }
             }
 
-        /** Swift `NotificationService.content(for:)` / `eventContent`. */
         fun post(
             alert: ScheduledAlert,
             preferences: Preferences,
@@ -156,26 +159,32 @@ class Notifier
             if (!canPost) return
             ensureChannels(preferences)
             val strings = localized()
+            val locale = strings.resources.configuration.locales[0] ?: Locale.getDefault()
+            val titles = alert.events.joinToString(" · ") { it.title(locale) }
             val prayer = alert.prayer
+            val body =
+                when {
+                    prayer == null -> titles
+                    titles.isEmpty() -> strings.getString(prayer.notificationBody)
+                    else -> strings.getString(R.string.tonight_x, titles)
+                }
             val builder =
                 if (prayer != null) {
                     NotificationCompat
                         .Builder(context, channelID(Category.of(prayer), preferences.sound(prayer)))
                         .setContentTitle(
                             strings.getString(if (prayer.isPrayer) R.string.time_for_prayer else prayer.title),
-                        ).setContentText(strings.getString(prayer.notificationBody))
-                        .setGroup("prayer.${prayer.id}")
+                        ).setGroup("prayer.${prayer.id}")
                         .setCategory(NotificationCompat.CATEGORY_REMINDER)
-                        .setPriority(NotificationCompat.PRIORITY_HIGH)
                 } else {
-                    val locale = strings.resources.configuration.locales[0] ?: Locale.getDefault()
                     NotificationCompat
                         .Builder(context, EVENTS)
                         .setContentTitle(strings.getString(R.string.this_evening))
-                        .setContentText(alert.events.joinToString(" · ") { it.title(locale) })
                         .setGroup("calendar.events")
                         .setSilent(true)
                 }
+            builder.setContentText(body)
+            if (alert.events.isNotEmpty()) builder.setStyle(NotificationCompat.BigTextStyle().bigText(body))
             notify(alert.id, builder.setWhen(alert.time.toEpochMilli()).setShowWhen(true))
         }
 

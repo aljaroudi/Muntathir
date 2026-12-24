@@ -150,6 +150,7 @@
       "kind": "group",
       "path": "MuntathirWidgets",
       "children": [
+        { "path": "EventsWidget.swift", "target-membership": [ "MuntathirWidgets/compile-sources" ] },
         { "path": "PrayerWidgets.swift", "target-membership": [ "MuntathirWidgets/compile-sources" ] },
         { "path": "<PROJECT>/Muntathir/Features/WidgetDateCards.swift", "target-membership": [ "MuntathirWidgets/compile-sources" ] },
         { "path": "<PROJECT>/Muntathir/Features/WeatherAttributionLink.swift", "target-membership": [ "MuntathirWidgets/compile-sources" ] },

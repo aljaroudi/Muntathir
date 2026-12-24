@@ -77,7 +77,6 @@
     <string name="aligned_with_kaaba">Направлено к Каабе</string>
     <string name="all">Все</string>
     <string name="all_books">Все книги</string>
-    <string name="allow_time_sensitive_alerts_in_settings_and_focu">Разрешите срочные уведомления в Настройках и Фокусировании. Звук зависит от бесшумного режима и громкости звонка и уведомлений.</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">Разрешите доступ к камере в настройках для подсчёта земных поклонов.</string>
     <string name="allow_location_access_and_precise_location_in_se">Разрешите доступ к геопозиции и точную геопозицию в настройках, чтобы найти киблу.</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">Разрешите доступ к геопозиции, чтобы видеть время молитв там, где вы находитесь. Геопозиция остаётся на этом устройстве.</string>
@@ -333,6 +332,7 @@
     <string name="on_time_prayers">Молитвы вовремя</string>
     <string name="on_time_totals">Всего молитв вовремя</string>
     <string name="one_wash_is_required_a_second_is_recommended_a_t">Омыть один раз обязательно. Второй раз желательно. Третий раз запрещено.</string>
+    <string name="only_the_five_daily_prayers_use_time_sensitive_a">Срочные уведомления доступны только для пяти ежедневных молитв. Разрешите срочные уведомления в Настройках и Фокусировании. Звук зависит от бесшумного режима и громкости звонка и уведомлений.</string>
     <string name="open">Открыть</string>
     <string name="open_target">Открыть ${target}</string>
     <string name="open_ayah">Открыть аят</string>

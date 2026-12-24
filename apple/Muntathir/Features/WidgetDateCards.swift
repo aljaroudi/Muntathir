@@ -235,3 +235,57 @@ private struct WidgetTemperature: View {
         .accessibilityValue(weather.condition)
     }
 }
+
+struct EventsCard: View {
+    let rows: [WidgetEvent]
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        let months = HijriMonth.names(locale: locale)
+        let relative = RelativeDateTimeFormatter()
+        relative.locale = locale
+        relative.formattingContext = .beginningOfSentence
+        let labels = rows.map { item in
+            relative.dateTimeStyle = item.daysAway < 2 ? .named : .numeric
+            let timing = item.tonight ? Text("Tonight") : Text(verbatim: relative.localizedString(from: DateComponents(day: item.daysAway)))
+            let day = item.event.day.formatted(.number.locale(locale))
+            return (title: item.event.title(locale: locale), timing: timing, date: "\(day) \(months[item.event.month - 1])")
+        }
+        return ViewThatFits(in: .vertical) {
+            ForEach(labels.indices.reversed(), id: \.self) { last in
+                VStack(alignment: .leading, spacing: 6) {
+                    ForEach(0 ... last, id: \.self) { index in
+                        let label = labels[index]
+                        row(title: label.title, timing: label.timing, date: label.date)
+                    }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+            }
+            if let first = labels.first {
+                // At accessibility sizes, let the timing and title share a line before truncating.
+                let prefix = Text("\(first.timing.bold())\(Text(verbatim: ":"))")
+                let compact = Text("\(prefix) \(first.title)").font(.caption2)
+                compact.fontWidth(.condensed).fixedSize(horizontal: false, vertical: true)
+                compact.fontWidth(.compressed).allowsTightening(true)
+            } else {
+                Text("No events")
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+    }
+
+    private func row(title: String, timing: Text, date: String) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(verbatim: title).font(.subheadline.weight(.semibold))
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 4) {
+                    timing
+                    Text(verbatim: "· \(date)").foregroundStyle(.secondary)
+                }.fixedSize()
+                timing
+            }
+            .font(.caption)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}

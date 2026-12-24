@@ -339,6 +339,11 @@ platform :ios do
 end
 
 platform :android do
+  desc "Regenerate phone and Wear OS launcher icons and Play Store artwork locally"
+  lane :branding do
+    sh("bundle", "exec", "ruby", File.join(__dir__, "android/branding.rb"))
+  end
+
   %i[screenshots style].each do |operation|
     lane operation do |options|
       sh("bundle", "exec", "ruby", File.join(__dir__, "android/gallery.rb"), operation.to_s, options[:languages].to_s)

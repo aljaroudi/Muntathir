@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/event_title"
+        style="@style/Widget.Muntathir.Text.Strong"
+        android:layout_width="match_parent"
+        android:textAlignment="textStart"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/event_detail"
+        style="@style/Widget.Muntathir.Text.Secondary"
+        android:layout_width="match_parent"
+        android:textAlignment="textStart"
+        android:textSize="13sp" />
+</LinearLayout>

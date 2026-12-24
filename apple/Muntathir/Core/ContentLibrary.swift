@@ -142,3 +142,27 @@ struct ContentLibrary: Sendable {
         return verses.indices.contains(index) ? verses[index] : nil
     }
 }
+
+struct WidgetEvent: Sendable {
+    static let calendarURL = URL(string: "muntathir://calendar")!
+    let event: IslamicEvent
+    let daysAway: Int
+    let tonight: Bool
+}
+
+extension ContentLibrary {
+    func widgetEvents(at date: Date, engine: CalendarEngine, sunset: Date?, limit: Int) -> [WidgetEvent] {
+        let today = engine.gregorian.startOfDay(for: date)
+        let first = sunset.map { date >= $0 } == true ? engine.addingDays(1, to: today) : today
+        var rows: [WidgetEvent] = []
+        var cursor = first
+        while rows.count < limit, let day = nextEventDate(onOrAfter: cursor, engine: engine) {
+            let distance = engine.distance(today, day)
+            for event in events(on: engine.resolve(day)).prefix(limit - rows.count) {
+                rows.append(WidgetEvent(event: event, daysAway: distance, tonight: distance == 1 && sunset != nil))
+            }
+            cursor = engine.addingDays(1, to: day)
+        }
+        return rows
+    }
+}

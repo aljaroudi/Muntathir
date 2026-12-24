@@ -61,7 +61,6 @@
     <string name="aligned_with_kaaba">رو به کعبه</string>
     <string name="all">همه</string>
     <string name="all_books">همه کتاب‌ها</string>
-    <string name="allow_time_sensitive_alerts_in_settings_and_focu">هشدارهای حساس به زمان را در تنظیمات و تمرکز مجاز کنید. صدا تابع حالت بی‌صدا و بلندی صدای زنگ و هشدار است.</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">برای شمارش سجده‌ها، دسترسی به دوربین را در تنظیمات مجاز کنید.</string>
     <string name="allow_location_access_and_precise_location_in_se">برای یافتن قبله، دسترسی به موقعیت مکانی و موقعیت دقیق را در تنظیمات فعال کنید.</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">برای دیدن اوقات نماز محل خود، اجازهٔ دسترسی به مکان را بدهید. مکان شما روی همین دستگاه می‌ماند.</string>
@@ -317,6 +316,7 @@
     <string name="on_time_prayers">نمازهای به‌موقع</string>
     <string name="on_time_totals">مجموع نمازهای به‌موقع</string>
     <string name="one_wash_is_required_a_second_is_recommended_a_t">یک بار شستن واجب است. بار دوم مستحب و بار سوم حرام است.</string>
+    <string name="only_the_five_daily_prayers_use_time_sensitive_a">فقط اعلان‌های نمازهای پنج‌گانه حساس به زمان هستند. هشدارهای حساس به زمان را در تنظیمات و تمرکز مجاز کنید. صدا تابع حالت بی‌صدا و بلندی صدای زنگ و هشدار است.</string>
     <string name="open">باز کردن</string>
     <string name="open_target">باز کردن ${target}</string>
     <string name="open_ayah">باز کردن آیه</string>
