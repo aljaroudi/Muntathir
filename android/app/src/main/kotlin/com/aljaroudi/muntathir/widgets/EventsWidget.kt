@@ -4,6 +4,7 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.View.MeasureSpec
 import android.widget.FrameLayout
+import android.widget.RemoteViews
 import android.widget.TextView
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -16,6 +17,7 @@ import androidx.glance.GlanceModifier
 import androidx.glance.LocalContext
 import androidx.glance.LocalSize
 import androidx.glance.action.clickable
+import androidx.glance.appwidget.AndroidRemoteViews
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.actionStartActivity
@@ -54,7 +56,7 @@ class EventsWidget : GlanceAppWidget() {
             WidgetSurface(R.drawable.widget_background, open) {
                 when {
                     rows.isEmpty() -> {
-                        WidgetText(host.getString(R.string.no_events), TITLE_SP)
+                        WidgetText(host.getString(R.string.no_events), 15f)
                     }
 
                     rows.first().overflow -> {
@@ -77,8 +79,6 @@ class EventsWidget : GlanceAppWidget() {
     }
 }
 
-private const val TITLE_SP = 15f
-private const val DETAIL_SP = 13f
 private val GAP = 6.dp
 
 internal data class EventLine(
@@ -92,10 +92,12 @@ private fun EventRow(
     row: EventLine,
     modifier: GlanceModifier,
 ) {
-    Column(modifier.fillMaxWidth()) {
-        WidgetText(row.title, TITLE_SP, GlanceModifier.fillMaxWidth(), WidgetFont.Strong, maxLines = Int.MAX_VALUE)
-        WidgetText(row.detail, DETAIL_SP, GlanceModifier.fillMaxWidth(), WidgetFont.Secondary, maxLines = Int.MAX_VALUE)
-    }
+    val views =
+        RemoteViews(LocalContext.current.packageName, R.layout.widget_event).apply {
+            setTextViewText(R.id.event_title, row.title)
+            setTextViewText(R.id.event_detail, row.detail)
+        }
+    AndroidRemoteViews(views, modifier.fillMaxWidth())
 }
 
 /** Measure the exact RemoteViews styles, including the system's nonlinear sp scaling and font fallback. */
@@ -116,12 +118,9 @@ internal fun eventRows(
     val sunset = app.prayerSettings.sunset(today)
     val firstDay = if (sunset != null && now >= sunset) today.plusDays(1) else today
 
-    val parent = FrameLayout(context)
-
-    fun label(
-        font: WidgetFont,
-        sp: Float,
-    ) = (LayoutInflater.from(context).inflate(font.layout, parent, false) as TextView).apply { textSize = sp }
+    val row = LayoutInflater.from(context).inflate(R.layout.widget_event, FrameLayout(context), false)
+    val title = row.findViewById<TextView>(R.id.event_title)
+    val detail = row.findViewById<TextView>(R.id.event_detail)
 
     fun TextView.heightOf(value: String): Int {
         text = value
@@ -129,8 +128,6 @@ internal fun eventRows(
         return measuredHeight
     }
 
-    val title = label(WidgetFont.Strong, TITLE_SP)
-    val detail = label(WidgetFont.Secondary, DETAIL_SP)
     val rows = mutableListOf<EventLine>()
     // Glance columns support at most ten direct children.
     for ((date, event) in library.upcomingEvents(firstDay, engine).take(10)) {

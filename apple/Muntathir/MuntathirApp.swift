@@ -75,6 +75,11 @@ struct MuntathirApp: App {
                     OnboardingView().modifier(FreshInstallReleaseMarker())
                 }
             }
+            .onOpenURL { url in
+                if url == WidgetEvent.calendarURL {
+                    IntentRouter.shared.pending = .tool(.calendar)
+                }
+            }
             .task(id: MigrationInput(revision: AssetPackUpdates.shared.hadith.revision, keys: quranStore.legacyNahjKeys)) {
                 do {
                     try await quranStore.migrateNahj(using: AssetPackUpdates.shared.hadith.reader)

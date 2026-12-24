@@ -224,9 +224,10 @@ class LockScreenWidgetTest {
                     }
                 val configured = context.createConfigurationContext(configuration)
                 val label =
-                    LayoutInflater.from(configured).inflate(WidgetFont.Strong.layout, FrameLayout(configured), false)
-                        as TextView
-                label.textSize = 15f
+                    LayoutInflater
+                        .from(configured)
+                        .inflate(R.layout.widget_event, FrameLayout(configured), false)
+                        .findViewById<TextView>(R.id.event_title)
                 val widest = titles.maxBy { label.paint.measureText(it.title(languageLocale)) }
                 for (event in setOf(titles[titles.size / 2], titles.last(), widest)) {
                     val day = app.engine.start(HijriMonth(1448, event.month)).plusDays(event.day - 1L)
