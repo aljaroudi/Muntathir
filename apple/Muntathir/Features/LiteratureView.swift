@@ -1,5 +1,11 @@
 import SwiftUI
 
+private extension Poem {
+    var authorLabel: Text {
+        authors.isEmpty ? Text("Unknown poet") : Text(verbatim: byline)
+    }
+}
+
 struct LiteratureView: View {
     @State private var poems: [Poem]?
     @State private var category = Poem.Category.ritha
@@ -27,20 +33,19 @@ struct LiteratureView: View {
                 if Task.isCancelled {
                     return nil
                 }
-                if poem.titleMatches(found.terms) {
+                let showTitle = found.terms.isEmpty || poem.titleMatches(found.terms)
+                if showTitle {
                     found.titles.insert(poem.id)
                 }
                 let lines = poem.lineMatches(found.terms)
                 if !lines.isEmpty {
                     found.lines[poem.id] = lines
                 }
+                if showTitle || !lines.isEmpty {
+                    found.results.append(poem)
+                }
             }
-            found.results = poems.filter(found.shows)
             return found
-        }
-
-        func shows(_ poem: Poem) -> Bool {
-            terms.isEmpty || titles.contains(poem.id) || lines[poem.id] != nil
         }
     }
 
@@ -156,11 +161,11 @@ struct LiteratureView: View {
 
     /// A poem's title, unless only its lines match, followed by its matching lines.
     @ViewBuilder private func row(_ poem: Poem) -> some View {
-        if matches.terms.isEmpty || matches.titles.contains(poem.id) {
+        if matches.titles.contains(poem.id) {
             AdaptiveLink(route: .poem(poem.id)) {
                 VStack(alignment: .leading) {
                     Text(verbatim: poem.title)
-                    (poem.byline.isEmpty ? Text("Unknown poet") : Text(verbatim: poem.byline))
+                    poem.authorLabel
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
@@ -367,7 +372,7 @@ struct PoemReader: View {
     var body: some View {
         List {
             Section {
-                (poem.byline.isEmpty ? Text("Unknown poet") : Text(verbatim: poem.byline))
+                poem.authorLabel
                     .font(.subheadline).foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: verseAlignment)
                     .listRowBackground(Color.clear)
