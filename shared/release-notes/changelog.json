@@ -578,7 +578,7 @@
         "Read and search the sermons of Nahj al-Balagha.",
         "Move through a sermon passage by passage.",
         "Highlight sermon passages and return to them later.",
-        "See calendar events grouped by day. Highlights change at Maghrib and Fajr.",
+        "See calendar events grouped by day.",
         "Event widgets adapt to larger text. Sunset reminders now arrive together.",
         "Use prayer lessons, recitations and Figures offline. See local rain on the Today screen.",
         "Bug fixes and performance improvements."
@@ -592,7 +592,7 @@
         "اقرأ خطب نهج البلاغة وابحث في نصوصها.",
         "تنقّل في الخطبة مقطعًا مقطعًا.",
         "ظلّل مقاطع من الخطب وارجع إليها لاحقًا.",
-        "تُجمع مناسبات التقويم حسب اليوم، ويتغيّر ما يُبرز منها عند المغرب والفجر.",
+        "تُجمع مناسبات التقويم حسب اليوم.",
         "تتكيّف أدوات المناسبات مع الخط الكبير، وتصلك تذكيرات الغروب في إشعار واحد.",
         "استخدم دروس الصلاة والتلاوات وقسم الشخصيات دون اتصال، وشاهد المطر في منطقتك على شاشة اليوم.",
         "إصلاحات للأخطاء وتحسينات في الأداء."
@@ -606,7 +606,7 @@
         "Lies und durchsuche die Predigten aus Nahj al-Balagha.",
         "Gehe eine Predigt Abschnitt für Abschnitt durch.",
         "Markiere Passagen aus Predigten und kehre später zu ihnen zurück.",
-        "Kalenderereignisse sind nach Tagen gruppiert. Die Hervorhebung wechselt zu Maghrib und Fadschr.",
+        "Kalenderereignisse sind nach Tagen gruppiert.",
         "Ereignis-Widgets passen sich größerer Schrift an. Erinnerungen zum Sonnenuntergang kommen gebündelt.",
         "Nutze Gebetslektionen, Rezitationen und Personenprofile offline. Bei Regen vor Ort regnet es auch in der Heute-Ansicht.",
         "Fehlerbehebungen und Leistungsverbesserungen."
@@ -620,7 +620,7 @@
         "Lee los sermones de Nahj al-Balagha y busca en sus textos.",
         "Recorre un sermón pasaje a pasaje.",
         "Resalta pasajes de los sermones y vuelve a ellos más tarde.",
-        "El calendario agrupa los eventos por día. Los eventos destacados cambian en el magrib y el fayr.",
+        "El calendario agrupa los eventos por día.",
         "Los widgets de eventos se adaptan al texto grande. Los avisos del atardecer llegan juntos.",
         "Consulta las lecciones de oración, las recitaciones y las biografías sin conexión. Si llueve en tu zona, verás lluvia en Hoy.",
         "Correcciones de errores y mejoras de rendimiento."
@@ -634,7 +634,7 @@
         "خطبه‌های نهج‌البلاغه را بخوانید و در متن آن‌ها جست‌وجو کنید.",
         "خطبه را بند به بند بخوانید.",
         "بخش‌هایی از خطبه‌ها را برجسته کنید و بعداً به آن‌ها برگردید.",
-        "رویدادهای تقویم به تفکیک روز نمایش داده می‌شوند و موارد برجسته هنگام مغرب و فجر تغییر می‌کنند.",
+        "رویدادهای تقویم به تفکیک روز نمایش داده می‌شوند.",
         "ویجت‌های رویداد با متن درشت سازگار می‌شوند و یادآورهای غروب در یک اعلان می‌آیند.",
         "درس‌های نماز، تلاوت‌ها و بخش شخصیت‌ها را آفلاین ببینید. بارش باران در منطقه‌تان در صفحهٔ امروز نمایش داده می‌شود.",
         "رفع برخی خطاها و بهبود عملکرد."
@@ -648,7 +648,7 @@
         "Lisez les sermons du Nahj al-Balagha et recherchez des passages dans leur texte.",
         "Parcourez un sermon passage par passage.",
         "Surlignez des passages de sermons et retrouvez-les plus tard.",
-        "Le calendrier regroupe les événements par jour. Les événements à la une changent au maghrib et au fajr.",
+        "Le calendrier regroupe les événements par jour.",
         "Les widgets s’adaptent aux grands caractères. Les rappels du coucher du soleil sont regroupés.",
         "Accédez hors ligne aux leçons de prière, aux récitations et aux biographies. La pluie locale apparaît dans la vue Aujourd’hui.",
         "Corrections de bugs et améliorations des performances."
@@ -662,7 +662,7 @@
         "Baca dan telusuri teks khotbah Nahjul Balaghah.",
         "Telusuri khotbah bagian demi bagian.",
         "Sorot bagian khotbah dan buka kembali nanti.",
-        "Kalender mengelompokkan acara per hari. Sorotan berubah saat Magrib dan Subuh.",
+        "Kalender mengelompokkan acara per hari.",
         "Widget acara menyesuaikan ukuran teks yang lebih besar. Pengingat saat matahari terbenam digabung dalam satu notifikasi.",
         "Akses pelajaran salat, bacaan, dan profil tokoh tanpa internet. Hujan di lokasi Anda terlihat di layar Hari Ini.",
         "Perbaikan bug dan peningkatan kinerja."
@@ -676,7 +676,7 @@
         "Leggi i sermoni del Nahj al-Balagha e cerca nel testo.",
         "Scorri un sermone passo dopo passo.",
         "Evidenzia passi dei sermoni e ritrovali in seguito.",
-        "Il calendario raggruppa gli eventi per giorno. Gli eventi in evidenza cambiano al Maghrib e al Fajr.",
+        "Il calendario raggruppa gli eventi per giorno.",
         "I widget degli eventi si adattano ai caratteri grandi. I promemoria al tramonto arrivano insieme.",
         "Accedi offline alle lezioni di preghiera, alle recitazioni e alle biografie. Se piove nella tua zona, vedrai la pioggia nella schermata Oggi.",
         "Correzioni di bug e miglioramenti delle prestazioni."
@@ -690,7 +690,7 @@
         "『ナフジュ・アル・バラーガ』の説教を読み、本文を検索できます。",
         "説教を一節ずつ読み進められます。",
         "説教の一節をハイライトして、後で読み返せます。",
-        "カレンダーの行事を日ごとにまとめ、マグリブとファジュルの時刻に強調表示を切り替えます。",
+        "カレンダーの行事を日ごとにまとめて表示します。",
         "行事ウィジェットが大きな文字に対応し、日没時の通知が一つにまとまりました。",
         "礼拝のレッスン、朗誦、人物紹介をオフラインで利用できます。現在地で雨が降ると「今日」画面にも雨が降ります。",
         "不具合の修正とパフォーマンスの改善。"
@@ -704,7 +704,7 @@
         "Baca dan cari teks khutbah dalam Nahjul Balaghah.",
         "Terokai khutbah petikan demi petikan.",
         "Serlahkan petikan khutbah dan kembali kepadanya kemudian.",
-        "Kalendar mengumpulkan acara mengikut hari. Sorotan berubah pada waktu Maghrib dan Subuh.",
+        "Kalendar mengumpulkan acara mengikut hari.",
         "Widget acara menyesuaikan paparan untuk teks besar. Peringatan waktu matahari terbenam digabungkan dalam satu pemberitahuan.",
         "Akses pelajaran solat, bacaan dan profil tokoh di luar talian. Hujan di kawasan anda dipaparkan pada skrin Hari Ini.",
         "Pembetulan pepijat dan peningkatan prestasi."
@@ -718,7 +718,7 @@
         "Читайте проповеди из «Нахдж аль-Балага» и ищите по их тексту.",
         "Переходите по проповеди от отрывка к отрывку.",
         "Выделяйте отрывки проповедей и возвращайтесь к ним позже.",
-        "События календаря сгруппированы по дням. Выделение меняется во время магриба и фаджра.",
+        "События календаря сгруппированы по дням.",
         "Виджеты событий подстраиваются под крупный шрифт. Напоминания на закате приходят одним уведомлением.",
         "Уроки молитвы, аудиозаписи чтения и биографии доступны без интернета. Если у вас идёт дождь, он виден и на экране «Сегодня».",
         "Исправлены ошибки и повышена производительность."
@@ -732,7 +732,7 @@
         "Nehcü’l-Belâğa hutbelerini okuyun ve metinlerinde arama yapın.",
         "Bir hutbede bölüm bölüm ilerleyin.",
         "Hutbe bölümlerini vurgulayın ve sonra onlara dönün.",
-        "Takvim etkinlikleri güne göre gruplandırılır. Öne çıkanlar akşam ve sabah namazı vakitlerinde değişir.",
+        "Takvim etkinlikleri güne göre gruplandırılır.",
         "Etkinlik araç takımları büyük yazıya uyum sağlar. Gün batımı hatırlatmaları tek bildirimde gelir.",
         "Namaz derslerine, tilavetlere ve kişi profillerine çevrimdışı erişin. Bulunduğunuz yerde yağmur yağdığında Bugün ekranında da yağmuru görün.",
         "Hatalar giderildi ve performans iyileştirildi."
@@ -746,7 +746,7 @@
         "نہج البلاغہ کے خطبات پڑھیں اور ان کے متن میں تلاش کریں۔",
         "خطبے کو اقتباس بہ اقتباس پڑھیں۔",
         "خطبات کے اقتباسات نمایاں کریں اور بعد میں ان کی طرف لوٹیں۔",
-        "تقویم میں ہر دن کی تقریبات ایک ساتھ دیکھیں۔ نمایاں تقریبات مغرب اور فجر کے وقت بدلتی ہیں۔",
+        "تقویم میں ہر دن کی تقریبات ایک ساتھ دیکھیں۔",
         "تقریبات کے ویجٹ بڑے متن کے مطابق ڈھلتے ہیں۔ غروبِ آفتاب کی یاد دہانیاں ایک ہی اطلاع میں ملتی ہیں۔",
         "نماز کے اسباق، تلاوت اور شخصیات کے تعارف تک آف لائن رسائی حاصل کریں۔ اپنے علاقے کی بارش آج کی اسکرین پر بھی دیکھیں۔",
         "خامیاں دور کی گئی ہیں اور کارکردگی بہتر ہوئی ہے۔"
@@ -760,7 +760,7 @@
         "阅读《辞章之道》中的演讲并搜索全文。",
         "逐段浏览讲道词。",
         "高亮标记讲道段落，方便日后重读。",
-        "日历按天汇总活动，并在昏礼和晨礼时更新重点显示的活动。",
+        "日历按天汇总活动。",
         "活动小组件适配大号字体，日落提醒合并为一条通知。",
         "离线使用礼拜课程、诵读音频和人物介绍。当地下雨时，“今天”页面也会显示雨景。",
         "修复了部分问题并提升了性能。"
@@ -774,7 +774,7 @@
         "閱讀《辭章之道》中的演講並搜尋全文。",
         "逐段瀏覽講道詞。",
         "標示講道段落，方便日後重讀。",
-        "行事曆按日彙整活動，並在昏禮和晨禮時更新醒目顯示的活動。",
+        "行事曆按日彙整活動。",
         "活動小工具支援大字體，日落提醒合併為一則通知。",
         "離線使用禮拜課程、誦讀音訊和人物介紹。當地下雨時，「今天」頁面也會顯示雨景。",
         "修正了部分問題並提升效能。"
@@ -789,77 +789,77 @@
     "notes": {
       "en-US": [
         "Search poems and browse by category or subject.",
-        "See calendar events grouped by day. Highlights change at Maghrib and Fajr.",
+        "See calendar events grouped by day.",
         "Event widgets adapt to larger text. Sunset reminders now arrive together."
       ],
       "ar-SA": [
         "ابحث في القصائد وتصفّحها حسب الفئة أو الموضوع.",
-        "تُجمع مناسبات التقويم حسب اليوم، ويتغيّر ما يُبرز منها عند المغرب والفجر.",
+        "تُجمع مناسبات التقويم حسب اليوم.",
         "تتكيّف أدوات المناسبات مع الخط الكبير، وتصلك تذكيرات الغروب في إشعار واحد."
       ],
       "de-DE": [
         "Durchsuche Gedichte oder stöbere nach Kategorie oder Thema.",
-        "Kalenderereignisse sind nach Tagen gruppiert. Die Hervorhebung wechselt zu Maghrib und Fadschr.",
+        "Kalenderereignisse sind nach Tagen gruppiert.",
         "Ereignis-Widgets passen sich größerer Schrift an. Erinnerungen zum Sonnenuntergang kommen gebündelt."
       ],
       "es-ES": [
         "Busca poemas y explora por categoría o tema.",
-        "El calendario agrupa los eventos por día. Los eventos destacados cambian en el magrib y el fayr.",
+        "El calendario agrupa los eventos por día.",
         "Los widgets de eventos se adaptan al texto grande. Los avisos del atardecer llegan juntos."
       ],
       "fa": [
         "شعرها را جست‌وجو کنید یا بر اساس دسته یا موضوع مرور کنید.",
-        "رویدادهای تقویم به تفکیک روز نمایش داده می‌شوند و موارد برجسته هنگام مغرب و فجر تغییر می‌کنند.",
+        "رویدادهای تقویم به تفکیک روز نمایش داده می‌شوند.",
         "ویجت‌های رویداد با متن درشت سازگار می‌شوند و یادآورهای غروب در یک اعلان می‌آیند."
       ],
       "fr-FR": [
         "Recherchez des poèmes et parcourez-les par catégorie ou par thème.",
-        "Le calendrier regroupe les événements par jour. Les événements à la une changent au maghrib et au fajr.",
+        "Le calendrier regroupe les événements par jour.",
         "Les widgets s’adaptent aux grands caractères. Les rappels du coucher du soleil sont regroupés."
       ],
       "id": [
         "Cari puisi dan telusuri berdasarkan kategori atau topik.",
-        "Kalender mengelompokkan acara per hari. Sorotan berubah saat Magrib dan Subuh.",
+        "Kalender mengelompokkan acara per hari.",
         "Widget acara menyesuaikan ukuran teks yang lebih besar. Pengingat saat matahari terbenam digabung dalam satu notifikasi."
       ],
       "it": [
         "Cerca poesie e sfogliale per categoria o argomento.",
-        "Il calendario raggruppa gli eventi per giorno. Gli eventi in evidenza cambiano al Maghrib e al Fajr.",
+        "Il calendario raggruppa gli eventi per giorno.",
         "I widget degli eventi si adattano ai caratteri grandi. I promemoria al tramonto arrivano insieme."
       ],
       "ja": [
         "詩を検索したり、カテゴリーやテーマ別に閲覧したりできます。",
-        "カレンダーの行事を日ごとにまとめ、マグリブとファジュルの時刻に強調表示を切り替えます。",
+        "カレンダーの行事を日ごとにまとめて表示します。",
         "行事ウィジェットが大きな文字に対応し、日没時の通知が一つにまとまりました。"
       ],
       "ms": [
         "Cari puisi dan semak imbas mengikut kategori atau topik.",
-        "Kalendar mengumpulkan acara mengikut hari. Sorotan berubah pada waktu Maghrib dan Subuh.",
+        "Kalendar mengumpulkan acara mengikut hari.",
         "Widget acara menyesuaikan paparan untuk teks besar. Peringatan waktu matahari terbenam digabungkan dalam satu pemberitahuan."
       ],
       "ru": [
         "Ищите стихи и просматривайте их по категориям и темам.",
-        "События календаря сгруппированы по дням. Выделение меняется во время магриба и фаджра.",
+        "События календаря сгруппированы по дням.",
         "Виджеты событий подстраиваются под крупный шрифт. Напоминания на закате приходят одним уведомлением."
       ],
       "tr": [
         "Şiir arayın veya kategoriye ya da konuya göre göz atın.",
-        "Takvim etkinlikleri güne göre gruplandırılır. Öne çıkanlar akşam ve sabah namazı vakitlerinde değişir.",
+        "Takvim etkinlikleri güne göre gruplandırılır.",
         "Etkinlik araç takımları büyük yazıya uyum sağlar. Gün batımı hatırlatmaları tek bildirimde gelir."
       ],
       "ur-PK": [
         "نظمیں تلاش کریں یا زمرے اور موضوع کے لحاظ سے دیکھیں۔",
-        "تقویم میں ہر دن کی تقریبات ایک ساتھ دیکھیں۔ نمایاں تقریبات مغرب اور فجر کے وقت بدلتی ہیں۔",
+        "تقویم میں ہر دن کی تقریبات ایک ساتھ دیکھیں۔",
         "تقریبات کے ویجٹ بڑے متن کے مطابق ڈھلتے ہیں۔ غروبِ آفتاب کی یاد دہانیاں ایک ہی اطلاع میں ملتی ہیں۔"
       ],
       "zh-Hans": [
         "搜索诗歌，或按类别和主题浏览。",
-        "日历按天汇总活动，并在昏礼和晨礼时更新重点显示的活动。",
+        "日历按天汇总活动。",
         "活动小组件适配大号字体，日落提醒合并为一条通知。"
       ],
       "zh-Hant": [
         "搜尋詩歌，或按類別和主題瀏覽。",
-        "行事曆按日彙整活動，並在昏禮和晨禮時更新醒目顯示的活動。",
+        "行事曆按日彙整活動。",
         "活動小工具支援大字體，日落提醒合併為一則通知。"
       ]
     }
