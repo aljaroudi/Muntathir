@@ -5,6 +5,24 @@ final class CalendarUITests: XCTestCase {
         app.openSettingsPage("month-adjustments")
     }
 
+    @MainActor func testTonightAndTodayHighlightTheSameDate() throws {
+        continueAfterFailure = false
+        var calendar = Calendar(identifier: .islamicUmmAlQura)
+        calendar.timeZone = try XCTUnwrap(TimeZone(identifier: "Asia/Riyadh"))
+        let midnight = try XCTUnwrap(calendar.date(from: DateComponents(year: 1448, month: 9, day: 21)))
+        let app = XCUIApplication()
+        for (hour, label) in [(-3, "Tonight"), (1, "Tonight"), (12, "Today")] {
+            let instant = midnight.addingTimeInterval(Double(hour * 3600))
+            app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "--marketing-capture", "--sky-date", instant.ISO8601Format(),
+                                   "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+            app.launch()
+            app.buttons["Calendar"].firstMatch.tap()
+            let row = app.otherElements["calendar-events-1448-9-21"]
+            XCTAssertTrue(row.staticTexts[label].firstMatch.waitForExistence(timeout: 5))
+            app.terminate()
+        }
+    }
+
     @MainActor func testDatePickerChangesMonthWithoutReplacingSheet() {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]

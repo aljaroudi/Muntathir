@@ -60,9 +60,9 @@ class NotifierTest {
             preferences,
         )
         val events = listOf("A", "B").map { IslamicEvent(it, 1, 1, mapOf("en" to it)) }
-        notifier.post(ScheduledAlert("prayer.1.sunset", now, PrayerName.Sunset, events), preferences)
+        notifier.post(ScheduledAlert("prayer.1.maghrib", now, PrayerName.Maghrib, events), preferences)
         // Posting is asynchronous; wait for all alerts to show up.
-        val tags = setOf("prayer.1.fajr", "prayer.1.sunrise", "event.1", "prayer.1.sunset")
+        val tags = setOf("prayer.1.fajr", "prayer.1.sunrise", "event.1", "prayer.1.maghrib")
         val deadline = System.currentTimeMillis() + 5_000
         while (!system.activeNotifications.map { it.tag }.containsAll(tags) && System.currentTimeMillis() < deadline) {
             Thread.sleep(50)
@@ -70,9 +70,9 @@ class NotifierTest {
         val posted = system.activeNotifications.associateBy { it.tag }
         assertEquals("prayers.chime.v1", posted.getValue("prayer.1.fajr").notification.channelId)
         assertEquals("other.system.v1", posted.getValue("prayer.1.sunrise").notification.channelId)
-        val sunset = posted.getValue("prayer.1.sunset").notification
-        assertEquals(Notifier.channelID(Notifier.Category.Sunset, preferences.sunsetSound), sunset.channelId)
-        assertTrue(sunset.extras.getString("android.text")!!.contains("A · B"))
+        val maghrib = posted.getValue("prayer.1.maghrib").notification
+        assertEquals(Notifier.channelID(Notifier.Category.Prayers, preferences.notificationSound), maghrib.channelId)
+        assertTrue(maghrib.extras.getString("android.text")!!.contains("A · B"))
         assertEquals(Notifier.EVENTS, posted.getValue("event.1").notification.channelId)
         assertTrue(
             posted

@@ -57,7 +57,7 @@ class AlarmSchedulerTest {
     @Test
     fun anEmptyWindowReplansADayLaterUntilTheNextEventIsInRange() {
         val state = state()
-        // An event 12 days out: its eve's sunset is past the 10-day window.
+        // An event 12 days out: its eve's Maghrib is past the 10-day window.
         val target = state.engine.resolve(state.engine.localDate(now).plusDays(12))
         val scheduler = scheduler(listOf(IslamicEvent("test", target.month.month, target.day, emptyMap())))
 
@@ -73,7 +73,7 @@ class AlarmSchedulerTest {
     }
 
     @Test
-    fun anEmptyPlanCancelsTheAlarmWithoutCalendarAlertsOrALocation() {
+    fun emptyPlanRetriesWithoutLocationUntilCalendarAlertsAreDisabled() {
         val scheduler = scheduler()
         scheduler.schedule(state(), now)
         assertEquals(now + day, alarm())
@@ -83,6 +83,6 @@ class AlarmSchedulerTest {
         scheduler.schedule(state(), now)
         assertEquals(now + day, alarm())
         scheduler.schedule(state(located = false), now)
-        assertNull(alarm())
+        assertEquals(now + day, alarm())
     }
 }

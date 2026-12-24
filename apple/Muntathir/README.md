@@ -14,7 +14,7 @@ Today (date, prayer schedule, daily ayah), Calendar, and Tools (Qibla, Tasbih, Q
 
 - Alerts are planned 10 days ahead and capped at the nearest 50 requests, the iOS local notification budget. They're rebuilt on launch, foreground, settings changes, time-zone changes, and background refresh.
 - Adhan clips must stay under 30 seconds (Apple's notification-sound limit).
-- Calendar-event reminders are off by default, silent, and fire once at sunset for the observances starting that evening.
+- Calendar-event reminders are off by default, silent, and fire once at Maghrib for the observances starting that evening.
 
 ## Calendar
 

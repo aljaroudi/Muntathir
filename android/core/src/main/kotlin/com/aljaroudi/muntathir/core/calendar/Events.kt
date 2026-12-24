@@ -1,5 +1,6 @@
 package com.aljaroudi.muntathir.core.calendar
 
+import com.aljaroudi.muntathir.core.prayer.WidgetPrayerSettings
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -45,8 +46,6 @@ sealed interface EventTiming {
 
     data object Tonight : EventTiming
 
-    data object Tomorrow : EventTiming
-
     data class Countdown(
         val duration: Duration,
     ) : EventTiming
@@ -88,34 +87,21 @@ class EventLibrary(
         generateSequence({ nextEventDate(onOrAfter, engine) }) { nextEventDate(it.plusDays(1), engine) }
             .flatMap { date -> events(engine.resolve(date)).map { date to it } }
 
-    /**
-     * The next events and how to describe them. Days roll over at [sunset] (by civil day), or at
-     * midnight when there is none.
-     */
     fun upcomingEvent(
         instant: Instant,
         engine: CalendarEngine,
-        sunset: (LocalDate) -> Instant?,
+        prayers: WidgetPrayerSettings,
     ): UpcomingEvent? {
         val today = engine.localDate(instant)
-        val tomorrow = today.plusDays(1)
-        val todaySunset = sunset(today)
-        val firstDay = if (instant >= (todaySunset ?: engine.startOfDay(tomorrow))) tomorrow else today
-        val eventDate = nextEventDate(firstDay, engine) ?: return null
+        val times = prayers.eventTimes(today, engine.zone)
+        val current = times.eventDate(today, instant)
+        val eventDate = nextEventDate(current, engine) ?: return null
         val timing =
-            when (eventDate) {
-                today -> {
-                    EventTiming.Today
-                }
-
-                tomorrow -> {
-                    if (todaySunset == null) EventTiming.Tomorrow else EventTiming.Tonight
-                }
-
-                else -> {
-                    val opening = sunset(eventDate.minusDays(1)) ?: engine.startOfDay(eventDate)
-                    EventTiming.Countdown(Duration.between(instant, opening))
-                }
+            if (eventDate == current) {
+                if (times.tonight(instant)) EventTiming.Tonight else EventTiming.Today
+            } else {
+                val opening = prayers.eventTimes(eventDate.minusDays(1), engine.zone).maghrib
+                EventTiming.Countdown(Duration.between(instant, opening))
             }
         return UpcomingEvent(events(engine.resolve(eventDate)), timing)
     }

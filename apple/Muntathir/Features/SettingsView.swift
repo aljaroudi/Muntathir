@@ -197,7 +197,7 @@ struct CalendarEventNotificationsSection: View {
                 Label("Calendar events", systemImage: "calendar.badge.clock")
             }
         } footer: {
-            Text("Silent reminders at sunset for observances beginning this evening.")
+            Text("Silent reminders at Maghrib for observances beginning this evening.")
         }
     }
 }

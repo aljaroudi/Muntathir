@@ -54,24 +54,24 @@ object NotificationPlan {
     fun alerts(
         now: Instant,
         options: Preferences,
-        location: SavedLocation,
+        location: SavedLocation?,
         engine: CalendarEngine,
         events: List<IslamicEvent>,
     ): List<ScheduledAlert> {
         val evenings = events(now, options, location, engine, events).associateByTo(mutableMapOf()) { it.time }
         val times =
-            make(now, options, location).map {
-                val reminder = if (it.name == PrayerName.Sunset) evenings.remove(it.time) else null
+            location?.let { make(now, options, it) }.orEmpty().map {
+                val reminder = if (it.name == PrayerName.Maghrib) evenings.remove(it.time) else null
                 ScheduledAlert(it.id, it.time, it.name, reminder?.events.orEmpty())
             }
         return nearest(times + evenings.values)
     }
 
-    /** One alert at each sunset preceding a (corrected) day with events; days without a sunset get none. */
+    /** One alert at each Maghrib preceding a corrected day with events. */
     fun events(
         now: Instant,
         options: Preferences,
-        location: SavedLocation,
+        location: SavedLocation?,
         engine: CalendarEngine,
         events: List<IslamicEvent>,
     ): List<ScheduledAlert> {
@@ -80,7 +80,7 @@ object NotificationPlan {
         val today = engine.localDate(now)
         return (0 until DAYS).mapNotNull { offset ->
             val day = today.plusDays(offset.toLong())
-            val sunset = settings.sunset(day)?.takeIf { it > now } ?: return@mapNotNull null
+            val maghrib = settings.eventTimes(day, engine.zone).maghrib.takeIf { it > now } ?: return@mapNotNull null
             val tomorrow = engine.resolve(day.plusDays(1))
             val matching =
                 events
@@ -88,7 +88,7 @@ object NotificationPlan {
                         it.month == tomorrow.month.month && it.day == tomorrow.day
                     }.sortedBy { it.id }
             if (matching.isEmpty()) return@mapNotNull null
-            ScheduledAlert("event.${sunset.epochSecond}", sunset, null, matching)
+            ScheduledAlert("event.${maghrib.epochSecond}", maghrib, null, matching)
         }
     }
 }

@@ -8,7 +8,14 @@ struct CalendarScreen: View {
     @Environment(\.scenePhase) private var scenePhase
     /// About one month header tall, so it grows with Dynamic Type.
     @ScaledMetric(relativeTo: .headline) private var monthHeaderHeight: CGFloat = 44
-    @State private var now: Date
+    @State private var instant: Date
+
+    private var timing: EventDayTiming {
+        let prayers = WidgetPrayerSettings(location: model.location, method: model.preferences.prayerMethod, hiddenPrayers: [])
+        return EventDayTiming(instant, engine: model.engine, prayers: prayers)
+    }
+
+    private var now: Date { timing.day }
     @State private var selectedYear: Int?
     /// The month the jump sheet shows. Closing the sheet leaves it set, so the sheet doesn't go blank as it slides away.
     @State private var pickerMonth: HijriMonth?
@@ -24,11 +31,15 @@ struct CalendarScreen: View {
         #else
             let date = Date.now
         #endif
-        _now = State(initialValue: date)
+        _instant = State(initialValue: date)
     }
 
     var body: some View {
         let engine = model.engine
+        let event = timing
+        let now = event.day
+        let nextChange = [event.fajr, event.maghrib].first { $0 > instant }
+            ?? engine.addingDays(1, to: engine.gregorian.startOfDay(for: instant))
         let currentMonth = engine.resolve(now).month
         let year = selectedYear ?? currentMonth.year
         let months = (1 ... 12).map { HijriMonth(year: year, month: $0) }
@@ -39,7 +50,7 @@ struct CalendarScreen: View {
         ScrollViewReader { proxy in
             List {
                 ForEach(months, id: \.self) { month in
-                    CalendarMonthSection(month: month, now: now, nextEvent: nextEvent)
+                    CalendarMonthSection(month: month, now: now, tonight: event.tonight, nextEvent: nextEvent)
                 }
             }
             .groupedListStyle()
@@ -112,14 +123,23 @@ struct CalendarScreen: View {
             .listSectionSpacing(12)
             #endif
         }
+        .task(id: nextChange) {
+            let delay = nextChange.timeIntervalSince(currentDate)
+            if delay > 0 {
+                do {
+                    try await Task.sleep(for: .seconds(delay))
+                } catch { return }
+            }
+            instant = currentDate
+        }
         .task { @MainActor in
             for await _ in NotificationCenter.default.notifications(named: .NSCalendarDayChanged).map({ _ in () }) {
-                now = currentDate
+                instant = currentDate
             }
         }
         .onChange(of: scenePhase) {
             _, phase in if phase == .active {
-                now = currentDate
+                instant = currentDate
             }
         }
     }
@@ -183,7 +203,7 @@ struct CalendarScreen: View {
                 .foregroundStyle(isToday ? Color.white : Color.primary)
                 .background(isToday ? Color.accentColor : .clear, in: .rect(cornerRadius: 10))
         }.buttonStyle(.plain).accessibilityLabel("\(day.day) \(monthTitle(day.month, engine: engine))")
-            .accessibilityValue(isToday ? String(localized: "Today") : "")
+            .accessibilityValue(isToday ? (timing.tonight ? String(localized: "Tonight") : String(localized: "Today")) : "")
             .accessibilityAddTraits(isToday ? .isSelected : [])
             .accessibilityIdentifier("calendar-day-\(day.month.year)-\(day.month.month)-\(day.day)")
     }
@@ -289,6 +309,7 @@ private struct CalendarMonthSection: View {
     @Environment(\.locale) private var locale
     let month: HijriMonth
     let now: Date
+    let tonight: Bool
     let nextEvent: Date?
 
     var body: some View {
@@ -355,7 +376,7 @@ private struct CalendarMonthSection: View {
         let hijriDate = HStack(alignment: .firstTextBaseline, spacing: 8) {
             hijriText
             if isToday {
-                Text("Today")
+                Text(tonight ? LocalizedStringKey("Tonight") : "Today")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Color.accentColor)
                     .padding(.horizontal, 8).padding(.vertical, 2)
@@ -386,7 +407,7 @@ private struct CalendarMonthSection: View {
                 }
             }
             .foregroundStyle(.secondary)
-            // Today's badge already says "Today", so the countdown only appears on later days.
+            // Only future events need a countdown.
             if isNext, !isToday {
                 let countdown = CalendarScreen.countdownText(days: engine.distance(engine.gregorian.startOfDay(for: now), date), locale: locale)
                 Group {
@@ -399,7 +420,6 @@ private struct CalendarMonthSection: View {
                     .accessibilityIdentifier("calendar-countdown")
             }
             if isEmpty {
-                // Only today's placeholder row has no event; its badge already says "Today".
                 Text("No events").foregroundStyle(.secondary)
             }
         }

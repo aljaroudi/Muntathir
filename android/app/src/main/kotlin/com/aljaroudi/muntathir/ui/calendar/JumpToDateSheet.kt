@@ -98,7 +98,7 @@ fun JumpToDateSheet(
                     Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, stringResource(R.string.next_month))
                 }
             }
-            if (CalendarTargets.isExpected(month, state.now, engine, state.confirmations)) {
+            if (CalendarTargets.isExpected(month, engine.startOfDay(state.today), engine, state.confirmations)) {
                 Text(
                     stringResource(R.string.future_dates_are_estimates_until_the_month_s_moo),
                     style = MaterialTheme.typography.bodySmall,
@@ -133,6 +133,7 @@ fun JumpToDateSheet(
                                     day.day,
                                     date.dayOfMonth,
                                     today,
+                                    state.tonight,
                                     date == selectedDate,
                                     count,
                                     label,
@@ -155,6 +156,7 @@ private fun DayCell(
     hijri: Int,
     civil: Int,
     today: Boolean,
+    tonight: Boolean,
     isSelected: Boolean,
     count: Int,
     label: String,
@@ -170,7 +172,7 @@ private fun DayCell(
             else -> colors.onSurface
         }
     val outline = if (today) Modifier.border(1.dp, colors.primary, MaterialTheme.shapes.medium) else Modifier
-    val todayLabel = stringResource(R.string.today)
+    val todayLabel = stringResource(if (tonight) R.string.tonight else R.string.today)
     val events = if (count > 0) pluralStringResource(R.plurals.x_islamic_events, count, count) else null
     Column(
         modifier

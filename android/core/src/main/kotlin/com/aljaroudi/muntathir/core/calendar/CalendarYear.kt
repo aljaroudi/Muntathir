@@ -3,7 +3,7 @@ package com.aljaroudi.muntathir.core.calendar
 import java.time.Instant
 import java.time.LocalDate
 
-/** A civil day in a Hijri month that has observances. */
+/** A civil day in a Hijri month shown for observances or the current date. */
 data class CalendarEventDay(
     val date: LocalDate,
     val day: ResolvedDay,
@@ -38,7 +38,9 @@ object CalendarYear {
             val days =
                 engine.days(month).mapNotNull { date ->
                     val day = engine.resolve(date)
-                    library.events(day).takeIf { it.isNotEmpty() }?.let { CalendarEventDay(date, day, it) }
+                    val events = library.events(day)
+                    if (events.isEmpty() && date != engine.localDate(now)) return@mapNotNull null
+                    CalendarEventDay(date, day, events)
                 }
             CalendarMonthSection(month, CalendarTargets.isExpected(month, now, engine, confirmations), days)
         }

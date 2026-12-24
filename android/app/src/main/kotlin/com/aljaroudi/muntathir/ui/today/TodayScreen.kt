@@ -650,7 +650,6 @@ private fun EventCard(
         when (val timing = event.timing) {
             EventTiming.Today -> Formats.relativeDay(0, locale)
             EventTiming.Tonight -> stringResource(R.string.tonight)
-            EventTiming.Tomorrow -> Formats.relativeDay(1, locale)
             is EventTiming.Countdown -> Formats.duration(timing.duration, locale, allowDays = true)
         }
     Card(

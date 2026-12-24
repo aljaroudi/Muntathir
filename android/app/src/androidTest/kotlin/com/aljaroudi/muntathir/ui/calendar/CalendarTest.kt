@@ -1,9 +1,11 @@
 package com.aljaroudi.muntathir.ui.calendar
 
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -64,7 +66,33 @@ class CalendarTest {
     }
 
     @Test
-    fun opensOnNextEventAndJumpsToPickedDay() {
+    fun highlightMovesAtMaghribAndChangesLabelOnlyAtFajr() {
+        val clock = mutableStateOf(now)
+        val empty = EventLibrary(emptyList())
+        compose.setContent {
+            MuntathirTheme {
+                CalendarContent(CalendarUi(clock.value, engine, emptyList(), empty), onBack = null)
+            }
+        }
+
+        fun check(
+            hours: Long,
+            offset: Long,
+            label: String,
+        ) {
+            compose.runOnIdle { clock.value = now.plusSeconds(hours * 3600) }
+            val day = engine.resolve(engine.localDate(now).plusDays(offset))
+            compose.onNodeWithTag(CalendarTargets.dayID(day.month, day.day)).assertIsDisplayed()
+            compose.onNodeWithTag("calendar-today-badge").assertTextEquals(label)
+        }
+        check(0, 0, "Today")
+        check(8, 1, "Tonight")
+        check(14, 1, "Tonight")
+        check(19, 1, "Today")
+    }
+
+    @Test
+    fun opensOnCurrentDayAndJumpsToPickedDay() {
         compose.setContent {
             MuntathirTheme {
                 CalendarContent(

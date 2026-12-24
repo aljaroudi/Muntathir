@@ -95,12 +95,12 @@ enum NotificationPlan {
         guard generation == token, !Task.isCancelled else { return }
         let status = await authorizationStatus()
         guard generation == token, !Task.isCancelled else { return }
-        guard let location, status == .authorized || status == .provisional else {
+        guard status == .authorized || status == .provisional else {
             center.removePendingNotificationRequests(withIdentifiers: NotificationPlan.obsoleteIDs(pending: pending, keeping: []))
             return
         }
         let now = Date()
-        let prayers = NotificationPlan.make(now: now, preferences: preferences, location: location)
+        let prayers = location.map { NotificationPlan.make(now: now, preferences: preferences, location: $0) } ?? []
         let reminders = engine.map { NotificationPlan.events(now: now, preferences: preferences, location: location, engine: $0, events: events) } ?? []
         let alerts = NotificationPlan.alerts(prayers: prayers, reminders: reminders)
         guard !Task.isCancelled else { return }
@@ -127,7 +127,7 @@ enum NotificationPlan {
             content.threadIdentifier = "calendar.events"
             return content
         }
-        content.title = prayer.isPrayer ? String(localized: "Time for prayer") : prayer.title
+        content.title = prayer.isPrayer && events.isEmpty ? String(localized: "Time for prayer") : prayer.title
         content.body = events.isEmpty ? prayer.notificationBody : String(localized: "Tonight: \(titles)")
         content.sound = preferences.sound(for: prayer).notificationSound
         if prayer.isPrayer, preferences.timeSensitiveNotifications {
@@ -183,7 +183,7 @@ extension NotificationPlan {
     static func alerts(prayers: [ScheduledPrayer], reminders: [ScheduledAlert]) -> [ScheduledAlert] {
         var evenings = Dictionary(uniqueKeysWithValues: reminders.map { ($0.date, $0) })
         let times = prayers.map { prayer in
-            let reminder = prayer.name == .sunset ? evenings.removeValue(forKey: prayer.date) : nil
+            let reminder = prayer.name == .maghrib ? evenings.removeValue(forKey: prayer.date) : nil
             return ScheduledAlert(id: prayer.id, date: prayer.date, prayer: prayer.name, events: reminder?.events ?? [])
         }
         return nearest(times + evenings.values)
@@ -193,7 +193,7 @@ extension NotificationPlan {
         Array(alerts.sorted { $0.date == $1.date ? $0.id < $1.id : $0.date < $1.date }.prefix(50))
     }
 
-    static func events(now: Date, preferences: Preferences, location: SavedLocation,
+    static func events(now: Date, preferences: Preferences, location: SavedLocation?,
                        engine: CalendarEngine, events: [IslamicEvent]) -> [ScheduledAlert]
     {
         guard preferences.calendarEventNotifications else { return [] }
@@ -201,11 +201,12 @@ extension NotificationPlan {
                                             hiddenPrayers: [], imsakMinutes: preferences.imsakMinutes)
         return (0 ..< 10).compactMap { offset in
             let day = engine.addingDays(offset, to: now)
-            guard let sunset = settings.sunset(on: day), sunset > now else { return nil }
+            let maghrib = EventDayTiming(day, engine: engine, prayers: settings).maghrib
+            guard maghrib > now else { return nil }
             let tomorrow = engine.resolve(engine.addingDays(1, to: day))
             let matching = events.filter { $0.month == tomorrow.month.month && $0.day == tomorrow.day }.sorted { $0.id < $1.id }
             guard !matching.isEmpty else { return nil }
-            return ScheduledAlert(id: "event.\(Int(sunset.timeIntervalSince1970))", date: sunset, prayer: nil, events: matching)
+            return ScheduledAlert(id: "event.\(Int(maghrib.timeIntervalSince1970))", date: maghrib, prayer: nil, events: matching)
         }
     }
 }

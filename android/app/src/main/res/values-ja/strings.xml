@@ -437,7 +437,7 @@
     <string name="shows_today_s_verse_the_same_one_as_the_daily_ay">今日のアーヤを表示します。今日のアーヤウィジェットと同じものです。</string>
     <string name="siblings">きょうだい</string>
     <string name="silent">消音</string>
-    <string name="silent_reminders_at_sunset_for_observances_begin">今晩始まる行事について、日没時に音なしで通知します。</string>
+    <string name="silent_reminders_at_sunset_for_observances_begin">今晩始まる行事について、マグリブの時刻に音なしで通知します。</string>
     <string name="simplified">平易な訳</string>
     <string name="sit_after_prostration">平伏後に座る</string>
     <string name="sit_upright">平伏の間に座る</string>

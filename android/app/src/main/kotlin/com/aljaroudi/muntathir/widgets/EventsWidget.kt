@@ -115,8 +115,8 @@ internal fun eventRows(
     val locale = context.widgetLocale
     val engine = app.engine
     val today = engine.localDate(now)
-    val sunset = app.prayerSettings.sunset(today)
-    val firstDay = if (sunset != null && now >= sunset) today.plusDays(1) else today
+    val times = app.prayerSettings.eventTimes(today, engine.zone)
+    val firstDay = times.eventDate(today, now)
 
     val row = LayoutInflater.from(context).inflate(R.layout.widget_event, FrameLayout(context), false)
     val title = row.findViewById<TextView>(R.id.event_title)
@@ -133,9 +133,9 @@ internal fun eventRows(
     for ((date, event) in library.upcomingEvents(firstDay, engine).take(10)) {
         val days = engine.distance(today, date)
         val timing =
-            when (days) {
-                0 -> Formats.relativeDay(0, locale)
-                1 -> if (sunset == null) Formats.relativeDay(1, locale) else context.getString(R.string.tonight)
+            when {
+                date == firstDay && times.tonight(now) -> context.getString(R.string.tonight)
+                days < 2 -> Formats.relativeDay(days, locale)
                 else -> Formats.inDays(days, locale)
             }
         val name = event.title(locale)

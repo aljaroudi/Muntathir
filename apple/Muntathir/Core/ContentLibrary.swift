@@ -104,26 +104,21 @@ struct ContentLibrary: Sendable {
     }
 
     enum EventTiming: Equatable {
-        case today, tonight, tomorrow, countdown(Duration)
+        case today, tonight, countdown(Duration)
     }
 
-    func upcomingEvent(on date: Date, engine: CalendarEngine, sunset: (Date) -> Date?)
+    func upcomingEvent(on date: Date, engine: CalendarEngine, prayers: WidgetPrayerSettings?)
         -> (events: [IslamicEvent], timing: EventTiming)?
     {
-        let today = engine.gregorian.startOfDay(for: date)
-        let tomorrow = engine.addingDays(1, to: today)
-        let todaySunset = sunset(today)
-        let firstDay = date >= (todaySunset ?? tomorrow) ? tomorrow : today
-        guard let eventDate = nextEventDate(onOrAfter: firstDay, engine: engine) else { return nil }
-
+        let current = EventDayTiming(date, engine: engine, prayers: prayers)
+        guard let eventDate = nextEventDate(onOrAfter: current.day, engine: engine) else { return nil }
         let timing: EventTiming
-        if eventDate == today {
-            timing = .today
-        } else if eventDate == tomorrow {
-            timing = todaySunset == nil ? .tomorrow : .tonight
+        if eventDate == current.day {
+            timing = current.tonight ? .tonight : .today
         } else {
-            let openingSunset = sunset(engine.addingDays(-1, to: eventDate))
-            timing = .countdown(.seconds((openingSunset ?? eventDate).timeIntervalSince(date)))
+            let preceding = engine.addingDays(-1, to: eventDate)
+            let opening = EventDayTiming(preceding, engine: engine, prayers: prayers).maghrib
+            timing = .countdown(.seconds(opening.timeIntervalSince(date)))
         }
         return (events(on: engine.resolve(eventDate)), timing)
     }
@@ -143,6 +138,25 @@ struct ContentLibrary: Sendable {
     }
 }
 
+struct EventDayTiming {
+    let day: Date
+    let tonight: Bool
+    let fajr: Date
+    let maghrib: Date
+
+    init(_ date: Date, engine: CalendarEngine, prayers: WidgetPrayerSettings?) {
+        let calendar = engine.gregorian
+        let today = calendar.startOfDay(for: date)
+        let times = prayers?.prayers(on: today) ?? []
+        fajr = times.first { $0.name == .fajr }?.date
+            ?? calendar.date(bySettingHour: 5, minute: 0, second: 0, of: today)!
+        maghrib = times.first { $0.name == .maghrib }?.date
+            ?? calendar.date(bySettingHour: 18, minute: 0, second: 0, of: today)!
+        day = date >= maghrib ? engine.addingDays(1, to: today) : today
+        tonight = date < fajr || date >= maghrib
+    }
+}
+
 struct WidgetEvent: Sendable {
     static let calendarURL = URL(string: "muntathir://calendar")!
     let event: IslamicEvent
@@ -151,15 +165,15 @@ struct WidgetEvent: Sendable {
 }
 
 extension ContentLibrary {
-    func widgetEvents(at date: Date, engine: CalendarEngine, sunset: Date?, limit: Int) -> [WidgetEvent] {
+    func widgetEvents(at date: Date, engine: CalendarEngine, prayers: WidgetPrayerSettings?, limit: Int) -> [WidgetEvent] {
         let today = engine.gregorian.startOfDay(for: date)
-        let first = sunset.map { date >= $0 } == true ? engine.addingDays(1, to: today) : today
+        let current = EventDayTiming(date, engine: engine, prayers: prayers)
         var rows: [WidgetEvent] = []
-        var cursor = first
+        var cursor = current.day
         while rows.count < limit, let day = nextEventDate(onOrAfter: cursor, engine: engine) {
             let distance = engine.distance(today, day)
             for event in events(on: engine.resolve(day)).prefix(limit - rows.count) {
-                rows.append(WidgetEvent(event: event, daysAway: distance, tonight: distance == 1 && sunset != nil))
+                rows.append(WidgetEvent(event: event, daysAway: distance, tonight: day == current.day && current.tonight))
             }
             cursor = engine.addingDays(1, to: day)
         }

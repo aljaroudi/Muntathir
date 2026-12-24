@@ -62,6 +62,8 @@ import com.aljaroudi.muntathir.core.calendar.HijriMonth
 import com.aljaroudi.muntathir.core.calendar.IslamicEvent
 import com.aljaroudi.muntathir.core.calendar.MonthCorrection
 import com.aljaroudi.muntathir.core.figures.FigureLibrary
+import com.aljaroudi.muntathir.core.prayer.PrayerMethod
+import com.aljaroudi.muntathir.core.prayer.WidgetPrayerSettings
 import com.aljaroudi.muntathir.data.FigureStore
 import com.aljaroudi.muntathir.data.library
 import com.aljaroudi.muntathir.data.minutes
@@ -92,9 +94,13 @@ data class CalendarUi(
     val library: EventLibrary,
     /** Linked figures for observance rows, once loaded. */
     val figures: FigureLibrary? = null,
+    val prayers: WidgetPrayerSettings = WidgetPrayerSettings(null, PrayerMethod.Jafari),
 ) {
-    val today: LocalDate get() = engine.localDate(now)
-    val currentMonth: HijriMonth get() = engine.resolve(now).month
+    private val civil = engine.localDate(now)
+    private val times = prayers.eventTimes(civil, engine.zone)
+    val today = times.eventDate(civil, now)
+    val tonight = times.tonight(now)
+    val currentMonth: HijriMonth get() = engine.resolve(today).month
 }
 
 @HiltViewModel
@@ -108,7 +114,14 @@ class CalendarViewModel
     ) : ViewModel() {
         val state: StateFlow<CalendarUi> =
             combine(model.state, clock.minutes(), figures.state) { app, now, load ->
-                CalendarUi(now, app.engine, app.confirmations.map { it.correction }, library, load.library)
+                CalendarUi(
+                    now,
+                    app.engine,
+                    app.confirmations.map { it.correction },
+                    library,
+                    load.library,
+                    app.prayerSettings,
+                )
             }.stateIn(
                 viewModelScope,
                 SharingStarted.WhileSubscribed(5_000),
@@ -119,6 +132,7 @@ class CalendarViewModel
                         app.confirmations.map { it.correction },
                         library,
                         figures.state.value.library,
+                        app.prayerSettings,
                     )
                 },
             )
@@ -145,14 +159,20 @@ fun CalendarContent(
 ) {
     val locale = currentLocale()
     val current = state.currentMonth
-    var year by rememberSaveable { mutableIntStateOf(current.year) }
+    var year by rememberSaveable(current.year) { mutableIntStateOf(current.year) }
     var pickerMonth by rememberSaveable { mutableStateOf<Int?>(null) } // HijriMonth.index
     var selectedDate by rememberSaveable { mutableStateOf<LocalDate?>(null) }
     var pendingTarget by rememberSaveable { mutableStateOf<String?>(null) }
     var todayRequests by remember { mutableIntStateOf(0) }
     val sections =
         remember(year, state.engine, state.today, state.confirmations) {
-            CalendarYear.sections(year, state.now, state.engine, state.library, state.confirmations)
+            CalendarYear.sections(
+                year,
+                state.engine.startOfDay(state.today),
+                state.engine,
+                state.library,
+                state.confirmations,
+            )
         }
     val nextEvent = remember(state.engine, state.today) { state.library.nextEventDate(state.today, state.engine) }
     val keys = remember(sections) { itemKeys(sections) }
@@ -197,10 +217,10 @@ fun CalendarContent(
                     onYear = { year = it },
                     onMonth = { scrollTo(CalendarTargets.monthID(it)) },
                 )
-                // Swift scrolls the current year to its next event (or month) on open and on Today.
+                // Include the current day even when it has no events.
                 LaunchedEffect(todayRequests) {
                     if (pendingTarget == null && year == current.year) {
-                        val target = CalendarTargets.initialTarget(year, current, nextEvent?.let(state.engine::resolve))
+                        val target = CalendarTargets.initialTarget(year, current, state.engine.resolve(state.today))
                         keys.indexOf(target).takeIf { it >= 0 }?.let { list.scrollToItem(it) }
                     }
                 }
@@ -380,7 +400,7 @@ private fun EventDayRow(
             Text(
                 "${Formats.number(day.day.day, locale)} ${Formats.hijriMonth(day.day.month.month, locale)}",
                 style = MaterialTheme.typography.titleMedium,
-                color = if (isNext) colors.primary else colors.onSurface,
+                color = if (day.date == state.today) colors.primary else colors.onSurface,
             )
             Text(
                 if (expected) stringResource(R.string.expected_x, civil) else civil,
@@ -388,20 +408,21 @@ private fun EventDayRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        if (isNext) {
+        if (isNext || day.date == state.today) {
             val days = ChronoUnit.DAYS.between(state.today, day.date).toInt()
             val countdown = Formats.inDays(days, locale)
             Text(
                 when {
-                    days == 0 -> stringResource(R.string.today)
+                    days == 0 -> stringResource(if (state.tonight) R.string.tonight else R.string.today)
                     expected -> stringResource(R.string.expected_x, countdown)
                     else -> countdown
                 },
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.testTag("calendar-countdown"),
+                modifier = Modifier.testTag(if (isNext) "calendar-countdown" else "calendar-today-badge"),
             )
         }
+        if (day.events.isEmpty()) Text(stringResource(R.string.no_events))
         day.events.forEach { EventTitle(it, locale, figures = state.figures, open = open) }
     }
 }

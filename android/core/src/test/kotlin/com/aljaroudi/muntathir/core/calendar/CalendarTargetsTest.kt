@@ -56,7 +56,8 @@ class CalendarTargetsTest {
                     it.month == section.month.month &&
                         it.day <= engine.days(section.month).size
                 }
-            assertEquals(expected.map { it.day }.distinct().sorted(), section.days.map { it.day.day })
+            val current = if (section.month == month) listOf(1) else emptyList()
+            assertEquals((expected.map { it.day } + current).distinct().sorted(), section.days.map { it.day.day })
             for (day in section.days) assertEquals(day.day, engine.resolve(day.date))
         }
         // +1 starts Muharram a day earlier, so its first event day moves a civil day earlier too.
@@ -67,7 +68,7 @@ class CalendarTargetsTest {
                 .first()
                 .date
                 .minusDays(1),
-            sections[0].days.first().date,
+            sections[0].days.first { it.events.isNotEmpty() }.date,
         )
     }
 

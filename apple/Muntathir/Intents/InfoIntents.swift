@@ -89,15 +89,14 @@ struct NextIslamicEventIntent: AppIntent {
         let engine = WidgetCalendarSettings.read().engine
         let settings = WidgetPrayerStore.read()
         let now = Date.now
-        guard let upcoming = ContentLibrary().upcomingEvent(on: now, engine: engine, sunset: { settings?.sunset(on: $0) }),
+        guard let upcoming = ContentLibrary().upcomingEvent(on: now, engine: engine, prayers: settings),
               let event = upcoming.events.first else { throw MuntathirIntentError.notFound }
         let title = upcoming.events.map { $0.title(locale: .current) }.formatted(.list(type: .and))
         let dialog: IntentDialog = switch upcoming.timing {
         case .today: "Today: \(title)"
         case .tonight: "Tonight: \(title)"
-        case .tomorrow: "Tomorrow: \(title)"
         case let .countdown(duration):
-            "\(title), in \(duration.formatted(.units(allowed: [.days, .hours], width: .wide, maximumUnitCount: 1)))"
+            "\(title), in \(duration.formatted(.units(allowed: [.days, .hours, .minutes], width: .wide, maximumUnitCount: 1)))"
         }
         return .result(value: IslamicEventEntity(event), dialog: dialog)
     }
