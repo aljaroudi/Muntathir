@@ -3,6 +3,7 @@ package com.aljaroudi.muntathir.ui.literature
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
@@ -59,9 +60,9 @@ internal fun AboutMenu(
     select: (String?) -> Unit,
 ) {
     val locale = currentLocale()
+    val order = figures?.infallibleIDs.orEmpty()
     val names =
         remember(poems, figures, locale) {
-            val order = figures?.infallibleIDs.orEmpty()
             poems
                 .flatMap { it.subjects }
                 .distinctBy { it.filterKey }
@@ -90,7 +91,9 @@ internal fun AboutMenu(
                     open = false
                 },
             )
-            names.forEach { (key, name) ->
+            val firstOther = names.indexOfFirst { it.first !in order }
+            names.forEachIndexed { index, (key, name) ->
+                if (index > 0 && index == firstOther) HorizontalDivider()
                 DropdownMenuItem(
                     text = { Text(name) },
                     onClick = {

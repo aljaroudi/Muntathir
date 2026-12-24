@@ -87,11 +87,9 @@ struct LiteratureView: View {
             return (person.filterKey, title ?? person.name ?? person.id)
         }, uniquingKeysWith: { first, _ in first })
         let order = figures?.infallibleIDs ?? []
-        let options = names.sorted { lhs, rhs in
-            let left = order.firstIndex(of: lhs.key) ?? .max
-            let right = order.firstIndex(of: rhs.key) ?? .max
-            if left != right { return left < right }
-            return lhs.value.compare(rhs.value, locale: locale) == .orderedAscending
+        let infallibles = order.filter { names[$0] != nil }
+        let others = names.filter { !order.contains($0.key) }.sorted {
+            $0.value.compare($1.value, locale: locale) == .orderedAscending
         }
         let shown = matches.results.filter { $0.category == category && $0.isAbout(subject) }
         return AdaptiveList(selection: selection) {
@@ -130,11 +128,13 @@ struct LiteratureView: View {
         .task { figures = try? await FigureStore.shared.load().get() }
         .toolbar {
             Menu {
-                Picker("About", selection: $subject) {
-                    Text("All").tag(String?.none)
-                    ForEach(options, id: \.key) { key, name in
-                        Text(verbatim: name).tag(Optional(key))
-                    }
+                subjectOption(nil, label: Text("All"))
+                ForEach(infallibles, id: \.self) { key in
+                    subjectOption(key, label: Text(verbatim: names[key] ?? key))
+                }
+                if !infallibles.isEmpty, !others.isEmpty { Divider() }
+                ForEach(others, id: \.key) { key, name in
+                    subjectOption(key, label: Text(verbatim: name))
                 }
             } label: {
                 if let subject, let name = names[subject] {
@@ -146,6 +146,12 @@ struct LiteratureView: View {
             .accessibilityIdentifier("poem-filters")
         }
         .searchable(text: $query, placement: .alwaysVisible, prompt: "Search literature")
+    }
+
+    private func subjectOption(_ key: String?, label: Text) -> some View {
+        Toggle(isOn: Binding(get: { subject == key }, set: { _ in subject = key })) {
+            label
+        }
     }
 
     /// A poem's title, unless only its lines match, followed by its matching lines.
