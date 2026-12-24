@@ -86,16 +86,23 @@ struct LiteratureView: View {
             let title = person.figureID.flatMap { figures?.byID[$0]?.title(locale) }
             return (person.filterKey, title ?? person.name ?? person.id)
         }, uniquingKeysWith: { first, _ in first })
+        let order = figures?.infallibleIDs ?? []
+        let options = names.sorted { lhs, rhs in
+            let left = order.firstIndex(of: lhs.key) ?? .max
+            let right = order.firstIndex(of: rhs.key) ?? .max
+            if left != right { return left < right }
+            return lhs.value.compare(rhs.value, locale: locale) == .orderedAscending
+        }
         let shown = matches.results.filter { $0.category == category && $0.isAbout(subject) }
         return AdaptiveList(selection: selection) {
-            Picker("Category", selection: $category) {
-                Text("Elegies").tag(Poem.Category.ritha)
-                Text("Praise").tag(Poem.Category.madh)
+            ForEach(shown) { poem in
+                row(poem)
             }
-            .pickerStyle(.segmented)
-            .listRowInsets(EdgeInsets())
-            .listRowBackground(Color.clear)
-
+        }
+        #if os(iOS)
+        .listStyle(.plain)
+        #endif
+        .overlay {
             // Wait for the search to catch up with the field, so typing never flashes "no results".
             if shown.isEmpty, matches.query == query {
                 if query.isEmpty {
@@ -104,9 +111,16 @@ struct LiteratureView: View {
                     ContentUnavailableView.search(text: query)
                 }
             }
-            ForEach(shown) { poem in
-                row(poem)
+        }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            Picker("Category", selection: $category) {
+                Text("Elegies").tag(Poem.Category.ritha)
+                Text("Praise").tag(Poem.Category.madh)
             }
+            .pickerStyle(.segmented)
+            .padding(.horizontal)
+            .padding(.vertical, 8)
+            .background(.bar)
         }
         .onChange(of: category) { _, next in
             if !poems.contains(where: { $0.category == next && $0.isAbout(subject) }) {
@@ -118,7 +132,7 @@ struct LiteratureView: View {
             Menu {
                 Picker("About", selection: $subject) {
                     Text("All").tag(String?.none)
-                    ForEach(names.sorted { $0.value.localizedStandardCompare($1.value) == .orderedAscending }, id: \.key) { key, name in
+                    ForEach(options, id: \.key) { key, name in
                         Text(verbatim: name).tag(Optional(key))
                     }
                 }

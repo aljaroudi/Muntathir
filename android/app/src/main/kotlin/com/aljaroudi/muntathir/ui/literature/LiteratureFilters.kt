@@ -61,13 +61,19 @@ internal fun AboutMenu(
     val locale = currentLocale()
     val names =
         remember(poems, figures, locale) {
+            val order = figures?.infallibleIDs.orEmpty()
             poems
                 .flatMap { it.subjects }
                 .distinctBy { it.filterKey }
                 .map { person ->
                     val name = person.figureID?.let { figures?.byID?.get(it)?.title(locale) }
                     person.filterKey to (name ?: person.name ?: person.filterKey)
-                }.sortedWith(compareBy(Collator.getInstance(locale)) { it.second })
+                }.sortedWith(
+                    compareBy<Pair<String, String>> {
+                        order.indexOf(it.first).takeIf { index -> index >= 0 }
+                            ?: Int.MAX_VALUE
+                    }.thenBy(Collator.getInstance(locale)) { it.second },
+                )
         }
     var open by remember { mutableStateOf(false) }
     Box {

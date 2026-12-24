@@ -379,6 +379,10 @@ struct FigureLibrary: Sendable {
         }
     }
 
+    var infallibleIDs: [String] {
+        browserGroups.first { $0.id == "infallibles" }?.figureIds ?? []
+    }
+
     func browserSections(matching query: String, locale: Locale) -> [BrowserSection] {
         let matches = Set(search(query, locale: locale).map(\.id))
         return browserGroups.compactMap { group in

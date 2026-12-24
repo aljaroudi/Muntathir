@@ -426,6 +426,9 @@ class FigureLibrary(
             }
     }
 
+    val infallibleIDs: List<String>
+        get() = browserGroups.firstOrNull { it.id == "infallibles" }?.figureIds.orEmpty()
+
     /** The browser groups in published order, each with its figures matching [query]; empty groups are dropped. */
     fun browserSections(
         query: String,
