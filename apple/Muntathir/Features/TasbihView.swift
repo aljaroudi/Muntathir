@@ -10,7 +10,6 @@ struct TasbihView: View {
     @State private var activityID = UUID()
     @State private var startedAt = Date.now
     @State private var session = TasbihSession.testStart
-    @State private var beadScene = LazyBeadScene()
     @State private var pull: Float = 0
     @State private var settling = false
     @State private var showingSwipeHint = false
@@ -21,6 +20,7 @@ struct TasbihView: View {
             // Fill the space without running under the bars; only very short windows scroll the beads.
             if geometry.size.height >= Self.minimumHeight {
                 beadView
+                    .frame(width: geometry.size.width, height: geometry.size.height)
             } else {
                 ScrollView {
                     beadView
@@ -69,9 +69,10 @@ struct TasbihView: View {
     private static let minimumHeight: CGFloat = 240
 
     private var beadView: some View {
-        ZStack {
-            beadLayer(beadScene.beads.rearRoot)
-                .blur(radius: 3)
+        TasbihBeadLayers(
+            phase: Float(session.total) + (reduceMotion ? 0 : pull),
+            animated: settling && !reduceMotion
+        ) {
             VStack(spacing: 12) {
                 ZStack {
                     Text(session.count.formatted(.number.locale(locale)))
@@ -97,7 +98,6 @@ struct TasbihView: View {
                         .accessibilityIdentifier("tasbih-phrase")
                 }
             }
-            beadLayer(beadScene.beads.frontRoot)
         }
         .overlay {
             Color.clear
@@ -157,17 +157,6 @@ struct TasbihView: View {
         .accessibilityElement(children: .contain)
     }
 
-    private func beadLayer(_ root: Entity) -> some View {
-        RealityView { content in
-            content.camera = .virtual
-            content.add(root)
-        } update: { _ in
-            beadScene.beads.update(phase: Float(session.total) + (reduceMotion ? 0 : pull), animated: settling && !reduceMotion)
-        }
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
-    }
-
     private func advance() {
         let previous = session.total
         session.advance()
@@ -187,6 +176,36 @@ struct TasbihView: View {
         session.reset()
         activityID = UUID()
         startedAt = .now
+    }
+}
+
+private struct TasbihBeadLayers<Center: View>: View {
+    // The regular layout and the scroll view each mount their own RealityViews.
+    @State private var scene = LazyBeadScene()
+    let phase: Float
+    let animated: Bool
+    @ViewBuilder let center: () -> Center
+
+    var body: some View {
+        let beads = scene.beads
+        ZStack {
+            layer(beads.rearRoot)
+                .blur(radius: 3)
+            center()
+            layer(beads.frontRoot)
+        }
+        .onChange(of: phase, initial: true) {
+            beads.update(phase: phase, animated: animated)
+        }
+    }
+
+    private func layer(_ root: Entity) -> some View {
+        RealityView { content in
+            content.camera = .virtual
+            content.add(root)
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }
 
