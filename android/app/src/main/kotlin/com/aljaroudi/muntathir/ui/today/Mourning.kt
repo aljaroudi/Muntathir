@@ -69,11 +69,12 @@ private fun DrawScope.drip(
     origin: Offset,
     time: Float,
     distance: Float,
+    fillTime: Float = 4.6f,
 ) {
     // Collect at the rim, pinch off, then accelerate under gravity.
-    val phase = time % 5.6f
-    val growth = (phase / 4.6f).coerceAtMost(1f)
-    val fall = (phase - 4.6f).coerceAtLeast(0f)
+    val phase = time % (fillTime + 1)
+    val growth = (phase / fillTime).coerceAtMost(1f)
+    val fall = (phase - fillTime).coerceAtLeast(0f)
     val radius = density * (.45f + 1.16f * sqrt(growth))
     val extension = growth * growth * 5 * density
     val tip = origin + Offset(0f, extension + fall * fall * distance * density)
@@ -95,7 +96,7 @@ private fun DrawScope.drip(
     )
 }
 
-internal enum class Effect { Rain, Card, Sun, Moon }
+internal enum class Effect { Rain, Card, Moon }
 
 @Composable
 internal fun MourningEffect(
@@ -148,28 +149,24 @@ internal fun MourningEffect(
                 drip(Offset(size.width * .82f, size.height), t * .83f + 1.5f, 6f)
             }
 
-            Effect.Sun -> {
-                drip(Offset(center.x, size.height * .98f), t, 28f)
-            }
-
             Effect.Moon -> {
-                val progress = (t / 1.4f).coerceAtMost(1f)
+                val progress = (t / 1.1f).coerceAtMost(1f)
                 for (i in 0 until fault.lastIndex) {
                     val start = fault[i] * size.width
                     val end = fault[i + 1] * size.width
                     val fraction = (progress * fault.lastIndex - i).coerceIn(0f, 1f)
                     if (fraction > 0) {
                         val tip = start + (end - start) * fraction
-                        val light = Offset(.4f * density, 0f)
+                        val light = Offset(.55f * density, 0f)
                         drawLine(Color.White.copy(alpha = .28f), start + light, tip + light, .35f * density)
-                        drawLine(Color.Black.copy(alpha = .52f), start, tip, .55f * density)
-                        val wet = ((t - 1.4f) * 3 - (i - 5)).coerceIn(0f, 1f)
+                        drawLine(Color.Black.copy(alpha = .52f), start, tip, .82f * density)
+                        val wet = ((t - 1.1f) / .7f * 3 - (i - 5)).coerceIn(0f, 1f)
                         if (i >= 5 && wet > 0f) {
-                            drawLine(crimson.copy(alpha = .68f), start, start + (end - start) * wet, .72f * density)
+                            drawLine(crimson.copy(alpha = .68f), start, start + (end - start) * wet, .88f * density)
                         }
                     }
                 }
-                if (t >= 2.4f) drip(fault.last() * size.width, t - 2.4f, 30f)
+                if (t >= 1.8f) drip(fault.last() * size.width, t - 1.8f, 30f, fillTime = 2.8f)
             }
         }
     }

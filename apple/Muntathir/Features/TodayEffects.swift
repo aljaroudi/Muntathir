@@ -45,7 +45,7 @@ extension View {
 }
 
 struct TodayEffect: View {
-    enum Kind { case rain, blood, sun, card, moon }
+    enum Kind { case rain, blood, card, moon }
     let kind: Kind
     var strength = 1.0
     var previewTime: Double?
@@ -85,8 +85,6 @@ private struct EffectFrame: View, Animatable {
             case .card:
                 drip(&context, x: size.width * 0.24, y: 1, elapsed: time, distance: 6)
                 drip(&context, x: size.width * 0.82, y: 1, elapsed: time * 0.83 + 1.5, distance: 6)
-            case .sun:
-                drip(&context, x: size.width / 2, y: size.width - 1, elapsed: time, distance: 28)
             case .moon:
                 let d = size.width
                 var crack = Path()
@@ -96,25 +94,25 @@ private struct EffectFrame: View, Animatable {
                 {
                     crack.addLine(to: CGPoint(x: d * x, y: d * y))
                 }
-                let seam = crack.trimmedPath(from: 0, to: min(1, time / 1.4))
-                context.stroke(seam.offsetBy(dx: 0.4, dy: 0), with: .color(.white.opacity(0.28)), lineWidth: 0.35)
-                context.stroke(seam, with: .color(.black.opacity(0.52)), lineWidth: 0.55)
-                if time >= 1.4 {
-                    let wet = crack.trimmedPath(from: 0.54, to: min(1, 0.54 + (time - 1.4) * 0.46))
-                    context.stroke(wet, with: .color(crimson.opacity(0.68)), lineWidth: 0.72)
+                let seam = crack.trimmedPath(from: 0, to: min(1, time / 1.1))
+                context.stroke(seam.offsetBy(dx: 0.55, dy: 0), with: .color(.white.opacity(0.28)), lineWidth: 0.35)
+                context.stroke(seam, with: .color(.black.opacity(0.52)), lineWidth: 0.82)
+                if time >= 1.1 {
+                    let wet = crack.trimmedPath(from: 0.54, to: min(1, 0.54 + (time - 1.1) / 0.7 * 0.46))
+                    context.stroke(wet, with: .color(crimson.opacity(0.68)), lineWidth: 0.88)
                 }
-                if time >= 2.4 {
-                    drip(&context, x: d * 0.45, y: d * 0.99, elapsed: time - 2.4, distance: 30)
+                if time >= 1.8 {
+                    drip(&context, x: d * 0.45, y: d * 0.99, elapsed: time - 1.8, distance: 30, fillTime: 2.8)
                 }
             }
         }
     }
 
-    private func drip(_ context: inout GraphicsContext, x: Double, y: Double, elapsed: Double, distance: Double) {
+    private func drip(_ context: inout GraphicsContext, x: Double, y: Double, elapsed: Double, distance: Double, fillTime: Double = 4.6) {
         // A bead collects at the rim, pinches off, then accelerates under gravity.
-        let phase = elapsed.truncatingRemainder(dividingBy: 5.6)
-        let growth = min(1, phase / 4.6)
-        let fall = max(0, phase - 4.6)
+        let phase = elapsed.truncatingRemainder(dividingBy: fillTime + 1)
+        let growth = min(1, phase / fillTime)
+        let fall = max(0, phase - fillTime)
         let radius = 0.45 + 1.16 * sqrt(growth)
         let tip = CGPoint(x: x, y: y + growth * growth * 5 + fall * fall * distance)
         let pigment = crimson.opacity(0.78)

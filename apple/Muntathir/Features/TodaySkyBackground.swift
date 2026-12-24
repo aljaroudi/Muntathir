@@ -89,11 +89,6 @@ private struct SolarArc: View {
                     SunDisc(elevation: sun.elevation, animated: true, hdr: true)
                         .frame(width: discDiameter, height: discDiameter)
                         .grayscale(mourning.grayscale)
-                        .overlay(alignment: .top) {
-                            if mourning == .ashura {
-                                TodayEffect(kind: .sun, previewTime: previewTime).frame(height: discDiameter + 40)
-                            }
-                        }
                         .position(center)
 
                     ForEach(markers) { marker in

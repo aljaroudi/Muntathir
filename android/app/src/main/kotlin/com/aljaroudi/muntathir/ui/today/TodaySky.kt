@@ -194,9 +194,6 @@ fun SolarArc(
             if (progress != null) {
                 val point = SolarArcLayout.point(progress, sun.elevation, bounds, mirrored)
                 SunDisc(sun.elevation < 10, mourning.grayscale, Modifier.centeredAt(point.x, point.y, 30.dp))
-                if (mourning == MourningTheme.Ashura) {
-                    MourningEffect(Effect.Sun, Modifier.centeredAt(point.x, point.y, 30.dp))
-                }
                 markers.forEach { marker ->
                     val at = SolarArcLayout.point(marker.progress, marker.elevation, bounds, mirrored)
                     val upcoming = marker.state == SolarArcMarker.State.Upcoming
