@@ -54,6 +54,7 @@ data class TodayUi(
     val surahNames: Map<Int, String> = emptyMap(),
     /** Prayer times as a sideways-scrolling row of cards (Swift `horizontalPrayerTimes`). */
     val horizontalPrayerTimes: Boolean = true,
+    val mourning: MourningTheme = MourningTheme.None,
 ) {
     companion object {
         fun make(
@@ -82,10 +83,12 @@ data class TodayUi(
                             .times(place.localDate(now), place, preferences.prayerMethod, preferences.imsakMinutes)
                             .filter { preferences.isVisible(it.name) }
                     }.orEmpty()
+            val verseDay = DailyAyah.verseDay(now, engine, sunset)
             return TodayUi(
                 now = now,
                 engine = engine,
                 day = engine.resolve(now),
+                mourning = MourningTheme.resolve(verseDay.month.month, verseDay.day),
                 location = location,
                 prayers = prayers,
                 next = visible.nextPrayer(now),
@@ -94,7 +97,7 @@ data class TodayUi(
                 moon = location?.let { MoonPosition.calculate(now, it.latitude, it.longitude) },
                 markers = location?.let { SolarArcMarker.make(prayers, now, it) }.orEmpty(),
                 event = library.upcomingEvent(now, engine, sunset::sunset),
-                ayah = daily.verse(now, engine, sunset),
+                ayah = daily.verse(verseDay),
                 surahNames = surahNames,
                 horizontalPrayerTimes = preferences.horizontalPrayerTimes,
             )

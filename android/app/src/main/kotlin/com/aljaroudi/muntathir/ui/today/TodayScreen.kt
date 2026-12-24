@@ -177,7 +177,14 @@ fun TodayContent(
             val titleHeight = maxOf(56.dp, titleLine + 16.dp)
             if (sun != null) {
                 val statusBar = with(LocalDensity.current) { WindowInsets.statusBars.getTop(this).toDp() }
-                TodaySky(sun, horizonY = statusBar + titleHeight + band - 12.dp)
+                TodaySky(
+                    sun,
+                    horizonY = statusBar + titleHeight + band - 12.dp,
+                    modifier = Modifier.mourning(state.mourning),
+                )
+                if (state.mourning == MourningTheme.Ashura) {
+                    MourningEffect(Effect.Rain, Modifier.fillMaxWidth().height(statusBar + titleHeight + band))
+                }
             }
             Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
                 Text(
@@ -198,6 +205,7 @@ fun TodayContent(
                     maxLines = 1,
                     modifier =
                         Modifier
+                            .mourning(state.mourning)
                             .height(titleHeight)
                             .padding(horizontal = 16.dp, vertical = 6.dp)
                             .semantics { heading() }
@@ -213,6 +221,7 @@ fun TodayContent(
                             .widthIn(max = 760.dp)
                             .height(band)
                             .align(Alignment.CenterHorizontally),
+                        mourning = state.mourning,
                         mirrored = (state.location?.latitude ?: 0.0) < 0,
                     )
                 }
@@ -250,8 +259,26 @@ private fun SecondaryCards(
     locale: Locale,
     actions: TodayActions,
 ) {
-    state.ayah?.let { DailyAyahCard(it, state.surahNames, onSky, locale) }
-    state.event?.let { EventCard(it, onSky, locale, actions.onOpenCalendar) }
+    state.ayah?.let {
+        MourningCard(state.mourning) { DailyAyahCard(it, state.surahNames, onSky, locale) }
+    }
+    state.event?.let {
+        Box(Modifier.mourning(state.mourning)) { EventCard(it, onSky, locale, actions.onOpenCalendar) }
+    }
+}
+
+@Composable
+private fun MourningCard(
+    theme: MourningTheme,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    Box(modifier.fillMaxWidth()) {
+        Box(Modifier.mourning(theme)) { content() }
+        if (theme == MourningTheme.Ashura) {
+            MourningEffect(Effect.Card, Modifier.matchParentSize())
+        }
+    }
 }
 
 /** Light status-bar icons over the sky (Swift `.toolbarColorScheme(.dark)`), restored when Today leaves. */
@@ -288,66 +315,68 @@ private fun PrayerCard(
     actions: TodayActions,
     modifier: Modifier = Modifier,
 ) {
-    Card(
-        modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp),
-        colors = skyCardColors(onSky),
-    ) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                Text(
-                    Formats.date(state.engine.localDate(state.now), "EEEMMMd", locale),
-                    style = MaterialTheme.typography.titleMedium,
-                    textAlign = TextAlign.Center,
-                    // Clear of the layout button so the date stays centred in the card.
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 40.dp)
-                            .semantics { heading() }
-                            .testTag("gregorian-date"),
-                )
-                if (state.location != null && state.prayers.isNotEmpty()) {
-                    IconButton(
-                        onClick = actions.onToggleLayout,
-                        modifier = Modifier.align(Alignment.CenterEnd).size(40.dp).testTag("prayer-layout"),
-                    ) {
-                        val horizontal = state.horizontalPrayerTimes
-                        Icon(
-                            if (horizontal) Icons.AutoMirrored.Outlined.ViewList else Icons.Outlined.ViewWeek,
-                            contentDescription =
-                                stringResource(
-                                    if (horizontal) R.string.vertical_layout else R.string.horizontal_layout,
-                                ),
-                        )
+    MourningCard(state.mourning, modifier) {
+        Card(
+            Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(24.dp),
+            colors = skyCardColors(onSky),
+        ) {
+            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    Text(
+                        Formats.date(state.engine.localDate(state.now), "EEEMMMd", locale),
+                        style = MaterialTheme.typography.titleMedium,
+                        textAlign = TextAlign.Center,
+                        // Clear of the layout button so the date stays centred in the card.
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 40.dp)
+                                .semantics { heading() }
+                                .testTag("gregorian-date"),
+                    )
+                    if (state.location != null && state.prayers.isNotEmpty()) {
+                        IconButton(
+                            onClick = actions.onToggleLayout,
+                            modifier = Modifier.align(Alignment.CenterEnd).size(40.dp).testTag("prayer-layout"),
+                        ) {
+                            val horizontal = state.horizontalPrayerTimes
+                            Icon(
+                                if (horizontal) Icons.AutoMirrored.Outlined.ViewList else Icons.Outlined.ViewWeek,
+                                contentDescription =
+                                    stringResource(
+                                        if (horizontal) R.string.vertical_layout else R.string.horizontal_layout,
+                                    ),
+                            )
+                        }
                     }
                 }
-            }
-            when {
-                state.location == null -> {
-                    Unavailable(
-                        stringResource(R.string.allow_location_access_to_see_prayer_times_for_wh),
-                        actions.locationPrompt,
-                    )
-                }
+                when {
+                    state.location == null -> {
+                        Unavailable(
+                            stringResource(R.string.allow_location_access_to_see_prayer_times_for_wh),
+                            actions.locationPrompt,
+                        )
+                    }
 
-                state.prayers.isEmpty() -> {
-                    Unavailable(
-                        stringResource(R.string.this_location_needs_to_be_updated_to_calculate_p),
-                        actions.locationPrompt,
-                    )
-                }
+                    state.prayers.isEmpty() -> {
+                        Unavailable(
+                            stringResource(R.string.this_location_needs_to_be_updated_to_calculate_p),
+                            actions.locationPrompt,
+                        )
+                    }
 
-                state.horizontalPrayerTimes -> {
-                    HorizontalDivider()
-                    HorizontalPrayerTimes(state, locale, actions)
-                }
+                    state.horizontalPrayerTimes -> {
+                        HorizontalDivider()
+                        HorizontalPrayerTimes(state, locale, actions)
+                    }
 
-                else -> {
-                    HorizontalDivider()
-                    state.prayers.forEachIndexed { index, prayer ->
-                        if (index > 0) HorizontalDivider()
-                        PrayerRow(prayer, state, locale, actions)
+                    else -> {
+                        HorizontalDivider()
+                        state.prayers.forEachIndexed { index, prayer ->
+                            if (index > 0) HorizontalDivider()
+                            PrayerRow(prayer, state, locale, actions)
+                        }
                     }
                 }
             }

@@ -8,6 +8,9 @@ struct TodaySkyBackground: View {
     var markers: [SolarArcMarker] = []
     /// Southern-hemisphere observers face north, so the sun crosses right to left.
     var mirrored = false
+    var mourning: MourningTheme = .none
+    var rainStrength = 0.0
+    var previewTime: Double?
 
     var body: some View {
         GeometryReader { geometry in
@@ -16,9 +19,16 @@ struct TodaySkyBackground: View {
                     .float(sun.elevation), .float(sun.isRising ? 1 : 0),
                     .float(geometry.safeAreaInsets.top + headerHeight + bandHeight - 12)
                 ))
+                .grayscale(mourning.grayscale)
                 .ignoresSafeArea()
 
-                SolarArc(sun: sun, markers: markers, moon: moon, mirrored: mirrored)
+                if mourning == .ashura || rainStrength > 0 {
+                    TodayEffect(kind: mourning == .ashura ? .blood : .rain, strength: rainStrength, previewTime: previewTime)
+                        .frame(height: geometry.safeAreaInsets.top + headerHeight + bandHeight)
+                        .offset(y: -geometry.safeAreaInsets.top)
+                }
+
+                SolarArc(sun: sun, markers: markers, moon: moon, mirrored: mirrored, mourning: mourning, previewTime: previewTime)
                     .frame(maxWidth: 760)
                     .frame(height: bandHeight)
                     .frame(maxWidth: .infinity)
@@ -39,6 +49,8 @@ private struct SolarArc: View {
     let markers: [SolarArcMarker]
     let moon: MoonPosition?
     let mirrored: Bool
+    let mourning: MourningTheme
+    let previewTime: Double?
 
     var body: some View {
         GeometryReader { geometry in
@@ -63,6 +75,12 @@ private struct SolarArc: View {
                 if let moon, let moonProgress = moon.visibleProgress {
                     MoonDisc(moon: moon, sun: sun)
                         .frame(width: discDiameter, height: discDiameter)
+                        .grayscale(mourning.grayscale)
+                        .overlay(alignment: .top) {
+                            if mourning == .imamAli {
+                                TodayEffect(kind: .moon, previewTime: previewTime).frame(height: discDiameter + 40)
+                            }
+                        }
                         .opacity(progress == nil ? 0.9 : 0.65)
                         .position(SolarArcLayout.point(progress: moonProgress, elevation: moon.elevation, in: bounds, mirrored: mirrored))
                 }
@@ -70,10 +88,17 @@ private struct SolarArc: View {
                     let center = SolarArcLayout.point(progress: progress, elevation: sun.elevation, in: bounds, mirrored: mirrored)
                     SunDisc(elevation: sun.elevation, animated: true, hdr: true)
                         .frame(width: discDiameter, height: discDiameter)
+                        .grayscale(mourning.grayscale)
+                        .overlay(alignment: .top) {
+                            if mourning == .ashura {
+                                TodayEffect(kind: .sun, previewTime: previewTime).frame(height: discDiameter + 40)
+                            }
+                        }
                         .position(center)
 
                     ForEach(markers) { marker in
                         SolarPrayerIndicator(marker: marker)
+                            .grayscale(mourning.grayscale)
                             .offset(y: 22)
                             .position(SolarArcLayout.point(progress: marker.progress, elevation: marker.elevation, in: bounds, mirrored: mirrored))
                     }
@@ -109,6 +134,22 @@ struct SkyCardSurface: View {
             let date = Date(timeIntervalSince1970: 1_773_964_800 + Double(hour) * 3600)
             TodaySkyBackground(sun: SolarPosition.calculate(at: date, latitude: 0, longitude: 0)!)
                 .frame(height: 148).clipped()
+        }
+    }
+}
+
+#Preview("Mourning and rainfall") {
+    let noon = Date(timeIntervalSince1970: 1_773_964_800 + 12 * 3600)
+    let day = SolarPosition.calculate(at: noon, latitude: 0, longitude: 0)!
+    let night = SolarPosition.calculate(at: noon.addingTimeInterval(43200), latitude: 0, longitude: 0)!
+    let moon = MoonPosition(elevation: 40, azimuth: 180, illuminatedFraction: 0.8, isWaxing: false,
+                            visibleProgress: 0.5, parallacticAngle: 0)
+    VStack(spacing: 0) {
+        TodaySkyBackground(sun: day, mourning: .muharram, previewTime: 3).frame(height: 148).clipped()
+        TodaySkyBackground(sun: day, mourning: .ashura, previewTime: 3).frame(height: 148).clipped()
+        TodaySkyBackground(sun: night, moon: moon, mourning: .imamAli, previewTime: 3).frame(height: 148).clipped()
+        ForEach([0.12, 0.45, 1.0], id: \.self) { strength in
+            TodaySkyBackground(sun: day, rainStrength: strength, previewTime: 3).frame(height: 148).clipped()
         }
     }
 }

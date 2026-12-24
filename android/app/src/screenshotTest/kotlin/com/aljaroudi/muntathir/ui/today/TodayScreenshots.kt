@@ -74,3 +74,27 @@ fun ShareArtworkScreenshot() {
         AyahShareArtwork(ayah, ayah.translations[QuranDatabase.ENGLISH], "Ash-Shu‘ara 26:114")
     }
 }
+
+@Preview
+@Composable
+private fun MuharramPreview() {
+    MuntathirTheme(dynamicColor = false) {
+        TodayContent(state("2026-06-19T09:05:00Z").copy(mourning = MourningTheme.Muharram), TodayActions())
+    }
+}
+
+@Preview
+@Composable
+private fun AshuraPreview() {
+    MuntathirTheme(dynamicColor = false) {
+        TodayContent(state("2026-06-25T09:05:00Z").copy(mourning = MourningTheme.Ashura), TodayActions())
+    }
+}
+
+@Preview
+@Composable
+private fun ImamAliPreview() {
+    MuntathirTheme(dynamicColor = false) {
+        TodayContent(state("2026-03-09T00:00:00Z").copy(mourning = MourningTheme.ImamAli), TodayActions())
+    }
+}

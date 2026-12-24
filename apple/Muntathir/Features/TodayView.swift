@@ -49,6 +49,7 @@ struct TodayView: View {
                 location: model.location, method: model.preferences.prayerMethod, hiddenPrayers: [], imsakMinutes: model.preferences.imsakMinutes
             )
             let verseDay = ContentLibrary.verseDay(on: now, engine: engine, prayerSettings: versePrayerSettings)
+            let mourning = MourningTheme.resolve(month: verseDay.month.month, day: verseDay.day)
             let sun = model.location.flatMap { SolarPosition.calculate(at: now, latitude: $0.latitude, longitude: $0.longitude) }
             let moon = model.location.flatMap { MoonPosition.calculate(at: now, latitude: $0.latitude, longitude: $0.longitude) }
             let prayers = model.location.map { location in
@@ -98,13 +99,16 @@ struct TodayView: View {
                         )
                     }
                 }
+                .mourningCard(mourning)
                 .appTip(.prayers, enabled: !prayers.isEmpty)
                 if let dailyAyah {
                     DailyAyahCard(ayah: dailyAyah, skyBackground: sun != nil)
+                        .mourningCard(mourning)
                         .layoutValue(key: TodayColumnKey.self, value: 1)
                 }
                 TodayInfoCards(skyBackground: sun != nil, weather: weather, sun: sun, moon: moon,
                                event: model.content.upcomingEvent(on: now, engine: engine, sunset: versePrayerSettings.sunset(on:)))
+                    .grayscale(mourning.grayscale)
                     .layoutValue(key: TodayColumnKey.self, value: 1)
             }
             .safeAreaInset(edge: .top, spacing: 0) {
@@ -146,7 +150,8 @@ struct TodayView: View {
                     #endif
                     TodaySkyBackground(sun: sun, bandHeight: skyHeight, headerHeight: headerHeight, moon: moon,
                                        markers: model.location.map { SolarArcMarker.make(prayers: prayers, now: now, location: $0) } ?? [],
-                                       mirrored: (model.location?.latitude ?? 0) < 0)
+                                       mirrored: (model.location?.latitude ?? 0) < 0, mourning: mourning,
+                                       rainStrength: weather.reading?.rainStrength(at: .now) ?? 0)
                 }
             }
             #if os(iOS)

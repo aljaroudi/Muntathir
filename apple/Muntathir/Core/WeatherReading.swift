@@ -10,6 +10,8 @@ struct WeatherReading: Codable, Sendable {
     let date: Date
     let attribution: Attribution?
 
+    var precipitationMillimetersPerHour: Double?
+
     struct Attribution: Codable, Sendable {
         let legalPageURL: URL
         // Variants are named for the background: light uses black artwork, dark uses white.
@@ -45,6 +47,7 @@ struct WeatherReading: Codable, Sendable {
         let weather = try await current
         return try await WeatherReading(temperature: weather.temperature, apparentTemperature: weather.apparentTemperature,
                                         condition: weather.condition.description, weatherCondition: weather.condition,
-                                        date: weather.date, attribution: Attribution(attribution))
+                                        date: weather.date, attribution: Attribution(attribution),
+                                        precipitationMillimetersPerHour: weather.precipitationIntensity.converted(to: .kilometersPerHour).value * 1_000_000)
     }
 }
