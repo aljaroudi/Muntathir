@@ -74,8 +74,9 @@ data class TodayUi(
                     preferences.hiddenPrayers,
                     preferences.imsakMinutes,
                 )
-            // Verse and event days roll over at sunset, whichever times are hidden.
-            val sunset = WidgetPrayerSettings(location, preferences.prayerMethod, emptySet(), preferences.imsakMinutes)
+            // Use the full prayer schedule for verse and event boundaries.
+            val schedule =
+                WidgetPrayerSettings(location, preferences.prayerMethod, emptySet(), preferences.imsakMinutes)
             val prayers =
                 location
                     ?.let { place ->
@@ -83,7 +84,7 @@ data class TodayUi(
                             .times(place.localDate(now), place, preferences.prayerMethod, preferences.imsakMinutes)
                             .filter { preferences.isVisible(it.name) }
                     }.orEmpty()
-            val verseDay = DailyAyah.verseDay(now, engine, sunset)
+            val verseDay = DailyAyah.verseDay(now, engine, schedule)
             return TodayUi(
                 now = now,
                 engine = engine,
@@ -96,7 +97,7 @@ data class TodayUi(
                 sun = location?.let { SolarPosition.calculate(now, it.latitude, it.longitude) },
                 moon = location?.let { MoonPosition.calculate(now, it.latitude, it.longitude) },
                 markers = location?.let { SolarArcMarker.make(prayers, now, it) }.orEmpty(),
-                event = library.upcomingEvent(now, engine, sunset::sunset),
+                event = library.upcomingEvent(now, engine, schedule),
                 ayah = daily.verse(verseDay),
                 surahNames = surahNames,
                 horizontalPrayerTimes = preferences.horizontalPrayerTimes,

@@ -1,8 +1,9 @@
 package com.aljaroudi.muntathir.core.calendar
 
+import com.aljaroudi.muntathir.core.prayer.PrayerMethod
+import com.aljaroudi.muntathir.core.prayer.WidgetPrayerSettings
 import kotlinx.serialization.json.Json
 import java.time.Duration
-import java.time.Instant
 import java.time.ZoneOffset
 import java.util.Locale
 import kotlin.test.Test
@@ -10,8 +11,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-// Ports `EventsTests` and the event half of `ContentTests`. The sunset case
-// (`upcomingEventFollowsCorrectedDateAndSunsetBoundaries`) lives in prayer/EventSunsetTest.
+// Prayer-based event boundaries are covered by NotificationPlanTest.
 // Not ported: `yearText` (localized "%lld AH", app resources) and daily verses (P2.4).
 class EventsTest {
     private val library = EventLibrary.bundled()
@@ -61,22 +61,22 @@ class EventsTest {
     }
 
     @Test
-    fun upcomingEventUsesCivilMidnightWithoutSunset() {
+    fun upcomingEventUsesFixedFallbacks() {
         val engine = CalendarEngine(ZoneOffset.UTC)
         val date = engine.startOfDay(engine.start(HijriMonth(1448, 8)).plusDays(2))
         val earlier = date.minus(Duration.ofDays(2))
-        val none: (java.time.LocalDate) -> Instant? = { null }
+        val none = WidgetPrayerSettings(null, PrayerMethod.Jafari)
         assertEquals(
-            EventTiming.Countdown(Duration.ofSeconds(172_800)),
+            EventTiming.Countdown(Duration.ofSeconds(151_200)),
             library.upcomingEvent(earlier, engine, none)?.timing,
         )
-        assertEquals(EventTiming.Tomorrow, library.upcomingEvent(date.minusSeconds(1), engine, none)?.timing)
-        assertEquals(EventTiming.Today, library.upcomingEvent(date, engine, none)?.timing)
+        assertEquals(EventTiming.Tonight, library.upcomingEvent(date.minusSeconds(1), engine, none)?.timing)
+        assertEquals(EventTiming.Today, library.upcomingEvent(date.plusSeconds(18_000), engine, none)?.timing)
         val nextDay = date.plus(Duration.ofDays(1))
         assertEquals(
             "husayn-birth",
             library
-                .upcomingEvent(nextDay.minusSeconds(1), engine, none)
+                .upcomingEvent(nextDay.minusSeconds(21_601), engine, none)
                 ?.events
                 ?.first()
                 ?.id,

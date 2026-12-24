@@ -1,6 +1,7 @@
 package com.aljaroudi.muntathir.ui.calendar
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -29,12 +29,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.aljaroudi.muntathir.R
@@ -44,6 +47,7 @@ import com.aljaroudi.muntathir.core.calendar.HijriMonth
 import com.aljaroudi.muntathir.core.calendar.ResolvedDay
 import com.aljaroudi.muntathir.ui.components.Formats
 import com.aljaroudi.muntathir.ui.components.currentLocale
+import java.time.LocalDate
 import java.time.format.TextStyle
 import java.time.temporal.WeekFields
 
@@ -53,6 +57,7 @@ import java.time.temporal.WeekFields
 fun JumpToDateSheet(
     month: HijriMonth,
     state: CalendarUi,
+    selectedDate: LocalDate?,
     onMonth: (HijriMonth) -> Unit,
     onDismiss: () -> Unit,
     onDay: (ResolvedDay) -> Unit,
@@ -93,7 +98,7 @@ fun JumpToDateSheet(
                     Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, stringResource(R.string.next_month))
                 }
             }
-            if (CalendarTargets.isExpected(month, state.now, engine, state.confirmations)) {
+            if (CalendarTargets.isExpected(month, engine.startOfDay(state.today), engine, state.confirmations)) {
                 Text(
                     stringResource(R.string.future_dates_are_estimates_until_the_month_s_moo),
                     style = MaterialTheme.typography.bodySmall,
@@ -113,19 +118,24 @@ fun JumpToDateSheet(
             }
             val cells = List(blanks) { null } + days
             cells.chunked(7).forEach { week ->
-                Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                Row {
                     week.forEach { date ->
                         Box(Modifier.weight(1f)) {
                             if (date != null) {
                                 val day = engine.resolve(date)
                                 val today = date == state.today
-                                val hasEvents = state.library.events(day).isNotEmpty()
-                                val label = "${Formats.number(day.day, locale)} $title"
+                                val count = state.library.events(day).size
+                                val label = "${Formats.number(
+                                    day.day,
+                                    locale,
+                                )} $title, ${Formats.date(date, "EEEEdMMM", locale)}"
                                 DayCell(
                                     day.day,
                                     date.dayOfMonth,
                                     today,
-                                    hasEvents,
+                                    state.tonight,
+                                    date == selectedDate,
+                                    count,
                                     label,
                                     locale,
                                     Modifier.testTag("calendar-day-${day.month.year}-${day.month.month}-${day.day}"),
@@ -146,30 +156,46 @@ private fun DayCell(
     hijri: Int,
     civil: Int,
     today: Boolean,
-    hasEvents: Boolean,
+    tonight: Boolean,
+    isSelected: Boolean,
+    count: Int,
     label: String,
     locale: java.util.Locale,
     modifier: Modifier,
     onClick: () -> Unit,
 ) {
-    val content = if (today) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
-    val todayLabel = stringResource(R.string.today)
+    val colors = MaterialTheme.colorScheme
+    val content =
+        when {
+            isSelected -> colors.onPrimary
+            today -> colors.primary
+            else -> colors.onSurface
+        }
+    val outline = if (today) Modifier.border(1.dp, colors.primary, MaterialTheme.shapes.medium) else Modifier
+    val todayLabel = stringResource(if (tonight) R.string.tonight else R.string.today)
+    val events = if (count > 0) pluralStringResource(R.plurals.x_islamic_events, count, count) else null
     Column(
         modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
-            .background(if (today) MaterialTheme.colorScheme.primary else Color.Transparent, RoundedCornerShape(10.dp))
-            .clickable(onClick = onClick)
+            .clip(MaterialTheme.shapes.medium)
+            .then(outline)
+            .background(if (isSelected) colors.primary else Color.Transparent)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(vertical = 3.dp)
-            .semantics {
-                contentDescription = if (today) "$label, $todayLabel" else label
-                selected = today
+            .clearAndSetSemantics {
+                selected = isSelected
+                contentDescription = listOfNotNull(label, todayLabel.takeIf { today }, events).joinToString(", ")
             },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
         Text(Formats.number(hijri, locale), style = MaterialTheme.typography.bodyLarge, color = content)
-        Text(Formats.number(civil, locale), style = MaterialTheme.typography.labelSmall, color = content)
-        Box(Modifier.size(4.dp).background(if (hasEvents) content else Color.Transparent, CircleShape))
+        Text(
+            Formats.number(civil, locale),
+            style = MaterialTheme.typography.labelSmall,
+            color = if (isSelected) content else colors.onSurfaceVariant,
+        )
+        Box(Modifier.size(4.dp).background(if (count > 0) content else Color.Transparent, CircleShape))
     }
 }

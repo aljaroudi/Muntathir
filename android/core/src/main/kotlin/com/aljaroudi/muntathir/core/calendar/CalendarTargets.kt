@@ -37,11 +37,6 @@ object CalendarTargets {
 
     fun initialTarget(
         year: Int,
-        currentMonth: HijriMonth,
-        nextDay: ResolvedDay?,
-    ): String {
-        if (year != currentMonth.year) return monthID(HijriMonth(year, 1))
-        if (nextDay == null || nextDay.month.year != year) return monthID(currentMonth)
-        return dayID(nextDay.month, nextDay.day)
-    }
+        current: ResolvedDay,
+    ): String = if (year == current.month.year) dayID(current.month, current.day) else monthID(HijriMonth(year, 1))
 }

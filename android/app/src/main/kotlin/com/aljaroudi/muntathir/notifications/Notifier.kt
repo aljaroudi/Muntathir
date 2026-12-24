@@ -170,11 +170,11 @@ class Notifier
                 }
             val builder =
                 if (prayer != null) {
+                    val title = if (prayer.isPrayer && titles.isEmpty()) R.string.time_for_prayer else prayer.title
                     NotificationCompat
                         .Builder(context, channelID(Category.of(prayer), preferences.sound(prayer)))
-                        .setContentTitle(
-                            strings.getString(if (prayer.isPrayer) R.string.time_for_prayer else prayer.title),
-                        ).setGroup("prayer.${prayer.id}")
+                        .setContentTitle(strings.getString(title))
+                        .setGroup("prayer.${prayer.id}")
                         .setCategory(NotificationCompat.CATEGORY_REMINDER)
                 } else {
                     NotificationCompat

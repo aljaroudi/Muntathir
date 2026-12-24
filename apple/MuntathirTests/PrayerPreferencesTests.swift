@@ -82,7 +82,7 @@ extension PrayerPreferencesTests {
 }
 
 extension PrayerPreferencesTests {
-    @Test func eventRemindersUseCorrectedTomorrowAtSunsetAndCombineEvents() throws {
+    @Test func eventRemindersUseCorrectedTomorrowAtMaghribAndCombineEvents() throws {
         let now = try #require(CivilDate(year: 2026, month: 10, day: 18).date(in: location.timeZone))
         let base = try CalendarEngine(timeZone: location.timeZone)
         let month = base.resolve(now).month
@@ -96,9 +96,9 @@ extension PrayerPreferencesTests {
         let alert = try #require(plan.first)
         #expect(plan.count == 1)
         #expect(alert.events.map(\.id) == ["a", "b"])
-        let sunset = try #require(WidgetPrayerSettings(location: location, method: prefs.prayerMethod, hiddenPrayers: []).sunset(on: now))
-        #expect(alert.date == sunset)
-        prefs.enabledPrayers = [.sunset]
+        let maghrib = try #require(WidgetPrayerSettings(location: location, method: prefs.prayerMethod, hiddenPrayers: []).prayers(on: now).first { $0.name == .maghrib }?.date)
+        #expect(alert.date == maghrib)
+        prefs.enabledPrayers = [.maghrib]
         let times = NotificationPlan.make(now: now, preferences: prefs, location: location)
         let merged = NotificationPlan.alerts(prayers: times, reminders: plan)
         #expect(merged.count == times.count)
@@ -107,8 +107,8 @@ extension PrayerPreferencesTests {
         #expect(merged.last?.events.isEmpty == true)
         #expect(NotificationPlan.alerts(prayers: [], reminders: plan).first?.id == alert.id)
         #expect(NotificationPlan.obsoleteIDs(pending: [alert.id], keeping: merged) == [alert.id])
-        #expect(NotificationPlan.events(now: sunset, preferences: prefs, location: location, engine: engine, events: events).isEmpty)
-        #expect(NotificationPlan.events(now: now, preferences: prefs, location: location, engine: base, events: events).first?.date != sunset)
+        #expect(NotificationPlan.events(now: maghrib, preferences: prefs, location: location, engine: engine, events: events).isEmpty)
+        #expect(NotificationPlan.events(now: now, preferences: prefs, location: location, engine: base, events: events).first?.date != maghrib)
     }
 
     @Test func combinedNotificationBudgetKeepsNearestFifty() {
@@ -121,7 +121,7 @@ extension PrayerPreferencesTests {
 }
 
 extension PrayerPreferencesTests {
-    @Test func polarDatesWithoutSunsetDoNotInventEventTimes() throws {
+    @Test func polarDatesUseLocalFallback() throws {
         let polar = SavedLocation(latitude: 78.2232, longitude: 15.6469, countryCode: "NO", timeZoneID: "Arctic/Longyearbyen")
         let now = try #require(CivilDate(year: 2026, month: 6, day: 21).date(in: polar.timeZone))
         let engine = try CalendarEngine(timeZone: polar.timeZone)
@@ -129,7 +129,7 @@ extension PrayerPreferencesTests {
         var preferences = Preferences()
         preferences.calendarEventNotifications = true
         let events = [IslamicEvent(id: "test", month: tomorrow.month.month, day: tomorrow.day, title: ["en": "Test"])]
-        #expect(NotificationPlan.events(now: now, preferences: preferences, location: polar, engine: engine, events: events).isEmpty)
+        #expect(NotificationPlan.events(now: now, preferences: preferences, location: polar, engine: engine, events: events).first?.date == now.addingTimeInterval(18 * 3600))
     }
 
     @Test(arguments: ["America/New_York", "Asia/Riyadh"])
@@ -142,6 +142,6 @@ extension PrayerPreferencesTests {
         preferences.calendarEventNotifications = true
         let events = [IslamicEvent(id: "test", month: day.month.month, day: day.day, title: ["en": "Test"])]
         let alert = try #require(NotificationPlan.events(now: now, preferences: preferences, location: place, engine: engine, events: events).first)
-        #expect(alert.date == WidgetPrayerSettings(location: place, method: preferences.prayerMethod, hiddenPrayers: []).sunset(on: now))
+        #expect(alert.date == WidgetPrayerSettings(location: place, method: preferences.prayerMethod, hiddenPrayers: []).prayers(on: now).first { $0.name == .maghrib }?.date)
     }
 }

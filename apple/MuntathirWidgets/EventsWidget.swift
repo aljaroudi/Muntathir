@@ -31,15 +31,18 @@ private struct EventsProvider: TimelineProvider {
         let library = ContentLibrary(events: ContentLibrary.loadEvents())
         var dates: Set<Date> = [now]
         if timeline {
-            // Sunset retires today's events. Midnight changes "Tonight" to "Today".
             dates.formUnion(settings.timelineDates(from: now))
-            dates.formUnion(prayers?.dailyVerseTimelineDates(from: now, engine: engine) ?? [])
+            for offset in 0 ... 7 {
+                let day = engine.addingDays(offset, to: now)
+                let timing = EventDayTiming(day, engine: engine, prayers: prayers)
+                dates.formUnion([timing.fajr, timing.maghrib].filter { $0 > now })
+            }
         }
         // Even at the smallest text size, a title, countdown and gap need over 24 points.
         let limit = max(1, Int(context.displaySize.height / 24))
         return dates.sorted().map { date in
             EventsEntry(date: date, rows: library.widgetEvents(at: date, engine: engine,
-                                                               sunset: prayers?.sunset(on: date), limit: limit))
+                                                               prayers: prayers, limit: limit))
         }
     }
 }

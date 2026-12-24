@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -22,7 +23,6 @@ import androidx.compose.material.icons.outlined.EditCalendar
 import androidx.compose.material.icons.outlined.Today
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -52,6 +52,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.aljaroudi.muntathir.R
 import com.aljaroudi.muntathir.core.app.AppModel
+import com.aljaroudi.muntathir.core.app.AppState
 import com.aljaroudi.muntathir.core.calendar.CalendarEngine
 import com.aljaroudi.muntathir.core.calendar.CalendarEventDay
 import com.aljaroudi.muntathir.core.calendar.CalendarMonthSection
@@ -62,6 +63,8 @@ import com.aljaroudi.muntathir.core.calendar.HijriMonth
 import com.aljaroudi.muntathir.core.calendar.IslamicEvent
 import com.aljaroudi.muntathir.core.calendar.MonthCorrection
 import com.aljaroudi.muntathir.core.figures.FigureLibrary
+import com.aljaroudi.muntathir.core.prayer.PrayerMethod
+import com.aljaroudi.muntathir.core.prayer.WidgetPrayerSettings
 import com.aljaroudi.muntathir.data.FigureStore
 import com.aljaroudi.muntathir.data.library
 import com.aljaroudi.muntathir.data.minutes
@@ -92,9 +95,13 @@ data class CalendarUi(
     val library: EventLibrary,
     /** Linked figures for observance rows, once loaded. */
     val figures: FigureLibrary? = null,
+    val prayers: WidgetPrayerSettings = WidgetPrayerSettings(null, PrayerMethod.Jafari),
 ) {
-    val today: LocalDate get() = engine.localDate(now)
-    val currentMonth: HijriMonth get() = engine.resolve(now).month
+    private val civil = engine.localDate(now)
+    private val times = prayers.eventTimes(civil, engine.zone)
+    val today = times.eventDate(civil, now)
+    val tonight = times.tonight(now)
+    val currentMonth: HijriMonth get() = engine.resolve(today).month
 }
 
 @HiltViewModel
@@ -106,21 +113,17 @@ class CalendarViewModel
         clock: Clock,
         figures: FigureStore,
     ) : ViewModel() {
+        private val toUi = { app: AppState, now: Instant, loaded: FigureLibrary? ->
+            CalendarUi(now, app.engine, app.confirmations.map { it.correction }, library, loaded, app.prayerSettings)
+        }
+
         val state: StateFlow<CalendarUi> =
             combine(model.state, clock.minutes(), figures.state) { app, now, load ->
-                CalendarUi(now, app.engine, app.confirmations.map { it.correction }, library, load.library)
+                toUi(app, now, load.library)
             }.stateIn(
                 viewModelScope,
                 SharingStarted.WhileSubscribed(5_000),
-                model.state.value.let { app ->
-                    CalendarUi(
-                        clock.instant(),
-                        app.engine,
-                        app.confirmations.map { it.correction },
-                        library,
-                        figures.state.value.library,
-                    )
-                },
+                toUi(model.state.value, clock.instant(), figures.state.value.library),
             )
     }
 
@@ -145,15 +148,24 @@ fun CalendarContent(
 ) {
     val locale = currentLocale()
     val current = state.currentMonth
-    var year by rememberSaveable { mutableIntStateOf(current.year) }
+    var selectedYear by rememberSaveable { mutableStateOf<Int?>(null) }
+    val year = selectedYear ?: current.year
     var pickerMonth by rememberSaveable { mutableStateOf<Int?>(null) } // HijriMonth.index
+    var selectedDate by rememberSaveable { mutableStateOf<LocalDate?>(null) }
     var pendingTarget by rememberSaveable { mutableStateOf<String?>(null) }
     var todayRequests by remember { mutableIntStateOf(0) }
     val sections =
-        remember(year, state.engine, state.today, state.confirmations) {
-            CalendarYear.sections(year, state.now, state.engine, state.library, state.confirmations)
+        remember(year, state.engine, state.today, state.library, state.confirmations) {
+            CalendarYear.sections(
+                year,
+                state.engine.startOfDay(state.today),
+                state.engine,
+                state.library,
+                state.confirmations,
+            )
         }
-    val nextEvent = remember(state.engine, state.today) { state.library.nextEventDate(state.today, state.engine) }
+    val nextEvent =
+        remember(state.engine, state.today, state.library) { state.library.nextEventDate(state.today, state.engine) }
     val keys = remember(sections) { itemKeys(sections) }
 
     ScreenScaffold(
@@ -162,12 +174,19 @@ fun CalendarContent(
         onBack,
         actions = {
             IconButton(onClick = {
-                year = current.year
+                selectedYear = null
+                selectedDate = null
                 todayRequests++
             }, Modifier.testTag("calendar-today")) { Icon(Icons.Outlined.Today, stringResource(R.string.today)) }
             IconButton(
                 onClick = {
-                    pickerMonth = (if (year == current.year) current else HijriMonth(year, 1)).index
+                    val picked = selectedDate?.let { state.engine.resolve(it).month }
+                    pickerMonth =
+                        when {
+                            picked?.year == year -> picked.index
+                            year == current.year -> current.index
+                            else -> HijriMonth(year, 1).index
+                        }
                 },
                 Modifier.testTag(
                     "calendar-jump",
@@ -186,13 +205,13 @@ fun CalendarContent(
                     year,
                     sections.map { it.month },
                     locale,
-                    onYear = { year = it },
+                    onYear = { selectedYear = it },
                     onMonth = { scrollTo(CalendarTargets.monthID(it)) },
                 )
-                // Swift scrolls the current year to its next event (or month) on open and on Today.
+                // Include the current day even when it has no events.
                 LaunchedEffect(todayRequests) {
                     if (pendingTarget == null && year == current.year) {
-                        val target = CalendarTargets.initialTarget(year, current, nextEvent?.let(state.engine::resolve))
+                        val target = CalendarTargets.initialTarget(year, state.engine.resolve(state.today))
                         keys.indexOf(target).takeIf { it >= 0 }?.let { list.scrollToItem(it) }
                     }
                 }
@@ -211,16 +230,23 @@ fun CalendarContent(
         JumpToDateSheet(
             month = HijriMonth(index / 12, index % 12 + 1),
             state = state,
+            selectedDate = selectedDate,
             onMonth = { pickerMonth = it.index },
             onDismiss = { pickerMonth = null },
             onDay = { day ->
                 pickerMonth = null
-                year = day.month.year
+                selectedDate = state.engine.start(day.month).plusDays(day.day - 1L)
+                selectedYear = day.month.year
                 val eventDays =
                     state.library.events
                         .filter { it.month == day.month.month }
                         .map { it.day }
-                pendingTarget = CalendarTargets.jumpTarget(day, eventDays, state.engine)
+                pendingTarget =
+                    if (selectedDate == state.today) {
+                        CalendarTargets.dayID(day.month, day.day)
+                    } else {
+                        CalendarTargets.jumpTarget(day, eventDays, state.engine)
+                    }
             },
         )
     }
@@ -326,9 +352,8 @@ private fun MonthList(
                     )
                 }
             }
-            section.days.forEachIndexed { index, day ->
+            section.days.forEach { day ->
                 item(key = day.id) {
-                    if (index > 0) HorizontalDivider(Modifier.padding(horizontal = 20.dp))
                     EventDayRow(
                         day,
                         state,
@@ -354,24 +379,24 @@ private fun EventDayRow(
 ) {
     val civil = Formats.date(day.date, "EEEdMMM", locale)
     val colors = MaterialTheme.colorScheme
-    val background = if (isNext) colors.primary.copy(alpha = 0.06f) else colors.surface
     Column(
         Modifier
             .fillMaxWidth()
-            .background(background)
-            .padding(horizontal = 20.dp, vertical = 16.dp)
+            .padding(horizontal = 12.dp, vertical = 4.dp)
+            .background(colors.surfaceContainerLow, MaterialTheme.shapes.medium)
+            .padding(horizontal = 12.dp)
+            .padding(top = 12.dp, bottom = 4.dp)
             .testTag(day.id),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         FlowRow(
-            Modifier.fillMaxWidth(),
+            Modifier.fillMaxWidth().semantics(mergeDescendants = true) { heading() },
             horizontalArrangement = Arrangement.SpaceBetween,
             itemVerticalAlignment = Alignment.Bottom,
         ) {
             Text(
                 "${Formats.number(day.day.day, locale)} ${Formats.hijriMonth(day.day.month.month, locale)}",
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.titleMedium,
+                color = if (day.date == state.today) colors.primary else colors.onSurface,
             )
             Text(
                 if (expected) stringResource(R.string.expected_x, civil) else civil,
@@ -379,20 +404,21 @@ private fun EventDayRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        if (isNext) {
+        if (isNext || day.date == state.today) {
             val days = ChronoUnit.DAYS.between(state.today, day.date).toInt()
             val countdown = Formats.inDays(days, locale)
             Text(
                 when {
-                    days == 0 -> stringResource(R.string.today)
+                    days == 0 -> stringResource(if (state.tonight) R.string.tonight else R.string.today)
                     expected -> stringResource(R.string.expected_x, countdown)
                     else -> countdown
                 },
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.testTag("calendar-countdown"),
+                modifier = Modifier.testTag(if (isNext) "calendar-countdown" else "calendar-today-badge"),
             )
         }
+        if (day.events.isEmpty()) Text(stringResource(R.string.no_events))
         day.events.forEach { EventTitle(it, locale, figures = state.figures, open = open) }
     }
 }
@@ -423,13 +449,31 @@ fun EventTitle(
             else -> null
         }
     val link = target?.let { Modifier.clickable(role = Role.Button) { open(it) } } ?: Modifier
-    Column(modifier.then(link).testTag("observance-${event.id}")) {
-        Text(event.title(locale), style = MaterialTheme.typography.bodyLarge)
-        event.year?.let {
-            Text(
-                stringResource(R.string.x_ah_ef68a7, Formats.number(it, locale)),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+    Row(
+        modifier
+            .fillMaxWidth()
+            .then(link)
+            .heightIn(min = 48.dp)
+            .padding(vertical = 8.dp)
+            .testTag("observance-${event.id}"),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(event.title(locale), style = MaterialTheme.typography.bodyLarge)
+            event.year?.let {
+                Text(
+                    stringResource(R.string.x_ah_ef68a7, Formats.number(it, locale)),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        if (target != null) {
+            Icon(
+                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }

@@ -27,6 +27,17 @@ data class WidgetPrayerSettings(
             ?.time
     }
 
+    fun eventTimes(
+        date: LocalDate,
+        zone: ZoneId,
+    ): EventTimes {
+        val times = prayers(date)
+        return EventTimes(
+            times.firstOrNull { it.name == PrayerName.Fajr }?.time ?: date.atTime(5, 0).atZone(zone).toInstant(),
+            times.firstOrNull { it.name == PrayerName.Maghrib }?.time ?: date.atTime(18, 0).atZone(zone).toInstant(),
+        )
+    }
+
     fun prayers(date: LocalDate): List<PrayerMoment> {
         val location = location ?: return emptyList()
         return PrayerCalculator.times(date, location, method, imsakMinutes).filter { it.name.isVisible(hiddenPrayers) }
@@ -70,7 +81,10 @@ data class WidgetPrayerSettings(
                 val today = place.localDate(after)
                 listOf(today, today.plusDays(1)).firstNotNullOfOrNull { day -> sunset(day)?.takeIf { it > after } }
             }
-        return listOfNotNull(midnight, nextPrayer(after)?.time, sunset).min()
+        val events = eventTimes(after.atZone(zone).toLocalDate(), zone)
+        return listOfNotNull(midnight, nextPrayer(after)?.time, sunset, events.fajr, events.maghrib)
+            .filter { it > after }
+            .min()
     }
 
     /** Minute ticks for six hours plus local midnights and prayer times around [from], sorted. */
@@ -88,6 +102,18 @@ data class WidgetPrayerSettings(
         }
         return dates.toList()
     }
+}
+
+data class EventTimes(
+    val fajr: Instant,
+    val maghrib: Instant,
+) {
+    fun tonight(now: Instant): Boolean = now < fajr || now >= maghrib
+
+    fun eventDate(
+        today: LocalDate,
+        now: Instant,
+    ): LocalDate = if (now >= maghrib) today.plusDays(1) else today
 }
 
 internal fun SavedLocation.localDate(instant: Instant): LocalDate = instant.atZone(zone).toLocalDate()

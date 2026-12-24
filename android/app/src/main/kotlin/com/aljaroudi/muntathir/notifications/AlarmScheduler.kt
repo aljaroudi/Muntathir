@@ -48,7 +48,7 @@ class AlarmScheduler
             state: AppState,
             after: Instant,
         ): List<ScheduledAlert> {
-            val location = state.location ?: return emptyList()
+            val location = state.location
             return NotificationPlan.alerts(after, state.preferences, location, state.engine, library.events)
         }
 
@@ -79,7 +79,7 @@ class AlarmScheduler
             state: AppState,
             after: Instant,
         ): Instant? =
-            if (state.preferences.calendarEventNotifications && state.location != null) {
+            if (state.preferences.calendarEventNotifications) {
                 after.plus(PLANNING_RETRY)
             } else {
                 null

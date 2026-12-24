@@ -196,18 +196,18 @@ class LockScreenWidgetTest {
     }
 
     @Test
-    fun eventRowsRollOverAtSunsetAndIncludeTheNextDay() {
+    fun eventRowsRollOverAtMaghribAndIncludeTheNextDay() {
         val engine = app.engine
         val date = engine.start(HijriMonth(1448, 8)).plusDays(2)
-        val sunset = checkNotNull(app.prayerSettings.sunset(date))
+        val maghrib = app.prayerSettings.eventTimes(date, engine.zone).maghrib
         val library = context.widgetDeps().events()
         val size = DpSize(360.dp, 360.dp)
-        val before = eventRows(context, size, app, library, sunset.minusSeconds(1))
-        val after = eventRows(context, size, app, library, sunset)
+        val before = eventRows(context, size, app, library, maghrib.minusSeconds(1))
+        val after = eventRows(context, size, app, library, maghrib)
         assertTrue(before.first().detail.startsWith(Formats.relativeDay(0, locale)))
         assertTrue(after.first().detail.startsWith(context.getString(R.string.tonight)))
         assertEquals(before[library.events(engine.resolve(date)).size].title, after.first().title)
-        assertTrue(after.size > eventRows(context, DpSize(360.dp, 110.dp), app, library, sunset).size)
+        assertTrue(after.size > eventRows(context, DpSize(360.dp, 110.dp), app, library, maghrib).size)
     }
 
     @Test

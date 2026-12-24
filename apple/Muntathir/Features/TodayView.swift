@@ -127,7 +127,7 @@ struct TodayView: View {
                         .layoutValue(key: TodayColumnKey.self, value: 1)
                 }
                 TodayInfoCards(skyBackground: sun != nil, weather: weather, sun: sun, moon: moon,
-                               event: model.content.upcomingEvent(on: now, engine: engine, sunset: versePrayerSettings.sunset(on:)))
+                               event: model.content.upcomingEvent(on: now, engine: engine, prayers: versePrayerSettings))
                     .grayscale(mourning.grayscale)
                     .layoutValue(key: TodayColumnKey.self, value: 1)
             }
@@ -427,10 +427,8 @@ struct UpcomingEventCard: View {
             Text(verbatim: relativeDay(0))
         case .tonight:
             Text("Tonight", comment: "Timing for an observance on the evening before its calendar date.")
-        case .tomorrow:
-            Text(verbatim: relativeDay(1))
         case let .countdown(duration):
-            Text(verbatim: duration.formatted(.units(allowed: [.days, .hours], width: .wide, maximumUnitCount: 1).locale(locale)))
+            Text(verbatim: duration.formatted(.units(allowed: [.days, .hours, .minutes], width: .wide, maximumUnitCount: 1).locale(locale)))
         }
     }
 

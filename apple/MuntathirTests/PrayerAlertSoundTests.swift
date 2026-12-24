@@ -45,13 +45,13 @@ struct PrayerAlertSoundTests {
         #expect(saved.notificationSound == .bell)
     }
 
-    @MainActor @Test func combinedSunsetPreservesSoundAndListsTonightEvents() {
+    @MainActor @Test func combinedMaghribPreservesSoundAndListsTonightEvents() {
         var preferences = Preferences()
-        preferences.sunsetSound = .bell
+        preferences.notificationSound = .bell
         let events = ["A", "B"].map { IslamicEvent(id: $0, month: 1, day: 1, title: ["en": $0]) }
-        let content = NotificationService.content(for: .sunset, preferences: preferences, events: events)
-        #expect(content.interruptionLevel == .active)
-        #expect(content.title == PrayerName.sunset.title)
+        let content = NotificationService.content(for: .maghrib, preferences: preferences, events: events)
+        #expect(content.interruptionLevel == .timeSensitive)
+        #expect(content.title == PrayerName.maghrib.title)
         let titles = "A · B"
         #expect(content.body == String(localized: "Tonight: \(titles)"))
         #expect(content.sound == PrayerAlertSound.bell.notificationSound)

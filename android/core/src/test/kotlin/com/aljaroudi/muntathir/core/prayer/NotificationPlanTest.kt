@@ -16,7 +16,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
-// Ports the logic of `PrayerPreferencesTests` and the sunset case of `EventsTests`. Preferences JSON migration
+// Ports the logic of `PrayerPreferencesTests` and the maghrib case of `EventsTests`. Preferences JSON migration
 // lives in `PreferencesTest`; Watch round trips are P8.
 class NotificationPlanTest {
     private val mecca = SavedLocation(21.4225, 39.8262, "Asia/Riyadh")
@@ -73,7 +73,7 @@ class NotificationPlanTest {
     }
 
     @Test
-    fun eventRemindersUseCorrectedTomorrowAtSunsetAndCombineEvents() {
+    fun eventRemindersUseCorrectedTomorrowAtMaghribAndCombineEvents() {
         val now = midnight(LocalDate.of(2026, 10, 18))
         val base = CalendarEngine(mecca.zone)
         val month = base.resolve(now).month
@@ -86,17 +86,26 @@ class NotificationPlanTest {
         val plan = NotificationPlan.events(now, enabled, mecca, engine, events)
         assertEquals(1, plan.size)
         assertEquals(listOf("a", "b"), plan.first().events.map { it.id })
-        val sunset = WidgetPrayerSettings(mecca, enabled.prayerMethod).sunset(LocalDate.of(2026, 10, 18))!!
-        assertEquals(sunset, plan.first().time)
-        val both = enabled.copy(enabledPrayers = setOf(PrayerName.Sunset))
+        val maghrib =
+            WidgetPrayerSettings(mecca, enabled.prayerMethod)
+                .prayers(LocalDate.of(2026, 10, 18))
+                .first {
+                    it.name ==
+                        PrayerName.Maghrib
+                }.time
+        assertEquals(maghrib, plan.first().time)
+        val both = enabled.copy(enabledPrayers = setOf(PrayerName.Maghrib))
         val merged = NotificationPlan.alerts(now, both, mecca, engine, events)
         assertEquals(NotificationPlan.make(now, both, mecca).map { it.id }, merged.map { it.id })
         assertEquals(plan.first().events, merged.first().events)
         assertTrue(merged.last().events.isEmpty())
+        val fallback = NotificationPlan.alerts(now, enabled, null, engine, events).single()
+        assertEquals(now.plusSeconds(18 * 3600), fallback.time)
+        assertEquals(plan.first().events, fallback.events)
         val eventsOnly = enabled.copy(enabledPrayers = emptySet())
         assertEquals(plan, NotificationPlan.alerts(now, eventsOnly, mecca, engine, events))
-        assertTrue(NotificationPlan.events(sunset, enabled, mecca, engine, events).isEmpty())
-        assertNotEquals(sunset, NotificationPlan.events(now, enabled, mecca, base, events).firstOrNull()?.time)
+        assertTrue(NotificationPlan.events(maghrib, enabled, mecca, engine, events).isEmpty())
+        assertNotEquals(maghrib, NotificationPlan.events(now, enabled, mecca, base, events).firstOrNull()?.time)
     }
 
     @Test
@@ -132,7 +141,8 @@ class NotificationPlanTest {
             Preferences(enabledPrayers = setOf(PrayerName.Fajr, PrayerName.Maghrib), calendarEventNotifications = true)
         val alerts = NotificationPlan.alerts(now, options, mecca, engine, events)
         assertEquals(alerts.sortedWith(compareBy({ it.time }, { it.id })), alerts)
-        assertEquals(listOf(PrayerName.Fajr, null, PrayerName.Maghrib), alerts.take(3).map { it.prayer })
+        assertEquals(listOf(PrayerName.Fajr, PrayerName.Maghrib), alerts.take(2).map { it.prayer })
+        assertEquals(events, alerts[1].events)
         // Each alarm asks for the alerts strictly after the one that just fired.
         var cursor = now
         val walked = mutableListOf<String>()
@@ -148,14 +158,17 @@ class NotificationPlanTest {
     }
 
     @Test
-    fun polarDatesWithoutSunsetDoNotInventEventTimes() {
+    fun polarDatesUseLocalFallback() {
         val polar = SavedLocation(78.2232, 15.6469, "Arctic/Longyearbyen")
         val today = LocalDate.of(2026, 6, 21)
         val engine = CalendarEngine(polar.zone)
         val tomorrow = engine.resolve(today.plusDays(1))
         val events = listOf(IslamicEvent("test", tomorrow.month.month, tomorrow.day, mapOf("en" to "Test")))
         val options = Preferences(calendarEventNotifications = true)
-        assertTrue(NotificationPlan.events(midnight(today, polar), options, polar, engine, events).isEmpty())
+        assertEquals(
+            today.atTime(18, 0).atZone(polar.zone).toInstant(),
+            NotificationPlan.events(midnight(today, polar), options, polar, engine, events).single().time,
+        )
     }
 
     @Test
@@ -168,34 +181,43 @@ class NotificationPlanTest {
             val events = listOf(IslamicEvent("test", day.month.month, day.day, mapOf("en" to "Test")))
             val options = Preferences(calendarEventNotifications = true)
             val alert = NotificationPlan.events(midnight(today, place), options, place, engine, events).first()
-            assertEquals(WidgetPrayerSettings(place, options.prayerMethod).sunset(today), alert.time)
+            assertEquals(
+                WidgetPrayerSettings(place, options.prayerMethod)
+                    .prayers(today)
+                    .first {
+                        it.name ==
+                            PrayerName.Maghrib
+                    }.time,
+                alert.time,
+            )
         }
     }
 
     @Test
-    fun upcomingEventFollowsCorrectedDateAndSunsetBoundaries() {
+    fun upcomingEventFollowsCorrectedDateAndMaghribBoundaries() {
         val month = HijriMonth(1448, 8)
         val engine = CalendarEngine.withOffsets(mecca.zone, listOf(MonthOffset(month, 1)))
         val date = engine.start(month).plusDays(2)
         val preceding = date.minusDays(1)
         val earlier = date.minusDays(2)
-        val settings = WidgetPrayerSettings(mecca, PrayerMethod.Jafari, setOf(PrayerName.Sunset))
-        val opening = settings.sunset(preceding)!!
-        val closing = settings.sunset(date)!!
+        val settings = WidgetPrayerSettings(mecca, PrayerMethod.Jafari, setOf(PrayerName.Maghrib))
+        val opening = settings.prayers(preceding).first { it.name == PrayerName.Maghrib }.time
+        val closing = settings.prayers(date).first { it.name == PrayerName.Maghrib }.time
         val library = EventLibrary.bundled()
         for ((instant, timing) in listOf(
             midnight(earlier) to EventTiming.Countdown(Duration.between(midnight(earlier), opening)),
-            midnight(preceding) to EventTiming.Tonight,
-            opening.minusSeconds(1) to EventTiming.Tonight,
+            midnight(preceding) to EventTiming.Countdown(Duration.between(midnight(preceding), opening)),
+            opening.minusSeconds(1) to EventTiming.Countdown(Duration.ofSeconds(1)),
             opening to EventTiming.Tonight,
-            midnight(date) to EventTiming.Today,
+            midnight(date) to EventTiming.Tonight,
+            settings.prayers(date).first { it.name == PrayerName.Fajr }.time to EventTiming.Today,
             closing.minusSeconds(1) to EventTiming.Today,
         )) {
-            val event = library.upcomingEvent(instant, engine, settings::sunset)!!
+            val event = library.upcomingEvent(instant, engine, settings)!!
             assertEquals(listOf("husayn-birth", "husayn-enter-mecca"), event.events.map { it.id }, "$instant")
             assertEquals(timing, event.timing, "$instant")
         }
-        val next = library.upcomingEvent(closing, engine, settings::sunset)!!
+        val next = library.upcomingEvent(closing, engine, settings)!!
         assertEquals(listOf("abbas-birth"), next.events.map { it.id })
         assertEquals(EventTiming.Tonight, next.timing)
     }

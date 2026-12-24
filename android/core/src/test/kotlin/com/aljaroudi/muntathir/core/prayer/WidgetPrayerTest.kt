@@ -103,9 +103,13 @@ class WidgetPrayerTest {
     }
 
     @Test
-    fun nextChangeWithoutLocationIsMidnight() {
+    fun nextChangeWithoutLocationUsesFixedEventTimes() {
         val settings = WidgetPrayerSettings(null, PrayerMethod.Tehran)
         val day = LocalDate.of(2026, 10, 18)
-        assertEquals(midnight(day.plusDays(1)), settings.nextChange(midnight(day).plusSeconds(60), mecca.zone))
+        val fajr = day.atTime(5, 0).atZone(mecca.zone).toInstant()
+        val maghrib = day.atTime(18, 0).atZone(mecca.zone).toInstant()
+        assertEquals(fajr, settings.nextChange(midnight(day), mecca.zone))
+        assertEquals(maghrib, settings.nextChange(fajr, mecca.zone))
+        assertEquals(midnight(day.plusDays(1)), settings.nextChange(maghrib, mecca.zone))
     }
 }

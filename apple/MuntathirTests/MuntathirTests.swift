@@ -462,12 +462,9 @@ extension CalendarTests {
 
     @Test func calendarInitialPositionStaysInsideSelectedYear() {
         let month = HijriMonth(year: 1448, month: 12)
-        let next = ResolvedDay(month: month, day: 18, provenance: .calculated, sourceID: nil)
-        let nextYear = ResolvedDay(month: month.advanced(1), day: 2, provenance: .calculated, sourceID: nil)
-        #expect(CalendarScreen.initialTarget(year: 1448, currentMonth: month, nextDay: next) == "calendar-events-1448-12-18")
-        #expect(CalendarScreen.initialTarget(year: 1448, currentMonth: month, nextDay: nextYear) == "calendar-month-1448-12")
-        #expect(CalendarScreen.initialTarget(year: 1448, currentMonth: month, nextDay: nil) == "calendar-month-1448-12")
-        #expect(CalendarScreen.initialTarget(year: 1447, currentMonth: month, nextDay: next) == "calendar-month-1447-1")
+        let current = ResolvedDay(month: month, day: 18, provenance: .calculated, sourceID: nil)
+        #expect(CalendarScreen.initialTarget(year: 1448, current: current) == "calendar-events-1448-12-18")
+        #expect(CalendarScreen.initialTarget(year: 1447, current: current) == "calendar-month-1447-1")
     }
 
     @Test func calendarJumpUsesNextEventOrMonthHeading() throws {

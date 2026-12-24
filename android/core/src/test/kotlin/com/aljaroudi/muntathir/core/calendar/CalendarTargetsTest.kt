@@ -32,12 +32,9 @@ class CalendarTargetsTest {
     @Test
     fun calendarInitialPositionStaysInsideSelectedYear() {
         val month = HijriMonth(1448, 12)
-        val next = ResolvedDay(month, 18, DateProvenance.Calculated)
-        val nextYear = ResolvedDay(month.advanced(1), 2, DateProvenance.Calculated)
-        assertEquals("calendar-events-1448-12-18", CalendarTargets.initialTarget(1448, month, next))
-        assertEquals("calendar-month-1448-12", CalendarTargets.initialTarget(1448, month, nextYear))
-        assertEquals("calendar-month-1448-12", CalendarTargets.initialTarget(1448, month, null))
-        assertEquals("calendar-month-1447-1", CalendarTargets.initialTarget(1447, month, next))
+        val current = ResolvedDay(month, 18, DateProvenance.Calculated)
+        assertEquals("calendar-events-1448-12-18", CalendarTargets.initialTarget(1448, current))
+        assertEquals("calendar-month-1447-1", CalendarTargets.initialTarget(1447, current))
     }
 
     @Test
@@ -56,7 +53,8 @@ class CalendarTargetsTest {
                     it.month == section.month.month &&
                         it.day <= engine.days(section.month).size
                 }
-            assertEquals(expected.map { it.day }.distinct().sorted(), section.days.map { it.day.day })
+            val current = if (section.month == month) listOf(1) else emptyList()
+            assertEquals((expected.map { it.day } + current).distinct().sorted(), section.days.map { it.day.day })
             for (day in section.days) assertEquals(day.day, engine.resolve(day.date))
         }
         // +1 starts Muharram a day earlier, so its first event day moves a civil day earlier too.
@@ -67,7 +65,7 @@ class CalendarTargetsTest {
                 .first()
                 .date
                 .minusDays(1),
-            sections[0].days.first().date,
+            sections[0].days.first { it.events.isNotEmpty() }.date,
         )
     }
 
