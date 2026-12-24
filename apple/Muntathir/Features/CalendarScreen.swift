@@ -304,10 +304,12 @@ private struct CalendarMonthSection: View {
                 ForEach(dates) { entry in
                     let events = model.content.events(on: entry.day)
                     let background = rowBackground(isToday: engine.gregorian.isDate(entry.date, inSameDayAs: now))
-                    eventRow(entry.date, day: entry.day, firstEvent: events.first, engine: engine, nextEvent: nextEvent, expected: expected)
+                    // Keep the date outside every NavigationLink's full-row tap target.
+                    dayHeading(entry.date, day: entry.day, isEmpty: events.isEmpty, engine: engine, nextEvent: nextEvent, expected: expected)
+                        .listRowSeparator(.hidden, edges: .bottom)
                         .listRowBackground(background)
                         .id(entry.id)
-                    ForEach(events.dropFirst()) { event in
+                    ForEach(events) { event in
                         FigureObservanceRow(event: event)
                             .listRowBackground(background)
                     }
@@ -330,13 +332,14 @@ private struct CalendarMonthSection: View {
         .id(CalendarScreen.monthID(month))
     }
 
-    private func eventRow(_ date: Date, day: ResolvedDay, firstEvent: IslamicEvent?, engine: CalendarEngine, nextEvent: Date?, expected: Bool) -> some View {
+    private func dayHeading(_ date: Date, day: ResolvedDay, isEmpty: Bool, engine: CalendarEngine, nextEvent: Date?, expected: Bool) -> some View {
         let isToday = engine.gregorian.isDate(date, inSameDayAs: now)
         let isNext = date == nextEvent
         let dateText = date.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).locale(locale).inZone(model.zone))
         let hijriText = Text(verbatim: day.day.formatted(.number.locale(locale)) + " " + monthTitle(day.month, engine: engine, includeYear: false))
-            .font(.subheadline.weight(isToday ? .semibold : .medium))
-            .foregroundStyle(isToday ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(.secondary))
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(isToday ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(.primary))
+            .accessibilityAddTraits(.isHeader)
         let hijriDate = HStack(alignment: .firstTextBaseline, spacing: 8) {
             hijriText
             if isToday {
@@ -383,14 +386,12 @@ private struct CalendarMonthSection: View {
                 }.font(.caption.weight(.semibold)).foregroundStyle(Color.accentColor)
                     .accessibilityIdentifier("calendar-countdown")
             }
-            if let firstEvent {
-                FigureObservanceRow(event: firstEvent)
-            } else {
+            if isEmpty {
                 // Only today's placeholder row has no event; its badge already says "Today".
                 Text("No events").foregroundStyle(.secondary)
             }
         }
-        .padding(.vertical, 4)
+        .padding(.top, 4)
         .frame(maxWidth: .infinity, alignment: .leading)
         .foregroundStyle(.primary)
         .accessibilityElement(children: .contain)

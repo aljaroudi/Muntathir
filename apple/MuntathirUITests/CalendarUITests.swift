@@ -161,7 +161,7 @@ final class CalendarUITests: XCTestCase {
         let today = try XCTUnwrap(calendar.date(from: DateComponents(year: 1448, month: 9, day: 21, hour: 12)))
         let firstDay = try XCTUnwrap(calendar.date(from: DateComponents(year: 1448, month: 9, day: 1)))
         let app = XCUIApplication()
-        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "--sky-date", today.ISO8601Format(),
+        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "--marketing-capture", "--sky-date", today.ISO8601Format(),
                                "-AppleLanguages", "(\(language))", "-AppleLocale", locale.identifier]
         app.launchArguments += ["-UIPreferredContentSizeCategoryName",
                                 accessibilityText ? "UICTContentSizeCategoryAccessibilityXXXL" : "UICTContentSizeCategoryL"]
@@ -219,12 +219,11 @@ final class CalendarUITests: XCTestCase {
         formatter.dateFormat = "MMMM"
         let row = app.otherElements["calendar-events-1448-9-1"].descendants(matching: .staticText)
         let historicalYear = locale.language.languageCode?.identifier == "ar" ? "٢٠٠ هـ" : "200 AH"
-        let expectedHijri = historicalYear
-        let hijri = row.matching(NSPredicate(format: "label == %@", expectedHijri)).firstMatch
-        XCTAssertTrue(hijri.waitForExistence(timeout: 5), file: file, line: line)
-        let hijriLabel = hijri.label.replacingOccurrences(of: "\u{2068}", with: "").replacingOccurrences(of: "\u{2069}", with: "")
-        XCTAssertEqual(hijriLabel, expectedHijri, file: file, line: line)
-        XCTAssertTrue(hijri.isHittable, file: file, line: line)
+        let event = app.buttons["observance-ridha-wilayah"]
+        XCTAssertTrue(event.waitForExistence(timeout: 5), file: file, line: line)
+        let label = event.label.replacingOccurrences(of: "\u{2068}", with: "").replacingOccurrences(of: "\u{2069}", with: "")
+        XCTAssertTrue(label.contains(historicalYear), label, file: file, line: line)
+        XCTAssertTrue(event.isHittable, file: file, line: line)
         var gregorian = Calendar(identifier: .gregorian)
         gregorian.timeZone = calendar.timeZone
         formatter.calendar = gregorian

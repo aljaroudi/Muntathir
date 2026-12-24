@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -147,6 +148,7 @@ fun CalendarContent(
     val current = state.currentMonth
     var year by rememberSaveable { mutableIntStateOf(current.year) }
     var pickerMonth by rememberSaveable { mutableStateOf<Int?>(null) } // HijriMonth.index
+    var selectedDate by rememberSaveable { mutableStateOf<LocalDate?>(null) }
     var pendingTarget by rememberSaveable { mutableStateOf<String?>(null) }
     var todayRequests by remember { mutableIntStateOf(0) }
     val sections =
@@ -163,11 +165,18 @@ fun CalendarContent(
         actions = {
             IconButton(onClick = {
                 year = current.year
+                selectedDate = null
                 todayRequests++
             }, Modifier.testTag("calendar-today")) { Icon(Icons.Outlined.Today, stringResource(R.string.today)) }
             IconButton(
                 onClick = {
-                    pickerMonth = (if (year == current.year) current else HijriMonth(year, 1)).index
+                    val picked = selectedDate?.let { state.engine.resolve(it).month }
+                    pickerMonth =
+                        when {
+                            picked?.year == year -> picked.index
+                            year == current.year -> current.index
+                            else -> HijriMonth(year, 1).index
+                        }
                 },
                 Modifier.testTag(
                     "calendar-jump",
@@ -211,10 +220,12 @@ fun CalendarContent(
         JumpToDateSheet(
             month = HijriMonth(index / 12, index % 12 + 1),
             state = state,
+            selectedDate = selectedDate,
             onMonth = { pickerMonth = it.index },
             onDismiss = { pickerMonth = null },
             onDay = { day ->
                 pickerMonth = null
+                selectedDate = state.engine.start(day.month).plusDays(day.day - 1L)
                 year = day.month.year
                 val eventDays =
                     state.library.events
@@ -354,24 +365,24 @@ private fun EventDayRow(
 ) {
     val civil = Formats.date(day.date, "EEEdMMM", locale)
     val colors = MaterialTheme.colorScheme
-    val background = if (isNext) colors.primary.copy(alpha = 0.06f) else colors.surface
+    val background = if (isNext) colors.surfaceContainerLow else colors.surface
     Column(
         Modifier
             .fillMaxWidth()
             .background(background)
-            .padding(horizontal = 20.dp, vertical = 16.dp)
+            .padding(horizontal = 20.dp)
+            .padding(top = 16.dp, bottom = 8.dp)
             .testTag(day.id),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         FlowRow(
-            Modifier.fillMaxWidth(),
+            Modifier.fillMaxWidth().semantics(mergeDescendants = true) { heading() },
             horizontalArrangement = Arrangement.SpaceBetween,
             itemVerticalAlignment = Alignment.Bottom,
         ) {
             Text(
                 "${Formats.number(day.day.day, locale)} ${Formats.hijriMonth(day.day.month.month, locale)}",
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.titleMedium,
+                color = if (isNext) colors.primary else colors.onSurface,
             )
             Text(
                 if (expected) stringResource(R.string.expected_x, civil) else civil,
@@ -423,13 +434,31 @@ fun EventTitle(
             else -> null
         }
     val link = target?.let { Modifier.clickable(role = Role.Button) { open(it) } } ?: Modifier
-    Column(modifier.then(link).testTag("observance-${event.id}")) {
-        Text(event.title(locale), style = MaterialTheme.typography.bodyLarge)
-        event.year?.let {
-            Text(
-                stringResource(R.string.x_ah_ef68a7, Formats.number(it, locale)),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+    Row(
+        modifier
+            .fillMaxWidth()
+            .then(link)
+            .heightIn(min = 48.dp)
+            .padding(vertical = 8.dp)
+            .testTag("observance-${event.id}"),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(event.title(locale), style = MaterialTheme.typography.bodyLarge)
+            event.year?.let {
+                Text(
+                    stringResource(R.string.x_ah_ef68a7, Formats.number(it, locale)),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        if (target != null) {
+            Icon(
+                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }

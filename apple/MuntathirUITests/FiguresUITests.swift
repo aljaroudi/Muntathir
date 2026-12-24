@@ -163,15 +163,41 @@ final class FiguresUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["figure-profile-husayn-ibn-ali"].firstMatch.waitForExistence(timeout: 5))
     }
 
-    @MainActor func testCalendarProfileAndMarriagePicker() throws {
+    @MainActor private func openCalendar(month: Int, day: Int) throws -> XCUIApplication {
+        // Use local assets so the simulator never requests managed packs without a team ID.
         var calendar = Calendar(identifier: .islamicUmmAlQura)
         calendar.timeZone = try XCTUnwrap(TimeZone(identifier: "Asia/Riyadh"))
-        let date = try XCTUnwrap(calendar.date(from: DateComponents(year: 1448, month: 3, day: 10, hour: 12)))
+        let date = try XCTUnwrap(calendar.date(from: DateComponents(year: 1448, month: month, day: day, hour: 12)))
         let app = XCUIApplication()
-        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "--sky-date", date.ISO8601Format(),
+        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "--marketing-capture", "--sky-date", date.ISO8601Format(),
                                "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-        launchWithFigures(app)
+        app.launch()
         app.buttons["Calendar"].firstMatch.tap()
+        return app
+    }
+
+    @MainActor func testCalendarMultipleEventsOpenOnlyTheirOwnProfile() throws {
+        continueAfterFailure = false
+        let app = try openCalendar(month: 7, day: 15)
+        let heading = app.otherElements["calendar-events-1448-7-15"].staticTexts.firstMatch
+        XCTAssertTrue(heading.waitForExistence(timeout: 5))
+        heading.tap()
+        XCTAssertTrue(heading.isHittable)
+        for (event, person) in [("sadiq-death-7-15", "jafar-al-sadiq"), ("zaynab-death", "zaynab-bint-ali")] {
+            let row = app.buttons["observance-\(event)"]
+            XCTAssertTrue(row.waitForExistence(timeout: 5))
+            row.tap()
+            let profile = app.descendants(matching: .any)["figure-profile-\(person)"].firstMatch
+            XCTAssertTrue(profile.waitForExistence(timeout: 5))
+            app.navigationBars.buttons.firstMatch.tap()
+            XCTAssertTrue(row.waitForExistence(timeout: 5))
+            XCTAssertTrue(row.isHittable)
+        }
+        XCTAssertFalse(app.buttons["Change of the Qibla"].exists)
+    }
+
+    @MainActor func testCalendarProfileAndMarriagePicker() throws {
+        let app = try openCalendar(month: 3, day: 10)
         let marriage = app.buttons["observance-prophet-khadija-marriage"]
         XCTAssertTrue(marriage.waitForExistence(timeout: 5))
         marriage.tap()
