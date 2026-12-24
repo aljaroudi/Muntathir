@@ -60,25 +60,16 @@ class PoemTest {
         )
         assertEquals(Poem.Category.Madh, poem.category)
         assertEquals(listOf("b"), poem.mentions.map { it.id })
-        assertTrue(PoemFilters(authors = setOf("")).matches(poem))
-        assertFalse(PoemFilters(mentions = setOf("A")).matches(poem))
+        assertTrue(poem.isAbout(null))
+        assertFalse(poem.isAbout("b"))
     }
 
     @Test
-    fun filtersCombineRolesAndUseSharedIdentities() {
+    fun aboutMatchesOnlyIntendedSubjects() {
         val poem = Json.decodeFromString<Poem>(Fixtures.text("bilingual-poem.json"))
-        assertEquals(Poem.Category.Ritha, poem.category)
-        val both = setOf("ali-ibn-abi-talib", "The traveller")
-        val filters = PoemFilters(mentions = both, subjects = both, authors = setOf("Second poet", "Someone else"))
-        assertEquals(6, filters.count)
-        assertTrue(filters.matches(poem))
-        assertTrue(filters.copy(allMentions = true).matches(poem))
-        assertFalse(filters.copy(allSubjects = true).matches(poem))
-        assertTrue(filters.copy(allSubjects = true).matches(poem.copy(subjectIDs = listOf("ali", "traveller"))))
-        assertFalse(filters.copy(mentions = both + "Zayd", allMentions = true).matches(poem))
-        assertFalse(filters.copy(mentions = setOf("ali")).matches(poem))
-        assertFalse(filters.copy(authors = setOf("Someone else")).matches(poem))
-        assertTrue(PoemFilters().matches(poem))
+        assertTrue(poem.isAbout("ali-ibn-abi-talib"))
+        assertFalse(poem.isAbout("The traveller"))
+        assertTrue(poem.copy(subjectIDs = listOf("ali", "traveller")).isAbout("The traveller"))
     }
 
     @Test
@@ -98,32 +89,5 @@ class PoemTest {
         assertEquals(listOf("Light for Ali and the traveller"), poem.lineMatches(terms("traveller")).map { it.text })
         assertEquals(emptyList(), poem.lineMatches(terms("zzz")))
         assertEquals(emptyList(), poem.lineMatches(emptyList()))
-    }
-
-    @Test
-    fun sectionsByAuthor() {
-        fun poem(
-            id: String,
-            vararg authors: String,
-        ) = Poem(
-            id,
-            id,
-            authors.toList(),
-            Poem.Category.Ritha,
-            emptyList(),
-            people = emptyList(),
-            editions = emptyList(),
-        )
-        val groups =
-            Poem.byAuthor(listOf(poem("a", "Zayd"), poem("b", "Amr", "Zayd"), poem("c", "Zayd"), poem("d", "Amr"))) {
-                it.joinToString(" and ")
-            }
-        assertEquals(listOf("Amr", "Amr and Zayd", "Zayd"), groups.map { it.first })
-        assertEquals(
-            listOf(listOf("d"), listOf("b"), listOf("a", "c")),
-            groups.map { (_, poems) ->
-                poems.map { it.id }
-            },
-        )
     }
 }

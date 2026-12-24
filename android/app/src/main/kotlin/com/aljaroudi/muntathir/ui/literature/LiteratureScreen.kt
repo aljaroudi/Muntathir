@@ -86,7 +86,6 @@ import com.aljaroudi.muntathir.core.text.SearchMatch
 import com.aljaroudi.muntathir.data.library
 import com.aljaroudi.muntathir.ui.components.ScreenScaffold
 import com.aljaroudi.muntathir.ui.components.SearchField
-import com.aljaroudi.muntathir.ui.components.SectionHeader
 import com.aljaroudi.muntathir.ui.components.currentLocale
 import com.aljaroudi.muntathir.ui.figures.FigureLibraryViewModel
 import com.aljaroudi.muntathir.ui.navigation.FigureProfileRoute
@@ -109,7 +108,8 @@ fun LiteratureScreen(
     edition: Int = 0,
 ) {
     val browser: LiteratureViewModel = hiltViewModel()
-    val filters by browser.filters.collectAsStateWithLifecycle()
+    val subject by browser.subject.collectAsStateWithLifecycle()
+    val category by browser.category.collectAsStateWithLifecycle()
     val assets = LocalContext.current.assets
     val collection by produceState<Result<List<Poem>>?>(null, assets) {
         value =
@@ -139,7 +139,13 @@ fun LiteratureScreen(
         onBack = onBack,
         actions = {
             if (id == null && !poems.isNullOrEmpty()) {
-                LiteratureFilterButton(poems, filters) { browser.filters.value = it }
+                val store: FigureLibraryViewModel = hiltViewModel()
+                val state by store.library.collectAsStateWithLifecycle()
+                AboutMenu(
+                    poems.filter { it.category == category },
+                    state.library,
+                    subject,
+                ) { browser.subject.value = it }
             }
             if (poem != null && poem.editions.size > 1) PoemLanguageMenu(poem, language) { language = it }
         },
@@ -169,7 +175,6 @@ fun LiteratureScreen(
                 else -> {
                     val locale = currentLocale()
                     val query by browser.query.collectAsStateWithLifecycle()
-                    val category by browser.category.collectAsStateWithLifecycle()
                     val unknown = stringResource(R.string.unknown_poet)
                     val terms = remember(query) { QuranSearchText.queryTerms(query) }
                     // Found once per search; a poem shows when its title, poets or any of its lines match.
@@ -179,17 +184,18 @@ fun LiteratureScreen(
                         remember(poems, terms) {
                             poems.associate { it.id to it.lineMatches(terms) }.filterValues { it.isNotEmpty() }
                         }
-                    val groups =
-                        remember(poems, locale, terms, category, filters) {
-                            val shown =
-                                poems.filter {
-                                    it.category == category && filters.matches(it) &&
-                                        (terms.isEmpty() || it.id in titles || it.id in lines)
-                                }
-                            Poem.byAuthor(shown) { byline(it, locale).ifEmpty { unknown } }
+                    val shown =
+                        remember(poems, terms, category, subject) {
+                            poems.filter {
+                                it.category == category && it.isAbout(subject) &&
+                                    (terms.isEmpty() || it.id in titles || it.id in lines)
+                            }
                         }
                     Column {
-                        CategoryTabs(category) { browser.category.value = it }
+                        CategoryTabs(category) { next ->
+                            if (poems.none { it.category == next && it.isAbout(subject) }) browser.subject.value = null
+                            browser.category.value = next
+                        }
                         SearchField(
                             query = query,
                             onQuery = { browser.query.value = it },
@@ -197,41 +203,43 @@ fun LiteratureScreen(
                             placeholder = stringResource(R.string.search_literature),
                         )
                         LazyColumn(Modifier.weight(1f)) {
-                            if (groups.isEmpty()) {
+                            if (shown.isEmpty()) {
                                 item { Text(stringResource(R.string.no_results), Modifier.padding(16.dp)) }
                             }
-                            groups.forEach { (byline, group) ->
-                                item(key = "author-$byline") { SectionHeader(byline) }
-                                group.forEach { entry ->
-                                    if (terms.isEmpty() || entry.id in titles) {
-                                        item(key = entry.id) {
-                                            ListItem(
-                                                headlineContent = { Text(entry.title) },
-                                                modifier = Modifier.clickable { open(PoemRoute(entry.id)) },
-                                            )
-                                        }
-                                    }
-                                    items(
-                                        lines[entry.id].orEmpty(),
-                                        key = { "${entry.id}/${it.edition}/${it.line}" },
-                                    ) { match ->
-                                        val language =
-                                            Locale
-                                                .forLanguageTag(
-                                                    entry.editions[match.edition].language,
-                                                ).displayName
+                            shown.forEach { entry ->
+                                if (terms.isEmpty() || entry.id in titles) {
+                                    item(key = entry.id) {
                                         ListItem(
-                                            headlineContent = { Text(entry.title + " · " + language) },
+                                            headlineContent = { Text(entry.title) },
                                             supportingContent = {
                                                 Text(
-                                                    SearchMatch
-                                                        .preview(SearchMatch.text(match.text, query), compact = true)
-                                                        .toAnnotatedString(),
+                                                    byline(entry.authors, locale).ifEmpty { unknown },
                                                 )
                                             },
-                                            modifier = Modifier.clickable { open(PoemRoute(entry.id, match.edition)) },
+                                            modifier = Modifier.clickable { open(PoemRoute(entry.id)) },
                                         )
                                     }
+                                }
+                                items(
+                                    lines[entry.id].orEmpty(),
+                                    key = { "${entry.id}/${it.edition}/${it.line}" },
+                                ) { match ->
+                                    val language =
+                                        Locale
+                                            .forLanguageTag(
+                                                entry.editions[match.edition].language,
+                                            ).displayName
+                                    ListItem(
+                                        headlineContent = { Text(entry.title + " · " + language) },
+                                        supportingContent = {
+                                            Text(
+                                                SearchMatch
+                                                    .preview(SearchMatch.text(match.text, query), compact = true)
+                                                    .toAnnotatedString(),
+                                            )
+                                        },
+                                        modifier = Modifier.clickable { open(PoemRoute(entry.id, match.edition)) },
+                                    )
                                 }
                             }
                         }

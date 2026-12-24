@@ -78,11 +78,9 @@ struct Poem: Decodable, Identifiable {
         authors.formatted(.list(type: .and))
     }
 
-    /// Poems sectioned by byline, sorted by name; a co-written poem sits under its joint byline, once.
-    static func byAuthor(_ poems: [Self]) -> [(byline: String, poems: [Self])] {
-        Dictionary(grouping: poems, by: \.byline)
-            .map { (byline: $0.key, poems: $0.value) }
-            .sorted { $0.byline.localizedStandardCompare($1.byline) == .orderedAscending }
+    func isAbout(_ subject: String?) -> Bool {
+        guard let subject else { return true }
+        return subjects.contains { $0.filterKey == subject }
     }
 
     /// A line of verse matching a search, in one edition.
@@ -135,29 +133,5 @@ struct Poem: Decodable, Identifiable {
             guard !poem.editions.isEmpty else { throw CocoaError(.fileReadCorruptFile) }
             return poem
         }.sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
-    }
-}
-
-struct PoemFilters: Equatable {
-    struct People: Equatable {
-        var selected: Set<String> = []
-        var requireAll = false
-
-        func matches(_ people: [Poem.Person]) -> Bool {
-            guard !selected.isEmpty else { return true }
-            let keys = people.map(\.filterKey)
-            return requireAll ? selected.isSubset(of: keys) : !selected.isDisjoint(with: keys)
-        }
-    }
-
-    var mentions = People()
-    var subjects = People()
-    var authors: Set<String> = []
-
-    var count: Int { mentions.selected.count + subjects.selected.count + authors.count }
-
-    func matches(_ poem: Poem) -> Bool {
-        (authors.isEmpty || !authors.isDisjoint(with: poem.authors.isEmpty ? [""] : poem.authors))
-            && mentions.matches(poem.mentions) && subjects.matches(poem.subjects)
     }
 }

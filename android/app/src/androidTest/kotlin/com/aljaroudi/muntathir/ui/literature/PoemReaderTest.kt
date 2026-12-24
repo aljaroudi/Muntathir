@@ -8,7 +8,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.isPopup
@@ -23,7 +22,6 @@ import androidx.test.espresso.Espresso
 import androidx.test.platform.app.InstrumentationRegistry
 import com.aljaroudi.muntathir.R
 import com.aljaroudi.muntathir.core.literature.Poem
-import com.aljaroudi.muntathir.core.literature.PoemFilters
 import com.aljaroudi.muntathir.ui.reader.LocalShowArabicDiacritics
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -45,22 +43,17 @@ class PoemReaderTest {
     }
 
     @Test
-    fun selectsMultiplePeopleAndResetsFilters() {
+    fun aboutOffersOnlySubjectsAndResets() {
         val app = InstrumentationRegistry.getInstrumentation().targetContext
-        var filters by mutableStateOf(PoemFilters())
-        compose.setContent { FilterSheet(listOf(poem), null, filters, { filters = it }) {} }
-        compose.onNodeWithText(app.getString(R.string.people_mentioned)).performClick()
-        compose.onNodeWithText("The traveller").performClick().assertIsOn()
-        compose.onNodeWithText(app.getString(R.string.all_of)).assertDoesNotExist()
+        var subject by mutableStateOf<String?>(null)
+        compose.setContent { AboutMenu(listOf(poem), null, subject) { subject = it } }
+        compose.onNodeWithText(app.getString(R.string.about)).performClick()
+        compose.onNodeWithText("The traveller").assertDoesNotExist()
         compose.onNodeWithText("ali-ibn-abi-talib").performClick()
-        compose.onNodeWithText(app.getString(R.string.all_of)).performClick()
-        compose.runOnIdle {
-            assertEquals(2, filters.count)
-            assertEquals(true, filters.allMentions)
-            assertEquals(false, filters.allSubjects)
-        }
-        compose.onNodeWithText(app.getString(R.string.reset)).performClick()
-        compose.runOnIdle { assertEquals(PoemFilters(), filters) }
+        compose.runOnIdle { assertEquals("ali-ibn-abi-talib", subject) }
+        compose.onNodeWithText("ali-ibn-abi-talib", substring = true).performClick()
+        compose.onNodeWithText(app.getString(R.string.all)).performClick()
+        compose.runOnIdle { assertEquals(null, subject) }
     }
 
     @Test

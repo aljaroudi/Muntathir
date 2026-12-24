@@ -64,33 +64,13 @@ struct PoemTests {
         #expect(poem.lineMatches([]).isEmpty)
     }
 
-    @Test func filterGroupsMatchIndependently() throws {
+    @Test func aboutUsesOnlyIntendedSubjects() throws {
         let file = try #require(Bundle(for: BundleToken.self).url(forResource: "bilingual-poem", withExtension: "json"))
         let poem = try JSONDecoder().decode(Poem.self, from: Data(contentsOf: file))
         #expect(poem.category == .ritha)
         let ali = "ali-ibn-abi-talib"
-        var filters = PoemFilters()
-        filters.mentions.selected = [ali, "absent"]
-        #expect(filters.matches(poem))
-        filters.mentions.requireAll = true
-        #expect(!filters.matches(poem))
-        filters.mentions.selected = [ali, poem.mentions[1].filterKey]
-        filters.subjects.selected = filters.mentions.selected
-        filters.authors = ["Second poet", "Other"]
-        #expect(filters.matches(poem))
-        filters.subjects.requireAll = true
-        #expect(!filters.matches(poem))
-        filters.subjects.selected = []
-        filters.authors = ["Other"]
-        #expect(!filters.matches(poem))
-    }
-
-    @Test func sectionsByAuthor() {
-        func poem(_ id: String, _ authors: [String]) -> Poem {
-            Poem(id: id, title: id, category: .madh, mentionedIDs: [], authors: authors, reciters: nil, subjectIDs: nil, people: [], editions: [])
-        }
-        let groups = Poem.byAuthor([poem("a", ["Zayd"]), poem("b", ["Amr", "Zayd"]), poem("c", ["Zayd"]), poem("d", ["Amr"])])
-        #expect(groups.map(\.byline) == ["Amr", ["Amr", "Zayd"].formatted(.list(type: .and)), "Zayd"])
-        #expect(groups.map { $0.poems.map(\.id) } == [["d"], ["b"], ["a", "c"]])
+        #expect(poem.isAbout(nil))
+        #expect(poem.isAbout(ali))
+        #expect(!poem.isAbout(poem.mentions[1].filterKey))
     }
 }

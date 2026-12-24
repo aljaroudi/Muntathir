@@ -68,23 +68,9 @@ data class Poem(
                 .split("\n")
                 .map(String::trim)
                 .filter { it.isNotEmpty() }
-
-        /**
-         * Poems sectioned by [byline], sorted by name; a co-written poem sits under its joint byline, once.
-         * The byline is the platform's locale-aware join of the authors.
-         */
-        fun byAuthor(
-            poems: List<Poem>,
-            byline: (List<String>) -> String,
-        ): List<Pair<String, List<Poem>>> =
-            poems
-                .groupBy {
-                    byline(
-                        it.authors,
-                    )
-                }.toList()
-                .sortedWith(compareBy(java.text.Collator.getInstance()) { it.first })
     }
+
+    fun isAbout(subject: String?): Boolean = subject == null || subjects.any { it.filterKey == subject }
 
     /** Someone who recited the poem, with an optional link to the recording. */
     @Serializable
