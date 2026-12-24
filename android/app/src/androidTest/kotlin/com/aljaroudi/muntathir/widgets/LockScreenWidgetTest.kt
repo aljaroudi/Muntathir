@@ -10,9 +10,11 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Chronometer
 import android.widget.FrameLayout
+import android.widget.ListView
 import android.widget.TextView
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.core.view.descendants
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.compose
 import androidx.test.platform.app.InstrumentationRegistry
@@ -244,7 +246,9 @@ class LockScreenWidgetTest {
                             root.layoutDirection = configuration.layoutDirection
                             // An oversized first row scrolls as a collection instead of clipping.
                             val expected = eventRows(configured, size, app, library, now)
-                            if (!expected.first().overflow) {
+                            if (expected.first().overflow) {
+                                assertTrue(case, (root as ViewGroup).descendants.any { it is ListView })
+                            } else {
                                 val content = expected.flatMap { listOf(it.title, it.detail) }
                                 assertEquals(case, content, textViews(root).texts())
                                 assertFits(case, root, size)

@@ -241,10 +241,7 @@ struct EventsCard: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        let dates = DateFormatter()
-        dates.locale = locale
-        dates.calendar = Calendar(identifier: .islamicUmmAlQura)
-        let months: [String] = dates.monthSymbols
+        let months = HijriMonth.names(locale: locale)
         let relative = RelativeDateTimeFormatter()
         relative.locale = locale
         relative.formattingContext = .beginningOfSentence

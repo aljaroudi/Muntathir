@@ -114,7 +114,7 @@ extension PrayerAlertSoundTests {
     }
 
     @MainActor @Test func calendarEventsAreAlwaysSilentAndNotTimeSensitive() {
-        let content = NotificationService.eventContent([.init(id: "test", month: 1, day: 1, title: ["en": "Event"])])
+        let content = NotificationService.content(for: nil, preferences: Preferences(), events: [.init(id: "test", month: 1, day: 1, title: ["en": "Event"])])
         #expect(content.sound == nil)
         #expect(content.interruptionLevel == .active)
         #expect(content.body == "Event")

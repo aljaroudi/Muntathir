@@ -18,7 +18,10 @@ run.call("magick", source, "-gravity", "center", "-crop", "614x768+0+0", "+repag
 width, height = run.call("magick", phone, "-trim", "-format", "%w %h", "info:").split.map(&:to_i)
 raise "Check adaptive icon mask" unless width.positive? && height.positive? && Math.hypot(width, height) <= 66 * 4
 
-FileUtils.cp(phone, File.expand_path("../../android/wear/#{foreground}", __dir__))
+[foreground, "src/main/res/drawable/ic_launcher_background.xml"].each do |asset|
+  FileUtils.cp(File.expand_path("../../android/app/#{asset}", __dir__),
+               File.expand_path("../../android/wear/#{asset}", __dir__))
+end
 
 Dir.mktmpdir do |dir|
   icon = File.join(dir, "icon.png")

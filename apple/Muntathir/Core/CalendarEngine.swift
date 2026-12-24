@@ -34,6 +34,14 @@ struct CivilDate: Codable, Hashable, Comparable, Sendable {
 struct HijriMonth: Codable, Hashable, Comparable, Sendable {
     let year: Int
     let month: Int
+
+    static func names(locale: Locale) -> [String] {
+        let formatter = DateFormatter()
+        formatter.locale = locale
+        formatter.calendar = Calendar(identifier: .islamicUmmAlQura)
+        return formatter.monthSymbols
+    }
+
     var index: Int {
         year * 12 + month - 1
     }

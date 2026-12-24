@@ -123,17 +123,29 @@ struct WidgetDateCardTests {
                 WidgetEvent(event: event, daysAway: index + 1, tonight: index == 0)
             }
             for size in [CGSize(width: 338, height: 158), CGSize(width: 338, height: 354)] {
-                let renderer = ImageRenderer(content: EventsCard(rows: rows)
-                    .padding(16).frame(width: size.width, height: size.height)
-                    .background(Color(.systemBackground))
-                    .environment(\.dynamicTypeSize, typeSize)
-                    .environment(\.locale, locale)
-                    .environment(\.layoutDirection, language == "ar_SA" ? .rightToLeft : .leftToRight)
-                    .environment(\.colorScheme, language == "ar_SA" ? .dark : .light))
-                renderer.scale = 2
-                let image = try #require(renderer.uiImage)
+                func render(_ rows: [WidgetEvent]) throws -> UIImage {
+                    let renderer = ImageRenderer(content: EventsCard(rows: rows)
+                        .padding(16).frame(width: size.width, height: size.height)
+                        .background(Color(.systemBackground))
+                        .environment(\.dynamicTypeSize, typeSize)
+                        .environment(\.locale, locale)
+                        .environment(\.layoutDirection, language == "ar_SA" ? .rightToLeft : .leftToRight)
+                        .environment(\.colorScheme, language == "ar_SA" ? .dark : .light))
+                    renderer.scale = 2
+                    return try #require(renderer.uiImage)
+                }
+                let image = try render(rows)
                 try Attachment.record(#require(image.pngData()), named: "events-\(language)-\(Int(size.width))-\(Int(size.height))-\(typeSize).png")
                 #expect(image.size == size)
+                if typeSize == .accessibility5, size.height == 158 {
+                    // If the title is clipped, changing its final character won't change the image.
+                    let title = String(longest.title(locale: locale).dropLast()) + "!"
+                    let probe = IslamicEvent(id: longest.id, month: longest.month, day: longest.day, title: ["en": title])
+                    var changed = rows
+                    changed[0] = WidgetEvent(event: probe, daysAway: 1, tonight: true)
+                    let comparison = try render(changed)
+                    #expect(image.pngData() != comparison.pngData())
+                }
             }
         }
     }

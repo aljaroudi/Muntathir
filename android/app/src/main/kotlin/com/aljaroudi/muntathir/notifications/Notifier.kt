@@ -152,7 +152,6 @@ class Notifier
                 }
             }
 
-        /** Swift `NotificationService.content(for:)` / `eventContent`. */
         fun post(
             alert: ScheduledAlert,
             preferences: Preferences,
@@ -177,13 +176,6 @@ class Notifier
                             strings.getString(if (prayer.isPrayer) R.string.time_for_prayer else prayer.title),
                         ).setGroup("prayer.${prayer.id}")
                         .setCategory(NotificationCompat.CATEGORY_REMINDER)
-                        .setPriority(
-                            if (prayer.isPrayer) {
-                                NotificationCompat.PRIORITY_HIGH
-                            } else {
-                                NotificationCompat.PRIORITY_DEFAULT
-                            },
-                        )
                 } else {
                     NotificationCompat
                         .Builder(context, EVENTS)

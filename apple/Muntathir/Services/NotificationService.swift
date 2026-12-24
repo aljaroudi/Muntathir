@@ -106,38 +106,34 @@ enum NotificationPlan {
         guard !Task.isCancelled else { return }
         // Adding the same identifier replaces its content. Keep valid alerts if refresh expires midway.
         center.removePendingNotificationRequests(withIdentifiers: NotificationPlan.obsoleteIDs(pending: pending, keeping: alerts))
-        for prayer in alerts {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
+        for alert in alerts {
             guard generation == token, !Task.isCancelled else { return }
-            let content = prayer.prayer.map { Self.content(for: $0, preferences: preferences, events: prayer.events) } ?? Self.eventContent(prayer.events)
-            var calendar = Calendar(identifier: .gregorian); calendar.timeZone = .gmt
-            var parts = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: prayer.date); parts.timeZone = .gmt
-            let request = UNNotificationRequest(identifier: prayer.id, content: content, trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false))
+            let content = Self.content(for: alert.prayer, preferences: preferences, events: alert.events)
+            let parts = calendar.dateComponents([.timeZone, .year, .month, .day, .hour, .minute, .second], from: alert.date)
+            let request = UNNotificationRequest(identifier: alert.id, content: content, trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false))
             try? await addRequest(request)
         }
     }
 
-    static func content(for prayer: PrayerName, preferences: Preferences, events: [IslamicEvent] = []) -> UNMutableNotificationContent {
+    static func content(for prayer: PrayerName?, preferences: Preferences, events: [IslamicEvent] = []) -> UNMutableNotificationContent {
         let content = UNMutableNotificationContent()
-        content.title = prayer.isPrayer ? String(localized: "Time for prayer") : prayer.title
-        if events.isEmpty {
-            content.body = prayer.notificationBody
-        } else {
-            let titles = events.map { $0.title(locale: .current) }.joined(separator: " · ")
-            content.body = String(localized: "Tonight: \(titles)")
-        }
-        content.sound = preferences.sound(for: prayer).notificationSound
-        content.interruptionLevel = prayer.isPrayer && preferences.timeSensitiveNotifications ? .timeSensitive : .active
-        content.threadIdentifier = "prayer.\(prayer.rawValue)"
-        return content
-    }
-
-    static func eventContent(_ events: [IslamicEvent]) -> UNMutableNotificationContent {
-        let content = UNMutableNotificationContent()
-        content.title = String(localized: "This evening")
-        content.body = events.map { $0.title(locale: .current) }.joined(separator: " · ")
-        content.sound = nil
+        let titles = events.map { $0.title(locale: .current) }.joined(separator: " · ")
         content.interruptionLevel = .active
-        content.threadIdentifier = "calendar.events"
+        guard let prayer else {
+            content.title = String(localized: "This evening")
+            content.body = titles
+            content.threadIdentifier = "calendar.events"
+            return content
+        }
+        content.title = prayer.isPrayer ? String(localized: "Time for prayer") : prayer.title
+        content.body = events.isEmpty ? prayer.notificationBody : String(localized: "Tonight: \(titles)")
+        content.sound = preferences.sound(for: prayer).notificationSound
+        if prayer.isPrayer, preferences.timeSensitiveNotifications {
+            content.interruptionLevel = .timeSensitive
+        }
+        content.threadIdentifier = "prayer.\(prayer.rawValue)"
         return content
     }
 
