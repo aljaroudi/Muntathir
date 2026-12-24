@@ -150,7 +150,12 @@ internal fun MourningEffect(
             }
 
             Effect.Moon -> {
-                val progress = (t / 1.1f).coerceAtMost(1f)
+                val crackDuration = 1.1f
+                val seepDuration = .7f
+                val seepTime = t - crackDuration
+                val wetStart = 5
+                val wetSegments = (seepTime / seepDuration) * (fault.lastIndex - wetStart)
+                val progress = (t / crackDuration).coerceAtMost(1f)
                 for (i in 0 until fault.lastIndex) {
                     val start = fault[i] * size.width
                     val end = fault[i + 1] * size.width
@@ -160,13 +165,15 @@ internal fun MourningEffect(
                         val light = Offset(.55f * density, 0f)
                         drawLine(Color.White.copy(alpha = .28f), start + light, tip + light, .35f * density)
                         drawLine(Color.Black.copy(alpha = .52f), start, tip, .82f * density)
-                        val wet = ((t - 1.1f) / .7f * 3 - (i - 5)).coerceIn(0f, 1f)
-                        if (i >= 5 && wet > 0f) {
+                        val wet = (wetSegments - (i - wetStart)).coerceIn(0f, 1f)
+                        if (i >= wetStart && wet > 0f) {
                             drawLine(crimson.copy(alpha = .68f), start, start + (end - start) * wet, .88f * density)
                         }
                     }
                 }
-                if (t >= 1.8f) drip(fault.last() * size.width, t - 1.8f, 30f, fillTime = 2.8f)
+                if (seepTime >= seepDuration) {
+                    drip(fault.last() * size.width, seepTime - seepDuration, 30f, fillTime = 2.8f)
+                }
             }
         }
     }

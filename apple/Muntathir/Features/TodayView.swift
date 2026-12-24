@@ -51,13 +51,14 @@ struct TodayView: View {
             )
             let verseDay = ContentLibrary.verseDay(on: now, engine: engine, prayerSettings: versePrayerSettings)
             let mourning = MourningTheme.resolve(month: verseDay.month.month, day: verseDay.day)
+            let liveRain = weather.reading?.rainStrength(at: .now) ?? 0
             #if DEBUG
                 let skyLocation = preview.skyLocation(model.location)
-                let rainStrength = preview.rain ?? weather.reading?.rainStrength(at: .now) ?? 0
+                let rainStrength = preview.rain ?? liveRain
                 let simulated = preview.clock != nil
             #else
                 let skyLocation = model.location
-                let rainStrength = weather.reading?.rainStrength(at: .now) ?? 0
+                let rainStrength = liveRain
                 let simulated = false
             #endif
             let sun = skyLocation.flatMap { SolarPosition.calculate(at: now, latitude: $0.latitude, longitude: $0.longitude) }
@@ -245,7 +246,8 @@ struct TodayView: View {
         /// Display-linked updates keep marketing animation continuous in Simulator.
         private var timelineSchedule: AnimationTimelineSchedule {
             if let clock = preview.clock {
-                return .animation(minimumInterval: 0.1, paused: clock.speed == 0)
+                // Advance one simulated minute per update, capped at ten updates per second.
+                return .animation(minimumInterval: max(0.1, 60 / max(1, clock.speed)), paused: clock.speed == 0)
             }
             return .animation(minimumInterval: captureClock?.isAnimated == true ? 1.0 / 30 : 60)
         }

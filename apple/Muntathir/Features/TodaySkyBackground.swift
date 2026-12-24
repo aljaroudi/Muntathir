@@ -29,6 +29,7 @@ struct TodaySkyBackground: View {
                 }
 
                 SolarArc(sun: sun, markers: markers, moon: moon, mirrored: mirrored, mourning: mourning, previewTime: previewTime)
+                    .grayscale(mourning.grayscale)
                     .frame(maxWidth: 760)
                     .frame(height: bandHeight)
                     .frame(maxWidth: .infinity)
@@ -75,7 +76,6 @@ private struct SolarArc: View {
                 if let moon, let moonProgress = moon.visibleProgress {
                     MoonDisc(moon: moon, sun: sun)
                         .frame(width: discDiameter, height: discDiameter)
-                        .grayscale(mourning.grayscale)
                         .overlay(alignment: .top) {
                             if mourning == .imamAli {
                                 TodayEffect(kind: .moon, previewTime: previewTime).frame(height: discDiameter + 40)
@@ -88,12 +88,10 @@ private struct SolarArc: View {
                     let center = SolarArcLayout.point(progress: progress, elevation: sun.elevation, in: bounds, mirrored: mirrored)
                     SunDisc(elevation: sun.elevation, animated: true, hdr: true)
                         .frame(width: discDiameter, height: discDiameter)
-                        .grayscale(mourning.grayscale)
                         .position(center)
 
                     ForEach(markers) { marker in
                         SolarPrayerIndicator(marker: marker)
-                            .grayscale(mourning.grayscale)
                             .offset(y: 22)
                             .position(SolarArcLayout.point(progress: marker.progress, elevation: marker.elevation, in: bounds, mirrored: mirrored))
                     }

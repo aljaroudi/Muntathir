@@ -94,15 +94,18 @@ private struct EffectFrame: View, Animatable {
                 {
                     crack.addLine(to: CGPoint(x: d * x, y: d * y))
                 }
-                let seam = crack.trimmedPath(from: 0, to: min(1, time / 1.1))
+                let crackDuration = 1.1
+                let seepDuration = 0.7
+                let seepTime = time - crackDuration
+                let seam = crack.trimmedPath(from: 0, to: min(1, time / crackDuration))
                 context.stroke(seam.offsetBy(dx: 0.55, dy: 0), with: .color(.white.opacity(0.28)), lineWidth: 0.35)
                 context.stroke(seam, with: .color(.black.opacity(0.52)), lineWidth: 0.82)
-                if time >= 1.1 {
-                    let wet = crack.trimmedPath(from: 0.54, to: min(1, 0.54 + (time - 1.1) / 0.7 * 0.46))
+                if seepTime >= 0 {
+                    let wet = crack.trimmedPath(from: 0.54, to: min(1, 0.54 + seepTime / seepDuration * 0.46))
                     context.stroke(wet, with: .color(crimson.opacity(0.68)), lineWidth: 0.88)
                 }
-                if time >= 1.8 {
-                    drip(&context, x: d * 0.45, y: d * 0.99, elapsed: time - 1.8, distance: 30, fillTime: 2.8)
+                if seepTime >= seepDuration {
+                    drip(&context, x: d * 0.45, y: d * 0.99, elapsed: seepTime - seepDuration, distance: 30, fillTime: 2.8)
                 }
             }
         }
