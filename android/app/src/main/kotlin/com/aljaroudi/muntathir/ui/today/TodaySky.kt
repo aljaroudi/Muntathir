@@ -137,6 +137,7 @@ fun SolarArc(
     markers: List<SolarArcMarker>,
     modifier: Modifier = Modifier,
     mirrored: Boolean = false,
+    mourning: MourningTheme = MourningTheme.None,
 ) {
     // The arc ignores the language's direction, like the iOS view: it follows the sky, which runs left to
     // right facing south and right to left (mirrored) in the southern hemisphere.
@@ -176,7 +177,7 @@ fun SolarArc(
                 MoonDisc(
                     moon.illuminatedFraction,
                     moon.isWaxing,
-                    Modifier.centeredAt(point.x, point.y, 20.dp).alpha(
+                    Modifier.centeredAt(point.x, point.y, 20.dp).mourning(mourning).alpha(
                         if (progress ==
                             null
                         ) {
@@ -186,17 +187,20 @@ fun SolarArc(
                         },
                     ),
                 )
+                if (mourning == MourningTheme.ImamAli) {
+                    MourningEffect(Effect.Moon, Modifier.centeredAt(point.x, point.y, 20.dp))
+                }
             }
             if (progress != null) {
                 val point = SolarArcLayout.point(progress, sun.elevation, bounds, mirrored)
-                SunDisc(sun.elevation < 10, Modifier.centeredAt(point.x, point.y, 30.dp))
+                SunDisc(sun.elevation < 10, mourning.grayscale, Modifier.centeredAt(point.x, point.y, 30.dp))
                 markers.forEach { marker ->
                     val at = SolarArcLayout.point(marker.progress, marker.elevation, bounds, mirrored)
                     val upcoming = marker.state == SolarArcMarker.State.Upcoming
                     Icon(
                         marker.name.icon,
                         contentDescription = null,
-                        tint = if (upcoming) Color(1f, 0.85f, 0.4f) else Color.White,
+                        tint = if (upcoming && !mourning.grayscale) Color(1f, 0.85f, 0.4f) else Color.White,
                         modifier =
                             Modifier
                                 .centeredAt(at.x, at.y + 22, 16.dp)
@@ -218,16 +222,23 @@ private fun Modifier.centeredAt(
 @Composable
 private fun SunDisc(
     warm: Boolean,
+    grayscale: Boolean,
     modifier: Modifier,
 ) {
-    val edge = if (warm) Color(1f, 0.72f, 0.34f) else Color(1f, 0.94f, 0.68f)
+    val edge =
+        when {
+            grayscale -> if (warm) Color(0xFFC0C0C0) else Color(0xFFEEEEEE)
+            warm -> Color(1f, 0.72f, 0.34f)
+            else -> Color(1f, 0.94f, 0.68f)
+        }
+    val halo = if (grayscale) Color.White.copy(alpha = .3f) else Color(1f, 0.6f, 0f, 0.4f)
     Box(modifier) {
         // The halo overflows the disc; requiredSize keeps it centred.
         Canvas(Modifier.requiredSize(104.dp)) {
             drawCircle(
                 Brush.radialGradient(
                     0f to Color.Transparent,
-                    12f / 52 to Color(1f, 0.6f, 0f, 0.4f),
+                    12f / 52 to halo,
                     1f to Color.Transparent,
                     radius = 52.dp.toPx(),
                 ),

@@ -26,6 +26,7 @@ struct TodayView: View {
 
     #if DEBUG
         @State private var captureClock = CaptureClock()
+        @State private var preview = TodayDebug()
     #endif
 
     @State private var translationStore = QuranTranslationStore.shared
@@ -49,15 +50,35 @@ struct TodayView: View {
                 location: model.location, method: model.preferences.prayerMethod, hiddenPrayers: [], imsakMinutes: model.preferences.imsakMinutes
             )
             let verseDay = ContentLibrary.verseDay(on: now, engine: engine, prayerSettings: versePrayerSettings)
-            let sun = model.location.flatMap { SolarPosition.calculate(at: now, latitude: $0.latitude, longitude: $0.longitude) }
-            let moon = model.location.flatMap { MoonPosition.calculate(at: now, latitude: $0.latitude, longitude: $0.longitude) }
+            let mourning = MourningTheme.resolve(month: verseDay.month.month, day: verseDay.day)
+            let liveRain = weather.reading?.rainStrength(at: .now) ?? 0
+            #if DEBUG
+                let skyLocation = preview.skyLocation(model.location)
+                let rainStrength = preview.rain ?? liveRain
+                let simulated = preview.clock != nil
+            #else
+                let skyLocation = model.location
+                let rainStrength = liveRain
+                let simulated = false
+            #endif
+            let sun = skyLocation.flatMap { SolarPosition.calculate(at: now, latitude: $0.latitude, longitude: $0.longitude) }
+            let moon = skyLocation.flatMap { MoonPosition.calculate(at: now, latitude: $0.latitude, longitude: $0.longitude) }
             let prayers = model.location.map { location in
                 PrayerCalculator.times(on: now, location: location, method: model.preferences.prayerMethod,
                                        imsakMinutes: model.preferences.imsakMinutes)
                     .filter { model.preferences.isVisible($0.name) }
             } ?? []
             let dateStyle = Date.FormatStyle(locale: locale, calendar: engine.gregorian, timeZone: engine.timeZone)
-            let gregorianDate = now.formatted(dateStyle.weekday(.abbreviated).month(.abbreviated).day())
+            let dateLabel = now.formatted(dateStyle.weekday(.abbreviated).month(.abbreviated).day())
+            #if DEBUG
+                let gregorianDate = preview.clock.map { clock in
+                    let time = now.formatted(dateStyle.hour().minute())
+                    let speed = clock.speed == 0 ? "Paused" : "\(Int(clock.speed))×"
+                    return "\(dateLabel) · \(time) · \(speed)"
+                } ?? dateLabel
+            #else
+                let gregorianDate = dateLabel
+            #endif
             TodayPage(transparentBackground: sun != nil) {
                 Card(skyBackground: sun != nil, spacing: 8) {
                     #if os(macOS)
@@ -98,13 +119,16 @@ struct TodayView: View {
                         )
                     }
                 }
+                .mourningCard(mourning)
                 .appTip(.prayers, enabled: !prayers.isEmpty)
                 if let dailyAyah {
                     DailyAyahCard(ayah: dailyAyah, skyBackground: sun != nil)
+                        .mourningCard(mourning)
                         .layoutValue(key: TodayColumnKey.self, value: 1)
                 }
                 TodayInfoCards(skyBackground: sun != nil, weather: weather, sun: sun, moon: moon,
                                event: model.content.upcomingEvent(on: now, engine: engine, sunset: versePrayerSettings.sunset(on:)))
+                    .grayscale(mourning.grayscale)
                     .layoutValue(key: TodayColumnKey.self, value: 1)
             }
             .safeAreaInset(edge: .top, spacing: 0) {
@@ -146,7 +170,8 @@ struct TodayView: View {
                     #endif
                     TodaySkyBackground(sun: sun, bandHeight: skyHeight, headerHeight: headerHeight, moon: moon,
                                        markers: model.location.map { SolarArcMarker.make(prayers: prayers, now: now, location: $0) } ?? [],
-                                       mirrored: (model.location?.latitude ?? 0) < 0)
+                                       mirrored: (model.location?.latitude ?? 0) < 0, mourning: mourning,
+                                       rainStrength: rainStrength)
                 }
             }
             #if os(iOS)
@@ -158,7 +183,16 @@ struct TodayView: View {
             #else
             .navigationTitle(sun == nil ? title(now, engine: engine) : "")
             #endif
-            .task(id: "\(engine.timeZone.identifier)-\(verseDay.month.index)-\(verseDay.day)-\(translationStore.revision)-\(String(describing: model.location))") {
+            #if DEBUG
+            .toolbar {
+                if referenceDate == nil, !ProcessInfo.processInfo.arguments.contains("--marketing-capture") {
+                    ToolbarItem(placement: .primaryAction) {
+                        TodayDebugMenu(preview: $preview, engine: engine, prayers: versePrayerSettings)
+                    }
+                }
+            }
+            #endif
+            .task(id: "\(simulated)-\(engine.timeZone.identifier)-\(verseDay.month.index)-\(verseDay.day)-\(translationStore.revision)-\(String(describing: model.location))") {
                 #if DEBUG
                     if ProcessInfo.processInfo.arguments.contains("--marketing-capture") {
                         dailyAyah = ProcessInfo.processInfo.arguments.contains("--screenshot-verse")
@@ -169,7 +203,7 @@ struct TodayView: View {
                 #else
                     await loadDailyAyah(on: verseDay)
                 #endif
-                guard referenceDate == nil,
+                guard !simulated, referenceDate == nil,
                       let boundary = versePrayerSettings.dailyVerseTimelineDates(from: now, engine: engine).dropFirst().first else { return }
                 let midnight = engine.addingDays(1, to: engine.gregorian.startOfDay(for: now))
                 do {
@@ -211,7 +245,11 @@ struct TodayView: View {
     #if DEBUG
         /// Display-linked updates keep marketing animation continuous in Simulator.
         private var timelineSchedule: AnimationTimelineSchedule {
-            .animation(minimumInterval: captureClock?.isAnimated == true ? 1.0 / 30 : 60)
+            if let clock = preview.clock {
+                // Advance one simulated minute per update, capped at ten updates per second.
+                return .animation(minimumInterval: max(0.1, 60 / max(1, clock.speed)), paused: clock.speed == 0)
+            }
+            return .animation(minimumInterval: captureClock?.isAnimated == true ? 1.0 / 30 : 60)
         }
     #else
         /// On the minute, so a prayer becomes current and its countdown steps exactly when the clock changes.
@@ -288,6 +326,7 @@ struct TodayView: View {
 
     private func displayDate(_ date: Date) -> Date {
         #if DEBUG
+            if let clock = preview.clock { return clock.value(at: .now) }
             if let captureClock {
                 return captureClock.date(at: .now)
             }
