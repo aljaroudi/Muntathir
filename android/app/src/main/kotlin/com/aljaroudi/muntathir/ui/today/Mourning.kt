@@ -11,6 +11,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
@@ -20,7 +21,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalInspectionMode
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
-import kotlin.math.sin
+import kotlin.math.pow
+import kotlin.math.sqrt
 
 enum class MourningTheme {
     None,
@@ -53,10 +55,13 @@ private val crimson = Color(0xFF9B1026)
 private val fault =
     listOf(
         Offset(.59f, .02f),
-        Offset(.42f, .28f),
-        Offset(.56f, .37f),
-        Offset(.37f, .59f),
-        Offset(.54f, .64f),
+        Offset(.54f, .19f),
+        Offset(.55f, .24f),
+        Offset(.47f, .39f),
+        Offset(.49f, .46f),
+        Offset(.43f, .54f),
+        Offset(.46f, .69f),
+        Offset(.44f, .74f),
         Offset(.45f, .99f),
     )
 
@@ -65,13 +70,29 @@ private fun DrawScope.drip(
     time: Float,
     distance: Float,
 ) {
-    val flow = time + .48f * sin(time * 1.1f + origin.x / density * .04f)
-    val phase = flow.coerceAtLeast(0f) % 3.7f / 3.7f
-    val fall = ((phase - .72f) / .28f).coerceAtLeast(0f)
-    val tip = origin + Offset(0f, (phase * 8 + fall * fall * distance) * density)
-    val tint = crimson.copy(alpha = 1 - fall * fall)
-    drawLine(tint, if (fall == 0f) origin else tip - Offset(0f, 4 * density), tip, density * 2f, StrokeCap.Round)
-    drawCircle(tint, density * (1.3f + phase * 1.4f), tip)
+    // Collect at the rim, pinch off, then accelerate under gravity.
+    val phase = time % 5.6f
+    val growth = (phase / 4.6f).coerceAtMost(1f)
+    val fall = (phase - 4.6f).coerceAtLeast(0f)
+    val radius = density * (.45f + 1.16f * sqrt(growth))
+    val extension = growth * growth * 5 * density
+    val tip = origin + Offset(0f, extension + fall * fall * distance * density)
+    drawLine(
+        crimson.copy(alpha = .78f),
+        origin,
+        origin + Offset(0f, extension * (1 - fall * 6).coerceAtLeast(0f)),
+        density * (1.15f - .69f * growth.pow(6)),
+    )
+    drawCircle(
+        Brush.radialGradient(
+            listOf(Color(0xFFEB877D), crimson, Color(0xFF45050D)),
+            tip - Offset(.36f, .4f) * radius,
+            radius * 1.22f,
+        ),
+        radius,
+        tip,
+        alpha = 1 - fall * fall,
+    )
 }
 
 internal enum class Effect { Rain, Card, Sun, Moon }
@@ -104,17 +125,21 @@ internal fun MourningEffect(
                 repeat(count) { i ->
                     val depth = ((i * i * 37 + i * 17 + 53) % 251) / 251f
                     val x = (i * .618034f % 1f) * size.width
-                    val y = ((((i * i * 83 + i * 131 + 47) % 257) / 257f + t * (.32f + depth * .45f)) % 1f)
-                    val tip = Offset(x, y * size.height)
-                    val tint = crimson.copy(alpha = (.45f + .5f * depth) * minOf(1f, (1 - y) * 5))
+                    val speed = density * (36 + depth * 66)
+                    val seed = ((i * i * 83 + i * 131 + 47) % 257) / 257f
+                    val y = (seed + t * speed / size.height.coerceAtLeast(1f)) % 1f
+                    val tip = Offset(x + (.5f - y) * size.height * .035f, y * size.height)
+                    val tail = tip - Offset(-.035f, 1f) * (speed * .046f)
+                    val tint = crimson.copy(alpha = (.15f + .28f * depth) * minOf(1f, (1 - y) * 5))
                     drawLine(
-                        tint,
-                        tip - Offset(0f, density * (3 + depth * 7)),
+                        Brush.linearGradient(listOf(crimson.copy(alpha = 0f), tint), tail, tip),
+                        tail,
                         tip,
-                        density * (1 + depth),
+                        density * (.85f + depth),
                         StrokeCap.Round,
                     )
-                    drawCircle(tint, density * (.8f + depth), tip)
+                    val radius = density * (.52f + depth * .64f)
+                    drawCircle(tint, radius, tip + Offset(0f, radius))
                 }
             }
 
@@ -135,11 +160,16 @@ internal fun MourningEffect(
                     val fraction = (progress * fault.lastIndex - i).coerceIn(0f, 1f)
                     if (fraction > 0) {
                         val tip = start + (end - start) * fraction
-                        drawLine(Color(0xFF271619), start, tip, 2f * density, StrokeCap.Round)
-                        drawLine(crimson.copy(alpha = ((t - 1.4f) * 2).coerceIn(0f, 1f)), start, tip, density)
+                        val light = Offset(.4f * density, 0f)
+                        drawLine(Color.White.copy(alpha = .28f), start + light, tip + light, .35f * density)
+                        drawLine(Color.Black.copy(alpha = .52f), start, tip, .55f * density)
+                        val wet = ((t - 1.4f) * 3 - (i - 5)).coerceIn(0f, 1f)
+                        if (i >= 5 && wet > 0f) {
+                            drawLine(crimson.copy(alpha = .68f), start, start + (end - start) * wet, .72f * density)
+                        }
                     }
                 }
-                if (t >= 1.4f) drip(fault.last() * size.width, t - 1.4f, 30f)
+                if (t >= 2.4f) drip(fault.last() * size.width, t - 2.4f, 30f)
             }
         }
     }
