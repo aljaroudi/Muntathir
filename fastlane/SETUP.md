@@ -50,8 +50,9 @@ just lane android promote version_code:CODE validate_only:true
 just lane android promote version_code:CODE
 ```
 
-The second command submits the matching beta release and its localized notes for full production rollout through the Play API. It leaves Wear OS unchanged. Play can cancel an ongoing review and resubmit all pending changes together. Check Publishing overview before submitting or retrying. With managed publishing off, approval triggers publication. If Play requires manual review submission, Fastlane fails instead of silently saving unsent changes.
+The second command submits the entire matching beta release, including its localized notes, for full production rollout. It leaves Wear OS unchanged.
 
+Check **Publishing overview** before submitting or retrying. Play can cancel an ongoing review and resubmit pending changes together. With managed publishing off, approval triggers publication. Fastlane reports an error if Play requires manual submission.
 
 ### Store screenshots
 
