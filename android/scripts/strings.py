@@ -175,11 +175,7 @@ def main():
     # Keep existing Android IDs stable when Apple adds case variants or renames keys.
     for key in ("Daily ayah", "Next prayer", "No Results", "Prayer times", "Search all books"):
         resource_names[key] = resource_name(key)
-    resource_names.update({
-        "Next match": "next_sermon_match",
-        "Previous match": "previous_sermon_match",
-        "In the voice of %@": "in_the_voice_of",
-    })
+    resource_names["In the voice of %@"] = "in_the_voice_of"
     missing = WEAR_KEYS - catalog.keys()
     if missing:
         raise SystemExit("WEAR_KEYS not in the catalog: " + ", ".join(sorted(missing)))

@@ -37,4 +37,6 @@
     <string name="other_books">Autres livres</string>
     <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">Utilisez l’action de signet d’un verset ou d’un récit pour l’enregistrer.</string>
     <string name="vertical_layout">Disposition verticale</string>
+    <string name="next_sermon_match">Résultat suivant</string>
+    <string name="previous_sermon_match">Résultat précédent</string>
 </resources>

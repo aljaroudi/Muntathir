@@ -37,4 +37,6 @@
     <string name="other_books">Andere Bücher</string>
     <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">Verwende die Lesezeichen-Aktion eines Verses oder einer Überlieferung zum Speichern.</string>
     <string name="vertical_layout">Vertikales Layout</string>
+    <string name="next_sermon_match">Nächster Treffer</string>
+    <string name="previous_sermon_match">Vorheriger Treffer</string>
 </resources>

@@ -79,9 +79,8 @@ internal fun AboutMenu(
     var open by remember { mutableStateOf(false) }
     Box {
         TextButton(onClick = { open = true }) {
-            val about = stringResource(R.string.about)
             val selected = names.firstOrNull { it.first == subject }?.second
-            Text(if (selected == null) about else "$about · $selected", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(selected ?: stringResource(R.string.about), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             DropdownMenuItem(

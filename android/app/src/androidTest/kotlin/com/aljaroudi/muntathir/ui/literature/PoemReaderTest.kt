@@ -51,7 +51,7 @@ class PoemReaderTest {
         compose.onNodeWithText("The traveller").assertDoesNotExist()
         compose.onNodeWithText("ali-ibn-abi-talib").performClick()
         compose.runOnIdle { assertEquals("ali-ibn-abi-talib", subject) }
-        compose.onNodeWithText("ali-ibn-abi-talib", substring = true).performClick()
+        compose.onNodeWithText("ali-ibn-abi-talib").performClick()
         compose.onNodeWithText(app.getString(R.string.all)).performClick()
         compose.runOnIdle { assertEquals(null, subject) }
     }

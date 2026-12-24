@@ -53,14 +53,12 @@
     <string name="aligned_with_kaaba">已對準克爾白</string>
     <string name="all">全部</string>
     <string name="all_books">所有書籍</string>
-    <string name="all_of">全部</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">請在設定中允許相機存取，以計算叩頭次數。</string>
     <string name="allow_location_access_and_precise_location_in_se">請在設定中允許位置存取和精確位置，以確定朝向。</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">允許存取位置以查看你所在地的禮拜時間。你的位置僅保存在此裝置上。</string>
     <string name="ancestors">祖先</string>
     <string name="announcement_notifications">公告通知</string>
     <string name="answer">回答</string>
-    <string name="any_of">任一</string>
     <string name="app_language">App 語言</string>
     <string name="apple_intelligence_picks_the_key_passages_of_eac">Apple Intelligence會在此裝置上，挑選每個詞根釋義中的重點段落。</string>
     <string name="apple_weather_attribution">Apple Weather 來源資訊</string>
@@ -137,7 +135,6 @@
     <string name="done">完成</string>
     <string name="download">下載</string>
     <string name="download_x">下載%s</string>
-    <string name="download_the_prayer_lessons_and_recitations">下載禮拜課程和誦讀音訊。</string>
     <string name="download_translations_to_read_offline">下載譯本以離線閱讀。</string>
     <string name="downloading">正在下載…</string>
     <string name="downloads">下載項目</string>
@@ -165,7 +162,6 @@
     <string name="figure">人物</string>
     <string name="figures">人物</string>
     <string name="figures_unavailable">人物資料無法使用</string>
-    <string name="filters">篩選</string>
     <string name="final_tashahhud">最後的作證詞</string>
     <string name="find_in_sermon">在講道詞中尋找</string>
     <string name="find_narrations_and_chapters_in_every_book">在所有書籍中查找傳述和章節。</string>
@@ -179,7 +175,6 @@
     <string name="full_siblings">同父同母的兄弟姊妹</string>
     <string name="future_dates_are_estimates_until_the_month_s_moo">未來日期為估計日期，直到該月的新月觀測獲得確認或該月開始。</string>
     <string name="general">一般</string>
-    <string name="general_note">一般註解</string>
     <string name="get_started">開始使用</string>
     <string name="government_announcement">政府公告</string>
     <string name="grading">評級</string>
@@ -259,7 +254,6 @@
     <string name="machine_translations_may_be_inaccurate_refer_to">機器翻譯可能不準確，請以原文為準。</string>
     <string name="maghrib">昏禮</string>
     <string name="maghrib_prayer">昏禮拜功</string>
-    <string name="main_subjects">主要人物</string>
     <string name="manual_month_correction">手動月份修正</string>
     <string name="matches">符合結果</string>
     <string name="midnight">午夜</string>
@@ -283,7 +277,6 @@
     <string name="next_islamic_event">下一個伊斯蘭事件</string>
     <string name="next_prayer_2c9dd3">下一次禮拜</string>
     <string name="next_prayer_time">下一次禮拜時間</string>
-    <string name="next_sermon_match">下一個相符項目</string>
     <string name="next_month">下個月</string>
     <string name="next_prayer">下次禮拜</string>
     <string name="next_prayer_time_and_a_live_countdown">下次禮拜時間及即時倒數計時。</string>
@@ -339,13 +332,11 @@
     <string name="pause">暫停</string>
     <string name="pearl">珍珠</string>
     <string name="people_mentioned">提及的人物</string>
-    <string name="person">人物</string>
     <string name="personal_names">個人名</string>
     <string name="pink">粉紅色</string>
     <string name="place_the_phone_screen_up_with_the_front_camera">將手機螢幕朝上放置，讓前置相機位於叩頭時嘴部位置稍後方，以便臉部遮住相機。</string>
     <string name="play">播放</string>
     <string name="please_try_again">請再試一次。</string>
-    <string name="poets">詩人</string>
     <string name="practice">功修</string>
     <string name="praise">讚詩</string>
     <string name="prayer">禮拜</string>
@@ -367,7 +358,6 @@
     <string name="press_and_hold_a_prayer_time_to_mute_its_alert_o">長按禮拜時間可將其提醒靜音。也可以隱藏選用時間。</string>
     <string name="preview_sound">試聽聲音</string>
     <string name="previous">上一頁</string>
-    <string name="previous_sermon_match">上一個相符項目</string>
     <string name="previous_month">上個月</string>
     <string name="previous_year">上一年</string>
     <string name="prostration">叩頭</string>
@@ -445,7 +435,7 @@
     <string name="shows_today_s_verse_the_same_one_as_the_daily_ay">顯示今日經文，與每日經文小工具相同。</string>
     <string name="siblings">兄弟姊妹</string>
     <string name="silent">靜音</string>
-    <string name="silent_reminders_at_sunset_for_observances_begin">昏禮時靜音提醒今晚開始的紀念日。</string>
+    <string name="silent_reminders_at_maghrib_for_observances_begi">昏禮時靜音提醒今晚開始的紀念日。</string>
     <string name="simplified">簡明譯文</string>
     <string name="sit_after_prostration">叩頭後端坐</string>
     <string name="sit_upright">兩叩之間端坐</string>
@@ -512,7 +502,6 @@
     <string name="today_s_prayer_times">今日禮拜時間</string>
     <string name="today_s_verse_from_the_quran">今天的《古蘭經》經文。</string>
     <string name="today_x">今天：%s</string>
-    <string name="tomorrow_x">明天：%s</string>
     <string name="tonight">今晚</string>
     <string name="tonight_x">今晚：%s</string>
     <string name="too_dark_to_count_reliably">光線太暗，無法準確計數</string>
@@ -577,7 +566,6 @@
     <string name="with_your_left_hand_wipe_the_top_of_your_left_fo">用左手從左腳任一腳趾的趾尖開始，沿腳背擦到腳踝關節。</string>
     <string name="with_your_right_hand_wipe_the_top_of_your_right">用右手從右腳任一腳趾的趾尖開始，沿腳背擦到腳踝關節。</string>
     <string name="with_your_right_palm_wipe_an_area_one_finger_lon">用右手掌在額頭正上方、頭部前四分之一的範圍內，擦拭一塊長一指、寬三指的區域。</string>
-    <string name="word_meaning">詞義</string>
     <string name="words">單字</string>
     <string name="wudhu">小淨</string>
     <string name="yellow">黃色</string>

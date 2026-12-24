@@ -37,4 +37,6 @@
     <string name="other_books">其他書籍</string>
     <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">使用經文或傳述操作選單中的書籤選項來儲存。</string>
     <string name="vertical_layout">縱向版面</string>
+    <string name="next_sermon_match">下一個相符項目</string>
+    <string name="previous_sermon_match">上一個相符項目</string>
 </resources>

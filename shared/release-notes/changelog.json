@@ -409,7 +409,7 @@
     "version": "1.3.0",
     "platforms": [
       "ios",
-      "macos"
+      "android"
     ],
     "notes": {
       "en-US": [
@@ -417,7 +417,9 @@
         "Explore family trees and more detailed profiles in the redesigned Figures section.",
         "See where the chain of narrators ends and the hadith itself begins.",
         "Read poetry in the new Literature section, with notes on words and the people mentioned.",
-        "Search the sermons of Nahj al-Balagha, read them passage by passage, and highlight passages to revisit.",
+        "Read and search the sermons of Nahj al-Balagha.",
+        "Move through a sermon passage by passage.",
+        "Highlight sermon passages and return to them later.",
         "Bug fixes and performance improvements."
       ],
       "ar-SA": [
@@ -425,7 +427,9 @@
         "استكشف النسب وتفاصيل أكثر عن الشخصيات في قسم الشخصيات بحلّته الجديدة.",
         "ميّز بسهولة بين سند الحديث ومتنه بفضل التنسيق الجديد.",
         "اقرأ الشعر في قسم الأدب الجديد، مع شروح للمفردات وللأشخاص المذكورين.",
-        "ابحث في خطب نهج البلاغة، وظلّل ما تودّ الرجوع إليه لاحقًا.",
+        "اقرأ خطب نهج البلاغة وابحث في نصوصها.",
+        "تنقّل في الخطبة مقطعًا مقطعًا.",
+        "ظلّل مقاطع من الخطب وارجع إليها لاحقًا.",
         "إصلاحات للأخطاء وتحسينات في الأداء."
       ],
       "de-DE": [
@@ -433,7 +437,9 @@
         "Entdecke Stammbäume und ausführlichere Profile im neu gestalteten Personenbereich.",
         "Die neue Formatierung hebt den Hadith-Text von der Überliefererkette ab.",
         "Lies Gedichte im neuen Bereich „Literatur“, mit Erläuterungen zu Wörtern und erwähnten Personen.",
-        "Durchsuche die Predigten aus Nahj al-Balagha, lies sie Abschnitt für Abschnitt und markiere Stellen zum späteren Nachlesen.",
+        "Lies und durchsuche die Predigten aus Nahj al-Balagha.",
+        "Gehe eine Predigt Abschnitt für Abschnitt durch.",
+        "Markiere Passagen aus Predigten und kehre später zu ihnen zurück.",
         "Fehlerbehebungen und Leistungsverbesserungen."
       ],
       "es-ES": [
@@ -441,7 +447,9 @@
         "Explora árboles genealógicos y perfiles más detallados en la renovada sección de personajes.",
         "El nuevo formato permite distinguir la cadena de transmisores del texto del hadiz.",
         "Lee poesía en la nueva sección Literatura, con notas sobre palabras y las personas mencionadas.",
-        "Busca en los sermones de Nahj al-Balagha, léelos pasaje a pasaje y resalta los fragmentos que quieras releer.",
+        "Lee los sermones de Nahj al-Balagha y busca en sus textos.",
+        "Recorre un sermón pasaje a pasaje.",
+        "Resalta pasajes de los sermones y vuelve a ellos más tarde.",
         "Correcciones de errores y mejoras de rendimiento."
       ],
       "fa": [
@@ -449,7 +457,9 @@
         "در بخش بازطراحی‌شدهٔ شخصیت‌ها، شجره‌نامه‌ها و شرح‌حال‌های کامل‌تر را ببینید.",
         "با قالب‌بندی تازه، سند حدیث را به‌آسانی از متن آن تشخیص دهید.",
         "در بخش تازهٔ ادبیات شعر بخوانید، همراه با توضیح واژه‌ها و اشخاص یادشده.",
-        "در خطبه‌های نهج‌البلاغه جست‌وجو کنید، آن‌ها را بند به بند بخوانید و بخش‌هایی را برای بازخوانی برجسته کنید.",
+        "خطبه‌های نهج‌البلاغه را بخوانید و در متن آن‌ها جست‌وجو کنید.",
+        "خطبه را بند به بند بخوانید.",
+        "بخش‌هایی از خطبه‌ها را برجسته کنید و بعداً به آن‌ها برگردید.",
         "رفع برخی خطاها و بهبود عملکرد."
       ],
       "fr-FR": [
@@ -457,7 +467,9 @@
         "Explorez les arbres généalogiques et les portraits enrichis de la rubrique Personnages remaniée.",
         "La nouvelle mise en page distingue la chaîne de transmission du texte du hadith.",
         "Lisez de la poésie dans la nouvelle section Littérature, avec des notes sur les mots et les personnes mentionnées.",
-        "Recherchez des passages dans les sermons du Nahj al-Balagha, lisez-les passage par passage et surlignez les extraits à relire.",
+        "Lisez les sermons du Nahj al-Balagha et recherchez des passages dans leur texte.",
+        "Parcourez un sermon passage par passage.",
+        "Surlignez des passages de sermons et retrouvez-les plus tard.",
         "Corrections de bugs et améliorations des performances."
       ],
       "id": [
@@ -465,7 +477,9 @@
         "Jelajahi silsilah dan profil yang lebih lengkap di bagian Tokoh dengan tampilan baru.",
         "Format baru memudahkan Anda membedakan sanad dari matan hadis.",
         "Baca puisi di bagian Sastra yang baru, dengan catatan tentang kata dan tokoh yang disebut.",
-        "Cari teks dalam khotbah Nahjul Balaghah, baca bagian demi bagian, dan sorot kutipan untuk dibaca kembali.",
+        "Baca dan telusuri teks khotbah Nahjul Balaghah.",
+        "Telusuri khotbah bagian demi bagian.",
+        "Sorot bagian khotbah dan buka kembali nanti.",
         "Perbaikan bug dan peningkatan kinerja."
       ],
       "it": [
@@ -473,7 +487,9 @@
         "Esplora gli alberi genealogici e i profili più dettagliati nella rinnovata sezione Personaggi.",
         "La nuova impaginazione distingue la catena dei trasmettitori dal testo dell’hadith.",
         "Leggi poesie nella nuova sezione Letteratura, con note sulle parole e sulle persone citate.",
-        "Cerca nei sermoni del Nahj al-Balagha, leggili un brano alla volta ed evidenzia i passi da rileggere.",
+        "Leggi i sermoni del Nahj al-Balagha e cerca nel testo.",
+        "Scorri un sermone passo dopo passo.",
+        "Evidenzia passi dei sermoni e ritrovali in seguito.",
         "Correzioni di bug e miglioramenti delle prestazioni."
       ],
       "ja": [
@@ -481,7 +497,9 @@
         "一新した人物紹介で、家系図やより詳しい人物情報を確認できます。",
         "伝承者の連鎖とハディース本文の区切りが見やすくなりました。",
         "新しい「文学」セクションで、語句や登場人物の注釈とともに詩を読めます。",
-        "『ナフジュ・アル・バラーガ』の説教を検索し、一節ずつ読み進め、後で読み返したい箇所をハイライトできます。",
+        "『ナフジュ・アル・バラーガ』の説教を読み、本文を検索できます。",
+        "説教を一節ずつ読み進められます。",
+        "説教の一節をハイライトして、後で読み返せます。",
         "不具合の修正とパフォーマンスの改善。"
       ],
       "ms": [
@@ -489,7 +507,9 @@
         "Terokai salasilah dan profil yang lebih terperinci dalam bahagian Tokoh yang berwajah baharu.",
         "Format baharu memudahkan anda membezakan sanad daripada matan hadis.",
         "Baca puisi dalam bahagian Sastera yang baharu, dengan nota tentang perkataan dan tokoh yang disebut.",
-        "Cari teks dalam khutbah Nahjul Balaghah, baca petikan demi petikan dan serlahkan bahagian untuk dibaca semula.",
+        "Baca dan cari teks khutbah dalam Nahjul Balaghah.",
+        "Terokai khutbah petikan demi petikan.",
+        "Serlahkan petikan khutbah dan kembali kepadanya kemudian.",
         "Pembetulan pepijat dan peningkatan prestasi."
       ],
       "ru": [
@@ -497,7 +517,9 @@
         "В обновлённом разделе персоналий появились родословные и более подробные биографии.",
         "Новое оформление помогает отличить цепочку передатчиков от текста хадиса.",
         "Читайте поэзию в новом разделе «Литература» с пояснениями к словам и упомянутым людям.",
-        "Ищите по тексту проповедей из «Нахдж аль-Балага», читайте их по частям и выделяйте отрывки, чтобы перечитать их позже.",
+        "Читайте проповеди из «Нахдж аль-Балага» и ищите по их тексту.",
+        "Переходите по проповеди от отрывка к отрывку.",
+        "Выделяйте отрывки проповедей и возвращайтесь к ним позже.",
         "Исправлены ошибки и повышена производительность."
       ],
       "tr": [
@@ -505,7 +527,9 @@
         "Yenilenen Kişiler bölümünde soy ağaçlarını ve daha ayrıntılı profilleri inceleyin.",
         "Yeni düzen sayesinde hadisin senedini metninden kolayca ayırt edin.",
         "Yeni Edebiyat bölümünde, sözcüklere ve adı geçen kişilere dair notlarla şiir okuyun.",
-        "Nehcü’l-Belâğa hutbelerinde arama yapın, hutbeleri bölüm bölüm okuyun ve tekrar okumak istediğiniz kısımları vurgulayın.",
+        "Nehcü’l-Belâğa hutbelerini okuyun ve metinlerinde arama yapın.",
+        "Bir hutbede bölüm bölüm ilerleyin.",
+        "Hutbe bölümlerini vurgulayın ve sonra onlara dönün.",
         "Hatalar giderildi ve performans iyileştirildi."
       ],
       "ur-PK": [
@@ -513,7 +537,9 @@
         "شخصیات کے نئے انداز میں شجرۂ نسب اور مزید تفصیلی تعارف دیکھیں۔",
         "نئی ترتیب سے حدیث کی سند اور متن میں فرق کرنا آسان ہو گیا ہے۔",
         "ادب کے نئے حصے میں شاعری پڑھیں، الفاظ اور مذکورہ شخصیات کی تشریحات کے ساتھ۔",
-        "نہج البلاغہ کے خطبات میں تلاش کریں، انہیں حصہ بہ حصہ پڑھیں اور دوبارہ پڑھنے کے لیے اقتباسات نمایاں کریں۔",
+        "نہج البلاغہ کے خطبات پڑھیں اور ان کے متن میں تلاش کریں۔",
+        "خطبے کو اقتباس بہ اقتباس پڑھیں۔",
+        "خطبات کے اقتباسات نمایاں کریں اور بعد میں ان کی طرف لوٹیں۔",
         "خامیاں دور کی گئی ہیں اور کارکردگی بہتر ہوئی ہے۔"
       ],
       "zh-Hans": [
@@ -521,7 +547,9 @@
         "在改版后的“人物”版块查看家谱和更详细的人物介绍。",
         "新版排版让圣训的传述链和正文更容易区分。",
         "在新的“文学”版块阅读诗歌，并查看词语和所提人物的注释。",
-        "搜索《辞章之道》中的讲道，逐段阅读并高亮标记想要重读的段落。",
+        "阅读《辞章之道》中的演讲并搜索全文。",
+        "逐段浏览讲道词。",
+        "高亮标记讲道段落，方便日后重读。",
         "修复了部分问题并提升了性能。"
       ],
       "zh-Hant": [
@@ -529,106 +557,10 @@
         "在改版後的「人物」專區查看家譜和更詳細的人物介紹。",
         "新版排版讓聖訓的傳述鏈和正文更容易區分。",
         "在全新的「文學」專區閱讀詩歌，並查看詞語和所提人物的註解。",
-        "搜尋《辭章之道》中的講道，逐段閱讀並標示想要重讀的段落。",
-        "修正了部分問題並提升效能。"
-      ]
-    }
-  },
-  {
-    "version": "1.3.0",
-    "platforms": [
-      "android"
-    ],
-    "notes": {
-      "en-US": [
-        "Read poetry in the new Literature section, with notes on words and the people mentioned.",
-        "Read and search the sermons of Nahj al-Balagha.",
-        "Move through a sermon passage by passage.",
-        "Highlight sermon passages and return to them later."
-      ],
-      "ar-SA": [
-        "اقرأ الشعر في قسم الأدب الجديد، مع شروح للمفردات وللأشخاص المذكورين.",
-        "اقرأ خطب نهج البلاغة وابحث في نصوصها.",
-        "تنقّل في الخطبة مقطعًا مقطعًا.",
-        "ظلّل مقاطع من الخطب وارجع إليها لاحقًا."
-      ],
-      "de-DE": [
-        "Lies Gedichte im neuen Bereich „Literatur“, mit Erläuterungen zu Wörtern und erwähnten Personen.",
-        "Lies und durchsuche die Predigten aus Nahj al-Balagha.",
-        "Gehe eine Predigt Abschnitt für Abschnitt durch.",
-        "Markiere Passagen aus Predigten und kehre später zu ihnen zurück."
-      ],
-      "es-ES": [
-        "Lee poesía en la nueva sección Literatura, con notas sobre palabras y las personas mencionadas.",
-        "Lee los sermones de Nahj al-Balagha y busca en sus textos.",
-        "Recorre un sermón pasaje a pasaje.",
-        "Resalta pasajes de los sermones y vuelve a ellos más tarde."
-      ],
-      "fa": [
-        "در بخش تازهٔ ادبیات شعر بخوانید، همراه با توضیح واژه‌ها و اشخاص یادشده.",
-        "خطبه‌های نهج‌البلاغه را بخوانید و در متن آن‌ها جست‌وجو کنید.",
-        "خطبه را بند به بند بخوانید.",
-        "بخش‌هایی از خطبه‌ها را برجسته کنید و بعداً به آن‌ها برگردید."
-      ],
-      "fr-FR": [
-        "Lisez de la poésie dans la nouvelle section Littérature, avec des notes sur les mots et les personnes mentionnées.",
-        "Lisez les sermons du Nahj al-Balagha et recherchez des passages dans leur texte.",
-        "Parcourez un sermon passage par passage.",
-        "Surlignez des passages de sermons et retrouvez-les plus tard."
-      ],
-      "id": [
-        "Baca puisi di bagian Sastra yang baru, dengan catatan tentang kata dan tokoh yang disebut.",
-        "Baca dan telusuri teks khotbah Nahjul Balaghah.",
-        "Telusuri khotbah bagian demi bagian.",
-        "Sorot bagian khotbah dan buka kembali nanti."
-      ],
-      "it": [
-        "Leggi poesie nella nuova sezione Letteratura, con note sulle parole e sulle persone citate.",
-        "Leggi i sermoni del Nahj al-Balagha e cerca nel testo.",
-        "Scorri un sermone passo dopo passo.",
-        "Evidenzia passi dei sermoni e ritrovali in seguito."
-      ],
-      "ja": [
-        "新しい「文学」セクションで、語句や登場人物の注釈とともに詩を読めます。",
-        "『ナフジュ・アル・バラーガ』の説教を読み、本文を検索できます。",
-        "説教を一節ずつ読み進められます。",
-        "説教の一節をハイライトして、後で読み返せます。"
-      ],
-      "ms": [
-        "Baca puisi dalam bahagian Sastera yang baharu, dengan nota tentang perkataan dan tokoh yang disebut.",
-        "Baca dan cari teks khutbah dalam Nahjul Balaghah.",
-        "Terokai khutbah petikan demi petikan.",
-        "Serlahkan petikan khutbah dan kembali kepadanya kemudian."
-      ],
-      "ru": [
-        "Читайте поэзию в новом разделе «Литература» с пояснениями к словам и упомянутым людям.",
-        "Читайте проповеди из «Нахдж аль-Балага» и ищите по их тексту.",
-        "Переходите по проповеди от отрывка к отрывку.",
-        "Выделяйте отрывки проповедей и возвращайтесь к ним позже."
-      ],
-      "tr": [
-        "Yeni Edebiyat bölümünde, sözcüklere ve adı geçen kişilere dair notlarla şiir okuyun.",
-        "Nehcü’l-Belâğa hutbelerini okuyun ve metinlerinde arama yapın.",
-        "Bir hutbede bölüm bölüm ilerleyin.",
-        "Hutbe bölümlerini vurgulayın ve sonra onlara dönün."
-      ],
-      "ur-PK": [
-        "ادب کے نئے حصے میں شاعری پڑھیں، الفاظ اور مذکورہ شخصیات کی تشریحات کے ساتھ۔",
-        "نہج البلاغہ کے خطبات پڑھیں اور ان کے متن میں تلاش کریں۔",
-        "خطبے کو اقتباس بہ اقتباس پڑھیں۔",
-        "خطبات کے اقتباسات نمایاں کریں اور بعد میں ان کی طرف لوٹیں۔"
-      ],
-      "zh-Hans": [
-        "在新的“文学”版块阅读诗歌，并查看词语和所提人物的注释。",
-        "阅读《辞章之道》中的演讲并搜索全文。",
-        "逐段浏览讲道词。",
-        "高亮标记讲道段落，方便日后重读。"
-      ],
-      "zh-Hant": [
-        "在全新的「文學」專區閱讀詩歌，並查看詞語和所提人物的註解。",
         "閱讀《辭章之道》中的演講並搜尋全文。",
         "逐段瀏覽講道詞。",
-        "標示講道段落，方便日後重讀。"
+        "標示講道段落，方便日後重讀。",
+        "修正了部分問題並提升效能。"
       ]
     }
   }

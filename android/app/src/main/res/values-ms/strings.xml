@@ -53,14 +53,12 @@
     <string name="aligned_with_kaaba">Menghadap Kaabah</string>
     <string name="all">Semua</string>
     <string name="all_books">Semua Kitab</string>
-    <string name="all_of">Semua</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">Benarkan akses kamera dalam Tetapan untuk mengira sujud.</string>
     <string name="allow_location_access_and_precise_location_in_se">Benarkan akses lokasi dan Lokasi Tepat dalam Tetapan untuk mencari kiblat.</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">Benarkan akses lokasi untuk melihat waktu solat di tempat anda. Lokasi anda kekal pada peranti ini.</string>
     <string name="ancestors">Leluhur</string>
     <string name="announcement_notifications">Pemberitahuan pengumuman</string>
     <string name="answer">Jawapan</string>
-    <string name="any_of">Mana-mana</string>
     <string name="app_language">Bahasa aplikasi</string>
     <string name="apple_intelligence_picks_the_key_passages_of_eac">Apple Intelligence memilih petikan utama bagi definisi setiap akar kata pada peranti ini.</string>
     <string name="apple_weather_attribution">Atribusi Apple Weather</string>
@@ -137,7 +135,6 @@
     <string name="done">Selesai</string>
     <string name="download">Muat turun</string>
     <string name="download_x">Muat turun %s</string>
-    <string name="download_the_prayer_lessons_and_recitations">Muat turun pelajaran solat dan bacaan.</string>
     <string name="download_translations_to_read_offline">Muat turun terjemahan untuk bacaan luar talian.</string>
     <string name="downloading">Memuat turun…</string>
     <string name="downloads">Muat turun</string>
@@ -165,7 +162,6 @@
     <string name="figure">Tokoh</string>
     <string name="figures">Tokoh</string>
     <string name="figures_unavailable">Data tokoh tidak tersedia</string>
-    <string name="filters">Penapis</string>
     <string name="final_tashahhud">Tasyahud akhir</string>
     <string name="find_in_sermon">Cari dalam khutbah</string>
     <string name="find_narrations_and_chapters_in_every_book">Cari riwayat dan bab dalam semua kitab.</string>
@@ -179,7 +175,6 @@
     <string name="full_siblings">Adik-beradik kandung</string>
     <string name="future_dates_are_estimates_until_the_month_s_moo">Tarikh akan datang ialah anggaran sehingga cerapan anak bulan disahkan atau bulan tersebut bermula.</string>
     <string name="general">Umum</string>
-    <string name="general_note">Nota umum</string>
     <string name="get_started">Bermula</string>
     <string name="government_announcement">Pengumuman kerajaan</string>
     <string name="grading">Penilaian</string>
@@ -259,7 +254,6 @@
     <string name="machine_translations_may_be_inaccurate_refer_to">Terjemahan mesin mungkin tidak tepat; sila rujuk teks asal.</string>
     <string name="maghrib">Maghrib</string>
     <string name="maghrib_prayer">Solat Maghrib</string>
-    <string name="main_subjects">Tokoh utama</string>
     <string name="manual_month_correction">Pembetulan bulan manual</string>
     <string name="matches">Padanan</string>
     <string name="midnight">Tengah malam</string>
@@ -283,7 +277,6 @@
     <string name="next_islamic_event">Peristiwa Islam Seterusnya</string>
     <string name="next_prayer_2c9dd3">Solat Seterusnya</string>
     <string name="next_prayer_time">Waktu Solat Seterusnya</string>
-    <string name="next_sermon_match">Padanan seterusnya</string>
     <string name="next_month">Bulan seterusnya</string>
     <string name="next_prayer">Solat seterusnya</string>
     <string name="next_prayer_time_and_a_live_countdown">Waktu solat seterusnya dan kiraan detik langsung.</string>
@@ -339,13 +332,11 @@
     <string name="pause">Jeda</string>
     <string name="pearl">Mutiara</string>
     <string name="people_mentioned">Individu yang disebut</string>
-    <string name="person">Individu</string>
     <string name="personal_names">Nama peribadi</string>
     <string name="pink">Merah jambu</string>
     <string name="place_the_phone_screen_up_with_the_front_camera">Letakkan telefon dengan skrin menghadap ke atas, dengan kamera hadapan tepat di belakang kedudukan mulut semasa sujud supaya wajah menutupinya.</string>
     <string name="play">Mainkan</string>
     <string name="please_try_again">Sila cuba lagi.</string>
-    <string name="poets">Penyair</string>
     <string name="practice">Amalan</string>
     <string name="praise">Pujian</string>
     <string name="prayer">Solat</string>
@@ -367,7 +358,6 @@
     <string name="press_and_hold_a_prayer_time_to_mute_its_alert_o">Tekan dan tahan waktu solat untuk membisukan maklumannya. Waktu pilihan juga boleh disembunyikan.</string>
     <string name="preview_sound">Pratonton bunyi</string>
     <string name="previous">Sebelumnya</string>
-    <string name="previous_sermon_match">Padanan sebelumnya</string>
     <string name="previous_month">Bulan sebelumnya</string>
     <string name="previous_year">Tahun sebelumnya</string>
     <string name="prostration">Sujud</string>
@@ -445,7 +435,7 @@
     <string name="shows_today_s_verse_the_same_one_as_the_daily_ay">Memaparkan ayat hari ini, sama seperti widget Ayat Harian.</string>
     <string name="siblings">Adik-beradik</string>
     <string name="silent">Senyap</string>
-    <string name="silent_reminders_at_sunset_for_observances_begin">Peringatan senyap ketika Maghrib untuk peristiwa yang bermula malam ini.</string>
+    <string name="silent_reminders_at_maghrib_for_observances_begi">Peringatan senyap ketika Maghrib untuk peristiwa yang bermula malam ini.</string>
     <string name="simplified">Ringkas</string>
     <string name="sit_after_prostration">Duduk selepas sujud</string>
     <string name="sit_upright">Duduk antara dua sujud</string>
@@ -512,7 +502,6 @@
     <string name="today_s_prayer_times">Waktu Solat Hari Ini</string>
     <string name="today_s_verse_from_the_quran">Ayat al-Quran hari ini.</string>
     <string name="today_x">Hari ini: %s</string>
-    <string name="tomorrow_x">Esok: %s</string>
     <string name="tonight">Malam ini</string>
     <string name="tonight_x">Malam ini: %s</string>
     <string name="too_dark_to_count_reliably">Terlalu gelap untuk mengira dengan tepat</string>
@@ -577,7 +566,6 @@
     <string name="with_your_left_hand_wipe_the_top_of_your_left_fo">Dengan tangan kiri, sapu bahagian atas kaki kiri dari hujung salah satu jari kaki, melintasi lengkung di atas kaki hingga ke sendi buku lali.</string>
     <string name="with_your_right_hand_wipe_the_top_of_your_right">Dengan tangan kanan, sapu bahagian atas kaki kanan dari hujung salah satu jari kaki, melintasi lengkung di atas kaki hingga ke sendi buku lali.</string>
     <string name="with_your_right_palm_wipe_an_area_one_finger_lon">Dengan tapak tangan kanan, sapu kawasan sepanjang satu jari dan selebar tiga jari dalam suku hadapan kepala, betul-betul di atas dahi.</string>
-    <string name="word_meaning">Makna perkataan</string>
     <string name="words">Perkataan</string>
     <string name="wudhu">Wuduk</string>
     <string name="yellow">Kuning</string>

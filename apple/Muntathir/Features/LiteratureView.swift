@@ -138,7 +138,7 @@ struct LiteratureView: View {
                 }
             } label: {
                 if let subject, let name = names[subject] {
-                    Text(verbatim: String(localized: "About") + " · " + name)
+                    Text(verbatim: name)
                 } else {
                     Text("About")
                 }

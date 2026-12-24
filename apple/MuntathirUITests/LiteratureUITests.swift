@@ -13,8 +13,10 @@ final class LiteratureUITests: XCTestCase {
         XCTAssertTrue(filter.waitForExistence(timeout: 5))
         filter.tap()
         XCTAssertFalse(app.buttons["The traveller"].exists)
-        app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Ali'")).firstMatch.tap()
-        XCTAssertTrue(filter.label.contains("Ali"))
+        let option = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Ali'")).firstMatch
+        let name = option.label
+        option.tap()
+        XCTAssertEqual(filter.label, name)
         app.buttons["Praise"].firstMatch.tap()
         XCTAssertTrue(app.staticTexts["No results"].waitForExistence(timeout: 5))
         XCTAssertEqual(filter.label, "About")

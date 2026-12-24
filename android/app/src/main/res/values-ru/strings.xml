@@ -77,14 +77,12 @@
     <string name="aligned_with_kaaba">Направлено к Каабе</string>
     <string name="all">Все</string>
     <string name="all_books">Все книги</string>
-    <string name="all_of">Все</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">Разрешите доступ к камере в настройках для подсчёта земных поклонов.</string>
     <string name="allow_location_access_and_precise_location_in_se">Разрешите доступ к геопозиции и точную геопозицию в настройках, чтобы найти киблу.</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">Разрешите доступ к геопозиции, чтобы видеть время молитв там, где вы находитесь. Геопозиция остаётся на этом устройстве.</string>
     <string name="ancestors">Предки</string>
     <string name="announcement_notifications">Уведомления об объявлениях</string>
     <string name="answer">Ответ</string>
-    <string name="any_of">Любой</string>
     <string name="app_language">Язык приложения</string>
     <string name="apple_intelligence_picks_the_key_passages_of_eac">Apple Intelligence выбирает ключевые фрагменты определений каждого корня на этом устройстве.</string>
     <string name="apple_weather_attribution">Сведения об источнике Apple Weather</string>
@@ -161,7 +159,6 @@
     <string name="done">Готово</string>
     <string name="download">Скачать</string>
     <string name="download_x">Загрузить %s</string>
-    <string name="download_the_prayer_lessons_and_recitations">Скачайте уроки намаза и чтения.</string>
     <string name="download_translations_to_read_offline">Скачайте переводы для чтения без интернета.</string>
     <string name="downloading">Загрузка…</string>
     <string name="downloads">Загрузки</string>
@@ -189,7 +186,6 @@
     <string name="figure">Личность</string>
     <string name="figures">Личности</string>
     <string name="figures_unavailable">Данные недоступны</string>
-    <string name="filters">Фильтры</string>
     <string name="final_tashahhud">Заключительный ташаххуд</string>
     <string name="find_in_sermon">Найти в проповеди</string>
     <string name="find_narrations_and_chapters_in_every_book">Находите предания и главы во всех книгах.</string>
@@ -203,7 +199,6 @@
     <string name="full_siblings">Полнородные братья и сёстры</string>
     <string name="future_dates_are_estimates_until_the_month_s_moo">Будущие даты являются приблизительными до подтверждения наблюдения лунного серпа или начала месяца.</string>
     <string name="general">Основные</string>
-    <string name="general_note">Общее примечание</string>
     <string name="get_started">Начать</string>
     <string name="government_announcement">Правительственное объявление</string>
     <string name="grading">Оценка достоверности</string>
@@ -283,7 +278,6 @@
     <string name="machine_translations_may_be_inaccurate_refer_to">Машинный перевод может быть неточным, сверяйтесь с оригиналом.</string>
     <string name="maghrib">Магриб</string>
     <string name="maghrib_prayer">Намаз магриб</string>
-    <string name="main_subjects">Главные лица</string>
     <string name="manual_month_correction">Ручная корректировка месяца</string>
     <string name="matches">Совпадения</string>
     <string name="midnight">Полночь</string>
@@ -307,7 +301,6 @@
     <string name="next_islamic_event">Следующее исламское событие</string>
     <string name="next_prayer_2c9dd3">Следующий намаз</string>
     <string name="next_prayer_time">Время следующего намаза</string>
-    <string name="next_sermon_match">Следующее совпадение</string>
     <string name="next_month">Следующий месяц</string>
     <string name="next_prayer">Следующий намаз</string>
     <string name="next_prayer_time_and_a_live_countdown">Время следующего намаза и текущий обратный отсчёт.</string>
@@ -363,13 +356,11 @@
     <string name="pause">Приостановить</string>
     <string name="pearl">Жемчужный</string>
     <string name="people_mentioned">Упомянутые люди</string>
-    <string name="person">Человек</string>
     <string name="personal_names">Личные имена</string>
     <string name="pink">Розовый</string>
     <string name="place_the_phone_screen_up_with_the_front_camera">Положите телефон экраном вверх так, чтобы передняя камера находилась чуть позади положения рта при земном поклоне и лицо закрывало её.</string>
     <string name="play">Воспроизвести</string>
     <string name="please_try_again">Повторите попытку.</string>
-    <string name="poets">Поэты</string>
     <string name="practice">Практика</string>
     <string name="praise">Восхваления</string>
     <string name="prayer">Молитва</string>
@@ -391,7 +382,6 @@
     <string name="press_and_hold_a_prayer_time_to_mute_its_alert_o">Нажмите и удерживайте время молитвы, чтобы отключить её уведомление. Необязательные времена можно также скрыть.</string>
     <string name="preview_sound">Прослушать звук</string>
     <string name="previous">Назад</string>
-    <string name="previous_sermon_match">Предыдущее совпадение</string>
     <string name="previous_month">Предыдущий месяц</string>
     <string name="previous_year">Предыдущий год</string>
     <string name="prostration">Земной поклон</string>
@@ -469,7 +459,7 @@
     <string name="shows_today_s_verse_the_same_one_as_the_daily_ay">Показывает аят дня, тот же, что и в виджете «Аят дня».</string>
     <string name="siblings">Братья и сёстры</string>
     <string name="silent">Без звука</string>
-    <string name="silent_reminders_at_sunset_for_observances_begin">Беззвучные напоминания во время магриба о памятных датах, начинающихся сегодня вечером.</string>
+    <string name="silent_reminders_at_maghrib_for_observances_begi">Беззвучные напоминания во время магриба о памятных датах, начинающихся сегодня вечером.</string>
     <string name="simplified">Упрощённый</string>
     <string name="sit_after_prostration">Сядьте после поклона</string>
     <string name="sit_upright">Сядьте между поклонами</string>
@@ -536,7 +526,6 @@
     <string name="today_s_prayer_times">Время намазов на сегодня</string>
     <string name="today_s_verse_from_the_quran">Сегодняшний аят из Корана.</string>
     <string name="today_x">Сегодня: %s</string>
-    <string name="tomorrow_x">Завтра: %s</string>
     <string name="tonight">Сегодня вечером</string>
     <string name="tonight_x">Сегодня вечером: %s</string>
     <string name="too_dark_to_count_reliably">Слишком темно для точного подсчёта</string>
@@ -601,7 +590,6 @@
     <string name="with_your_left_hand_wipe_the_top_of_your_left_fo">Левой рукой протрите верхнюю сторону левой стопы от кончика одного из пальцев через подъём стопы до голеностопного сустава.</string>
     <string name="with_your_right_hand_wipe_the_top_of_your_right">Правой рукой протрите верхнюю сторону правой стопы от кончика одного из пальцев через подъём стопы до голеностопного сустава.</string>
     <string name="with_your_right_palm_wipe_an_area_one_finger_lon">Правой ладонью протрите участок длиной в один палец и шириной в три пальца в передней четверти головы, чуть выше лба.</string>
-    <string name="word_meaning">Значение слова</string>
     <string name="words">Слова</string>
     <string name="wudhu">Малое омовение</string>
     <string name="yellow">Жёлтый</string>

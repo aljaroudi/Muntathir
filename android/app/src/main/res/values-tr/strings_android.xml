@@ -37,4 +37,6 @@
     <string name="other_books">Diğer kitaplar</string>
     <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">Kaydetmek için ayet veya rivayetin işlem menüsündeki yer imi seçeneğini kullanın.</string>
     <string name="vertical_layout">Dikey düzen</string>
+    <string name="next_sermon_match">Sonraki eşleşme</string>
+    <string name="previous_sermon_match">Önceki eşleşme</string>
 </resources>

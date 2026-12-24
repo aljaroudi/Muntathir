@@ -37,4 +37,6 @@
     <string name="other_books">Kitab lainnya</string>
     <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">Gunakan opsi penanda pada tindakan ayat atau riwayat untuk menyimpannya.</string>
     <string name="vertical_layout">Tata letak vertikal</string>
+    <string name="next_sermon_match">Hasil berikutnya</string>
+    <string name="previous_sermon_match">Hasil sebelumnya</string>
 </resources>

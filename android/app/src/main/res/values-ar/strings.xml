@@ -93,14 +93,12 @@
     <string name="aligned_with_kaaba">باتجاه الكعبة</string>
     <string name="all">الكل</string>
     <string name="all_books">جميع الكتب</string>
-    <string name="all_of">جميع</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">اسمح بالوصول إلى الكاميرا في الإعدادات لعدّ السجدات.</string>
     <string name="allow_location_access_and_precise_location_in_se">اسمح بالوصول إلى الموقع والموقع الدقيق في الإعدادات لتحديد القبلة.</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">اسمح بالوصول إلى الموقع لعرض أوقات الصلاة في مكانك. يبقى موقعك على هذا الجهاز.</string>
     <string name="ancestors">الأسلاف</string>
     <string name="announcement_notifications">تنبيهات الإعلانات</string>
     <string name="answer">الجواب</string>
-    <string name="any_of">أيّ من</string>
     <string name="app_language">لغة التطبيق</string>
     <string name="apple_intelligence_picks_the_key_passages_of_eac">تختار Apple Intelligence أهم المقاطع من تعريفات كل جذر على هذا الجهاز.</string>
     <string name="apple_weather_attribution">مصادر بيانات طقس Apple</string>
@@ -177,7 +175,6 @@
     <string name="done">تم</string>
     <string name="download">تنزيل</string>
     <string name="download_x">تنزيل %s</string>
-    <string name="download_the_prayer_lessons_and_recitations">نزّل دروس الصلاة والتلاوات.</string>
     <string name="download_translations_to_read_offline">نزّل الترجمات للقراءة دون اتصال.</string>
     <string name="downloading">جارٍ التنزيل…</string>
     <string name="downloads">التنزيلات</string>
@@ -205,7 +202,6 @@
     <string name="figure">شخصية</string>
     <string name="figures">الشخصيات</string>
     <string name="figures_unavailable">الشخصيات غير متاحة</string>
-    <string name="filters">التصفية</string>
     <string name="final_tashahhud">التشهّد الأخير</string>
     <string name="find_in_sermon">البحث في الخطبة</string>
     <string name="find_narrations_and_chapters_in_every_book">ابحث عن الروايات والأبواب في جميع الكتب.</string>
@@ -219,7 +215,6 @@
     <string name="full_siblings">الإخوة الأشقاء</string>
     <string name="future_dates_are_estimates_until_the_month_s_moo">التواريخ المستقبلية تقديرية حتى تثبت رؤية هلال الشهر أو يبدأ الشهر.</string>
     <string name="general">عام</string>
-    <string name="general_note">ملاحظة عامة</string>
     <string name="get_started">ابدأ</string>
     <string name="government_announcement">إعلان حكومي</string>
     <string name="grading">التخريج والحكم</string>
@@ -299,7 +294,6 @@
     <string name="machine_translations_may_be_inaccurate_refer_to">قد تكون الترجمات الآلية غير دقيقة، يرجى الرجوع إلى النص الأصلي.</string>
     <string name="maghrib">المغرب</string>
     <string name="maghrib_prayer">صلاة المغرب</string>
-    <string name="main_subjects">المعنيّون بالقصيدة</string>
     <string name="manual_month_correction">تعديل يدوي للشهر</string>
     <string name="matches">النتائج المطابقة</string>
     <string name="midnight">منتصف الليل</string>
@@ -323,7 +317,6 @@
     <string name="next_islamic_event">المناسبة الإسلامية القادمة</string>
     <string name="next_prayer_2c9dd3">الصلاة القادمة</string>
     <string name="next_prayer_time">وقت الصلاة القادمة</string>
-    <string name="next_sermon_match">النتيجة التالية</string>
     <string name="next_month">الشهر التالي</string>
     <string name="next_prayer">الصلاة القادمة</string>
     <string name="next_prayer_time_and_a_live_countdown">وقت الصلاة القادمة وعد تنازلي مباشر.</string>
@@ -379,13 +372,11 @@
     <string name="pause">إيقاف مؤقت</string>
     <string name="pearl">لؤلؤي</string>
     <string name="people_mentioned">الأشخاص المذكورون</string>
-    <string name="person">شخص</string>
     <string name="personal_names">الأسماء الشخصية</string>
     <string name="pink">وردي</string>
     <string name="place_the_phone_screen_up_with_the_front_camera">ضع الهاتف والشاشة للأعلى، بحيث تكون الكاميرا الأمامية خلف موضع فمك قليلًا أثناء السجود ليغطيها وجهك.</string>
     <string name="play">تشغيل</string>
     <string name="please_try_again">يرجى المحاولة مرة أخرى.</string>
-    <string name="poets">الشعراء</string>
     <string name="practice">العبادة</string>
     <string name="praise">مدح</string>
     <string name="prayer">الصلاة</string>
@@ -407,7 +398,6 @@
     <string name="press_and_hold_a_prayer_time_to_mute_its_alert_o">اضغط مطولًا على وقت الصلاة لكتم تنبيهه. يمكنك أيضًا إخفاء الأوقات الاختيارية.</string>
     <string name="preview_sound">معاينة الصوت</string>
     <string name="previous">السابق</string>
-    <string name="previous_sermon_match">النتيجة السابقة</string>
     <string name="previous_month">الشهر السابق</string>
     <string name="previous_year">السنة السابقة</string>
     <string name="prostration">سجدة</string>
@@ -485,7 +475,7 @@
     <string name="shows_today_s_verse_the_same_one_as_the_daily_ay">يعرض آية اليوم، وهي نفسها في أداة آية اليوم.</string>
     <string name="siblings">الإخوة والأخوات</string>
     <string name="silent">صامت</string>
-    <string name="silent_reminders_at_sunset_for_observances_begin">تذكيرات صامتة عند المغرب بالمناسبات التي تبدأ هذا المساء.</string>
+    <string name="silent_reminders_at_maghrib_for_observances_begi">تذكيرات صامتة عند المغرب بالمناسبات التي تبدأ هذا المساء.</string>
     <string name="simplified">مبسّطة</string>
     <string name="sit_after_prostration">الجلوس بعد السجود</string>
     <string name="sit_upright">الجلوس بين السجدتين</string>
@@ -552,7 +542,6 @@
     <string name="today_s_prayer_times">أوقات الصلاة اليوم</string>
     <string name="today_s_verse_from_the_quran">آية اليوم من القرآن الكريم.</string>
     <string name="today_x">اليوم: %s</string>
-    <string name="tomorrow_x">غدًا: %s</string>
     <string name="tonight">الليلة</string>
     <string name="tonight_x">الليلة: %s</string>
     <string name="too_dark_to_count_reliably">الإضاءة ضعيفة جدًا للعد بدقة</string>
@@ -617,7 +606,6 @@
     <string name="with_your_left_hand_wipe_the_top_of_your_left_fo">امسح بيدك اليسرى ظاهر قدمك اليسرى من طرف أحد الأصابع مرورًا بقبّة القدم إلى مفصل الساق والقدم.</string>
     <string name="with_your_right_hand_wipe_the_top_of_your_right">امسح بيدك اليمنى ظاهر قدمك اليمنى من طرف أحد الأصابع مرورًا بقبّة القدم إلى مفصل الساق والقدم.</string>
     <string name="with_your_right_palm_wipe_an_area_one_finger_lon">امسح بباطن كفك اليمنى جزءًا من الربع الأمامي من رأسك فوق الجبهة مباشرةً، بطول إصبع وعرض ثلاثة أصابع.</string>
-    <string name="word_meaning">معنى الكلمة</string>
     <string name="words">الكلمات</string>
     <string name="wudhu">الوضوء</string>
     <string name="yellow">أصفر</string>

@@ -342,7 +342,7 @@ fun SettingsScreen(
                     if (on) enable(AlertTarget.Events, null) else viewModel.setEvents(false)
                 }
             }
-            item { SectionFooter(stringResource(R.string.silent_reminders_at_sunset_for_observances_begin)) }
+            item { SectionFooter(stringResource(R.string.silent_reminders_at_maghrib_for_observances_begi)) }
 
             item { LinkRow(stringResource(R.string.sources_and_licenses), links.onCredits, "settings-credits") }
         }

@@ -61,14 +61,12 @@
     <string name="aligned_with_kaaba">Aligné vers la Kaaba</string>
     <string name="all">Tous</string>
     <string name="all_books">Tous les livres</string>
-    <string name="all_of">Toutes</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">Autorisez l’accès à la caméra dans Réglages pour compter les prosternations.</string>
     <string name="allow_location_access_and_precise_location_in_se">Autorisez l’accès à la position et la position exacte dans Réglages pour trouver la Qibla.</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">Autorisez l’accès à la position pour voir les horaires de prière là où vous êtes. Votre position reste sur cet appareil.</string>
     <string name="ancestors">Ancêtres</string>
     <string name="announcement_notifications">Notifications d’annonces</string>
     <string name="answer">Réponse</string>
-    <string name="any_of">Au moins une</string>
     <string name="app_language">Langue de l’app</string>
     <string name="apple_intelligence_picks_the_key_passages_of_eac">Apple Intelligence sélectionne sur cet appareil les passages clés des définitions de chaque racine.</string>
     <string name="apple_weather_attribution">Mentions Apple Weather</string>
@@ -145,7 +143,6 @@
     <string name="done">Terminé</string>
     <string name="download">Télécharger</string>
     <string name="download_x">Télécharger %s</string>
-    <string name="download_the_prayer_lessons_and_recitations">Téléchargez les leçons de prière et les récitations.</string>
     <string name="download_translations_to_read_offline">Téléchargez les traductions pour lire hors ligne.</string>
     <string name="downloading">Téléchargement…</string>
     <string name="downloads">Téléchargements</string>
@@ -173,7 +170,6 @@
     <string name="figure">Personnalité</string>
     <string name="figures">Personnalités</string>
     <string name="figures_unavailable">Personnalités indisponibles</string>
-    <string name="filters">Filtres</string>
     <string name="final_tashahhud">Tachahhoud final</string>
     <string name="find_in_sermon">Rechercher dans le sermon</string>
     <string name="find_narrations_and_chapters_in_every_book">Trouvez des récits et des chapitres dans tous les livres.</string>
@@ -187,7 +183,6 @@
     <string name="full_siblings">Frères et sœurs germains</string>
     <string name="future_dates_are_estimates_until_the_month_s_moo">Les dates futures sont estimatives jusqu’à la confirmation de l’observation du croissant lunaire ou au début du mois.</string>
     <string name="general">Général</string>
-    <string name="general_note">Note générale</string>
     <string name="get_started">Commencer</string>
     <string name="government_announcement">Annonce gouvernementale</string>
     <string name="grading">Authenticité</string>
@@ -267,7 +262,6 @@
     <string name="machine_translations_may_be_inaccurate_refer_to">Les traductions automatiques peuvent être inexactes ; référez-vous au texte original.</string>
     <string name="maghrib">Maghrib</string>
     <string name="maghrib_prayer">Prière du Maghrib</string>
-    <string name="main_subjects">Personnes principales</string>
     <string name="manual_month_correction">Correction manuelle du mois</string>
     <string name="matches">Correspondances</string>
     <string name="midnight">Minuit</string>
@@ -291,7 +285,6 @@
     <string name="next_islamic_event">Prochain événement islamique</string>
     <string name="next_prayer_2c9dd3">Prochaine prière</string>
     <string name="next_prayer_time">Heure de la prochaine prière</string>
-    <string name="next_sermon_match">Résultat suivant</string>
     <string name="next_month">Mois suivant</string>
     <string name="next_prayer">Prochaine prière</string>
     <string name="next_prayer_time_and_a_live_countdown">Heure de la prochaine prière et compte à rebours en direct.</string>
@@ -347,13 +340,11 @@
     <string name="pause">Mettre en pause</string>
     <string name="pearl">Perle</string>
     <string name="people_mentioned">Personnes mentionnées</string>
-    <string name="person">Personne</string>
     <string name="personal_names">Prénoms</string>
     <string name="pink">Rose</string>
     <string name="place_the_phone_screen_up_with_the_front_camera">Posez le téléphone écran vers le haut, avec la caméra avant juste derrière la position de votre bouche lors de la prosternation, afin que votre visage la recouvre.</string>
     <string name="play">Lire</string>
     <string name="please_try_again">Veuillez réessayer.</string>
-    <string name="poets">Poètes</string>
     <string name="practice">Pratique</string>
     <string name="praise">Éloges</string>
     <string name="prayer">Prière</string>
@@ -375,7 +366,6 @@
     <string name="press_and_hold_a_prayer_time_to_mute_its_alert_o">Maintenez un horaire de prière appuyé pour couper son alerte. Les horaires facultatifs peuvent aussi être masqués.</string>
     <string name="preview_sound">Écouter le son</string>
     <string name="previous">Précédent</string>
-    <string name="previous_sermon_match">Résultat précédent</string>
     <string name="previous_month">Mois précédent</string>
     <string name="previous_year">Année précédente</string>
     <string name="prostration">Prosternation</string>
@@ -453,7 +443,7 @@
     <string name="shows_today_s_verse_the_same_one_as_the_daily_ay">Affiche le verset du jour, le même que dans le widget Verset du jour.</string>
     <string name="siblings">Frères et sœurs</string>
     <string name="silent">Silencieux</string>
-    <string name="silent_reminders_at_sunset_for_observances_begin">Rappels silencieux au Maghrib pour les commémorations commençant ce soir.</string>
+    <string name="silent_reminders_at_maghrib_for_observances_begi">Rappels silencieux au Maghrib pour les commémorations commençant ce soir.</string>
     <string name="simplified">Simplifiée</string>
     <string name="sit_after_prostration">S’asseoir après la prosternation</string>
     <string name="sit_upright">S’asseoir entre les prosternations</string>
@@ -520,7 +510,6 @@
     <string name="today_s_prayer_times">Horaires de prière du jour</string>
     <string name="today_s_verse_from_the_quran">Le verset du Coran du jour.</string>
     <string name="today_x">Aujourd\'hui : %s</string>
-    <string name="tomorrow_x">Demain : %s</string>
     <string name="tonight">Ce soir</string>
     <string name="tonight_x">Ce soir : %s</string>
     <string name="too_dark_to_count_reliably">Trop sombre pour compter avec fiabilité</string>
@@ -585,7 +574,6 @@
     <string name="with_your_left_hand_wipe_the_top_of_your_left_fo">Passez votre main gauche sur le dessus du pied gauche, du bout d’un orteil jusqu’à l’articulation de la cheville, en passant par le cou-de-pied.</string>
     <string name="with_your_right_hand_wipe_the_top_of_your_right">Passez votre main droite sur le dessus du pied droit, du bout d’un orteil jusqu’à l’articulation de la cheville, en passant par le cou-de-pied.</string>
     <string name="with_your_right_palm_wipe_an_area_one_finger_lon">Passez la paume droite sur une zone d’un doigt de long et de trois doigts de large, dans le quart avant de la tête, juste au-dessus du front.</string>
-    <string name="word_meaning">Sens du mot</string>
     <string name="words">Mots</string>
     <string name="wudhu">Ablutions</string>
     <string name="yellow">Jaune</string>

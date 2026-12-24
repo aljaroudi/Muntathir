@@ -43,4 +43,6 @@
     <string name="other_books">Other books</string>
     <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">Use Bookmark in a verse or narration’s actions to save it.</string>
     <string name="vertical_layout">Vertical layout</string>
+    <string name="next_sermon_match">Next match</string>
+    <string name="previous_sermon_match">Previous match</string>
 </resources>
