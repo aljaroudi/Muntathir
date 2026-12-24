@@ -43,6 +43,17 @@ just lane android beta validate_only:true
 just lane android release draft:true
 ```
 
+To reuse an existing phone beta, replace `CODE` with its Play version code.
+
+```sh
+just lane android promote version_code:CODE validate_only:true
+just lane android promote version_code:CODE
+```
+
+The second command submits the entire matching beta release, including its localized notes, for full production rollout. It leaves Wear OS unchanged.
+
+Check **Publishing overview** before submitting or retrying. Play can cancel an ongoing review and resubmit pending changes together. With managed publishing off, approval triggers publication. Fastlane reports an error if Play requires manual submission.
+
 ### Store screenshots
 
 Start a dedicated Pixel 10 emulator at its native 1080 × 2424 and run `just android-packs`. The capture lane installs the debug and instrumentation APKs and copies the Hadith and Supplications libraries onto the emulator. `style` uses Android Studio's Pixel 10 skin and exports 1080 × 1920 Play images. Set `ANDROID_SERIAL` when several emulators are connected.

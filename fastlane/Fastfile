@@ -345,6 +345,36 @@ platform :android do
     end
   end
 
+  private_lane :play_options do
+    root = File.expand_path("..", __dir__)
+    credentials = File.expand_path(ENV.fetch("SUPPLY_JSON_KEY", "~/.android/muntathir-upload/play-publisher.json"), root)
+    UI.user_error!("Set SUPPLY_JSON_KEY to a readable Google credentials JSON file") unless
+      File.file?(credentials) && File.readable?(credentials)
+
+    {
+      package_name: "com.aljaroudi.muntathir", json_key: credentials,
+      changes_not_sent_for_review: false, rescue_changes_not_sent_for_review: false,
+      skip_upload_apk: true, skip_upload_metadata: true,
+      skip_upload_images: true, skip_upload_screenshots: true
+    }
+  end
+
+  desc "Promote a phone beta release to full production by version_code"
+  lane :promote do |options|
+    unknown = options.keys - %i[version_code validate_only]
+    UI.user_error!("Unsupported promotion options: #{unknown.join(', ')}") unless unknown.empty?
+    code = options[:version_code].to_s
+    UI.user_error!("Provide a positive beta version_code") unless code.match?(/\A[1-9]\d*\z/)
+    validate = options.fetch(:validate_only, false)
+    UI.user_error!("Expected validate_only:true or validate_only:false") unless [true, false].include?(validate)
+
+    upload_to_play_store(
+      **play_options, track: "beta", version_code: code.to_i,
+      track_promote_to: "production", track_promote_release_status: "completed", track_promote_force: false,
+      validate_only: validate, skip_upload_aab: true, skip_upload_changelogs: true
+    )
+  end
+
   private_lane :play_tracks do |options|
     require "supply"
     config = FastlaneCore::Configuration.create(Supply::Options.available_options, options)
@@ -379,11 +409,7 @@ platform :android do
     end
 
     root = File.expand_path("..", __dir__)
-    credentials = File.expand_path(ENV.fetch("SUPPLY_JSON_KEY", "~/.android/muntathir-upload/play-publisher.json"), root)
-    UI.user_error!("Set SUPPLY_JSON_KEY to a readable Google credentials JSON file") unless
-      File.file?(credentials) && File.readable?(credentials)
-
-    play = { package_name: "com.aljaroudi.muntathir", json_key: credentials }
+    play = play_options
     version_code = next_play_version_code(play: play, track: track)
     version = File.read(File.join(root, "Version.xcconfig"))[/^MARKETING_VERSION\s*=\s*(\S+)/, 1]
     notes = MuntathirRelease.release_notes(version, platform: "android")
@@ -402,12 +428,7 @@ platform :android do
     upload = play.merge(
       release_status: flags[:draft] ? "draft" : "completed",
       validate_only: flags.fetch(:validate_only, false),
-      skip_upload_apk: true,
-      skip_upload_aab: false,
-      skip_upload_metadata: true,
-      skip_upload_changelogs: false,
-      skip_upload_images: true,
-      skip_upload_screenshots: true
+      skip_upload_aab: false, skip_upload_changelogs: false
     )
     Dir.mktmpdir("play-notes") do |metadata|
       # The shared 1.3.0 notes describe phone features, including on the Wear track.
