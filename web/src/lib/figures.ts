@@ -23,7 +23,8 @@ function legacyDate<T extends Claim & { year: number; month?: number; day?: numb
 }
 
 // Installed apps still consume the original string-note, required-citations contract.
-export function legacyDataset({ browser_groups: _, ...source } = dataset) {
+export function legacyDataset(input = dataset) {
+  const { browser_groups: _groups, ...source } = input
   const people = source.people
     .filter(person => 'verified' in person && person.verified === true)
     .map(person => {
