@@ -108,6 +108,9 @@ struct CalendarScreen: View {
             }) { [pickerMonth] in
                 datePicker(pickerMonth ?? currentMonth, engine: engine)
             }
+            #if os(iOS)
+            .listSectionSpacing(12)
+            #endif
         }
         .task { @MainActor in
             for await _ in NotificationCenter.default.notifications(named: .NSCalendarDayChanged).map({ _ in () }) {
@@ -298,22 +301,10 @@ private struct CalendarMonthSection: View {
         }
         let expected = CalendarScreen.isExpected(month, now: now, engine: engine, confirmations: model.confirmations.map(\.correction))
         Section {
-            if dates.isEmpty {
-                Text("No events").foregroundStyle(.secondary)
+            if let first = dates.first {
+                dayRows(first, engine: engine, expected: expected)
             } else {
-                ForEach(dates) { entry in
-                    let events = model.content.events(on: entry.day)
-                    let background = rowBackground(isToday: engine.gregorian.isDate(entry.date, inSameDayAs: now))
-                    // Keep the date outside every NavigationLink's full-row tap target.
-                    dayHeading(entry.date, day: entry.day, isEmpty: events.isEmpty, engine: engine, nextEvent: nextEvent, expected: expected)
-                        .listRowSeparator(.hidden, edges: .bottom)
-                        .listRowBackground(background)
-                        .id(entry.id)
-                    ForEach(events) { event in
-                        FigureObservanceRow(event: event)
-                            .listRowBackground(background)
-                    }
-                }
+                Text("No events").foregroundStyle(.secondary)
             }
         } header: {
             HStack(alignment: .firstTextBaseline) {
@@ -330,6 +321,27 @@ private struct CalendarMonthSection: View {
             .accessibilityIdentifier(CalendarScreen.monthID(month))
         }
         .id(CalendarScreen.monthID(month))
+
+        // The first day carries the month header and jump target. Each later day
+        // gets the same grouped appearance without repeating the month title.
+        ForEach(dates.dropFirst()) { entry in
+            Section {
+                dayRows(entry, engine: engine, expected: expected)
+            }
+        }
+    }
+
+    @ViewBuilder private func dayRows(_ entry: EventDay, engine: CalendarEngine, expected: Bool) -> some View {
+        let events = model.content.events(on: entry.day)
+        let background = rowBackground(isToday: engine.gregorian.isDate(entry.date, inSameDayAs: now))
+        dayHeading(entry.date, day: entry.day, isEmpty: events.isEmpty, engine: engine, nextEvent: nextEvent, expected: expected)
+            .listRowSeparator(.hidden, edges: .bottom)
+            .listRowBackground(background)
+            .id(entry.id)
+        ForEach(events) { event in
+            FigureObservanceRow(event: event)
+                .listRowBackground(background)
+        }
     }
 
     private func dayHeading(_ date: Date, day: ResolvedDay, isEmpty: Bool, engine: CalendarEngine, nextEvent: Date?, expected: Bool) -> some View {

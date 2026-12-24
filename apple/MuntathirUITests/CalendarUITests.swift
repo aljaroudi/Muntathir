@@ -63,7 +63,7 @@ final class CalendarUITests: XCTestCase {
     @MainActor func testYearNavigationAndExpectedDates() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "--sky-date", "2026-10-23T06:00:00Z",
+        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "--marketing-capture", "--sky-date", "2026-10-23T06:00:00Z",
                                "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         app.buttons["Calendar"].firstMatch.tap()
@@ -96,7 +96,7 @@ final class CalendarUITests: XCTestCase {
     @MainActor func testMonthMenuAndScrollBack() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "--sky-date", "2026-10-23T06:00:00Z",
+        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "--marketing-capture", "--sky-date", "2026-10-23T06:00:00Z",
                                "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         app.buttons["Calendar"].firstMatch.tap()

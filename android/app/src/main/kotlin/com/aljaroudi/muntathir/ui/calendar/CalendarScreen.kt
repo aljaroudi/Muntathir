@@ -23,7 +23,6 @@ import androidx.compose.material.icons.outlined.EditCalendar
 import androidx.compose.material.icons.outlined.Today
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -337,9 +336,8 @@ private fun MonthList(
                     )
                 }
             }
-            section.days.forEachIndexed { index, day ->
+            section.days.forEach { day ->
                 item(key = day.id) {
-                    if (index > 0) HorizontalDivider(Modifier.padding(horizontal = 20.dp))
                     EventDayRow(
                         day,
                         state,
@@ -365,13 +363,13 @@ private fun EventDayRow(
 ) {
     val civil = Formats.date(day.date, "EEEdMMM", locale)
     val colors = MaterialTheme.colorScheme
-    val background = if (isNext) colors.surfaceContainerLow else colors.surface
     Column(
         Modifier
             .fillMaxWidth()
-            .background(background)
-            .padding(horizontal = 20.dp)
-            .padding(top = 16.dp, bottom = 8.dp)
+            .padding(horizontal = 12.dp, vertical = 4.dp)
+            .background(colors.surfaceContainerLow, MaterialTheme.shapes.medium)
+            .padding(horizontal = 12.dp)
+            .padding(top = 12.dp, bottom = 4.dp)
             .testTag(day.id),
     ) {
         FlowRow(
