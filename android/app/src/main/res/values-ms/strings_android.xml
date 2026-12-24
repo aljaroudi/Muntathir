@@ -15,7 +15,6 @@
     <string name="adhan_sounds">Bunyi azan</string>
     <string name="duas_org_credit">Penggunaan semula bebas dibenarkan oleh Duas.org; sila nyatakan sumber.</string>
     <string name="clear_search">Kosongkan carian</string>
-    <string name="search">Cari</string>
     <string name="close_search">Tutup carian</string>
     <string name="download_waiting_for_confirmation">Menunggu Wi-Fi. Teruskan untuk memuat turun menggunakan data mudah alih.</string>
     <string name="allow_precise_location">Benarkan lokasi tepat</string>
@@ -27,4 +26,15 @@
     <string name="qibla_calibrate_compass">Tentukur kompas</string>
     <string name="qibla_calibrate_compass_hint">Gerakkan telefon membentuk angka 8, jauh daripada logam dan magnet.</string>
     <string name="qibla_low_accuracy">Ketepatan rendah (±%1$s)</string>
+    <string name="choose_a_language">Pilih bahasa</string>
+    <string name="choose_rakaat">Pilih bilangan rakaat</string>
+    <string name="continue_text">Teruskan</string>
+    <string name="horizontal_layout">Susun atur mendatar</string>
+    <string name="horizontal_prayer_times">Waktu solat mendatar</string>
+    <string name="language">Bahasa</string>
+    <string name="method">Kaedah</string>
+    <string name="month_adjustments">Pelarasan bulan</string>
+    <string name="other_books">Kitab lain</string>
+    <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">Gunakan pilihan penanda buku dalam tindakan ayat atau riwayat untuk menyimpannya.</string>
+    <string name="vertical_layout">Susun atur menegak</string>
 </resources>

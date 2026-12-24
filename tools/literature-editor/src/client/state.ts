@@ -76,3 +76,11 @@ export const range = () => app.view.state.selection.main;
 export const draft = () => app.pending[app.index];
 export const composerOpen = () => Boolean(app.view.state.field(anchor)?.open);
 export const active = () => activeMark(all(), range().from, range().to, app.focusedNote);
+
+export const unfinishedNote = () => Object.values(app.pending).some((p) => p.dirty);
+
+export const empty = () =>
+  !app.poem.title.trim() && app.poem.editions.every((e) => e.runs.every((r) => !r.text.trim()));
+
+export const unsaved = () =>
+  unfinishedNote() || (app.source ? JSON.stringify(app.poem) !== app.baseline : !empty());

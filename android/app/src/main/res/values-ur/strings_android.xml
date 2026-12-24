@@ -15,7 +15,6 @@
     <string name="adhan_sounds">اذان کی آوازیں</string>
     <string name="duas_org_credit">Duas.org آزادانہ دوبارہ استعمال کی اجازت دیتا ہے؛ ماخذ کا حوالہ دینے کی درخواست ہے۔</string>
     <string name="clear_search">تلاش صاف کریں</string>
-    <string name="search">تلاش</string>
     <string name="close_search">تلاش بند کریں</string>
     <string name="download_waiting_for_confirmation">Wi-Fi کا انتظار ہے۔ موبائل ڈیٹا سے ڈاؤن لوڈ کرنے کے لیے جاری رکھیں۔</string>
     <string name="allow_precise_location">درست مقام کی اجازت دیں</string>
@@ -27,4 +26,15 @@
     <string name="qibla_calibrate_compass">قطب نما کیلیبریٹ کریں</string>
     <string name="qibla_calibrate_compass_hint">فون کو 8 کی شکل میں حرکت دیں، دھات اور مقناطیس سے دور۔</string>
     <string name="qibla_low_accuracy">کم درستی (±%1$s)</string>
+    <string name="choose_a_language">زبان منتخب کریں</string>
+    <string name="choose_rakaat">رکعتوں کی تعداد منتخب کریں</string>
+    <string name="continue_text">جاری رکھیں</string>
+    <string name="horizontal_layout">افقی ترتیب</string>
+    <string name="horizontal_prayer_times">نماز کے اوقات افقی</string>
+    <string name="language">زبان</string>
+    <string name="method">طریقہ</string>
+    <string name="month_adjustments">مہینوں کی درستگی</string>
+    <string name="other_books">دیگر کتابیں</string>
+    <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">آیت یا روایت کو محفوظ کرنے کے لیے اس کے اقدامات میں بک مارک کا اختیار استعمال کریں۔</string>
+    <string name="vertical_layout">عمودی ترتیب</string>
 </resources>

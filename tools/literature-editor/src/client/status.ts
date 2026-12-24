@@ -2,12 +2,12 @@ import { createRail } from "./rail.ts";
 import { markLibrary } from "./library.ts";
 import { el, k } from "./dom.ts";
 import { noteClass, speakerLabel, rtl } from "./view.ts";
-import { app, all, active, draft, range, composerOpen, parts, edition } from "./state.ts";
+import { app, all, active, draft, range, composerOpen, parts, edition, unsaved } from "./state.ts";
 import { personName, editionName } from "./editions.ts";
 import { inspect, overlap } from "./notes.ts";
 import { ordered, voiceAt } from "./document.ts";
 import { kinds } from "../poem.ts";
-import { fileLabel, unsaved } from "./files.ts";
+import { fileLabel } from "./files.ts";
 
 export const rail = createRail(el("rail"), {
   className: noteClass,

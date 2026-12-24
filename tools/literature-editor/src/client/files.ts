@@ -1,6 +1,5 @@
-import { app, range, type DocumentFile, edition, choices, draft } from "./state.ts";
-import { fileName } from "../poem.ts";
-import { validate } from "../poem.ts";
+import { app, range, type DocumentFile, edition, choices, draft, unfinishedNote } from "./state.ts";
+import { fileName, validate } from "../poem.ts";
 import { EditorView } from "@codemirror/view";
 import { el, k } from "./dom.ts";
 import { makeState, ensureAnchor } from "./view.ts";
@@ -87,12 +86,6 @@ export function load(file: DocumentFile) {
 
 export const fileLabel = () => (app.source ? app.source + ".poem.json" : "New poem");
 
-export const empty = () =>
-  !app.poem.title.trim() && app.poem.editions.every((e) => e.runs.every((r) => !r.text.trim()));
-
-/** A shared poem with edits, or a new poem with any text in it. */
-export const unsaved = () => (app.source ? JSON.stringify(app.poem) !== app.baseline : !empty());
-
 export function replace(file: DocumentFile, message: string) {
   try {
     localStorage.setItem(previousStorage, JSON.stringify(snapshot()));
@@ -144,8 +137,7 @@ export async function saveFile(name?: string) {
       id + ".poem.json already exists. Open it with " + k("Mod-p") + " or pick another name.",
     );
   try {
-    if (Object.values(app.pending).some((p) => p.dirty))
-      throw Error("Save or discard the unfinished note first.");
+    if (unfinishedNote()) throw Error("Save or discard the unfinished note first.");
     const candidate = { ...app.poem, id };
     validate(candidate, true, app.verified);
     const response = await fetch("/api/poems/" + id, {
@@ -169,7 +161,7 @@ export async function saveFile(name?: string) {
 
 export function download(finished: boolean) {
   try {
-    if (finished && Object.values(app.pending).some((p) => p.dirty))
+    if (finished && unfinishedNote())
       throw Error("Save or discard the unfinished note before exporting.");
     validate(app.poem, finished, app.verified);
     const link = document.createElement("a");

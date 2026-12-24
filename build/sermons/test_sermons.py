@@ -1,3 +1,4 @@
+from contextlib import closing
 import json
 from pathlib import Path
 import sqlite3
@@ -12,12 +13,17 @@ from fadak.publication import align, load_sermon, reader_text
 class SermonBuildTests(unittest.TestCase):
     def test_published_editions_and_reproducibility(self):
         here = Path(__file__).resolve().parent
-        published = (here.parents[1] / "shared/sermons/sermons.db").read_bytes()
+        published = here.parents[1] / "shared/sermons/sermons.db"
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "sermons.db"
-            for _ in range(2):
-                subprocess.run([sys.executable, here / "build.py", "--output", output], check=True)
-                self.assertEqual(output.read_bytes(), published)
+            command = [sys.executable, here / "build.py", "--output", output]
+            subprocess.run(command, check=True)
+            first = output.read_bytes()
+            subprocess.run(command, check=True)
+            self.assertEqual(output.read_bytes(), first)
+            # SQLite versions can produce different page layouts for identical content.
+            with closing(sqlite3.connect(published)) as source, closing(sqlite3.connect(output)) as rebuilt:
+                self.assertEqual(list(rebuilt.iterdump()), list(source.iterdump()))
         sermon = load_sermon()
         with sqlite3.connect(here.parents[1] / "shared/sermons/sermons.db") as db:
             self.assertEqual(db.execute("PRAGMA integrity_check").fetchone(), ("ok",))

@@ -36,49 +36,27 @@
       }
     }
   },
-  "required": [
-    "schema_version",
-    "people",
-    "parentages",
-    "unions",
-    "sources"
-  ],
+  "required": ["schema_version", "people", "parentages", "unions", "sources"],
   "$defs": {
     "dateClaim": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
         "calendar": {
-          "enum": [
-            "gregorian",
-            "julian",
-            "hijri"
-          ]
+          "enum": ["gregorian", "julian", "hijri"]
         },
         "era": {
-          "enum": [
-            "CE",
-            "BCE",
-            "AH",
-            "BH"
-          ]
+          "enum": ["CE", "BCE", "AH", "BH"]
         },
         "precision": {
-          "enum": [
-            "exact",
-            "approximate"
-          ]
+          "enum": ["exact", "approximate"]
         },
         "original": {
           "type": "string",
           "minLength": 1
         },
         "status": {
-          "enum": [
-            "accepted",
-            "disputed",
-            "unreviewed"
-          ]
+          "enum": ["accepted", "disputed", "unreviewed"]
         },
         "citations": {
           "type": "array",
@@ -107,26 +85,14 @@
               "maximum": 31
             }
           },
-          "required": [
-            "year"
-          ],
+          "required": ["year"],
           "dependentRequired": {
-            "day": [
-              "month"
-            ]
+            "day": ["month"]
           },
           "additionalProperties": false
         }
       },
-      "required": [
-        "calendar",
-        "era",
-        "precision",
-        "original",
-        "status",
-        "start",
-        "citations"
-      ],
+      "required": ["calendar", "era", "precision", "original", "status", "start", "citations"],
       "allOf": [
         {
           "if": {
@@ -139,20 +105,14 @@
           "then": {
             "properties": {
               "era": {
-                "enum": [
-                  "AH",
-                  "BH"
-                ]
+                "enum": ["AH", "BH"]
               }
             }
           },
           "else": {
             "properties": {
               "era": {
-                "enum": [
-                  "CE",
-                  "BCE"
-                ]
+                "enum": ["CE", "BCE"]
               }
             }
           }
@@ -176,10 +136,7 @@
           "minLength": 1
         }
       },
-      "required": [
-        "source_id",
-        "locator"
-      ]
+      "required": ["source_id", "locator"]
     },
     "source": {
       "type": "object",
@@ -209,10 +166,7 @@
           "type": "string"
         }
       },
-      "required": [
-        "id",
-        "title"
-      ]
+      "required": ["id", "title"]
     },
     "person": {
       "type": "object",
@@ -305,13 +259,7 @@
           }
         }
       },
-      "required": [
-        "id",
-        "display_names",
-        "names",
-        "birth_dates",
-        "death_dates"
-      ]
+      "required": ["id", "display_names", "names", "birth_dates", "death_dates"]
     },
     "parentage": {
       "type": "object",
@@ -348,11 +296,7 @@
           ]
         },
         "kind": {
-          "enum": [
-            "biological",
-            "adoptive",
-            "foster"
-          ]
+          "enum": ["biological", "adoptive", "foster"]
         },
         "union_id": {
           "anyOf": [
@@ -366,11 +310,7 @@
           ]
         },
         "status": {
-          "enum": [
-            "accepted",
-            "disputed",
-            "unreviewed"
-          ]
+          "enum": ["accepted", "disputed", "unreviewed"]
         },
         "citations": {
           "type": "array",
@@ -382,15 +322,7 @@
           "type": "string"
         }
       },
-      "required": [
-        "id",
-        "child_id",
-        "father_id",
-        "mother_id",
-        "kind",
-        "status",
-        "citations"
-      ]
+      "required": ["id", "child_id", "father_id", "mother_id", "kind", "status", "citations"]
     },
     "union": {
       "type": "object",
@@ -411,17 +343,10 @@
           "uniqueItems": true
         },
         "kind": {
-          "enum": [
-            "marriage",
-            "reported-partnership"
-          ]
+          "enum": ["marriage", "reported-partnership"]
         },
         "status": {
-          "enum": [
-            "accepted",
-            "disputed",
-            "unreviewed"
-          ]
+          "enum": ["accepted", "disputed", "unreviewed"]
         },
         "citations": {
           "type": "array",
@@ -433,13 +358,7 @@
           "type": "string"
         }
       },
-      "required": [
-        "id",
-        "partner_ids",
-        "kind",
-        "status",
-        "citations"
-      ]
+      "required": ["id", "partner_ids", "kind", "status", "citations"]
     },
     "localizedText": {
       "type": "object",

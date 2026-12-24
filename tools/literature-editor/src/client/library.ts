@@ -1,7 +1,7 @@
-import { app } from "./state.ts";
+import { app, unsaved } from "./state.ts";
 import { byAuthor } from "./grouping.ts";
 import { el } from "./dom.ts";
-import { fileLabel, openPoem, unsaved } from "./files.ts";
+import { fileLabel, openPoem } from "./files.ts";
 
 const hidden = "literature-editor-library-hidden";
 

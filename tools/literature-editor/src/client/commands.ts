@@ -1,5 +1,5 @@
 import { type Command, editionKey, type Scope, matches } from "./keys.ts";
-import { draft, active, range, all, app, composerOpen, edition } from "./state.ts";
+import { draft, active, range, all, app, composerOpen, edition, unsaved } from "./state.ts";
 import {
   primary,
   startNote,
@@ -29,7 +29,6 @@ import {
 import {
   fileLabel,
   saveFile,
-  unsaved,
   openPoem,
   replace,
   download,

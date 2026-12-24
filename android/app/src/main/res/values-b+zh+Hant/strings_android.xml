@@ -15,7 +15,6 @@
     <string name="adhan_sounds">宣禮聲音</string>
     <string name="duas_org_credit">Duas.org 允許自由再使用；請註明來源。</string>
     <string name="clear_search">清除搜尋</string>
-    <string name="search">搜尋</string>
     <string name="close_search">關閉搜尋</string>
     <string name="download_waiting_for_confirmation">正在等待 Wi-Fi。繼續即可使用行動數據下載。</string>
     <string name="allow_precise_location">允許使用精確位置</string>
@@ -27,4 +26,15 @@
     <string name="qibla_calibrate_compass">校準指南針</string>
     <string name="qibla_calibrate_compass_hint">遠離金屬和磁鐵，將手機按「8」字形移動。</string>
     <string name="qibla_low_accuracy">精確度較低（±%1$s）</string>
+    <string name="choose_a_language">選擇語言</string>
+    <string name="choose_rakaat">選擇拜數</string>
+    <string name="continue_text">繼續</string>
+    <string name="horizontal_layout">橫向版面</string>
+    <string name="horizontal_prayer_times">橫向顯示禮拜時間</string>
+    <string name="language">語言</string>
+    <string name="method">方法</string>
+    <string name="month_adjustments">月份調整</string>
+    <string name="other_books">其他書籍</string>
+    <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">使用經文或傳述操作選單中的書籤選項來儲存。</string>
+    <string name="vertical_layout">縱向版面</string>
 </resources>

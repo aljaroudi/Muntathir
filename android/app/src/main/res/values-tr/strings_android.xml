@@ -15,7 +15,6 @@
     <string name="adhan_sounds">Ezan sesleri</string>
     <string name="duas_org_credit">Duas.org serbest yeniden kullanıma izin verir; kaynak belirtilmesi rica edilir.</string>
     <string name="clear_search">Aramayı temizle</string>
-    <string name="search">Ara</string>
     <string name="close_search">Aramayı kapat</string>
     <string name="download_waiting_for_confirmation">Wi-Fi bekleniyor. Mobil veriyle indirmek için devam edin.</string>
     <string name="allow_precise_location">Tam konuma izin ver</string>
@@ -27,4 +26,15 @@
     <string name="qibla_calibrate_compass">Pusulayı kalibre edin</string>
     <string name="qibla_calibrate_compass_hint">Telefonunuzu metal ve mıknatıslardan uzakta 8 çizecek şekilde hareket ettirin.</string>
     <string name="qibla_low_accuracy">Düşük doğruluk (±%1$s)</string>
+    <string name="choose_a_language">Dil seçin</string>
+    <string name="choose_rakaat">Rekât sayısını seçin</string>
+    <string name="continue_text">Devam et</string>
+    <string name="horizontal_layout">Yatay düzen</string>
+    <string name="horizontal_prayer_times">Yatay namaz vakitleri</string>
+    <string name="language">Dil</string>
+    <string name="method">Yöntem</string>
+    <string name="month_adjustments">Ay düzenlemeleri</string>
+    <string name="other_books">Diğer kitaplar</string>
+    <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">Kaydetmek için ayet veya rivayetin işlem menüsündeki yer imi seçeneğini kullanın.</string>
+    <string name="vertical_layout">Dikey düzen</string>
 </resources>

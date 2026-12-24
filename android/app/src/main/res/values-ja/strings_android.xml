@@ -15,7 +15,6 @@
     <string name="adhan_sounds">アザーンの音声</string>
     <string name="duas_org_credit">Duas.orgにより自由な再利用が許可されています。出典の明記をお願いします。</string>
     <string name="clear_search">検索をクリア</string>
-    <string name="search">検索</string>
     <string name="close_search">検索を閉じる</string>
     <string name="download_waiting_for_confirmation">Wi-Fiを待っています。続行するとモバイルデータでダウンロードします。</string>
     <string name="allow_precise_location">正確な位置情報を許可</string>
@@ -27,4 +26,15 @@
     <string name="qibla_calibrate_compass">コンパスを調整してください</string>
     <string name="qibla_calibrate_compass_hint">金属や磁石から離れて、スマートフォンを8の字に動かしてください。</string>
     <string name="qibla_low_accuracy">精度が低い（±%1$s）</string>
+    <string name="choose_a_language">言語を選択</string>
+    <string name="choose_rakaat">ラカア数を選択</string>
+    <string name="continue_text">続ける</string>
+    <string name="horizontal_layout">横並びレイアウト</string>
+    <string name="horizontal_prayer_times">礼拝時刻を横に並べる</string>
+    <string name="language">言語</string>
+    <string name="method">方式</string>
+    <string name="month_adjustments">月の調整</string>
+    <string name="other_books">その他の書籍</string>
+    <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">節や伝承の操作メニューからブックマークに追加して保存できます。</string>
+    <string name="vertical_layout">縦並びレイアウト</string>
 </resources>

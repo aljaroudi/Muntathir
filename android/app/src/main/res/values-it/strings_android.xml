@@ -15,7 +15,6 @@
     <string name="adhan_sounds">Suoni dell\'adhan</string>
     <string name="duas_org_credit">Riutilizzo libero consentito da Duas.org; si chiede di citare la fonte.</string>
     <string name="clear_search">Cancella ricerca</string>
-    <string name="search">Cerca</string>
     <string name="close_search">Chiudi ricerca</string>
     <string name="download_waiting_for_confirmation">In attesa del Wi-Fi. Continua per scaricare con i dati mobili.</string>
     <string name="allow_precise_location">Consenti posizione esatta</string>
@@ -27,4 +26,15 @@
     <string name="qibla_calibrate_compass">Calibra la bussola</string>
     <string name="qibla_calibrate_compass_hint">Muovi il telefono disegnando un 8, lontano da metalli e magneti.</string>
     <string name="qibla_low_accuracy">Precisione bassa (±%1$s)</string>
+    <string name="choose_a_language">Scegli una lingua</string>
+    <string name="choose_rakaat">Scegli le rakaat</string>
+    <string name="continue_text">Continua</string>
+    <string name="horizontal_layout">Layout orizzontale</string>
+    <string name="horizontal_prayer_times">Orari di preghiera in orizzontale</string>
+    <string name="language">Lingua</string>
+    <string name="method">Metodo</string>
+    <string name="month_adjustments">Regolazioni dei mesi</string>
+    <string name="other_books">Altri libri</string>
+    <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">Usa l’azione segnalibro di un versetto o di una narrazione per salvarli.</string>
+    <string name="vertical_layout">Layout verticale</string>
 </resources>

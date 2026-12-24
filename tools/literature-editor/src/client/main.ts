@@ -1,20 +1,10 @@
 import { cheatsheet, el, input, authors, description, reciters, details, k } from "./dom.ts";
-import { app, edition } from "./state.ts";
+import { app, edition, empty, unsaved } from "./state.ts";
 import { figureEditorOpen, loadFigures as fetchFigures } from "./figure-editor.ts";
 import { matches } from "./keys.ts";
 import { palette, dispatch, quickOpen } from "./commands.ts";
 import { credits, metadata, toggleDetails } from "./editions.ts";
-import {
-  save,
-  replace,
-  refreshLibrary,
-  storage,
-  load,
-  empty,
-  unsaved,
-  openPoem,
-  fileLabel,
-} from "./files.ts";
+import { save, replace, refreshLibrary, storage, load, openPoem, fileLabel } from "./files.ts";
 import { direction, attributes } from "./view.ts";
 import { refreshStatus, status } from "./status.ts";
 import { parseReciters, newPoem } from "../poem.ts";
