@@ -30,6 +30,7 @@ import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.padding
 import com.aljaroudi.muntathir.R
 import com.aljaroudi.muntathir.core.app.AppModel
+import com.aljaroudi.muntathir.core.calendar.EventLibrary
 import com.aljaroudi.muntathir.data.QuranDatabase
 import com.aljaroudi.muntathir.data.QuranTranslations
 import dagger.hilt.EntryPoint
@@ -46,6 +47,8 @@ import java.util.Locale
 interface WidgetEntryPoint {
     fun model(): AppModel
 
+    fun events(): EventLibrary
+
     fun quran(): QuranDatabase
 
     fun translations(): QuranTranslations
@@ -58,7 +61,7 @@ interface WidgetEntryPoint {
 fun Context.widgetDeps(): WidgetEntryPoint =
     EntryPointAccessors.fromApplication(applicationContext, WidgetEntryPoint::class.java)
 
-private val WIDGET_PADDING = 14.dp
+internal val WIDGET_PADDING = 14.dp
 
 /** The language widget strings resolve in (the per-app language on Android 13+). */
 val Context.widgetLocale: Locale get() = resources.configuration.locales[0]

@@ -45,6 +45,18 @@ struct PrayerAlertSoundTests {
         #expect(saved.notificationSound == .bell)
     }
 
+    @MainActor @Test func combinedSunsetPreservesSoundAndListsTonightEvents() {
+        var preferences = Preferences()
+        preferences.sunsetSound = .bell
+        let events = ["A", "B"].map { IslamicEvent(id: $0, month: 1, day: 1, title: ["en": $0]) }
+        let content = NotificationService.content(for: .sunset, preferences: preferences, events: events)
+        #expect(content.interruptionLevel == .active)
+        #expect(content.title == PrayerName.sunset.title)
+        let titles = "A · B"
+        #expect(content.body == String(localized: "Tonight: \(titles)"))
+        #expect(content.sound == PrayerAlertSound.bell.notificationSound)
+    }
+
     @MainActor @Test func prayerContentUsesSelectedSoundAndInterruptionLevel() {
         var preferences = Preferences()
         preferences.notificationSound = .silent
@@ -52,6 +64,10 @@ struct PrayerAlertSoundTests {
         #expect(silent.sound == nil)
         #expect(silent.interruptionLevel == .timeSensitive)
         #expect(silent.body == PrayerName.fajr.notificationBody)
+        for time in PrayerName.allCases {
+            let content = NotificationService.content(for: time, preferences: preferences)
+            #expect(content.interruptionLevel == (time.isPrayer ? .timeSensitive : .active))
+        }
         preferences.timeSensitiveNotifications = false
         let normal = NotificationService.content(for: .dhuhr, preferences: preferences)
         #expect(normal.sound == nil)

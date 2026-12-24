@@ -53,7 +53,6 @@
     <string name="aligned_with_kaaba">已对准克尔白</string>
     <string name="all">全部</string>
     <string name="all_books">所有书籍</string>
-    <string name="allow_time_sensitive_alerts_in_settings_and_focu">请在设置和专注模式中允许时效性通知。声音遵循静音模式以及铃声和提醒音量。</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">请在设置中允许相机访问，以计算叩头次数。</string>
     <string name="allow_location_access_and_precise_location_in_se">请在设置中允许位置访问和精确位置，以确定朝向。</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">允许访问位置以查看你所在地的礼拜时间。你的位置仅保存在此设备上。</string>
@@ -309,6 +308,7 @@
     <string name="on_time_prayers">按时礼拜</string>
     <string name="on_time_totals">按时礼拜总数</string>
     <string name="one_wash_is_required_a_second_is_recommended_a_t">必须洗一次，建议洗第二次，不得洗第三次。</string>
+    <string name="only_the_five_daily_prayers_use_time_sensitive_a">仅每日五次礼拜使用时效性通知。请在设置和专注模式中允许时效性通知。声音遵循静音模式以及铃声和提醒音量。</string>
     <string name="open">打开</string>
     <string name="open_target">打开${target}</string>
     <string name="open_ayah">打开经文</string>

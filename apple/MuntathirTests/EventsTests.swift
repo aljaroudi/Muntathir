@@ -68,4 +68,29 @@ struct EventsTests {
         #expect(library.upcomingEvent(on: nextDay.addingTimeInterval(-1), engine: engine, sunset: { _ in nil })?.events.first?.id == "husayn-birth")
         #expect(library.upcomingEvent(on: nextDay, engine: engine, sunset: { _ in nil })?.events.first?.id == "abbas-birth")
     }
+
+    @Test func widgetEventsCountIndividualObservancesAcrossSunsetAndTheNewYear() throws {
+        let month = HijriMonth(year: 1449, month: 1)
+        let engine = try CalendarEngine(timeZone: .gmt, offsets: [.init(month: month, days: 1)])
+        let tomorrow = engine.start(of: month)
+        let today = engine.addingDays(-1, to: tomorrow)
+        let sunset = today.addingTimeInterval(18 * 3600)
+        let library = ContentLibrary(events: [
+            IslamicEvent(id: "last", month: 12, day: engine.resolve(today).day, title: [:]),
+            IslamicEvent(id: "first", month: 1, day: 1, title: [:]),
+            IslamicEvent(id: "second", month: 1, day: 1, title: [:]),
+            IslamicEvent(id: "later", month: 4, day: 3, title: [:]),
+        ])
+        let before = library.widgetEvents(at: today, engine: engine, sunset: sunset, limit: 2)
+        #expect(before.map(\.event.id) == ["last", "first"])
+        #expect(before.map(\.daysAway) == [0, 1])
+        let after = library.widgetEvents(at: sunset, engine: engine, sunset: sunset, limit: 3)
+        #expect(after.map(\.event.id) == ["first", "second", "later"])
+        #expect(after.map(\.tonight) == [true, true, false])
+        #expect(after[2].daysAway > 80)
+        let midnight = library.widgetEvents(at: tomorrow, engine: engine, sunset: nil, limit: 1)
+        #expect(midnight.first?.daysAway == 0)
+        #expect(midnight.first?.tonight == false)
+        #expect(library.widgetEvents(at: today, engine: engine, sunset: nil, limit: 2).last?.tonight == false)
+    }
 }

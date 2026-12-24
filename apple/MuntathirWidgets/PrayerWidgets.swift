@@ -177,6 +177,7 @@ struct CombinedPrayerWidget: Widget {
     var body: some Widget {
         CombinedPrayerWidget()
         IslamicCalendarWidget()
+        EventsWidget()
         WeatherDateWidget()
         CalendarWeatherWidget()
         #if os(iOS)

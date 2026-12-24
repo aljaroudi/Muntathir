@@ -57,11 +57,15 @@ object NotificationPlan {
         location: SavedLocation,
         engine: CalendarEngine,
         events: List<IslamicEvent>,
-    ): List<ScheduledAlert> =
-        nearest(
-            make(now, options, location).map { ScheduledAlert(it.id, it.time, it.name, emptyList()) } +
-                events(now, options, location, engine, events),
-        )
+    ): List<ScheduledAlert> {
+        val evenings = events(now, options, location, engine, events).associateByTo(mutableMapOf()) { it.time }
+        val times =
+            make(now, options, location).map {
+                val reminder = if (it.name == PrayerName.Sunset) evenings.remove(it.time) else null
+                ScheduledAlert(it.id, it.time, it.name, reminder?.events.orEmpty())
+            }
+        return nearest(times + evenings.values)
+    }
 
     /** One alert at each sunset preceding a (corrected) day with events; days without a sunset get none. */
     fun events(

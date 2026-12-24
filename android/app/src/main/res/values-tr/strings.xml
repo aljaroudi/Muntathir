@@ -61,7 +61,6 @@
     <string name="aligned_with_kaaba">Kâbe’ye hizalandı</string>
     <string name="all">Tümü</string>
     <string name="all_books">Tüm Kitaplar</string>
-    <string name="allow_time_sensitive_alerts_in_settings_and_focu">Ayarlar ve Odak içinde Zamana Duyarlı uyarılara izin verin. Ses, Sessiz moda ve Zil Sesi ve Uyarılar düzeyine uyar.</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">Secdeleri saymak için Ayarlar’dan kamera erişimine izin verin.</string>
     <string name="allow_location_access_and_precise_location_in_se">Kıbleyi bulmak için Ayarlar’da konum erişimine ve Tam Konum’a izin verin.</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">Bulunduğunuz yerin namaz vakitlerini görmek için konum erişimine izin verin. Konumunuz bu cihazda kalır.</string>
@@ -317,6 +316,7 @@
     <string name="on_time_prayers">Vaktinde kılınan namazlar</string>
     <string name="on_time_totals">Vaktinde kılınan toplam namaz</string>
     <string name="one_wash_is_required_a_second_is_recommended_a_t">Bir kez yıkamak farzdır. İkinci kez yıkamak müstehaptır. Üçüncü kez yıkamak haramdır.</string>
+    <string name="only_the_five_daily_prayers_use_time_sensitive_a">Yalnızca beş vakit namaz için Zamana Duyarlı bildirimler gönderilir. Ayarlar ve Odak içinde Zamana Duyarlı uyarılara izin verin. Ses, Sessiz moda ve Zil Sesi ve Uyarılar düzeyine uyar.</string>
     <string name="open">Aç</string>
     <string name="open_target">${target} aç</string>
     <string name="open_ayah">Ayeti Aç</string>

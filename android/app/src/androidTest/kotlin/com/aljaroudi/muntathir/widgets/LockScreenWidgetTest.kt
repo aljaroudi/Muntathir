@@ -5,6 +5,7 @@ import android.appwidget.AppWidgetProviderInfo
 import android.content.res.Configuration
 import android.graphics.Rect
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Chronometer
@@ -20,6 +21,8 @@ import com.aljaroudi.muntathir.MemoryStorage
 import com.aljaroudi.muntathir.R
 import com.aljaroudi.muntathir.core.app.AppStorage
 import com.aljaroudi.muntathir.core.app.DeviceState
+import com.aljaroudi.muntathir.core.calendar.EventLibrary
+import com.aljaroudi.muntathir.core.calendar.HijriMonth
 import com.aljaroudi.muntathir.data.ClockModule
 import com.aljaroudi.muntathir.data.StorageModule
 import com.aljaroudi.muntathir.ui.components.Formats
@@ -191,10 +194,81 @@ class LockScreenWidgetTest {
     }
 
     @Test
-    fun allThreeWidgetsAreOfferedToTheLockScreen() {
+    fun eventRowsRollOverAtSunsetAndIncludeTheNextDay() {
+        val engine = app.engine
+        val date = engine.start(HijriMonth(1448, 8)).plusDays(2)
+        val sunset = checkNotNull(app.prayerSettings.sunset(date))
+        val library = context.widgetDeps().events()
+        val size = DpSize(360.dp, 360.dp)
+        val before = eventRows(context, size, app, library, sunset.minusSeconds(1))
+        val after = eventRows(context, size, app, library, sunset)
+        assertTrue(before.first().detail.startsWith(Formats.relativeDay(0, locale)))
+        assertTrue(after.first().detail.startsWith(context.getString(R.string.tonight)))
+        assertEquals(before[library.events(engine.resolve(date)).size].title, after.first().title)
+        assertTrue(after.size > eventRows(context, DpSize(360.dp, 110.dp), app, library, sunset).size)
+    }
+
+    @Test
+    fun eventsKeepCompleteRowsAtLargeFontSizes() {
+        val library = context.widgetDeps().events()
+        for (language in listOf("en", "ar")) {
+            val languageLocale = Locale.forLanguageTag(language)
+            val titles = library.events.sortedBy { it.title(languageLocale).length }
+            for (scale in listOf(1f, 1.3f, 2f)) {
+                val configuration =
+                    Configuration(context.resources.configuration).apply {
+                        fontScale = scale
+                        setLocale(languageLocale)
+                        uiMode = (uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or
+                            if (scale == 2f) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO
+                    }
+                val configured = context.createConfigurationContext(configuration)
+                val label =
+                    LayoutInflater.from(configured).inflate(WidgetFont.Strong.layout, FrameLayout(configured), false)
+                        as TextView
+                label.textSize = 15f
+                val widest = titles.maxBy { label.paint.measureText(it.title(languageLocale)) }
+                for (event in setOf(titles[titles.size / 2], titles.last(), widest)) {
+                    val day = app.engine.start(HijriMonth(1448, event.month)).plusDays(event.day - 1L)
+                    now = app.engine.startOfDay(day)
+                    for (height in listOf(110, 340)) {
+                        val size = DpSize(300.dp, height.dp)
+                        val single = eventRows(configured, size, app, EventLibrary(listOf(event)), now)
+                        assertEquals(event.title(languageLocale), single.first().title)
+                        if (height == 340) assertTrue(!single.first().overflow)
+                        val views = runBlocking { EventsWidget().compose(configured, size = size) }
+                        val case = "EventsWidget $language ${scale}x ${height}dp"
+                        instrumentation.runOnMainSync {
+                            val root = views.apply(configured, FrameLayout(configured))
+                            root.layoutDirection = configuration.layoutDirection
+                            // An oversized first row scrolls as a collection instead of clipping.
+                            val expected = eventRows(configured, size, app, library, now)
+                            if (!expected.first().overflow) {
+                                val content = expected.flatMap { listOf(it.title, it.detail) }
+                                assertEquals(case, content, textViews(root).texts())
+                                assertFits(case, root, size)
+                                for (text in textViews(root)) {
+                                    for (line in 0 until text.lineCount) {
+                                        assertEquals(case, 0, text.layout.getEllipsisCount(line))
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
+    fun eventsAreHomeOnlyAndOtherWidgetsAlsoSupportTheLockScreen() {
         val providers = AppWidgetManager.getInstance(context).getInstalledProvidersForPackage(context.packageName, null)
-        assertEquals(3, providers.size)
+        assertEquals(4, providers.size)
         for (provider in providers) {
+            if (provider.provider.className == EventsWidgetReceiver::class.java.name) {
+                assertEquals(HOME, provider.widgetCategory)
+                continue
+            }
             assertEquals(provider.provider.className, HOME or KEYGUARD, provider.widgetCategory)
             assertNotEquals(0, provider.initialKeyguardLayout)
         }

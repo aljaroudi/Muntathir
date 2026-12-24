@@ -106,4 +106,35 @@ struct WidgetDateCardTests {
         #expect(weather.reading?.attribution?.legalPageURL == attribution.legalPageURL)
         #expect(try renderedCards() == original)
     }
+
+    @MainActor @Test(arguments: [DynamicTypeSize.large, .xxxLarge, .accessibility1, .accessibility3, .accessibility5])
+    func eventLayouts(typeSize: DynamicTypeSize) throws {
+        for language in ["en_US", "ar_SA"] {
+            let locale = Locale(identifier: language)
+            let catalog = ContentLibrary.loadEvents().sorted { $0.title(locale: locale).count < $1.title(locale: locale).count }
+            let longest = try #require(catalog.last)
+            let median = catalog[catalog.count / 2]
+            let font = UIFont.preferredFont(forTextStyle: .subheadline)
+            func width(_ event: IslamicEvent) -> CGFloat {
+                (event.title(locale: locale) as NSString).size(withAttributes: [.font: font]).width
+            }
+            let widest = try #require(catalog.max { width($0) < width($1) })
+            let rows = ([longest, median, widest] + catalog.prefix(10)).enumerated().map { index, event in
+                WidgetEvent(event: event, daysAway: index + 1, tonight: index == 0)
+            }
+            for size in [CGSize(width: 338, height: 158), CGSize(width: 338, height: 354)] {
+                let renderer = ImageRenderer(content: EventsCard(rows: rows)
+                    .padding(16).frame(width: size.width, height: size.height)
+                    .background(Color(.systemBackground))
+                    .environment(\.dynamicTypeSize, typeSize)
+                    .environment(\.locale, locale)
+                    .environment(\.layoutDirection, language == "ar_SA" ? .rightToLeft : .leftToRight)
+                    .environment(\.colorScheme, language == "ar_SA" ? .dark : .light))
+                renderer.scale = 2
+                let image = try #require(renderer.uiImage)
+                try Attachment.record(#require(image.pngData()), named: "events-\(language)-\(Int(size.width))-\(Int(size.height))-\(typeSize).png")
+                #expect(image.size == size)
+            }
+        }
+    }
 }

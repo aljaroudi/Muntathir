@@ -61,7 +61,6 @@
     <string name="aligned_with_kaaba">کعبہ کی سمت درست ہے</string>
     <string name="all">تمام</string>
     <string name="all_books">تمام کتابیں</string>
-    <string name="allow_time_sensitive_alerts_in_settings_and_focu">ترتیبات اور فوکس میں وقت کے لحاظ سے حساس انتباہات کی اجازت دیں۔ آواز خاموش موڈ اور رنگ ٹون اور انتباہات کی آواز کے مطابق ہوگی۔</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">سجدے گننے کے لیے ترتیبات میں کیمرے تک رسائی کی اجازت دیں۔</string>
     <string name="allow_location_access_and_precise_location_in_se">قبلہ تلاش کرنے کے لیے ترتیبات میں مقام تک رسائی اور درست مقام کی اجازت دیں۔</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">اپنے مقام کے نماز کے اوقات دیکھنے کے لیے مقام تک رسائی کی اجازت دیں۔ آپ کا مقام اسی ڈیوائس پر رہتا ہے۔</string>
@@ -317,6 +316,7 @@
     <string name="on_time_prayers">وقت پر نمازیں</string>
     <string name="on_time_totals">وقت پر نمازوں کی کل تعداد</string>
     <string name="one_wash_is_required_a_second_is_recommended_a_t">ایک بار دھونا واجب ہے۔ دوسری بار دھونا مستحب ہے۔ تیسری بار دھونا حرام ہے۔</string>
+    <string name="only_the_five_daily_prayers_use_time_sensitive_a">صرف پانچ فرض نمازوں کے لیے وقت کے لحاظ سے حساس اطلاعات بھیجی جاتی ہیں۔ ترتیبات اور فوکس میں وقت کے لحاظ سے حساس انتباہات کی اجازت دیں۔ آواز خاموش موڈ اور رنگ ٹون اور انتباہات کی آواز کے مطابق ہوگی۔</string>
     <string name="open">کھولیں</string>
     <string name="open_target">${target} کھولیں</string>
     <string name="open_ayah">آیت کھولیں</string>

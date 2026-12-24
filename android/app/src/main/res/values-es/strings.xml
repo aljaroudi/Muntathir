@@ -61,7 +61,6 @@
     <string name="aligned_with_kaaba">Alineado con la Kaaba</string>
     <string name="all">Todos</string>
     <string name="all_books">Todos los libros</string>
-    <string name="allow_time_sensitive_alerts_in_settings_and_focu">Permite avisos importantes en Ajustes y Concentración. El sonido respeta el modo Silencio y el volumen de tonos y avisos.</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">Permite el acceso a la cámara en Ajustes para contar las postraciones.</string>
     <string name="allow_location_access_and_precise_location_in_se">Permite el acceso a la ubicación y la ubicación precisa en Ajustes para encontrar la alquibla.</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">Permite el acceso a la ubicación para ver los horarios de oración de donde estás. Tu ubicación se queda en este dispositivo.</string>
@@ -317,6 +316,7 @@
     <string name="on_time_prayers">Oraciones a tiempo</string>
     <string name="on_time_totals">Total de oraciones a tiempo</string>
     <string name="one_wash_is_required_a_second_is_recommended_a_t">Es obligatorio lavar una vez. Se recomienda un segundo lavado. Un tercero está prohibido.</string>
+    <string name="only_the_five_daily_prayers_use_time_sensitive_a">Solo los cinco rezos diarios usan avisos importantes. Permite avisos importantes en Ajustes y Concentración. El sonido respeta el modo Silencio y el volumen de tonos y avisos.</string>
     <string name="open">Abrir</string>
     <string name="open_target">Abrir ${target}</string>
     <string name="open_ayah">Abrir aleya</string>

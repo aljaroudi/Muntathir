@@ -101,15 +101,14 @@ enum NotificationPlan {
         }
         let now = Date()
         let prayers = NotificationPlan.make(now: now, preferences: preferences, location: location)
-            .map { ScheduledAlert(id: $0.id, date: $0.date, prayer: $0.name, events: []) }
         let reminders = engine.map { NotificationPlan.events(now: now, preferences: preferences, location: location, engine: $0, events: events) } ?? []
-        let alerts = NotificationPlan.nearest(prayers + reminders)
+        let alerts = NotificationPlan.alerts(prayers: prayers, reminders: reminders)
         guard !Task.isCancelled else { return }
         // Adding the same identifier replaces its content. Keep valid alerts if refresh expires midway.
         center.removePendingNotificationRequests(withIdentifiers: NotificationPlan.obsoleteIDs(pending: pending, keeping: alerts))
         for prayer in alerts {
             guard generation == token, !Task.isCancelled else { return }
-            let content = prayer.prayer.map { Self.content(for: $0, preferences: preferences) } ?? Self.eventContent(prayer.events)
+            let content = prayer.prayer.map { Self.content(for: $0, preferences: preferences, events: prayer.events) } ?? Self.eventContent(prayer.events)
             var calendar = Calendar(identifier: .gregorian); calendar.timeZone = .gmt
             var parts = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: prayer.date); parts.timeZone = .gmt
             let request = UNNotificationRequest(identifier: prayer.id, content: content, trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false))
@@ -117,12 +116,17 @@ enum NotificationPlan {
         }
     }
 
-    static func content(for prayer: PrayerName, preferences: Preferences) -> UNMutableNotificationContent {
+    static func content(for prayer: PrayerName, preferences: Preferences, events: [IslamicEvent] = []) -> UNMutableNotificationContent {
         let content = UNMutableNotificationContent()
         content.title = prayer.isPrayer ? String(localized: "Time for prayer") : prayer.title
-        content.body = prayer.notificationBody
+        if events.isEmpty {
+            content.body = prayer.notificationBody
+        } else {
+            let titles = events.map { $0.title(locale: .current) }.joined(separator: " · ")
+            content.body = String(localized: "Tonight: \(titles)")
+        }
         content.sound = preferences.sound(for: prayer).notificationSound
-        content.interruptionLevel = preferences.timeSensitiveNotifications ? .timeSensitive : .active
+        content.interruptionLevel = prayer.isPrayer && preferences.timeSensitiveNotifications ? .timeSensitive : .active
         content.threadIdentifier = "prayer.\(prayer.rawValue)"
         return content
     }
@@ -180,6 +184,15 @@ struct ScheduledAlert: Sendable {
 }
 
 extension NotificationPlan {
+    static func alerts(prayers: [ScheduledPrayer], reminders: [ScheduledAlert]) -> [ScheduledAlert] {
+        var evenings = Dictionary(uniqueKeysWithValues: reminders.map { ($0.date, $0) })
+        let times = prayers.map { prayer in
+            let reminder = prayer.name == .sunset ? evenings.removeValue(forKey: prayer.date) : nil
+            return ScheduledAlert(id: prayer.id, date: prayer.date, prayer: prayer.name, events: reminder?.events ?? [])
+        }
+        return nearest(times + evenings.values)
+    }
+
     static func nearest(_ alerts: [ScheduledAlert]) -> [ScheduledAlert] {
         Array(alerts.sorted { $0.date == $1.date ? $0.id < $1.id : $0.date < $1.date }.prefix(50))
     }

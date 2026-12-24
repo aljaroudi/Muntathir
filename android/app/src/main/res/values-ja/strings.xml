@@ -53,7 +53,6 @@
     <string name="aligned_with_kaaba">カアバの方向です</string>
     <string name="all">すべて</string>
     <string name="all_books">すべての書籍</string>
-    <string name="allow_time_sensitive_alerts_in_settings_and_focu">設定と集中モードで即時通知を許可してください。サウンドは消音モードと着信音・通知音の音量に従います。</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">サジダを数えるには、設定でカメラへのアクセスを許可してください。</string>
     <string name="allow_location_access_and_precise_location_in_se">キブラを確認するには、設定で位置情報へのアクセスと「正確な位置情報」を許可してください。</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">現在地の礼拝時刻を表示するには、位置情報へのアクセスを許可してください。位置情報はこのデバイス内にとどまります。</string>
@@ -309,6 +308,7 @@
     <string name="on_time_prayers">時間内の礼拝</string>
     <string name="on_time_totals">時間内の礼拝合計</string>
     <string name="one_wash_is_required_a_second_is_recommended_a_t">1回洗うことは義務です。2回目は推奨されますが、3回目は禁止されています。</string>
+    <string name="only_the_five_daily_prayers_use_time_sensitive_a">即時通知は毎日5回の礼拝にのみ適用されます。設定と集中モードで即時通知を許可してください。サウンドは消音モードと着信音・通知音の音量に従います。</string>
     <string name="open">開く</string>
     <string name="open_target">${target}を開く</string>
     <string name="open_ayah">アーヤを開く</string>

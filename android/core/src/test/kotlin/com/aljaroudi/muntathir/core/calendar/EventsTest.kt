@@ -24,6 +24,23 @@ class EventsTest {
     ) = IslamicEvent(id, month, day, title)
 
     @Test
+    fun upcomingEventsKeepSameDayOrderAndCrossYearAndEmptyMonths() {
+        val engine = CalendarEngine(ZoneOffset.UTC)
+        val start = engine.start(HijriMonth(1448, 12))
+        val next = engine.start(HijriMonth(1449, 4))
+        val first = event("first", 12, 1)
+        val second = event("second", 12, 1)
+        val third = event("third", 4, 1)
+        val source = EventLibrary(listOf(third, first, second))
+        assertEquals(
+            listOf(start to first, start to second, next to third),
+            source.upcomingEvents(start, engine).take(3).toList(),
+        )
+        assertEquals(next to third, source.upcomingEvents(start.plusDays(1), engine).first())
+        assertTrue(EventLibrary(emptyList()).upcomingEvents(start, engine).none())
+    }
+
+    @Test
     fun allEventsAppearOnceInMonthAndDayOrder() {
         val events = library.events
         assertTrue(events.isNotEmpty())

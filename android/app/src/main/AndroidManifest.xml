@@ -96,6 +96,17 @@
                 android:resource="@xml/widget_hijri_info" />
         </receiver>
         <receiver
+            android:name=".widgets.EventsWidgetReceiver"
+            android:exported="true"
+            android:label="@string/calendar_events">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_events_info" />
+        </receiver>
+        <receiver
             android:name=".widgets.WidgetRefreshReceiver"
             android:exported="false" />
 

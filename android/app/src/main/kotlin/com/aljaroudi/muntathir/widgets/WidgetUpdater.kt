@@ -43,7 +43,13 @@ class WidgetUpdater
         @param:AppScope private val scope: CoroutineScope,
     ) {
         private val alarms = context.getSystemService(AlarmManager::class.java)
-        private val widgets: List<GlanceAppWidget> get() = listOf(PrayerWidget(), AyahWidget(), HijriWidget())
+        private val widgets: List<GlanceAppWidget> get() =
+            listOf(
+                PrayerWidget(),
+                AyahWidget(),
+                HijriWidget(),
+                EventsWidget(),
+            )
         private val updates = MutableStateFlow(0)
 
         /**
@@ -151,4 +157,8 @@ class AyahWidgetReceiver : WidgetReceiver() {
 
 class HijriWidgetReceiver : WidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = HijriWidget()
+}
+
+class EventsWidgetReceiver : WidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = EventsWidget()
 }

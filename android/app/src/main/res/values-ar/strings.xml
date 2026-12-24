@@ -93,7 +93,6 @@
     <string name="aligned_with_kaaba">باتجاه الكعبة</string>
     <string name="all">الكل</string>
     <string name="all_books">جميع الكتب</string>
-    <string name="allow_time_sensitive_alerts_in_settings_and_focu">اسمح بالإشعارات الحساسة للوقت في الإعدادات والتركيز. يخضع الصوت للنمط الصامت ومستوى صوت الرنين والتنبيهات.</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">اسمح بالوصول إلى الكاميرا في الإعدادات لعدّ السجدات.</string>
     <string name="allow_location_access_and_precise_location_in_se">اسمح بالوصول إلى الموقع والموقع الدقيق في الإعدادات لتحديد القبلة.</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">اسمح بالوصول إلى الموقع لعرض أوقات الصلاة في مكانك. يبقى موقعك على هذا الجهاز.</string>
@@ -349,6 +348,7 @@
     <string name="on_time_prayers">الصلوات في وقتها</string>
     <string name="on_time_totals">مجموع الصلوات في وقتها</string>
     <string name="one_wash_is_required_a_second_is_recommended_a_t">الغسلة الأولى واجبة، والثانية مستحبة، والثالثة محرّمة.</string>
+    <string name="only_the_five_daily_prayers_use_time_sensitive_a">تقتصر الإشعارات الحساسة للوقت على الصلوات الخمس. اسمح بالإشعارات الحساسة للوقت في الإعدادات والتركيز. يخضع الصوت للنمط الصامت ومستوى صوت الرنين والتنبيهات.</string>
     <string name="open">فتح</string>
     <string name="open_target">فتح ${target}</string>
     <string name="open_ayah">فتح آية</string>

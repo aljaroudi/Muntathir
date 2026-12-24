@@ -98,6 +98,15 @@ extension PrayerPreferencesTests {
         #expect(alert.events.map(\.id) == ["a", "b"])
         let sunset = try #require(WidgetPrayerSettings(location: location, method: prefs.prayerMethod, hiddenPrayers: []).sunset(on: now))
         #expect(alert.date == sunset)
+        prefs.enabledPrayers = [.sunset]
+        let times = NotificationPlan.make(now: now, preferences: prefs, location: location)
+        let merged = NotificationPlan.alerts(prayers: times, reminders: plan)
+        #expect(merged.count == times.count)
+        #expect(merged.first?.id == times.first?.id)
+        #expect(merged.first?.events == alert.events)
+        #expect(merged.last?.events.isEmpty == true)
+        #expect(NotificationPlan.alerts(prayers: [], reminders: plan).first?.id == alert.id)
+        #expect(NotificationPlan.obsoleteIDs(pending: [alert.id], keeping: merged) == [alert.id])
         #expect(NotificationPlan.events(now: sunset, preferences: prefs, location: location, engine: engine, events: events).isEmpty)
         #expect(NotificationPlan.events(now: now, preferences: prefs, location: location, engine: base, events: events).first?.date != sunset)
     }

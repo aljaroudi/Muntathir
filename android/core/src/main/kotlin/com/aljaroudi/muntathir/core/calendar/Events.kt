@@ -80,6 +80,14 @@ class EventLibrary(
             }.firstOrNull()
     }
 
+    /** Lazy so a widget can stop at its last complete row, even across a Hijri year boundary. */
+    fun upcomingEvents(
+        onOrAfter: LocalDate,
+        engine: CalendarEngine,
+    ): Sequence<Pair<LocalDate, IslamicEvent>> =
+        generateSequence({ nextEventDate(onOrAfter, engine) }) { nextEventDate(it.plusDays(1), engine) }
+            .flatMap { date -> events(engine.resolve(date)).map { date to it } }
+
     /**
      * The next events and how to describe them. Days roll over at [sunset] (by civil day), or at
      * midnight when there is none.

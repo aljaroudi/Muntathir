@@ -326,7 +326,7 @@ struct PrayerNotificationSettings: View {
                 if authorization == .denied {
                     Text("Notifications are disabled. Enable them in system Settings.")
                 }
-                Text("Allow Time Sensitive alerts in Settings and Focus. Sound follows Silent mode and your Ringtone and Alerts volume.")
+                Text("Only the five daily prayers use Time Sensitive alerts. Allow Time Sensitive alerts in Settings and Focus. Sound follows Silent mode and your Ringtone and Alerts volume.")
             }
             Section {
                 soundPicker("Prayers", keyPath: \.notificationSound)

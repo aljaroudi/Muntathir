@@ -74,6 +74,11 @@ struct ContentView: View {
                 }
             }
             .onChange(of: layout) { old, new in adapt(from: old, to: new) }
+            .onOpenURL { url in
+                if url == WidgetEvent.calendarURL {
+                    open(.tool(.calendar, path: []))
+                }
+            }
             .onChange(of: router.pending, initial: true) { _, destination in
                 if let destination {
                     open(destination)
