@@ -15,7 +15,7 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object ContentModule {
-    /** `shared/events.json`, bundled in `core`. */
+    /** `shared/generated/events.json`, bundled in `core`. */
     @Provides
     @Singleton
     fun events(): EventLibrary = EventLibrary.bundled()

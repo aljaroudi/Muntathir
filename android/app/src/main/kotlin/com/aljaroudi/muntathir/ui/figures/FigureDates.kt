@@ -27,29 +27,14 @@ internal fun FigureDateText(
     locale: Locale,
     modifier: Modifier = Modifier,
 ) {
-    val start = point(date, date.start, locale)
+    val value = formattedDate(date, locale)
     Column(modifier, verticalArrangement = Arrangement.spacedBy(3.dp)) {
         val text =
             when (date.precision) {
-                FigureDate.Precision.Exact -> {
-                    start
-                }
-
-                FigureDate.Precision.Approximate -> {
-                    stringResource(R.string.about_x, start)
-                }
-
-                FigureDate.Precision.Range -> {
-                    date.end?.let {
-                        stringResource(
-                            R.string.from_x_to_x,
-                            start,
-                            point(date, it, locale),
-                        )
-                    }
-                }
+                FigureDate.Precision.Exact -> value
+                FigureDate.Precision.Approximate -> stringResource(R.string.about_x, value)
             }
-        text?.let { Text(it, style = MaterialTheme.typography.bodyLarge) }
+        Text(text, style = MaterialTheme.typography.bodyLarge)
         if (date.calendar != FigureDate.CalendarKind.Hijri) {
             Text(
                 stringResource(
@@ -70,9 +55,8 @@ internal fun FigureDateText(
 
 /** "15 Ramadan 3 AH": day, month name, ungrouped year and era, each when known. */
 @Composable
-private fun point(
+private fun formattedDate(
     date: FigureDate,
-    point: FigureDate.Point,
     locale: Locale,
 ): String {
     val era =
@@ -85,9 +69,9 @@ private fun point(
             },
         )
     val hijri = date.calendar == FigureDate.CalendarKind.Hijri
-    val month = point.month?.let { if (hijri) hijriMonth(it, locale) else gregorianMonth(it, locale) }
-    val day = point.day?.let { Formats.number(it, locale) }
-    return listOfNotNull(day, month, Formats.number(point.year, locale), era).joinToString(" ")
+    val month = date.month?.let { if (hijri) hijriMonth(it, locale) else gregorianMonth(it, locale) }
+    val day = date.day?.let { Formats.number(it, locale) }
+    return listOfNotNull(day, month, Formats.number(date.year, locale), era).joinToString(" ")
 }
 
 /** Swift `FigureDateView.hijriDay`: "10 Muharram". */

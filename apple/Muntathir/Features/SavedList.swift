@@ -2,16 +2,32 @@ import SwiftUI
 
 struct SavedList<Destination: View>: View {
     var bookmarksOnly = false
+    var bookmarkPreviews: [String: String] = [:]
     let highlights: [ReadingHighlight]
     let bookmarks: [ReadingBookmark]
     let canOpen: (SavedEntry) -> Bool
     let available: (ReadingHighlight) -> Bool
+    /// Where an entry opens, as a route in the stack's path. Screens that push routes of their own, like a speaker's
+    /// profile, need this: a stack whose path changes pushes the screens it doesn't track again.
+    var route: ((SavedEntry) -> FigureRoute?)?
     @ViewBuilder let destination: (SavedEntry) -> Destination
     @Environment(\.quranUserStore) private var store
     @Environment(\.locale) private var locale
     @Environment(\.calendar) private var calendar
     @Environment(\.timeZone) private var timeZone
     @AppStorage("savedGroupByDate") private var byDate = false
+    @Environment(\.splitState) private var splitState
+
+    /// On macOS a split puts every column's search field in the one window toolbar, and AppKit aborts on a second one,
+    /// so Saved beside a list that searches has none of its own.
+    private var hasOwnSearch: Bool {
+        #if os(macOS)
+            splitState == nil
+        #else
+            true
+        #endif
+    }
+
     @State private var showingBookmarks = false
     @State private var query = ""
     @State private var submitted = ""
@@ -40,7 +56,6 @@ struct SavedList<Destination: View>: View {
         let locale: Locale
     }
 
-    @AppStorage("showArabicDiacritics") private var showMarks = true
     var body: some View {
         let savedEntries = entries
         List {
@@ -89,9 +104,8 @@ struct SavedList<Destination: View>: View {
         }
         .groupedListStyle()
         .navigationTitle("Saved")
-        .searchable(text: $query, placement: .alwaysVisible, prompt: (bookmarksOnly || showingBookmarks) ? "Search bookmarks" : "Search highlights")
-        .searchHistory($query, area: .saved)
-        .submitsSearch($query, submitted: $submitted)
+        .modifier(SavedSearchField(enabled: hasOwnSearch, query: $query, submitted: $submitted,
+                                   prompt: (bookmarksOnly || showingBookmarks) ? "Search bookmarks" : "Search highlights"))
         .onChange(
             of: SectionInputs(
                 highlights: highlights,
@@ -109,7 +123,7 @@ struct SavedList<Destination: View>: View {
         .autocorrectionDisabled()
         .scrollDismissesKeyboard(.interactively)
         .toolbar {
-            Menu("Grouping", systemImage: "ellipsis.circle") {
+            Menu("Grouping", systemImage: "line.3.horizontal.decrease.circle") {
                 Picker("Grouping", selection: $byDate) {
                     Text("Group by Source").tag(false)
                     Text("Group by Date").tag(true)
@@ -125,8 +139,14 @@ struct SavedList<Destination: View>: View {
 
     @ViewBuilder private func row(_ entry: SavedEntry) -> some View {
         if canOpen(entry) {
-            NavigationLink { destination(entry).recordSearchOnOpen(submitted, area: .saved) } label: { summary(entry) }
-                .accessibilityIdentifier((entry.ruling != nil ? "saved-ruling-" : entry.isHadith ? "saved-hadith-" : "saved-verse-") + entry.source)
+            Group {
+                if let route = route?(entry) {
+                    NavigationLink(value: FigureRoute.opened(route, search: submitted, area: .saved)) { summary(entry) }
+                } else {
+                    NavigationLink { destination(entry).recordSearchOnOpen(submitted, area: .saved) } label: { summary(entry) }
+                }
+            }
+            .accessibilityIdentifier((entry.ruling != nil ? "saved-ruling-" : entry.isHadith ? "saved-hadith-" : "saved-verse-") + entry.source)
         } else if let highlight = entry.highlight {
             Button { SearchHistory.shared.record(submitted, in: .saved); editing = highlight } label: { summary(entry) }
                 .tint(.primary)
@@ -144,9 +164,10 @@ struct SavedList<Destination: View>: View {
                     Text(entry.title(locale: locale)).font(.subheadline).foregroundStyle(.secondary)
                 }
                 if submitted.isEmpty {
-                    Text(showMarks ? entry.excerpt : ArabicDisplay.plain(entry.excerpt)).font(.body).lineLimit(4)
+                    let excerpt = entry.bookmark == nil ? entry.excerpt : bookmarkPreviews[entry.source] ?? entry.excerpt
+                    SearchMatchText(AttributedString(excerpt), honorifics: entry.isHadith && !entry.source.hasPrefix("sermon/")).font(.body).lineLimit(4)
                 } else {
-                    SearchMatchText(SearchMatch.preview(SearchMatch.text(entry.excerpt, query: submitted), compact: true))
+                    SearchMatchText(SearchMatch.preview(SearchMatch.text(entry.excerpt, query: submitted), compact: true), honorifics: entry.isHadith && !entry.source.hasPrefix("sermon/"))
                         .font(.body).lineLimit(2)
                 }
                 if !canOpen(entry) {
@@ -168,6 +189,24 @@ struct SavedList<Destination: View>: View {
                     try store.delete(bookmark)
                 } catch { failed = true }
             }
+        }
+    }
+}
+
+private struct SavedSearchField: ViewModifier {
+    let enabled: Bool
+    @Binding var query: String
+    @Binding var submitted: String
+    let prompt: LocalizedStringKey
+
+    func body(content: Content) -> some View {
+        if enabled {
+            content
+                .searchable(text: $query, placement: .alwaysVisible, prompt: prompt)
+                .searchHistory($query, area: .saved)
+                .submitsSearch($query, submitted: $submitted)
+        } else {
+            content
         }
     }
 }

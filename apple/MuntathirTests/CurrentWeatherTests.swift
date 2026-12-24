@@ -4,7 +4,7 @@ import Testing
 import WeatherKit
 
 @MainActor struct CurrentWeatherTests {
-    private let location = SavedLocation(latitude: 21.42, longitude: 39.82, name: "Mecca", countryCode: "SA", timeZoneID: "Asia/Riyadh")
+    private let location = SavedLocation(latitude: 21.42, longitude: 39.82, countryCode: "SA", timeZoneID: "Asia/Riyadh")
     private let now = Date(timeIntervalSince1970: 1_790_000_000)
 
     private func reading(_ value: Double = 30) -> WeatherReading {
@@ -68,7 +68,7 @@ import WeatherKit
         while pending == nil {
             await Task.yield()
         }
-        let other = SavedLocation(latitude: 51.5, longitude: -0.1, name: "London", countryCode: "GB", timeZoneID: "Europe/London")
+        let other = SavedLocation(latitude: 51.5, longitude: -0.1, countryCode: "GB", timeZoneID: "Europe/London")
         await store.refresh(location: other, now: now)
         pending?.resume(returning: reading())
         await first.value
@@ -88,6 +88,26 @@ import WeatherKit
         #expect(calls == 1)
         await store.refresh(location: location, now: now.addingTimeInterval(300))
         #expect(calls == 2)
+    }
+
+    @Test func cancellationDoesNotThrottleNextAppearance() async {
+        var calls = 0
+        let store = CurrentWeatherStore(cached: { _, _ in nil }, publish: { _, _ in }) { _ in
+            calls += 1
+            if calls == 1 {
+                try await Task.sleep(for: .seconds(60))
+            }
+            return reading()
+        }
+        let first = Task { await store.refresh(location: location, now: now) }
+        while calls == 0 {
+            await Task.yield()
+        }
+        first.cancel()
+        await first.value
+        await store.refresh(location: location, now: now)
+        #expect(calls == 2)
+        #expect(store.reading != nil && !store.failed && !store.isLoading)
     }
 
     @Test func failureCanRetry() async {

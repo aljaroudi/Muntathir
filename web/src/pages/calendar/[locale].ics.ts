@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro'
-import events from '@shared/events.json'
+import events from '@shared/generated/events.json'
 import feed from '@public/calendar/corrections-v1.json'
 import { generateCalendar } from '@/calendar'
 import type { Locale } from '@/site'

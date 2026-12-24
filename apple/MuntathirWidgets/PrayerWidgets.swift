@@ -61,7 +61,7 @@ struct PrayerWidgetView: View {
             if entry.settings?.location == nil {
                 VStack(alignment: .leading, spacing: 8) {
                     Label("Prayer times", systemImage: "moon")
-                    Text("Choose a location in Muntathir").font(.caption)
+                    Text("Enable location in Muntathir").font(.caption)
                 }
             } else if entry.prayers.isEmpty {
                 Text("Prayer times unavailable for this location and date.")
@@ -195,7 +195,6 @@ enum WidgetPreviewData {
                 location: .init(
                     latitude: 21.4225,
                     longitude: 39.8262,
-                    name: "Mecca",
                     countryCode: "SA",
                     timeZoneID: "Asia/Riyadh"
                 ),

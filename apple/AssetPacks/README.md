@@ -1,6 +1,6 @@
 # Asset packs
 
-The app bundles only Quran Arabic and English. Everything else is an Apple-hosted asset pack:
+The Apple app bundles Learn to Pray lessons, recitations and posture illustrations. The following content uses Apple-hosted asset packs:
 
 | Pack | Contents | Delivery |
 | --- | --- | --- |
@@ -8,6 +8,7 @@ The app bundles only Quran Arabic and English. Everything else is an Apple-hoste
 | `hadith` | `Hadith/hadith.db` | On demand |
 | `supplications` | `Supplications/supplications.db` | Essential (installed with the app) |
 | `rulings-v2` | `Rulings/rulings.db` (built from `rulings-apple.db`) | On demand |
+| `figures` | `Figures/figures.json` (from `shared/figures`) | Android install-time only. Apple bundles the profiles and artwork directly. |
 
 The app copies each validated pack into the shared App Group and reads only that copy, so iOS can't update it in place. Settings → Downloads removes content per language or library. Arabic and English can't be removed, and missing translations never trigger a download. Downloaded Quran files are excluded from backup.
 
@@ -35,7 +36,9 @@ Then test that progress survives leaving Hadith, plus offline reading, relaunch,
 
 - Reviewed Arabic chapter titles live in `build/hadith/data/arabic-chapters.json`. Every build writes a `.chapter-gaps.csv` report.
 - To audit the whole library, build without `--sittah --four` and pass `--output`, so the app's database stays untouched.
-- New builds use schema v8 (basic word and phrase indexes only); the reader accepts v7 and v8. The application ID is `1230262606`.
+- Hadith uses schema v9. Supplications stays on v8. Both readers accept v7 through v9 with application ID `1230262606`.
+- Release readers with v9 support before publishing the Apple Hadith update. Keep the `hadith` pack ID. Stage the matching Play pack with the new Android build. Refresh semantic search from the same database after rollout.
+- The v9 `nahj_legacy` table maps 2,260 old `32.json` numbers to 800 revised works. Keep the original export at `temp/additional-books/32.json` for build verification. Removed books lose their mapping rows until restored.
 - Production packaging rejects `--experimental-morphology` databases. Packaging also regenerates `AssetDownloadSizes.json` from archive sizes.
 
 To shrink existing indexes without reimporting:

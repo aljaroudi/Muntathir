@@ -67,6 +67,7 @@ import OSLog
     }
 
     private let backend: any AssetPackBackend
+    private let updates = SharedLoop()
     private var installedSignature: String?
     private var refreshPending = false
     private var downloadGeneration = 0
@@ -157,7 +158,8 @@ import OSLog
                 }
             }
             if let library {
-                books = try await library.books()
+                // Measuring the books reads the whole library, so it waits until the reader is open (below).
+                books = try await library.books(measure: false)
                 if defaults.bool(forKey: cleanupKey) {
                     do {
                         try await backend.remove()
@@ -210,6 +212,12 @@ import OSLog
                 state = pendingDownload != nil || downloading ? .downloading : .failed
             } else {
                 state = .ready
+            }
+            // Only sizes are missing, so a failure here leaves the library as it is.
+            if let library, books.contains(where: { $0.installed && $0.estimatedBytes == nil }),
+               let measured = try? await library.books()
+            {
+                books = measured
             }
         } catch HadithDatabaseError.incompatible {
             installedSignature = nil
@@ -388,15 +396,18 @@ import OSLog
         let packID = packID
         checkingForUpdates = true
         defer { checkingForUpdates = false }
+        let generation = downloadGeneration
         guard await library.localURL() != nil else { return }
         do {
-            guard let remote = try await backend.remoteVersion() else { return }
+            guard let remote = try await backend.remoteVersion(), generation == downloadGeneration, !Task.isCancelled else { return }
             policy.markChecked(now)
             guard policy.accepts(remote, over: installedVersion) else { return }
             if let installedVersion {
                 log.notice("Updating \(packID, privacy: .public) from \(installedVersion) to \(remote).")
             }
-            if await backend.localVersion() != remote {
+            let localVersion = await backend.localVersion()
+            guard generation == downloadGeneration, !Task.isCancelled else { return }
+            if localVersion != remote {
                 try await backend.download()
             }
             await refresh()
@@ -545,7 +556,12 @@ import OSLog
         }
     }
 
+    /// Follows downloads until the calling task is cancelled. Each window can call this; one loop serves them all.
     func monitor() async {
+        await updates.join { [self] in await followUpdates() }
+    }
+
+    private func followUpdates() async {
         await refresh()
         await withTaskGroup(of: Void.self) { group in
             group.addTask { [backend] in

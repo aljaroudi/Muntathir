@@ -3,7 +3,14 @@ import Foundation
 import Testing
 
 struct PrayerPreferencesTests {
-    private let location = SavedLocation(latitude: 21.4225, longitude: 39.8262, name: "Mecca", countryCode: "SA", timeZoneID: "Asia/Riyadh")
+    @Test func refreshRetainsMatchingNotificationsAndUnrelatedRequests() {
+        let pending = ["prayer.1.fajr", "event.2", "prayer.3.asr", "announcement.a.1", "other"]
+        let kept = ScheduledAlert(id: "prayer.1.fajr", date: .now, prayer: .fajr, events: [])
+        #expect(NotificationPlan.obsoleteIDs(pending: pending, keeping: [kept]) == ["event.2", "prayer.3.asr"])
+        #expect(NotificationPlan.obsoleteIDs(pending: pending, keeping: []) == Array(pending.prefix(3)))
+    }
+
+    private let location = SavedLocation(latitude: 21.4225, longitude: 39.8262, countryCode: "SA", timeZoneID: "Asia/Riyadh")
 
     @Test(arguments: ["null", "\"government-SA\"", "\"legacy\"", "\"naked-eye-middle-east\""])
     func legacyCalendarChoicesAreIgnoredWithoutLosingAdjustments(source: String) throws {
@@ -16,7 +23,7 @@ struct PrayerPreferencesTests {
     }
 
     @Test func oldSettingsKeepChoicesAndDefaultNewFields() throws {
-        let data = Data(#"{"prayerMethod":"tehran","asrRule":"hanafi","enabledPrayers":[],"hiddenPrayers":["asr"]}"#.utf8)
+        let data = Data(#"{"prayerMethod":"tehran","asrRule":"hanafi","enabledPrayers":[],"hiddenPrayers":["asr"],"horizontalPrayerTimes":false}"#.utf8)
         let preferences = try JSONDecoder().decode(Preferences.self, from: data)
         #expect(preferences.prayerMethod == .tehran)
         #expect(preferences.enabledPrayers.isEmpty)
@@ -26,11 +33,8 @@ struct PrayerPreferencesTests {
         let fresh = try JSONDecoder().decode(Preferences.self, from: Data("{}".utf8))
         #expect(fresh.prayerMethod == .tehran)
         #expect(fresh.enabledPrayers == [.fajr, .dhuhr, .maghrib])
-        #expect(fresh.horizontalPrayerTimes == true)
-        var vertical = Preferences()
-        vertical.horizontalPrayerTimes = false
-        #expect(try JSONDecoder().decode(Preferences.self, from: JSONEncoder().encode(vertical)).horizontalPrayerTimes == false)
         let encoded = try JSONEncoder().encode(preferences)
+        #expect(String(decoding: encoded, as: UTF8.self).contains("horizontalPrayerTimes") == false)
         #expect(String(decoding: encoded, as: UTF8.self).contains("asrRule") == false)
         let oldWidget = Data(#"{"method":"tehran","asrRule":"hanafi","hiddenPrayers":[]}"#.utf8)
         #expect(try JSONDecoder().decode(WidgetPrayerSettings.self, from: oldWidget).imsakMinutes == 10)
@@ -109,7 +113,7 @@ extension PrayerPreferencesTests {
 
 extension PrayerPreferencesTests {
     @Test func polarDatesWithoutSunsetDoNotInventEventTimes() throws {
-        let polar = SavedLocation(latitude: 78.2232, longitude: 15.6469, name: "Longyearbyen", countryCode: "NO", timeZoneID: "Arctic/Longyearbyen")
+        let polar = SavedLocation(latitude: 78.2232, longitude: 15.6469, countryCode: "NO", timeZoneID: "Arctic/Longyearbyen")
         let now = try #require(CivilDate(year: 2026, month: 6, day: 21).date(in: polar.timeZone))
         let engine = try CalendarEngine(timeZone: polar.timeZone)
         let tomorrow = engine.resolve(engine.addingDays(1, to: now))
@@ -121,7 +125,7 @@ extension PrayerPreferencesTests {
 
     @Test(arguments: ["America/New_York", "Asia/Riyadh"])
     func eventRemindersUseLocationTimezone(zoneID: String) throws {
-        let place = SavedLocation(latitude: 40.7128, longitude: -74.006, name: "Test", countryCode: "US", timeZoneID: zoneID)
+        let place = SavedLocation(latitude: 40.7128, longitude: -74.006, countryCode: "US", timeZoneID: zoneID)
         let now = try #require(CivilDate(year: 2026, month: 11, day: 1).date(in: place.timeZone))
         let engine = try CalendarEngine(timeZone: place.timeZone)
         let day = engine.resolve(engine.addingDays(1, to: now))

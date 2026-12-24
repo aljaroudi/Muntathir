@@ -44,14 +44,10 @@ class BaselineProfileGenerator {
 
     private fun UiDevice.completeOnboarding() {
         tap("onboarding-continue") // Welcome
-        tap("onboarding-continue") // Language
-        tap("use-device-location")
-        // Continue is enabled once the fix arrives.
-        wait(Until.hasObject(By.res("onboarding-continue").enabled(true)), FIX_TIMEOUT)
-        tap("onboarding-continue") // Location
-        tap("onboarding-continue") // Method
         tap("onboarding-finish") // Notifications: not now
-        waitFor("tab-today")
+        // Today asks for the location in place; the prayer rows replace the prompt once the fix arrives.
+        tap("use-device-location")
+        checkNotNull(wait(Until.findObject(By.res("prayer-fajr")), FIX_TIMEOUT)) { "No prayer times on Today" }
     }
 
     private fun UiDevice.waitFor(tag: String) =

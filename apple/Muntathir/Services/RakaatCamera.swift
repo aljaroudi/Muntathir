@@ -13,6 +13,10 @@
         private let capture = AVCaptureSession()
         private let context = CIContext(options: [.cacheIntermediates: false])
         private var device: AVCaptureDevice?
+        /// Tracks which way is up, so the preview stays level in any orientation or fold.
+        private var rotation: AVCaptureDevice.RotationCoordinator?
+        /// The rotation the output connection already applies to buffers.
+        private var connectionRotation: CGFloat = 0
         private var detector = RakaatDetector(target: 2)
         private var firstTime: Double?
         private var lastTime = -Double.infinity
@@ -60,6 +64,8 @@
             guard capture.canAddOutput(output) else { capture.commitConfiguration(); throw Failure.unavailable }
             capture.addOutput(output)
             capture.commitConfiguration()
+            rotation = AVCaptureDevice.RotationCoordinator(device: camera, previewLayer: nil)
+            connectionRotation = output.connection(with: .video)?.videoRotationAngle ?? 0
             try camera.lockForConfiguration()
             if camera.isExposureModeSupported(.continuousAutoExposure) {
                 camera.exposureMode = .continuousAutoExposure
@@ -75,19 +81,6 @@
                 camera.activeVideoMaxFrameDuration = CMTime(value: 1, timescale: 10)
             }
             camera.unlockForConfiguration()
-            let pair = AsyncStream<Update>.makeStream(bufferingPolicy: .bufferingNewest(1))
-            continuation = pair.continuation
-            capture.startRunning()
-            return pair.stream
-        }
-
-        /// Counts a new prayer with the existing configuration, locked exposure, and baseline, skipping calibration.
-        func resume(target: Int) throws -> AsyncStream<Update> {
-            stop()
-            guard device != nil, exposureLocked, let baseline = detector.baseline else { throw Failure.unavailable }
-            detector = RakaatDetector(target: target, baseline: baseline)
-            firstTime = nil
-            lastTime = -.infinity
             let pair = AsyncStream<Update>.makeStream(bufferingPolicy: .bufferingNewest(1))
             continuation = pair.continuation
             capture.startRunning()
@@ -150,7 +143,7 @@
                 finish()
                 return
             }
-            let source = CIImage(cvPixelBuffer: buffer).oriented(.leftMirrored)
+            let source = CIImage(cvPixelBuffer: buffer).oriented(previewOrientation)
             let preview = context.createCGImage(source, from: source.extent)
             if !exposureLocked, let device {
                 // Keep the preview live while exposure settles, before measuring the baseline. Focus and white
@@ -185,6 +178,18 @@
             if detector.complete {
                 // Finish the callback before the consumer stops the capture session.
                 finish()
+            }
+        }
+
+        /// Rotates buffers level with the horizon and mirrors them, like the front camera's own preview.
+        /// Lying flat for sujood, the coordinator keeps the angle from when the phone was last upright.
+        private var previewOrientation: CGImagePropertyOrientation {
+            let angle = (rotation?.videoRotationAngleForHorizonLevelCapture ?? 90) - connectionRotation
+            switch Int((angle / 90).rounded()) & 3 {
+            case 0: return .upMirrored
+            case 2: return .downMirrored
+            case 3: return .rightMirrored
+            default: return .leftMirrored
             }
         }
 

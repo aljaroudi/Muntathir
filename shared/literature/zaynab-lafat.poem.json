@@ -1,0 +1,234 @@
+{
+  "id": "zaynab-lafat",
+  "title": "زينب لفت يم حسين",
+  "authors": [
+    "عبد الحسين الشرع"
+  ],
+  "reciters": [
+    {
+      "name": "باسم الكربلائي"
+    }
+  ],
+  "subjectIDs": [
+    "husayn-ibn-ali",
+    "zaynab-bint-ali"
+  ],
+  "people": [
+    {
+      "id": "zaynab-bint-ali",
+      "figureID": "zaynab-bint-ali"
+    },
+    {
+      "id": "husayn-ibn-ali",
+      "figureID": "husayn-ibn-ali"
+    },
+    {
+      "id": "fatima-al-zahra",
+      "figureID": "fatima-al-zahra"
+    },
+    {
+      "id": "ali-al-akbar",
+      "figureID": "ali-al-akbar"
+    },
+    {
+      "id": "qasim-ibn-al-hasan",
+      "figureID": "qasim-ibn-al-hasan"
+    },
+    {
+      "id": "abbas-ibn-ali",
+      "figureID": "abbas-ibn-ali"
+    },
+    {
+      "id": "abdullah-al-radi",
+      "name": "عبد الله الرضيع"
+    }
+  ],
+  "editions": [
+    {
+      "language": "ar",
+      "source": "لعبد الحسين الشرع، من إصدار العدل السماوي؛ عن قناة محبي باسم الكربلائي، مقابلةً بقناة القصائد المكتوبة. في القناة الأخرى بعض الگاف قاف، و«ابجتلى» لا «ابچتلى».",
+      "translator": "",
+      "runs": [
+        {
+          "text": "زينب لفت",
+          "noteIDs": [
+            "zaynab"
+          ]
+        },
+        {
+          "text": " يم حسين\nلچن "
+        },
+        {
+          "text": "گابعه",
+          "noteIDs": [
+            "gabaa"
+          ]
+        },
+        {
+          "text": " بالهم\nتگله يا ضوه عيوني\nعليمن هالفزع ملتم\n\nتعنت ليه للخيمه\nوتفسر الصخر ونتها\nطبت قعدت اگباله\nوعالخد تهل دمعتها\nتگله اعليك "
+        },
+        {
+          "text": "ضلع امك",
+          "noteIDs": [
+            "umm"
+          ]
+        },
+        {
+          "text": "\nالمظلومه او مصيبتها\nسولف لي يماي العين\nلا تخفي علي "
+        },
+        {
+          "text": "يحسين",
+          "noteIDs": [
+            "husayn"
+          ]
+        },
+        {
+          "text": "\nعليمن هالفزع صوبين\nوأشوف ابكثر عج الخيل\nوادي كربله غيم\n\nأويلي من سمعها احسين\nسالت دمعة اعيونه\nيگلها أخاف أسولف لچ\nاو وجهچ ينخطف لونه\nابچتلى او چتل أهل بيتي\nيختي "
+        },
+        {
+          "text": "الگوم",
+          "noteIDs": [
+            "qawm"
+          ]
+        },
+        {
+          "text": " يردونه\nولا بد ما تشوفينه\nفوگ الثره امگطعينه\nيزينب لا تنوحينه\nعينج عاليتامه\nالنار لو شبت بالمخيم\n\nتگله الكاتبك يحسين\nمن هالناس چا وينه\nيگل لها يماي العين\nكلها انگلبت اعلينه\nتگل له حمل اضعونك\nاو سدر للوطن بينه\nيگل لها ما يخلوني\nأسدر بعد بضعوني\nنيتهم يچتلوني\nولابد ما تشوفيني\nاو شيبي يگطر امن الدم\n\n"
+        },
+        {
+          "text": "والأكبر",
+          "noteIDs": [
+            "akbar"
+          ]
+        },
+        {
+          "text": " عالأرض مطروح\nيختي عيونج اتشوفه\nو"
+        },
+        {
+          "text": "جاسم",
+          "noteIDs": [
+            "cfecbaaf-1861-46fa-a850-2c0ba9fc4dfb"
+          ]
+        },
+        {
+          "text": " عالثرى مرمي\nابدال العرس والحوفه\nو"
+        },
+        {
+          "text": "أخوچ",
+          "noteIDs": [
+            "abbas"
+          ]
+        },
+        {
+          "text": " على النهر نايم\nويمه مگطعه "
+        },
+        {
+          "text": "چفوفه",
+          "noteIDs": [
+            "kufuf"
+          ]
+        },
+        {
+          "text": "\nويمه رايته وجوده\nوعينه ابسهم ممرودة\nبطل حيلي على زنوده\nلو شفتيهن بكثره\nوجسمه على الثرى "
+        },
+        {
+          "text": "مخذم",
+          "noteIDs": [
+            "43faa581-2ce6-481e-9a43-6c2a1ad290d9"
+          ]
+        },
+        {
+          "text": "\n\nيختي وسهم المثلث\nب"
+        },
+        {
+          "text": "دلالي",
+          "noteIDs": [
+            "88e1aa2a-3f4b-4e14-95ee-d68b99ae81b9"
+          ]
+        },
+        {
+          "text": " تشوفينه\nو"
+        },
+        {
+          "text": "عبدالله الطفل",
+          "noteIDs": [
+            "radi"
+          ]
+        },
+        {
+          "text": " يختي\nبدم نحره مطوقينه\nولو شفتي الشمر يمي\nابعدي ولا تحاچينه\nترى هو يقطّع بنحري\nويتربع على صدري\nيزينب عايني وصبري\nلمن يحكم الباري\nوهو بحالنا أرحم"
+        }
+      ],
+      "notes": {
+        "zaynab": {
+          "kind": "person",
+          "body": "زينب. تلتفت إلى الحسين.",
+          "personIDs": [
+            "zaynab-bint-ali"
+          ]
+        },
+        "husayn": {
+          "kind": "person",
+          "body": "الحسين.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        },
+        "umm": {
+          "kind": "person",
+          "body": "ضلع أمك: فاطمة.",
+          "personIDs": [
+            "fatima-al-zahra"
+          ]
+        },
+        "qawm": {
+          "kind": "meaning",
+          "body": "القوم."
+        },
+        "gabaa": {
+          "kind": "meaning",
+          "body": "غابها. الهم غلبها."
+        },
+        "akbar": {
+          "kind": "person",
+          "body": "علي الأكبر. مطروح على الأرض.",
+          "personIDs": [
+            "ali-al-akbar"
+          ]
+        },
+        "abbas": {
+          "kind": "person",
+          "body": "أخوها العباس. نائم على النهر.",
+          "personIDs": [
+            "abbas-ibn-ali"
+          ]
+        },
+        "kufuf": {
+          "kind": "meaning",
+          "body": "كفوفه. مقطّعة."
+        },
+        "radi": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "abdullah-al-radi"
+          ]
+        },
+        "cfecbaaf-1861-46fa-a850-2c0ba9fc4dfb": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "qasim-ibn-al-hasan"
+          ]
+        },
+        "43faa581-2ce6-481e-9a43-6c2a1ad290d9": {
+          "kind": "meaning",
+          "body": "مقطّع إرباً إرباً بالسيف"
+        },
+        "88e1aa2a-3f4b-4e14-95ee-d68b99ae81b9": {
+          "kind": "meaning",
+          "body": "قلبي"
+        }
+      }
+    }
+  ]
+}

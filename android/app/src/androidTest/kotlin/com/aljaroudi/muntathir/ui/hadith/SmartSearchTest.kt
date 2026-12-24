@@ -120,7 +120,6 @@ class SmartSearchTest {
         waitFor("rulings-language")
         compose.onNodeWithTag("rulings-language").performClick()
         compose.onNodeWithTag("rulings-language-en").performClick()
-        compose.onNodeWithTag("rulings-list").performScrollToNode(hasTestTag("search-field"))
         compose.onNodeWithTag("search-field").performTextInput("zakat on savings")
         compose.onNodeWithTag("search-field").performImeAction()
         compose.waitUntil(10_000) { requests.isNotEmpty() }

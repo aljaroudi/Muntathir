@@ -84,15 +84,20 @@ final class MarketingScreenshotTests: XCTestCase {
         app.terminate()
         app.launch()
         app.openTool("hadith")
-        XCTAssertTrue(app.buttons["hadith-saved"].waitForExistence(timeout: 15))
-        let book = app.buttons["hadith-book-bukhari"]
+        let elements = app.descendants(matching: .any)
+        XCTAssertTrue(elements["hadith-saved"].firstMatch.waitForExistence(timeout: 15))
+        let book = elements["hadith-book-bukhari"].firstMatch
         for _ in 0 ..< 12 where !book.isHittable {
             app.swipeUp()
         }
         XCTAssertTrue(book.isHittable)
         book.tap()
         app.openFirstHadithChapter()
-        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "hadith-result-")).firstMatch.waitForExistence(timeout: 10))
+        let narration = elements.matching(NSPredicate(format: "identifier BEGINSWITH %@", "hadith-result-")).firstMatch
+        if !narration.waitForExistence(timeout: 5), app.usesTabSidebar {
+            app.openFirstHadithChapter()
+        }
+        XCTAssertTrue(narration.waitForExistence(timeout: 10))
         snapshot("03-Hadith", timeWaitingForIdle: 2)
         func openTool(_ id: String) {
             app.terminate()
@@ -102,9 +107,19 @@ final class MarketingScreenshotTests: XCTestCase {
         openTool("supplications")
         XCTAssertTrue(app.descendants(matching: .any)["supplication-1"].firstMatch.waitForExistence(timeout: 15))
         snapshot("05-Supplications", timeWaitingForIdle: 2)
-        openTool("tasbih")
-        XCTAssertTrue(app.staticTexts["tasbih-count"].waitForExistence(timeout: 5))
-        snapshot("06-Tasbih", timeWaitingForIdle: 2)
+        openTool("learnPrayer")
+        let fajr = app.buttons[labels[5]].firstMatch
+        XCTAssertTrue(fajr.waitForExistence(timeout: 15))
+        fajr.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["prayer-figure-ready"].firstMatch.waitForExistence(timeout: 20))
+        let position = app.sliders["prayer-position"]
+        let standing = try XCTUnwrap(position.value as? String)
+        let playback = app.buttons["prayer-playback"]
+        playback.tap()
+        let nextStep = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value != %@", standing), object: position)
+        XCTAssertEqual(XCTWaiter.wait(for: [nextStep], timeout: 8), .completed)
+        playback.tap()
+        snapshot("06-PrayerGuide", timeWaitingForIdle: 2)
         openTool("rakaat-tracker")
         XCTAssertTrue(app.buttons["rakaat-other"].waitForExistence(timeout: 5))
         snapshot("07-Rakaat", timeWaitingForIdle: 2)

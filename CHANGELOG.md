@@ -2,6 +2,24 @@
 
 <!-- Generated from shared/release-notes/changelog.json by just changelog. -->
 
+## 1.3.0
+
+iOS · Unreleased · macOS · Unreleased
+
+- Learn to pray with animated lessons and follow an illustrated guide to wudhu.
+- Explore family trees and more detailed profiles in the redesigned Figures section.
+- See where the chain of narrators ends and the hadith itself begins.
+- Read poetry in the new Literature section, with notes on words and the people mentioned.
+- Search the sermons of Nahj al-Balagha, read them passage by passage, and highlight passages to revisit.
+- Bug fixes and performance improvements.
+
+Android · Unreleased
+
+- Read poetry in the new Literature section, with notes on words and the people mentioned.
+- Read and search the sermons of Nahj al-Balagha.
+- Move through a sermon passage by passage.
+- Highlight sermon passages and return to them later.
+
 ## 1.2.0
 
 iOS · Unreleased · macOS · Unreleased
@@ -13,6 +31,8 @@ iOS · Unreleased · macOS · Unreleased
 - Meet the redesigned Today and Rakaat screens.
 - Smart Search is now the default and returns more relevant results.
 - Show or hide Arabic diacritics while reading.
+- Use Siri and Shortcuts to reach Muntathir content.
+- Look up Arabic roots more accurately, with summaries written on your device.
 
 ## 1.1.0
 

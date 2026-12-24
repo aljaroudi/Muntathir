@@ -5,6 +5,11 @@ builder writes `shared/sermons/sermons.db`, bundled by both apps and rebuilt by 
 content build. Run `python3 -m unittest discover -s build/sermons` to check the published file.
 Each sermon's `speaker_id` is a verified figure ID from `shared/figures/figures.json`; the apps show that figure's name and link to its profile.
 
+## Nahj al-Balagha
+
+Both builders use the publication sources in [build/nahj](../nahj). The manifest records their provenance.
+The bundled database uses the 241 numbered sermons and 964 paired segments. Keep sermon and segment IDs stable because readers can highlight individual segments. The downloadable Hadith book also includes 79 letters and 480 sayings. See the [pack upgrade notes](../../apple/AssetPacks/README.md) before publishing.
+
 ## Fadak editions
 
 The Arabic reader starts with the narrator’s introduction (s006). Its speech and dialogue

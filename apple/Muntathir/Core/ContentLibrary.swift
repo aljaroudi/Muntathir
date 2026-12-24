@@ -67,14 +67,24 @@ struct ContentLibrary: Sendable {
     let verses: [Ayah]
 
     init(bundle: Bundle = .main) {
-        events = bundle.url(forResource: "events", withExtension: "json")
-            .flatMap { try? Data(contentsOf: $0) }.flatMap { try? JSONDecoder().decode([IslamicEvent].self, from: $0) } ?? []
+        events = Self.loadEvents(bundle: bundle)
         let dailyIDs = bundle.url(forResource: "quran-daily-ids", withExtension: "json")
             .flatMap { try? Data(contentsOf: $0) }
             .flatMap { try? JSONDecoder().decode([Int].self, from: $0) } ?? []
         let records = QuranDatabase(bundle: bundle).verses(ids: Set(dailyIDs))
         verses = dailyIDs.count == 360 && dailyIDs.allSatisfy { records[$0] != nil }
             ? dailyIDs.compactMap { records[$0] } : []
+    }
+
+    init(events: [IslamicEvent], verses: [Ayah] = []) {
+        self.events = events
+        self.verses = verses
+    }
+
+    /// Just the observances, without opening the Quran databases for the daily verses.
+    static func loadEvents(bundle: Bundle = .main) -> [IslamicEvent] {
+        bundle.url(forResource: "events", withExtension: "json")
+            .flatMap { try? Data(contentsOf: $0) }.flatMap { try? JSONDecoder().decode([IslamicEvent].self, from: $0) } ?? []
     }
 
     func events(on day: ResolvedDay) -> [IslamicEvent] {

@@ -1,3 +1,4 @@
+import OSLog
 import SwiftUI
 
 @main
@@ -5,6 +6,8 @@ struct MuntathirApp: App {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.locale) private var locale
     @State private var model: AppModel
+    /// The refresh started when the app became active, so coming back mid-refresh doesn't start a second.
+    @State private var activationRefresh: Task<Void, Never>?
     @State private var progressStore = ProgressStore.application()
     @State private var quranStore: QuranUserStore
     init() {
@@ -36,7 +39,7 @@ struct MuntathirApp: App {
                     model.update { $0.hiddenPrayers = Set(PrayerName.optionalTimes).subtracting(visibleOptional) }
                 }
                 if ProcessInfo.processInfo.arguments.contains("--ui-testing-mecca") {
-                    model.select(SavedLocation(latitude: 21.4225, longitude: 39.8262, name: "Mecca", countryCode: "SA", timeZoneID: "Asia/Riyadh"))
+                    model.applyLive(SavedLocation(latitude: 21.4225, longitude: 39.8262, countryCode: "SA", timeZoneID: "Asia/Riyadh"))
                 }
             } else {
                 model = AppModel(feedClient: .production())
@@ -58,6 +61,11 @@ struct MuntathirApp: App {
         }
     }
 
+    private struct MigrationInput: Equatable {
+        let revision: Int
+        let keys: Set<String>
+    }
+
     var body: some Scene {
         WindowGroup {
             appData {
@@ -67,14 +75,32 @@ struct MuntathirApp: App {
                     OnboardingView().modifier(FreshInstallReleaseMarker())
                 }
             }
+            .task(id: MigrationInput(revision: AssetPackUpdates.shared.hadith.revision, keys: quranStore.legacyNahjKeys)) {
+                do {
+                    try await quranStore.migrateNahj(using: AssetPackUpdates.shared.hadith.reader)
+                } catch is CancellationError {
+                } catch {
+                    Logger().error("Could not migrate saved Nahj passages: \(error.localizedDescription)")
+                }
+            }
             .task(id: "\(scenePhase)-\(locale.identifier)") {
                 guard scenePhase == .active else { return }
                 QuranTranslationStore.shared.activate(languages: Locale.preferredLanguages)
             }
-            .task(id: scenePhase) {
-                guard scenePhase == .active else { return }
-                await model.refreshInBackground()
+            .onChange(of: scenePhase, initial: true) {
+                guard scenePhase == .active, activationRefresh == nil else { return }
+                // Not the view's task: a passing phase, like Control Center or a system alert, would cancel it partway
+                // through rebuilding notifications. Only a background refresh that runs out of time cancels it.
+                activationRefresh = Task {
+                    await model.refreshInBackground()
+                    activationRefresh = nil
+                }
             }
+            #if os(macOS)
+            // Keeps a mushaf page's 15 lines readable and the Tasbih beads unsqueezed; WindowGroup's
+            // automatic resizability already honours the content's minimum size.
+            .frame(minWidth: 720, minHeight: 560)
+            #endif
             #if os(macOS) && DEBUG
             .background {
                 if let size = Self.captureWindowSize {
@@ -96,6 +122,8 @@ struct MuntathirApp: App {
                         .environment(\.rulingsAssets, AssetPackUpdates.shared.rulings)
                         .environment(\.hadithAssets, AssetPackUpdates.shared.hadith)
                         .environment(\.supplicationAssets, AssetPackUpdates.shared.supplications)
+                        // Errors from a setting show in this window, not behind it in the main one.
+                        .modifier(AppErrorAlert())
                 }
                 .frame(minWidth: 720, minHeight: 560)
             }

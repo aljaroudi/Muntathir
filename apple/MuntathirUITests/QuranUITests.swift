@@ -413,22 +413,30 @@ final class QuranUITests: XCTestCase {
         app.launch()
         app.openSettingsPage("settings-downloads")
 
+        // The overview lists the downloaded library with its size; translations open their own screen.
+        let hadithRow = app.buttons["downloads-library-hadith"]
+        XCTAssertTrue(app.descendants(matching: .any)["downloads-total"].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertTrue(hadithRow.waitForExistence(timeout: 10))
+        let translations = app.buttons["downloads-library-translations"]
+        for _ in 0 ..< 3 where !translations.isHittable {
+            app.swipeUp()
+        }
+        translations.tap()
+        let getTranslation = app.buttons["downloads-get-de.bubenheim"]
+        XCTAssertTrue(app.descendants(matching: .any)["downloads-bundled-en"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(getTranslation.exists)
+        app.navigationBars.buttons.firstMatch.tap()
+
+        for _ in 0 ..< 3 where !hadithRow.isHittable {
+            app.swipeDown()
+        }
+        hadithRow.tap()
         let size = app.descendants(matching: .any)["downloads-size-hadith"].firstMatch
         let books = app.buttons["Books"].firstMatch
         let book = app.staticTexts["Test book"]
         XCTAssertTrue(size.waitForExistence(timeout: 10))
         XCTAssertTrue(books.exists)
         XCTAssertFalse(book.exists)
-        // Translations sit below the fold in the Settings sheet, where the list hasn't loaded them yet.
-        let getTranslation = app.buttons["downloads-get-de.bubenheim"]
-        for _ in 0 ..< 3 where !getTranslation.exists {
-            app.swipeUp()
-        }
-        XCTAssertTrue(app.descendants(matching: .any)["downloads-bundled-en"].firstMatch.exists)
-        XCTAssertTrue(getTranslation.exists)
-        for _ in 0 ..< 3 where !books.isHittable {
-            app.swipeDown()
-        }
 
         books.tap()
         XCTAssertTrue(book.waitForExistence(timeout: 5))
@@ -437,16 +445,17 @@ final class QuranUITests: XCTestCase {
         XCTAssertTrue(removeBook.waitForExistence(timeout: 5))
         removeBook.tap()
         XCTAssertTrue(app.buttons["downloads-get-book-bukhari"].waitForExistence(timeout: 5))
-
         books.tap()
-        app.swipeDown()
-        XCTAssertTrue(size.isHittable)
-        let trailing = size.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))
-        let leading = size.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.5))
-        trailing.press(forDuration: 0.05, thenDragTo: leading)
-        let removeHadith = app.buttons["downloads-remove-hadith"]
-        XCTAssertTrue(removeHadith.waitForExistence(timeout: 5))
-        removeHadith.tap()
+
+        // The visible Remove button asks before removing the library.
+        let remove = app.buttons["downloads-remove-detail-hadith"]
+        for _ in 0 ..< 3 where !remove.isHittable {
+            app.swipeUp()
+        }
+        remove.tap()
+        let confirm = app.buttons.matching(identifier: "Remove download").element(boundBy: app.buttons.matching(identifier: "Remove download").count - 1)
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
         XCTAssertTrue(app.buttons["downloads-get-hadith"].waitForExistence(timeout: 5))
         XCTAssertFalse(size.exists)
 
@@ -455,6 +464,8 @@ final class QuranUITests: XCTestCase {
         app.launchEnvironment["HADITH_DOWNLOADS_FIXTURE"] = UUID().uuidString
         app.launch()
         app.openSettingsPage("settings-downloads")
+        XCTAssertTrue(hadithRow.waitForExistence(timeout: 5))
+        hadithRow.tap()
         XCTAssertTrue(app.buttons["downloads-get-hadith"].waitForExistence(timeout: 5))
         XCTAssertFalse(size.exists)
     }
@@ -487,8 +498,9 @@ final class QuranUITests: XCTestCase {
     }
 }
 
+@MainActor
 extension QuranUITests {
-    @MainActor func testSurahHeadingsInBothDirections() {
+    func testSurahHeadingsInBothDirections() {
         for (language, _, largeText) in [
             ("en", "Tools", false),
             ("ar", "الأدوات", true),

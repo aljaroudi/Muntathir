@@ -9,6 +9,7 @@ final class SermonsUITests: XCTestCase {
         app.buttons["sermon-fadak"].tap()
         let picker = app.buttons["sermon-edition"]
         XCTAssertTrue(picker.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.searchFields["Find in sermon"].firstMatch.waitForExistence(timeout: 5))
         // Attribution lives in the Settings app, not the reader.
         XCTAssertFalse(app.buttons["Source"].exists)
         XCTAssertTrue(app.textViews.matching(NSPredicate(format: "label BEGINSWITH %@", "روى عبد الله بن الحسن")).firstMatch.exists)
@@ -36,7 +37,8 @@ final class SermonsUITests: XCTestCase {
         app.openTool("sermons")
         let row = app.buttons["sermon-fadak"]
         XCTAssertTrue(row.waitForExistence(timeout: 5))
-        XCTAssertTrue(row.staticTexts["Fatima al-Zahra"].waitForExistence(timeout: 5))
+        // Speakers are section headers shared by all their sermons.
+        XCTAssertTrue(app.staticTexts["Fatima al-Zahra"].firstMatch.waitForExistence(timeout: 5))
         row.tap()
         let speaker = app.buttons["sermon-speaker"]
         XCTAssertTrue(speaker.waitForExistence(timeout: 5))

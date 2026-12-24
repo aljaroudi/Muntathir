@@ -310,6 +310,22 @@ class AdditionalBooksTests(unittest.TestCase):
                            if call.args[0].endswith("grades.json")]
             self.assertEqual(len(grade_files), 6)
 
+    @unittest.skipUnless((builder.ADDITIONAL_PATH / "32.json").exists(), "Requires the original Nahj export")
+    def test_nahj_mapping_covers_the_original_pack(self):
+        original = json.loads((builder.ADDITIONAL_PATH / "32.json").read_bytes())
+        rows = builder.revised_rows(original)
+        self.assertEqual(len(rows), 800)
+        self.assertEqual(len({row["file"] for row in rows}), 800)
+        self.assertTrue(all(row["arabicText"] and row["englishText"] for row in rows))
+        aliases = {number: row["file"] for row in rows for number in row["legacy"]}
+        self.assertEqual(sorted(aliases), list(range(1, 2261)))
+        self.assertEqual(aliases[6], "nahj-sayings-6.json")
+        self.assertEqual(aliases[7], aliases[6])
+        self.assertEqual(aliases[8], "nahj-sayings-7.json")
+        original[0]["id"], original[1]["id"] = original[1]["id"], original[0]["id"]
+        with self.assertRaisesRegex(ValueError, "original Nahj export"):
+            builder.revised_rows(original)
+
     def test_four_keeps_volumes_and_nahj_only(self):
         sources = ["Al-Kafi-Volume-1-Kulayni", "Man-La-Yahduruh-al-Faqih-Volume-2-Saduq",
                    "Tahdhib-al-Ahkam-Volume-4-Tusi", "Al-Istibsar-Volume-1-Tusi",
@@ -323,7 +339,9 @@ class AdditionalBooksTests(unittest.TestCase):
                 (folder / f"{number}.json").write_text(json.dumps([
                     dict(id=1, bookId=book, arabicText="نص", englishText="Text")]))
             (folder / "BookNames.json").write_text(json.dumps(metadata))
-            self.assertEqual(builder.load_additional_books(folder, db, four=True), 5)
+            with patch.object(builder, "revised_rows", side_effect=lambda rows: rows) as revised:
+                self.assertEqual(builder.load_additional_books(folder, db, four=True), 5)
+                revised.assert_called_once()
             self.assertEqual({r[0] for r in db.execute("SELECT id FROM book")},
                              {"additional-" + book for book in sources[:-1]})
 

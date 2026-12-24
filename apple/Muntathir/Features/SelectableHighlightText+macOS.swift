@@ -16,6 +16,7 @@
         var additionalActions: ([NSRange]) -> [HighlightTextAction] = { _ in [] }
         var selectionChanged: (NSRange) -> Void = { _ in }
         var canHighlight: ([NSRange]) -> Bool = { _ in true }
+        var copySource: (String, ArabicDisplay)?
 
         func ranges(for highlight: ReadingHighlight) -> [NSRange] {
             mappedRanges?[highlight.id] ?? highlight.ranges(in: attributed.string, block: block)
@@ -47,6 +48,7 @@
             context.coordinator.parent = self
             let rendered = HighlightTextContent.applying(highlights, to: attributed, block: block, differentiate: differentiate, mappedRanges: mappedRanges)
             view.setRenderedText(rendered)
+            view.setAccessibilityValue(copySource?.0)
             if let focused, let range = ranges(for: focused).first {
                 view.scroll(to: range, id: focused.id)
             }
@@ -71,7 +73,7 @@
                 let glyph = layout.glyphIndex(for: location, in: container)
                 guard glyph < layout.numberOfGlyphs,
                       layout.boundingRect(forGlyphRange: NSRange(location: glyph, length: 1), in: container)
-                      .insetBy(dx: -2, dy: -2).contains(location) else { return [] }
+                          .insetBy(dx: -2, dy: -2).contains(location) else { return [] }
                 let offset = layout.characterIndexForGlyph(at: glyph)
                 return parent.highlights.filter { highlight in
                     parent.ranges(for: highlight).contains { NSLocationInRange(offset, $0) }
@@ -110,6 +112,13 @@
     }
 
     final class HighlightNSTextView: NSTextView {
+        override func copy(_ sender: Any?) {
+            guard let (text, display) = coordinator?.parent.copySource else { return super.copy(sender) }
+            let parts = selectedRanges.map { (text as NSString).substring(with: display.sourceRange($0.rangeValue)) }
+            NSPasteboard.general.clearContents()
+            NSPasteboard.general.setString(parts.joined(separator: "\n"), forType: .string)
+        }
+
         weak var coordinator: SelectableHighlightText.Coordinator?
         private var renderedText: NSAttributedString?
         private var scrolledID: String?

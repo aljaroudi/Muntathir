@@ -10,7 +10,6 @@ struct TasbihView: View {
     @State private var activityID = UUID()
     @State private var startedAt = Date.now
     @State private var session = TasbihSession.testStart
-    @State private var beads = TasbihBeadScene()
     @State private var pull: Float = 0
     @State private var settling = false
     @State private var showingSwipeHint = false
@@ -18,12 +17,21 @@ struct TasbihView: View {
 
     var body: some View {
         GeometryReader { geometry in
-            beadView
-                .frame(height: max(320, geometry.size.height))
+            // Fill the space without running under the bars; only very short windows scroll the beads.
+            if geometry.size.height >= Self.minimumHeight {
+                beadView
+                    .frame(width: geometry.size.width, height: geometry.size.height)
+            } else {
+                ScrollView {
+                    beadView
+                        .frame(width: geometry.size.width, height: Self.minimumHeight)
+                }
+            }
         }
         .padding(24)
         .frame(maxWidth: 560)
-        .frame(maxWidth: .infinity)
+        // The count sits over the beads, so the whole string moves beside a fold rather than splitting.
+        .clearOfFold()
         .background(Color.groupedBackground)
         .navigationTitle("Tasbih")
         .inlineNavigationTitle()
@@ -57,10 +65,14 @@ struct TasbihView: View {
         }
     }
 
+    /// Room for the count, the phrase, and a pull of the beads; iPhone SE in landscape still fits.
+    private static let minimumHeight: CGFloat = 240
+
     private var beadView: some View {
-        ZStack {
-            beadLayer(beads.rearRoot)
-                .blur(radius: 3)
+        TasbihBeadLayers(
+            phase: Float(session.total) + (reduceMotion ? 0 : pull),
+            animated: settling && !reduceMotion
+        ) {
             VStack(spacing: 12) {
                 ZStack {
                     Text(session.count.formatted(.number.locale(locale)))
@@ -86,7 +98,6 @@ struct TasbihView: View {
                         .accessibilityIdentifier("tasbih-phrase")
                 }
             }
-            beadLayer(beads.frontRoot)
         }
         .overlay {
             Color.clear
@@ -146,17 +157,6 @@ struct TasbihView: View {
         .accessibilityElement(children: .contain)
     }
 
-    private func beadLayer(_ root: Entity) -> some View {
-        RealityView { content in
-            content.camera = .virtual
-            content.add(root)
-        } update: { _ in
-            beads.update(phase: Float(session.total) + (reduceMotion ? 0 : pull), animated: settling && !reduceMotion)
-        }
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
-    }
-
     private func advance() {
         let previous = session.total
         session.advance()
@@ -177,6 +177,41 @@ struct TasbihView: View {
         activityID = UUID()
         startedAt = .now
     }
+}
+
+private struct TasbihBeadLayers<Center: View>: View {
+    // The regular layout and the scroll view each mount their own RealityViews.
+    @State private var scene = LazyBeadScene()
+    let phase: Float
+    let animated: Bool
+    @ViewBuilder let center: () -> Center
+
+    var body: some View {
+        let beads = scene.beads
+        ZStack {
+            layer(beads.rearRoot)
+                .blur(radius: 3)
+            center()
+            layer(beads.frontRoot)
+        }
+        .onChange(of: phase, initial: true) {
+            beads.update(phase: phase, animated: animated)
+        }
+    }
+
+    private func layer(_ root: Entity) -> some View {
+        RealityView { content in
+            content.camera = .virtual
+            content.add(root)
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+/// Avoid rebuilding hundreds of entities whenever the parent recreates the view.
+@MainActor private final class LazyBeadScene {
+    private(set) lazy var beads = TasbihBeadScene()
 }
 
 private extension TasbihSession {

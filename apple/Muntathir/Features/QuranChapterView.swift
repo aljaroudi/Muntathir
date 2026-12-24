@@ -13,6 +13,10 @@ struct QuranChapterView: View {
     @Environment(\.locale) private var locale
     @State private var translationStore = QuranTranslationStore.shared
     @State private var verses: [Ayah] = []
+    /// The translation `verses` were read with, so rows keep showing it until a replacement loads.
+    @State private var versesTranslationID = ""
+    /// Counts completed loads, so each one restores the reading position.
+    @State private var loads = 0
     @State private var loading = true
     @State private var failed = false
     @State private var retry = 0
@@ -22,7 +26,8 @@ struct QuranChapterView: View {
     var body: some View {
         ScrollViewReader { proxy in
             List {
-                if loading {
+                // A reload (such as a new translation) keeps the verses on screen until it finishes.
+                if loading, verses.isEmpty {
                     ProgressView("Loading Quran…").frame(maxWidth: .infinity)
                 } else if failed {
                     ContentUnavailableView {
@@ -35,7 +40,7 @@ struct QuranChapterView: View {
                 } else {
                     Section {
                         ForEach(verses) { ayah in
-                            QuranVerseRow(ayah: ayah, translation: QuranTranslation.catalog.first { $0.id == translationStore.activeID })
+                            QuranVerseRow(ayah: ayah, translation: QuranTranslation.catalog.first { $0.id == versesTranslationID })
                                 .onGeometryChange(for: Bool.self) { geometry in
                                     let frame = geometry.frame(in: .scrollView)
                                     return frame.maxY > 0 && frame.minY < (geometry.bounds(of: .scrollView)?.height ?? 0)
@@ -55,11 +60,12 @@ struct QuranChapterView: View {
                     }
                 }
             }
-            .task(id: verses.count) {
+            // `initialVerse` follows the reading position, so this also restores it after a reload.
+            .task(id: loads) {
                 guard !verses.isEmpty else { return }
                 await Task.yield()
                 guard !Task.isCancelled else { return }
-                if initialVerse != 1 {
+                if initialVerse != 1 || loads > 1 {
                     proxy.scrollTo(initialVerse, anchor: .top)
                 }
                 await Task.yield()
@@ -95,12 +101,15 @@ struct QuranChapterView: View {
             }
             loading = true
             failed = false
+            let translationID = translationStore.activeID
             do {
                 let loaded = try await reader.verses(surah: surah.id)
                 try Task.checkCancellation()
                 verses = loaded
+                versesTranslationID = translationID
                 failed = loaded.isEmpty
                 loading = false
+                loads += 1
             } catch is CancellationError {
             } catch {
                 guard !Task.isCancelled else { return }

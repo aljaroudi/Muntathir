@@ -25,7 +25,8 @@ struct WatchPrayerView: View {
 
     var body: some View {
         NavigationStack {
-            TimelineView(.periodic(from: .now, by: 60)) { context in
+            // On the minute, so the next prayer changes exactly when the clock reaches it.
+            TimelineView(.everyMinute) { context in
                 if let settings, let location = settings.prayers.location {
                     let next = settings.prayers.nextPrayer(after: context.date)
                     let prayers = settings.prayers.prayers(on: context.date)
@@ -62,7 +63,7 @@ struct WatchPrayerView: View {
 }
 
 #Preview("Prayer times") {
-    WatchPrayerView(settings: .init(prayers: .init(location: .init(latitude: 21.4225, longitude: 39.8262, name: "Mecca", countryCode: "SA", timeZoneID: "Asia/Riyadh"), method: .tehran, hiddenPrayers: [.asr, .isha]), calendar: .init(timeZoneID: "Asia/Riyadh")))
+    WatchPrayerView(settings: .init(prayers: .init(location: .init(latitude: 21.4225, longitude: 39.8262, countryCode: "SA", timeZoneID: "Asia/Riyadh"), method: .tehran, hiddenPrayers: [.asr, .isha]), calendar: .init(timeZoneID: "Asia/Riyadh")))
 }
 
 #Preview("Waiting for iPhone") {

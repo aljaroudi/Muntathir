@@ -8,20 +8,12 @@ struct ActivityProgressView: View {
     @Environment(\.locale) private var locale
 
     private var cardColumns: [GridItem] {
-        typeSize.isAccessibilitySize ? [GridItem(.flexible())] : [GridItem(.adaptive(minimum: 150), alignment: .top)]
-    }
-
-    private var totals: [ProgressActivityKind: Double] {
-        ProgressActivity.totals(store?.activities ?? [])
-    }
-
-    private var prayerTotals: [(prayer: PrayerName, count: Int)] {
-        PrayerProgress.prayers.map { prayer in
-            (prayer, PrayerProgress.days(for: prayer, in: store?.records ?? []).values.filter { $0 == .onTime }.count)
-        }
+        // Two even columns rather than as many as fit, so the cards pair up instead of leaving a ragged row.
+        Array(repeating: GridItem(.flexible(), alignment: .top), count: typeSize.isAccessibilitySize ? 1 : 2)
     }
 
     var body: some View {
+        let totals = ProgressActivity.totals(store?.activities ?? [])
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 if store?.unavailable == true {
@@ -31,7 +23,7 @@ struct ActivityProgressView: View {
                     }.card()
                 }
                 prayerCard
-                readingCards
+                readingCards(totals)
                 LazyVGrid(columns: cardColumns, spacing: 12) {
                     statCard(title: String(localized: "Bookmarks"), symbol: "bookmark.fill", value: collectionCount(readingStore?.bookmarks.count), tint: .orange, id: "progress-bookmarks")
                     statCard(title: String(localized: "Highlights"), symbol: "highlighter", value: collectionCount(readingStore?.highlights.count), tint: .purple, id: "progress-highlights")
@@ -43,7 +35,7 @@ struct ActivityProgressView: View {
             }
             .padding()
             .frame(maxWidth: 700)
-            .frame(maxWidth: .infinity)
+            .clearOfFold()
         }
         .background(Color.groupedBackground)
         .navigationTitle("Activity")
@@ -51,7 +43,13 @@ struct ActivityProgressView: View {
     }
 
     private var prayerCard: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        // Resolve duplicates once per prayer and reuse the result for every timing and VoiceOver.
+        let grouped = Dictionary(grouping: store?.records ?? [], by: \.prayer)
+        let days = PrayerProgress.prayers.map { PrayerProgress.days(for: $0, in: grouped[$0] ?? []).values }
+        let prayerTotals = zip(PrayerProgress.prayers, days).map { prayer, values in
+            (prayer: prayer, count: values.count { $0 == .onTime })
+        }
+        return VStack(alignment: .leading, spacing: 16) {
             Label("On-time prayers", systemImage: "sun.horizon.fill").font(.headline)
             if typeSize.isAccessibilitySize {
                 ForEach(prayerTotals, id: \.prayer) { item in
@@ -83,7 +81,7 @@ struct ActivityProgressView: View {
             }
 
             ForEach([PrayerTiming.outsideTime, .unavailable], id: \.self) { timing in
-                let count = PrayerProgress.prayers.reduce(0) { $0 + PrayerProgress.days(for: $1, in: store?.records ?? []).values.filter { $0 == timing }.count }
+                let count = days.reduce(0) { total, values in total + values.count { $0 == timing } }
                 if count > 0 {
                     HStack {
                         Label(timing.title, systemImage: timing.symbol)
@@ -101,7 +99,7 @@ struct ActivityProgressView: View {
         }.card()
     }
 
-    private var readingCards: some View {
+    private func readingCards(_ totals: [ProgressActivityKind: Double]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Label("Time in reader", systemImage: "clock").font(.headline)
             LazyVGrid(columns: cardColumns, spacing: 12) {

@@ -59,6 +59,7 @@ import com.aljaroudi.muntathir.core.text.SearchMatch
 import com.aljaroudi.muntathir.ui.components.EmptyState
 import com.aljaroudi.muntathir.ui.components.Formats
 import com.aljaroudi.muntathir.ui.components.LoadingState
+import com.aljaroudi.muntathir.ui.components.PinnedSearchLayout
 import com.aljaroudi.muntathir.ui.components.ScreenScaffold
 import com.aljaroudi.muntathir.ui.components.SearchField
 import com.aljaroudi.muntathir.ui.components.SectionHeader
@@ -127,82 +128,81 @@ fun QuranSavedScreen(
                     remember(entries, byDate, query, locale) {
                         SavedEntry.sections(entries, byDate, query, ZoneId.systemDefault(), locale.language, names)
                     }
-                LazyColumn(Modifier.fillMaxSize().testTag("saved-list"), contentPadding = padding) {
-                    item(key = "kind") {
-                        SingleChoiceSegmentedButtonRow(
-                            Modifier.fillMaxWidth().padding(horizontal = 16.dp).testTag("saved-kind"),
-                        ) {
-                            for ((index, label) in listOf(R.string.highlights, R.string.bookmarks).withIndex()) {
-                                SegmentedButton(
-                                    selected = showingBookmarks == (index == 1),
-                                    onClick = { viewModel.showingBookmarks.value = index == 1 },
-                                    shape = SegmentedButtonDefaults.itemShape(index, 2),
-                                ) { Text(stringResource(label)) }
-                            }
+                PinnedSearchLayout(padding, header = {
+                    SingleChoiceSegmentedButtonRow(
+                        Modifier.fillMaxWidth().padding(horizontal = 16.dp).testTag("saved-kind"),
+                    ) {
+                        for ((index, label) in listOf(R.string.highlights, R.string.bookmarks).withIndex()) {
+                            SegmentedButton(
+                                selected = showingBookmarks == (index == 1),
+                                onClick = { viewModel.showingBookmarks.value = index == 1 },
+                                shape = SegmentedButtonDefaults.itemShape(index, 2),
+                            ) { Text(stringResource(label)) }
                         }
                     }
-                    item(key = "search") {
-                        SearchField(
-                            query = query,
-                            onQuery = { viewModel.query.value = it },
-                            onSubmit = viewModel::record,
-                            placeholder =
-                                stringResource(
-                                    if (showingBookmarks) R.string.search_bookmarks else R.string.search_highlights,
-                                ),
-                        )
-                    }
-                    when {
-                        entries.isEmpty() -> {
-                            item(key = "empty") {
-                                if (showingBookmarks) {
-                                    EmptyState(
-                                        stringResource(R.string.no_bookmarks_yet),
-                                        message = stringResource(R.string.use_bookmark_to_save_a_passage),
-                                    )
-                                } else {
-                                    EmptyState(
-                                        stringResource(R.string.no_highlights_yet),
-                                        message = stringResource(R.string.select_text_to_highlight_it),
-                                    )
+                    SearchField(
+                        query = query,
+                        onQuery = { viewModel.query.value = it },
+                        onSubmit = viewModel::record,
+                        placeholder =
+                            stringResource(
+                                if (showingBookmarks) R.string.search_bookmarks else R.string.search_highlights,
+                            ),
+                    )
+                }) { insets ->
+                    LazyColumn(Modifier.fillMaxSize().testTag("saved-list"), contentPadding = insets) {
+                        when {
+                            entries.isEmpty() -> {
+                                item(key = "empty") {
+                                    if (showingBookmarks) {
+                                        EmptyState(
+                                            stringResource(R.string.no_bookmarks_yet),
+                                            message = stringResource(R.string.use_bookmark_to_save_a_passage),
+                                        )
+                                    } else {
+                                        EmptyState(
+                                            stringResource(R.string.no_highlights_yet),
+                                            message = stringResource(R.string.select_text_to_highlight_it),
+                                        )
+                                    }
                                 }
                             }
-                        }
 
-                        sections.isEmpty() -> {
-                            item(key = "no-matches") { EmptyState(stringResource(R.string.no_results)) }
-                        }
+                            sections.isEmpty() -> {
+                                item(key = "no-matches") { EmptyState(stringResource(R.string.no_results)) }
+                            }
 
-                        else -> {
-                            for (section in sections) {
-                                item(key = "header-${section.id}") {
-                                    SectionHeader(sectionTitle(section, query, locale.language, names))
-                                }
-                                items(section.entries, key = { it.id }) { entry ->
-                                    val verse = loaded[entry.source]
-                                    SavedRow(
-                                        entry = entry,
-                                        verse = verse,
-                                        query = query,
-                                        showReference = byDate,
-                                        names = names,
-                                        onOpen = {
-                                            viewModel.record()
-                                            if (verse != null) {
-                                                onOpen(
-                                                    QuranReaderRoute(
-                                                        verse.surah,
-                                                        verse.number,
-                                                        highlight = entry.highlight?.id,
-                                                    ),
-                                                )
-                                            } else {
-                                                entry.highlight?.let(viewModel::edit)
-                                            }
-                                        },
-                                        onEdit = { entry.highlight?.let(viewModel::edit) },
-                                        onRemove = { entry.bookmark?.let(viewModel::remove) },
-                                    )
+                            else -> {
+                                for (section in sections) {
+                                    item(key = "header-${section.id}") {
+                                        SectionHeader(sectionTitle(section, query, locale.language, names))
+                                    }
+                                    items(section.entries, key = { it.id }) { entry ->
+                                        val verse = loaded[entry.source]
+                                        SavedRow(
+                                            entry = entry,
+                                            verse = verse,
+                                            query = query,
+                                            showReference = byDate,
+                                            names = names,
+                                            onOpen = {
+                                                viewModel.record()
+                                                if (verse != null) {
+                                                    onOpen(
+                                                        QuranReaderRoute(
+                                                            verse.surah,
+                                                            verse.number,
+                                                            highlight = entry.highlight?.id,
+                                                        ),
+                                                    )
+                                                } else {
+                                                    entry.highlight?.let(viewModel::edit)
+                                                }
+                                            },
+                                            onEdit = { entry.highlight?.let(viewModel::edit) },
+                                            onRemove = { entry.bookmark?.let(viewModel::remove) },
+                                        )
+                                    }
                                 }
                             }
                         }

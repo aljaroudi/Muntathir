@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import events from '@shared/events.json'
+import events from '@shared/generated/events.json'
 import { baselineStart, calendarStarts, generateCalendar } from '@/calendar'
 import { site } from '@/site'
 

@@ -1,5 +1,12 @@
 package com.aljaroudi.muntathir.ui.components
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
@@ -21,12 +28,36 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import com.aljaroudi.muntathir.R
+
+/**
+ * Keeps [header] (a [SearchField], and any controls with it) under the app bar while [list] scrolls. [list]
+ * gets the scaffold's remaining insets as its content padding.
+ */
+@Composable
+fun PinnedSearchLayout(
+    padding: PaddingValues,
+    header: @Composable ColumnScope.() -> Unit,
+    list: @Composable (PaddingValues) -> Unit,
+) {
+    val direction = LocalLayoutDirection.current
+    Column(
+        Modifier.fillMaxSize().padding(
+            start = padding.calculateStartPadding(direction),
+            top = padding.calculateTopPadding(),
+            end = padding.calculateEndPadding(direction),
+        ),
+    ) {
+        header()
+        Box(Modifier.weight(1f)) { list(PaddingValues(bottom = padding.calculateBottomPadding())) }
+    }
+}
 
 /** Swift `.searchable`: a pill-shaped field that submits with the keyboard's search key; autocorrect is off. */
 @Composable

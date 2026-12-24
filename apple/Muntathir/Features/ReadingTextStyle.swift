@@ -13,7 +13,7 @@ struct ReadingTextStyle: ViewModifier {
         let scale = adjustable ? Double(min(160, max(80, percent))) / 100 : 1
         let size = (arabic ? arabicSize : bodySize) * scale * (heading.map { $0 <= 2 ? 1.3 : 1.1 } ?? 1)
         let font = arabic
-            ? PlatformFont(name: hadith ? "Lateef-Light" : "KFGQPCHAFSUthmanicScript-Regula", size: size) ?? PlatformFont.systemFont(ofSize: size)
+            ? PlatformFont(name: hadith ? "ScheherazadeNew-Regular" : "KFGQPCHAFSUthmanicScript-Regula", size: size) ?? PlatformFont.systemFont(ofSize: size)
             : PlatformFont.systemFont(ofSize: size, weight: heading == nil ? .regular : .semibold)
         content
             .font(Font(font))
@@ -29,5 +29,22 @@ extension View {
 
     func readingColumn() -> some View {
         frame(maxWidth: 640).frame(maxWidth: .infinity)
+    }
+
+    /// `readingColumn()` for a `List`: narrows the rows, not the list, so the whole width still scrolls
+    /// and the scroll indicator stays at the edge.
+    func readingListColumn() -> some View {
+        modifier(ReadingListColumn())
+    }
+}
+
+private struct ReadingListColumn: ViewModifier {
+    @State private var width: CGFloat = 0
+
+    func body(content: Content) -> some View {
+        content
+            // Extra safe area adds to the list's own margins, so compact widths get none and look as before.
+            .safeAreaPadding(.horizontal, max(0, (width - 680) / 2))
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
     }
 }

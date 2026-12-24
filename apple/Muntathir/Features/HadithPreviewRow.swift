@@ -22,14 +22,14 @@ struct HadithPreviewRow: View {
                     .font(.headline)
             }
             if !narration.arabic.isEmpty, !searching || visible.contains(0) {
-                SearchMatchText(narration.arabicDisplay)
+                SearchMatchText(narration.arabicDisplay, honorifics: true)
                     .readingText(arabic: true, hadith: true)
                     .lineLimit(searching ? 2 : 5)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .environment(\.layoutDirection, .rightToLeft)
             }
             if showEnglish, !narration.english.isEmpty, !searching || visible.contains(1) {
-                SearchMatchText(narration.englishDisplay)
+                SearchMatchText(narration.englishDisplay, honorifics: true)
                     .readingText()
                     .lineLimit(searching ? 2 : 5)
                     .accessibilityIdentifier("hadith-preview-english-\(narration.id)")

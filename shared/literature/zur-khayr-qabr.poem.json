@@ -1,0 +1,125 @@
+{
+  "id": "zur-khayr-qabr",
+  "title": "زُر خَيرَ قَبرٍ بِالعِراقِ يُزارُ",
+  "authors": [
+    "دعبل بن علي الخزاعي"
+  ],
+  "subjectIDs": [
+    "husayn-ibn-ali"
+  ],
+  "people": [
+    {
+      "id": "husayn-ibn-ali",
+      "figureID": "husayn-ibn-ali"
+    },
+    {
+      "id": "jafar-al-tayyar",
+      "name": "جعفر بن أبي طالب"
+    },
+    {
+      "id": "ali-ibn-abi-talib",
+      "figureID": "ali-ibn-abi-talib"
+    }
+  ],
+  "editions": [
+    {
+      "language": "ar",
+      "source": "أربعة أبيات قال دعبل إنه أثبتها في قصيدته؛ عن بحار الأنوار (ج ٤٥، نوح الجن). الدواوين الرقمية تزيد بيت «عجباً لمصقول أصابك حده»، وبحار ينسبه إلى نوح الجن لا إلى ما أثبته دعبل.",
+      "translator": "",
+      "runs": [
+        {
+          "text": "زُر خَيرَ قَبرٍ بِالعِراقِ يُزارُ\nوَاعصِ الحِمارَ فَمَن نَهاكَ حِمارُ\n\nلِمَ لا أَزورُكَ يا "
+        },
+        {
+          "text": "حُسَينُ",
+          "noteIDs": [
+            "husayn"
+          ]
+        },
+        {
+          "text": " لَكَ الفِدا\nقَومي وَمَن عَطَفَت عَلَيهِ "
+        },
+        {
+          "text": "نِزارُ",
+          "noteIDs": [
+            "nizar"
+          ]
+        },
+        {
+          "text": "\n\nوَلَكَ المَوَدَّةُ في قُلوبِ ذَوي النُهى\nوَعَلى عَدُوِّكَ "
+        },
+        {
+          "text": "مَقتَةٌ",
+          "noteIDs": [
+            "maqta"
+          ]
+        },
+        {
+          "text": " وَدَمارُ\n\nيا اِبنَ "
+        },
+        {
+          "text": "الشَهيدِ",
+          "noteIDs": [
+            "296b6c86-c3b2-40f0-a74e-7cebe29819f3"
+          ]
+        },
+        {
+          "text": " وَيا شَهيداً "
+        },
+        {
+          "text": "عَمُّهُ",
+          "noteIDs": [
+            "03fd35c8-6e9a-4b39-bfc4-fe16a117e5cd"
+          ]
+        },
+        {
+          "text": "\nخَيرُ العُمومَةِ "
+        },
+        {
+          "text": "جَعفَرُ الطَيّارُ",
+          "noteIDs": [
+            "jafar"
+          ]
+        }
+      ],
+      "notes": {
+        "husayn": {
+          "kind": "person",
+          "body": "الإمام الحسين بن علي. قبره بكربلاء.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        },
+        "nizar": {
+          "kind": "meaning",
+          "body": "نزار بن معد، جدّ مضر وربيعة. أي العرب الذين ينتمون إليه."
+        },
+        "maqta": {
+          "kind": "meaning",
+          "body": "البغض."
+        },
+        "jafar": {
+          "kind": "person",
+          "body": "جعفر بن أبي طالب، الطيار، عمّ الحسين. استشهد بمؤتة.",
+          "personIDs": [
+            "jafar-al-tayyar"
+          ]
+        },
+        "296b6c86-c3b2-40f0-a74e-7cebe29819f3": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
+        },
+        "03fd35c8-6e9a-4b39-bfc4-fe16a117e5cd": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "jafar-al-tayyar"
+          ]
+        }
+      }
+    }
+  ]
+}

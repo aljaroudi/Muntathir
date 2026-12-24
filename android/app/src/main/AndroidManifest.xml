@@ -4,7 +4,7 @@
 
     <!-- Prayer times need about a kilometre; the fix stays on this device. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <!-- Qibla only, while its screen is open: a fix within 20 m. Never saved or backed up. -->
+    <!-- Qibla only, while its screen is open: a fix within 50 m. Never saved or backed up. -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <!-- Qibla's alignment pulses. -->
     <uses-permission android:name="android.permission.VIBRATE" />

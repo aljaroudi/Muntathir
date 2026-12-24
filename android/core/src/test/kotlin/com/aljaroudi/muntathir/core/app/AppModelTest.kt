@@ -14,6 +14,7 @@ import com.aljaroudi.muntathir.core.feed.FeedClient
 import com.aljaroudi.muntathir.core.feed.FeedResponse
 import com.aljaroudi.muntathir.core.feed.SightingMethod
 import com.aljaroudi.muntathir.core.location.SavedLocation
+import com.aljaroudi.muntathir.core.prayer.PrayerMethod
 import com.aljaroudi.muntathir.core.prayer.PrayerName
 import kotlinx.coroutines.runBlocking
 import java.nio.file.Files
@@ -95,20 +96,56 @@ class AppModelTest {
         }
 
     @Test
+    fun onboardingCompletesWithoutALocation() =
+        runBlocking {
+            val storage = MemoryStorage()
+            val model = AppModel.load(storage)
+            model.moveOnboarding(-3)
+            assertEquals(0, storage.device.onboardingStep)
+            model.completeOnboarding()
+            assertEquals(DeviceState(onboardingCompleted = true), storage.device)
+            assertEquals(null, model.state.value.location)
+            assertEquals(PrayerMethod.Tehran, model.state.value.preferences.prayerMethod)
+            // A step saved by a build with more steps resumes on the last one.
+            storage.device = DeviceState(onboardingStep = 4)
+            assertEquals(
+                1,
+                AppModel
+                    .load(storage)
+                    .state.value.device.onboardingStep,
+            )
+        }
+
+    @Test
+    fun foregroundRefreshRequiresMovementOrZoneChange() {
+        val device = DeviceState(onboardingCompleted = true, liveLocation = riyadh)
+        assertFalse(DeviceState().canRefreshLocation)
+        assertTrue(device.copy(liveLocation = null).shouldRefreshLocation(riyadh, 0.0))
+        assertFalse(device.shouldRefreshLocation(riyadh, 5.0))
+        assertTrue(device.shouldRefreshLocation(riyadh, 5.01))
+        assertTrue(device.shouldRefreshLocation(london, 0.1))
+        assertFalse(device.copy(automaticallyUpdateLocation = false).shouldRefreshLocation(london, 100.0))
+    }
+
+    @Test
     fun liveLocationStaysOnDevice() =
         runBlocking<Unit> {
             val storage = MemoryStorage()
             val model = AppModel.load(storage, systemZone = ZoneOffset.UTC)
             assertEquals(ZoneOffset.UTC, model.state.value.zone)
-            assertFalse(model.completeOnboarding())
             assertFalse(model.applyLive(riyadh.copy(timeZoneID = "Nowhere/City")))
             assertTrue(model.applyLive(riyadh))
             assertEquals(riyadh, storage.device.liveLocation)
             assertEquals(riyadh.zone, model.state.value.zone)
             model.moveOnboarding(9)
-            assertEquals(4, storage.device.onboardingStep)
-            assertTrue(model.completeOnboarding())
+            assertEquals(1, storage.device.onboardingStep)
+            model.completeOnboarding()
             assertEquals(DeviceState(onboardingCompleted = true, liveLocation = riyadh), storage.device)
+            assertTrue(model.state.value.device.automaticallyUpdateLocation)
+            model.setAutomaticLocation(false)
+            val restored = AppModel.load(storage, systemZone = ZoneOffset.UTC)
+            assertFalse(restored.state.value.device.automaticallyUpdateLocation)
+            assertEquals(riyadh, restored.state.value.location)
             // An invalid stored fix is dropped on load.
             storage.device = storage.device.copy(liveLocation = riyadh.copy(latitude = 99.0))
             assertEquals(

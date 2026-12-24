@@ -6,12 +6,17 @@ struct CalendarScreen: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
+    /// About one month header tall, so it grows with Dynamic Type.
+    @ScaledMetric(relativeTo: .headline) private var monthHeaderHeight: CGFloat = 44
     @State private var now: Date
     @State private var selectedYear: Int?
+    /// The month the jump sheet shows. Closing the sheet leaves it set, so the sheet doesn't go blank as it slides away.
     @State private var pickerMonth: HijriMonth?
+    @State private var showsDatePicker = false
     @State private var pendingDay: ResolvedDay?
     /// The year whose initial scroll already ran, so returning to the screen keeps the user's position.
     @State private var positionedYear: Int?
+    @State private var scrollRetry: Task<Void, Never>?
 
     init() {
         #if DEBUG
@@ -27,19 +32,29 @@ struct CalendarScreen: View {
         let currentMonth = engine.resolve(now).month
         let year = selectedYear ?? currentMonth.year
         let months = (1 ... 12).map { HijriMonth(year: year, month: $0) }
+        // The same for every month, and a day-by-day search, so it's found once rather than in each section.
+        let nextEvent = model.content.nextEventDate(onOrAfter: now, engine: engine)
         // The List is the screen's root scroll view so the navigation bar tracks it and it
         // receives swipes across the full width (including iPad margins).
         ScrollViewReader { proxy in
             List {
                 ForEach(months, id: \.self) { month in
-                    CalendarMonthSection(month: month, now: now)
+                    CalendarMonthSection(month: month, now: now, nextEvent: nextEvent)
                 }
             }
             .groupedListStyle()
+            .onDisappear { scrollRetry?.cancel() }
+            .onScrollPhaseChange { _, phase in
+                if phase == .tracking || phase == .interacting {
+                    scrollRetry?.cancel()
+                }
+            }
             // Scrolling to a Section aligns its first row with the top of the content area; this
             // margin keeps the (non-sticky) month header visible above it instead of under the bar.
-            .safeAreaPadding(.top, 44)
+            // Headers aren't scroll targets in a List, so the jump can't aim at the header itself.
+            .safeAreaPadding(.top, monthHeaderHeight)
             .task(id: year) {
+                scrollRetry?.cancel()
                 // `task` reruns whenever the List reappears (tab switch, popping a profile);
                 // only position each year once so the user's scroll position isn't thrown away.
                 guard positionedYear != year else { return }
@@ -71,7 +86,7 @@ struct CalendarScreen: View {
             }
             .toolbar {
                 ToolbarItem(placement: .trailingBar) {
-                    Button("Today") {
+                    Button("Today", systemImage: "calendar.badge.clock") {
                         if year == currentMonth.year {
                             scrollToStart(year: currentMonth.year, engine: engine, proxy: proxy, animated: true)
                         }
@@ -81,25 +96,24 @@ struct CalendarScreen: View {
                 ToolbarItem(placement: .trailingBar) {
                     Button("Jump to date", systemImage: "calendar") {
                         pickerMonth = year == currentMonth.year ? currentMonth : months[0]
+                        showsDatePicker = true
                     }.labelStyle(.iconOnly).accessibilityIdentifier("calendar-jump")
                 }
             }
-            .sheet(isPresented: Binding(get: { pickerMonth != nil }, set: {
-                if !$0 {
-                    pickerMonth = nil
-                }
-            }), onDismiss: {
+            .sheet(isPresented: $showsDatePicker, onDismiss: {
                 if let day = pendingDay {
                     scroll(to: Self.jumpTarget(day, eventDays: model.content.events.filter { $0.month == day.month.month }.map(\.day), engine: engine), proxy: proxy)
                     pendingDay = nil
                 }
-            }) {
-                if let month = pickerMonth {
-                    datePicker(month, engine: engine)
-                }
+            }) { [pickerMonth] in
+                datePicker(pickerMonth ?? currentMonth, engine: engine)
             }
         }
-        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in now = currentDate }
+        .task { @MainActor in
+            for await _ in NotificationCenter.default.notifications(named: .NSCalendarDayChanged).map({ _ in () }) {
+                now = currentDate
+            }
+        }
         .onChange(of: scenePhase) {
             _, phase in if phase == .active {
                 now = currentDate
@@ -133,9 +147,9 @@ struct CalendarScreen: View {
                     } else {
                         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 3), count: 7), spacing: 8) {
                             ForEach(0 ..< 7, id: \.self) { index in
-                                Text(weekday(index, engine: engine)).font(.caption2).foregroundStyle(.secondary)
+                                Text(weekday(index)).font(.caption2).foregroundStyle(.secondary)
                             }
-                            let blanks = (engine.gregorian.component(.weekday, from: days[0]) - engine.gregorian.firstWeekday + 7) % 7
+                            let blanks = (engine.gregorian.component(.weekday, from: days[0]) - firstWeekday + 7) % 7
                             // Offset past the weekday header IDs (0–6) so every grid child has a unique ID.
                             ForEach(7 ..< 7 + blanks, id: \.self) { _ in Color.clear.frame(height: 48).accessibilityHidden(true) }
                             ForEach(days, id: \.self) { date in dayButton(date, engine: engine) }
@@ -144,7 +158,7 @@ struct CalendarScreen: View {
                 }.padding()
             }
             .navigationTitle("Jump to date").inlineNavigationTitle()
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { pickerMonth = nil } } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { showsDatePicker = false } } }
         }
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
@@ -156,7 +170,7 @@ struct CalendarScreen: View {
         return Button {
             pendingDay = day
             selectedYear = day.month.year
-            pickerMonth = nil
+            showsDatePicker = false
         } label: {
             VStack(spacing: 3) {
                 Text(day.day, format: .number).font(.body.weight(.medium))
@@ -211,8 +225,9 @@ struct CalendarScreen: View {
         withAnimation(animation) { proxy.scrollTo(id, anchor: .top) }
         // Rows far from the viewport only have estimated heights, so a long jump can land short.
         // Repeat once the rows around the target have been measured.
-        Task {
-            try? await Task.sleep(for: .milliseconds(300))
+        scrollRetry?.cancel()
+        scrollRetry = Task {
+            do { try await Task.sleep(for: .milliseconds(300)) } catch { return }
             withAnimation(animation) { proxy.scrollTo(id, anchor: .top) }
         }
     }
@@ -237,9 +252,17 @@ struct CalendarScreen: View {
         calendarMonthTitle(month, engine: engine, locale: locale, includeYear: includeYear)
     }
 
-    private func weekday(_ index: Int, engine: CalendarEngine) -> String {
+    /// The locale's first day of the week, like Monday in Turkey or Saturday in Iran. The engine's calendar
+    /// has no locale, so it always starts on Sunday.
+    private var firstWeekday: Int {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.locale = locale
+        return calendar.firstWeekday
+    }
+
+    private func weekday(_ index: Int) -> String {
         let f = DateFormatter(); f.locale = locale
-        return f.shortWeekdaySymbols[(index + engine.gregorian.firstWeekday - 1) % 7]
+        return f.shortWeekdaySymbols[(index + firstWeekday - 1) % 7]
     }
 }
 
@@ -263,6 +286,7 @@ private struct CalendarMonthSection: View {
     @Environment(\.locale) private var locale
     let month: HijriMonth
     let now: Date
+    let nextEvent: Date?
 
     var body: some View {
         let engine = model.engine
@@ -273,7 +297,6 @@ private struct CalendarMonthSection: View {
             return model.content.events(on: day).isEmpty && !isToday ? nil : EventDay(date: date, day: day)
         }
         let expected = CalendarScreen.isExpected(month, now: now, engine: engine, confirmations: model.confirmations.map(\.correction))
-        let nextEvent = model.content.nextEventDate(onOrAfter: now, engine: engine)
         Section {
             if dates.isEmpty {
                 Text("No events").foregroundStyle(.secondary)

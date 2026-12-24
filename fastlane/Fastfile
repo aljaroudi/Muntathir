@@ -345,83 +345,101 @@ platform :android do
     end
   end
 
+  private_lane :play_tracks do |options|
+    require "supply"
+    config = FastlaneCore::Configuration.create(Supply::Options.available_options, options)
+    client = Supply::Client.make_from_config(params: config)
+    client.begin_edit(package_name: options.fetch(:package_name))
+    begin
+      client.tracks.to_h do |track|
+        [track.track, Array(track.releases).flat_map { |release| Array(release.version_codes).map(&:to_i) }]
+      end
+    ensure
+      client.abort_current_edit
+    end
+  end
+
   private_lane :next_play_version_code do |options|
-    codes = %w[internal alpha beta production].flat_map do |track|
-      google_play_track_version_codes(package_name: options.fetch(:package_name), json_key: options.fetch(:json_key), track: track)
+    tracks = play_tracks(options.fetch(:play))
+    track = options.fetch(:track)
+    missing = [track, "wear:#{track}"] - tracks.keys
+    UI.user_error!("Configure missing Play tracks before publishing: #{missing.join(', ')}") unless missing.empty?
+    codes = tracks.flat_map do |name, values|
+      name.start_with?("wear:") ? values.map { |code| code - 100_000 } : values
     end
-    (codes.max || 0) + 1
+    [0, *codes].max + 1
   end
 
-  desc "Build and publish a signed AAB to Google Play closed testing (alpha track; override with track:)"
-  lane :beta do |options|
+  private_lane :publish_play do |options|
+    track = options.fetch(:track)
+    flags = options.fetch(:flags)
+    flags.each do |key, value|
+      UI.user_error!("Unsupported Play option: #{key}") unless %i[draft validate_only].include?(key)
+      UI.user_error!("Expected #{key}:true or #{key}:false") unless [true, false].include?(value)
+    end
+
     root = File.expand_path("..", __dir__)
     credentials = File.expand_path(ENV.fetch("SUPPLY_JSON_KEY", "~/.android/muntathir-upload/play-publisher.json"), root)
     UI.user_error!("Set SUPPLY_JSON_KEY to a readable Google credentials JSON file") unless
       File.file?(credentials) && File.readable?(credentials)
 
-    package_name = "com.aljaroudi.muntathir"
-    if options[:aab]
-      bundle = File.expand_path(options[:aab].to_s, root)
-    else
-      android = File.join(root, "android")
-      version_code = next_play_version_code(package_name: package_name, json_key: credentials)
-      # Packs ship inside the AAB, so rebuild data first; android-packs only stages what's already in build/*/dist.
-      sh("python3", File.join(root, "build/build.py"), "--assets-only")
-      sh("just", "--justfile", File.join(root, "justfile"), "android-packs")
-      sh(File.join(android, "gradlew"), "-p", android, ":app:bundleRelease", "-PrequireUploadSigning=true",
-         "-PplayVersionCode=#{version_code}")
-      bundle = File.join(android, "app/build/outputs/bundle/release/app-release.aab")
-    end
-    UI.user_error!("Expected a signed AAB at #{bundle}") unless File.file?(bundle) && File.extname(bundle) == ".aab"
-
-    upload_to_play_store(
-      package_name: package_name,
-      json_key: credentials,
-      aab: bundle,
-      track: options[:track] || "alpha", # "alpha" is Play's default closed testing track
-      release_status: options[:draft] == true ? "draft" : "completed",
-      validate_only: options[:validate_only] == true,
-      skip_upload_apk: true,
-      skip_upload_aab: false,
-      skip_upload_metadata: true,
-      skip_upload_changelogs: true,
-      skip_upload_images: true,
-      skip_upload_screenshots: true
-    )
-  end
-
-  # The Wear OS app shares the phone's listing (same package and key) on the Wear OS form factor track, which must
-  # be enabled in Play Console first. Its version code is 100000 + the phone's (android/wear/build.gradle.kts), so
-  # run this after `beta` with the same release, or pass `version_code:` (the phone's code).
-  desc "Build and publish the signed Wear OS AAB to the Wear OS internal testing track"
-  lane :wear_beta do |options|
-    root = File.expand_path("..", __dir__)
-    credentials = File.expand_path(ENV.fetch("SUPPLY_JSON_KEY", "~/.android/muntathir-upload/play-publisher.json"), root)
-    UI.user_error!("Set SUPPLY_JSON_KEY to a readable Google credentials JSON file") unless
-      File.file?(credentials) && File.readable?(credentials)
-
-    package_name = "com.aljaroudi.muntathir"
+    play = { package_name: "com.aljaroudi.muntathir", json_key: credentials }
+    version_code = next_play_version_code(play: play, track: track)
+    version = File.read(File.join(root, "Version.xcconfig"))[/^MARKETING_VERSION\s*=\s*(\S+)/, 1]
+    notes = MuntathirRelease.release_notes(version, platform: "android")
     android = File.join(root, "android")
-    # The phone release just uploaded holds the newest code.
-    version_code = options[:version_code] || next_play_version_code(package_name: package_name, json_key: credentials) - 1
-    sh(File.join(android, "gradlew"), "-p", android, ":wear:bundleRelease", "-PrequireUploadSigning=true",
-       "-PplayVersionCode=#{version_code}")
-    bundle = File.join(android, "wear/build/outputs/bundle/release/wear-release.aab")
-    UI.user_error!("Expected a signed AAB at #{bundle}") unless File.file?(bundle)
+    # Wear adds 100000 to the shared phone version code in Gradle.
+    sh("python3", File.join(root, "build/build.py"), "--assets-only")
+    sh("just", "--justfile", File.join(root, "justfile"), "android-packs")
+    sh(File.join(android, "gradlew"), "-p", android, ":app:bundleRelease", ":wear:bundleRelease",
+       "-PrequireUploadSigning=true", "-PplayVersionCode=#{version_code}")
 
-    upload_to_play_store(
-      package_name: package_name,
-      json_key: credentials,
-      aab: bundle,
-      track: "wear:internal",
-      release_status: options[:draft] == true ? "draft" : "completed",
-      validate_only: options[:validate_only] == true,
+    bundles = { track => "app", "wear:#{track}" => "wear" }.transform_values do |mod|
+      path = File.join(android, mod, "build/outputs/bundle/release/#{mod}-release.aab")
+      UI.user_error!("Expected a signed AAB at #{path}") unless File.file?(path)
+      path
+    end
+    upload = play.merge(
+      release_status: flags[:draft] ? "draft" : "completed",
+      validate_only: flags.fetch(:validate_only, false),
       skip_upload_apk: true,
       skip_upload_aab: false,
       skip_upload_metadata: true,
-      skip_upload_changelogs: true,
+      skip_upload_changelogs: false,
       skip_upload_images: true,
       skip_upload_screenshots: true
     )
+    Dir.mktmpdir("play-notes") do |metadata|
+      # The shared 1.3.0 notes describe phone features, including on the Wear track.
+      phone_labels = {
+        "ar" => "على الهاتف", "de-DE" => "Auf dem Smartphone", "en-US" => "On your phone",
+        "es-ES" => "En el teléfono", "fa" => "در تلفن همراه", "fr-FR" => "Sur votre téléphone",
+        "id" => "Di ponsel", "it-IT" => "Sul telefono", "ja-JP" => "スマートフォン版",
+        "ms-MY" => "Pada telefon", "ru-RU" => "На телефоне", "tr-TR" => "Telefonda",
+        "ur" => "فون پر", "zh-CN" => "手机版", "zh-TW" => "手機版"
+      }
+      MuntathirRelease::SCREENSHOTS.fetch("playLocales").each do |locale, source|
+        text = notes.fetch(source)
+        text = "#{phone_labels.fetch(locale)}\n#{text}" if version == "1.3.0"
+        UI.user_error!("Expected 1–500 characters for #{locale}") unless (1..500).cover?(text.length)
+        directory = File.join(metadata, locale, "changelogs")
+        FileUtils.mkdir_p(directory)
+        File.write(File.join(directory, "default.txt"), text)
+      end
+      bundles.each do |destination, path|
+        upload_to_play_store(**upload, track: destination, aab: path, metadata_path: metadata)
+        UI.success("Google Play #{destination}: #{flags[:validate_only] ? 'validated' : 'uploaded'} #{path}")
+      end
+    end
+  end
+
+  desc "Build and upload phone and Wear OS bundles to Google Play open testing"
+  lane :beta do |options|
+    publish_play(track: "beta", flags: options)
+  end
+
+  desc "Build and upload phone and Wear OS bundles directly to Google Play production"
+  lane :release do |options|
+    publish_play(track: "production", flags: options)
   end
 end

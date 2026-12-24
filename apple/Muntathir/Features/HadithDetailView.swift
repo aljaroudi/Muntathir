@@ -7,6 +7,9 @@ struct HadithDetailView: View {
     @Environment(\.hadithSession) private var session
     @State private var textSizePresented = false
     @State private var bookmarkFailed = false
+    @State private var shared: HadithShareItem?
+    @State private var copied = false
+    @State private var verticalBar = false
     @State private var scrollPosition = ScrollPosition()
     @State private var offset: Double = 0
     let initialID: Int
@@ -18,6 +21,11 @@ struct HadithDetailView: View {
 
     private var isSupplication: Bool {
         detail?.narration.isSupplication ?? supplication
+    }
+
+    /// A saved highlight in the English text reveals it on the highlighted narration without changing the setting.
+    private var englishShown: Bool {
+        showEnglish || (currentID == nil && (highlight?.block == "english" || highlight?.block == "englishNarrator"))
     }
 
     @AppStorage("supplicationTranslation.v2") private var translation = "auto"
@@ -74,7 +82,7 @@ struct HadithDetailView: View {
                                 .environment(\.layoutDirection, .rightToLeft)
                                 .accessibilityIdentifier("hadith-full-arabic")
                         }
-                        if !isSupplication, showEnglish, !narration.englishNarrator.isEmpty || !narration.english.isEmpty {
+                        if !isSupplication, englishShown, !narration.englishNarrator.isEmpty || !narration.english.isEmpty {
                             VStack(alignment: .leading, spacing: 12) {
                                 TranslationHeader(title: languageName("en"))
                                 if !narration.englishNarrator.isEmpty {
@@ -134,15 +142,12 @@ struct HadithDetailView: View {
                             }
                         }
                     }
-                    if !isSupplication {
+                    // Where bars are vertical, paging joins the side bar instead.
+                    if !isSupplication, !verticalBar {
                         HStack {
-                            Button("Previous") { session?.state.detailOffset = 0; currentID = detail.previousID }
-                                .disabled(detail.previousID == nil)
-                                .accessibilityIdentifier("hadith-previous")
+                            previousButton(detail)
                             Spacer()
-                            Button("Next") { session?.state.detailOffset = 0; currentID = detail.nextID }
-                                .disabled(detail.nextID == nil)
-                                .accessibilityIdentifier("hadith-next")
+                            nextButton(detail)
                         }
                         .buttonStyle(.borderless)
                     }
@@ -174,18 +179,32 @@ struct HadithDetailView: View {
             ?? String(localized: isSupplication ? "Supplications" : "Hadith"))
         .inlineNavigationTitle()
         .toolbar {
-            ToolbarItem(placement: .trailingBar) {
-                if let detail {
-                    HadithBookmarkButton(narration: detail.narration, failed: $bookmarkFailed)
-                }
-            }
-            ToolbarItem(placement: .trailingBar) {
-                if let detail {
-                    HadithActions(textSizePresented: $textSizePresented, narration: detail.narration, translationLanguages: translationLanguages)
-                        .readingSizePresentation(isPresented: $textSizePresented, compact: sizeClass != .regular)
-                }
+            if let detail {
+                #if os(iOS)
+                    if !isSupplication, verticalBar {
+                        ToolbarItemGroup(placement: .bottomBar) {
+                            previousButton(detail)
+                            nextButton(detail)
+                        }
+                    }
+                    if #available(iOS 27, *) {
+                        ToolbarItemGroup(placement: .trailingBar) {
+                            bookmarkButton(detail)
+                        }
+                        .visibilityPriority(.high)
+                        ToolbarOverflowMenu {
+                            actions(detail)
+                        }
+                    } else {
+                        actionsMenuToolbar(detail)
+                    }
+                #else
+                    actionsMenuToolbar(detail)
+                #endif
             }
         }
+        .hadithActionPresentations(shared: $shared, copied: $copied)
+        .readsVerticalBar($verticalBar)
         .onChange(of: translation) { _, _ in translationChanged = true }
         .task(id: locale.identifier) {
             translationTarget = await MachineTranslation.supportedTarget(from: Self.arabic)
@@ -204,12 +223,12 @@ struct HadithDetailView: View {
             }
         }
         .task(id: "\(currentID ?? initialID)-\(retry)-\(translation)-\(translationChanged)-\(locale.identifier)") {
-            if highlight?.block == "english" || highlight?.block == "englishNarrator" {
-                showEnglish = true
+            // A new translation or language reloads the same narration in place, keeping the reader's position.
+            if detail?.narration.id != currentID ?? initialID {
+                loading = true
+                detail = nil
             }
-            loading = true
             failed = false
-            detail = nil
             do {
                 var highlightedTranslation: String?
                 if !translationChanged, let block = highlight?.block, block.hasPrefix("translation:") {
@@ -243,9 +262,47 @@ struct HadithDetailView: View {
         locale.localizedString(forLanguageCode: code) ?? code
     }
 
+    private func previousButton(_ detail: HadithDetail) -> some View {
+        Button("Previous", systemImage: "chevron.backward") { session?.state.detailOffset = 0; currentID = detail.previousID }
+            .disabled(detail.previousID == nil)
+            .accessibilityIdentifier("hadith-previous")
+    }
+
+    private func nextButton(_ detail: HadithDetail) -> some View {
+        Button("Next", systemImage: "chevron.forward") { session?.state.detailOffset = 0; currentID = detail.nextID }
+            .disabled(detail.nextID == nil)
+            .accessibilityIdentifier("hadith-next")
+    }
+
+    /// The bookmark stays in the bar and anchors the text size popover, since the actions that open it sit in a menu.
+    private func bookmarkButton(_ detail: HadithDetail) -> some View {
+        HadithBookmarkButton(narration: detail.narration, failed: $bookmarkFailed)
+            .appTip(.reading)
+            .readingSizePresentation(isPresented: $textSizePresented, compact: sizeClass != .regular)
+    }
+
+    /// Where there's no system overflow menu, the actions need a menu of their own.
+    private func actionsMenuToolbar(_ detail: HadithDetail) -> some ToolbarContent {
+        ToolbarItemGroup(placement: .trailingBar) {
+            bookmarkButton(detail)
+            Menu {
+                actions(detail)
+            } label: {
+                Label(isSupplication ? "Supplication actions" as LocalizedStringKey : "Hadith actions", systemImage: "ellipsis.circle")
+            }
+            .accessibilityIdentifier("hadith-actions")
+            .appTip(.translations)
+        }
+    }
+
+    private func actions(_ detail: HadithDetail) -> some View {
+        HadithActions(textSizePresented: $textSizePresented, shared: $shared, copied: $copied,
+                      narration: detail.narration, translationLanguages: translationLanguages)
+    }
+
     /// A trusted translation already on screen in the machine translation's target makes it redundant.
     private func showsTrustedTranslation(in target: Locale.Language, narration: Hadith) -> Bool {
-        if !isSupplication, showEnglish, !narration.english.isEmpty, target.languageCode == "en" {
+        if !isSupplication, englishShown, !narration.english.isEmpty, target.languageCode == "en" {
             return true
         }
         guard let translation = narration.translation else { return false }
@@ -254,7 +311,7 @@ struct HadithDetailView: View {
 
     private func highlighted(_ text: AttributedString, block: String, narration: Hadith, arabic: Bool = false) -> some View {
         HighlightText(text: HighlightTextContent.canonical(text), source: narration.source?.key ?? "", block: block,
-                      isHadith: true, reference: HadithShareContent(narration: narration, showEnglish: showEnglish, locale: locale).reference,
-                      arabic: arabic, markdown: text, focusWholeItem: narration.arabic.isEmpty && (block == "englishNarrator" || narration.englishNarrator.isEmpty))
+                      isHadith: true, honorifics: true, reference: HadithShareContent(narration: narration, showEnglish: englishShown, locale: locale).reference,
+                      arabic: arabic, markdown: text, layout: arabic ? narration.layout : nil, focusWholeItem: narration.arabic.isEmpty && (block == "englishNarrator" || narration.englishNarrator.isEmpty))
     }
 }

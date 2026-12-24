@@ -42,6 +42,7 @@ import com.aljaroudi.muntathir.core.quran.QuranSurah
 import com.aljaroudi.muntathir.ui.components.EmptyState
 import com.aljaroudi.muntathir.ui.components.Formats
 import com.aljaroudi.muntathir.ui.components.LoadingState
+import com.aljaroudi.muntathir.ui.components.PinnedSearchLayout
 import com.aljaroudi.muntathir.ui.components.ScreenScaffold
 import com.aljaroudi.muntathir.ui.components.SearchField
 import com.aljaroudi.muntathir.ui.components.SectionHeader
@@ -77,67 +78,68 @@ fun QuranScreen(
             }
         },
     ) { padding ->
-        LazyColumn(Modifier.fillMaxSize().testTag("quran-list"), contentPadding = padding) {
-            item(key = "search") {
-                SearchField(
-                    query = query,
-                    onQuery = search::setQuery,
-                    onSubmit = search::submit,
-                    placeholder = stringResource(R.string.surah_2_255_or_quran_text),
-                    onFocusChange = { focused = it },
-                )
-            }
-            if (focused && query.isBlank()) {
-                recentSearches(
-                    recent,
-                    onSelect = search::search,
-                    onRemove = search::removeRecent,
-                    onClear = search::clearRecent,
-                )
-            }
-            if (submitted.isBlank()) {
-                item(key = "saved") {
-                    ListItem(
-                        headlineContent = { Text(stringResource(R.string.saved)) },
-                        leadingContent = { Icon(Icons.Outlined.BookmarkBorder, null) },
-                        modifier = Modifier.clickable { onOpen(QuranSavedRoute) }.testTag("quran-saved"),
+        PinnedSearchLayout(padding, header = {
+            SearchField(
+                query = query,
+                onQuery = search::setQuery,
+                onSubmit = search::submit,
+                placeholder = stringResource(R.string.surah_2_255_or_quran_text),
+                onFocusChange = { focused = it },
+            )
+        }) { insets ->
+            LazyColumn(Modifier.fillMaxSize().testTag("quran-list"), contentPadding = insets) {
+                if (focused && query.isBlank()) {
+                    recentSearches(
+                        recent,
+                        onSelect = search::search,
+                        onRemove = search::removeRecent,
+                        onClear = search::clearRecent,
                     )
                 }
-            }
-            when (val state = catalog) {
-                CatalogState.Loading -> {
-                    item { LoadingState(stringResource(R.string.loading_quran)) }
-                }
-
-                CatalogState.Failed -> {
-                    item {
-                        EmptyState(
-                            stringResource(R.string.unable_to_load_quran),
-                            onAction = viewModel::load,
+                if (submitted.isBlank()) {
+                    item(key = "saved") {
+                        ListItem(
+                            headlineContent = { Text(stringResource(R.string.saved)) },
+                            leadingContent = { Icon(Icons.Outlined.BookmarkBorder, null) },
+                            modifier = Modifier.clickable { onOpen(QuranSavedRoute) }.testTag("quran-saved"),
                         )
                     }
                 }
+                when (val state = catalog) {
+                    CatalogState.Loading -> {
+                        item { LoadingState(stringResource(R.string.loading_quran)) }
+                    }
 
-                is CatalogState.Loaded -> {
-                    val shown =
-                        surahs(state.catalog, query) { route ->
-                            search.record()
-                            onOpen(route)
+                    CatalogState.Failed -> {
+                        item {
+                            EmptyState(
+                                stringResource(R.string.unable_to_load_quran),
+                                onAction = viewModel::load,
+                            )
                         }
-                    quranSearchResults(
-                        query = query,
-                        submitted = submitted,
-                        results = results,
-                        hasSurahs = shown,
-                        scoped = false,
-                        surahNames = state.catalog.surahs.associate { it.id to it.arabic },
-                        onOpen = { ayah ->
-                            search.record()
-                            onOpen(QuranReaderRoute(ayah.surah, ayah.number, query = submitted.trim()))
-                        },
-                        onLoadMore = search::loadMore,
-                        onRetry = search::retry,
-                    )
+                    }
+
+                    is CatalogState.Loaded -> {
+                        val shown =
+                            surahs(state.catalog, query) { route ->
+                                search.record()
+                                onOpen(route)
+                            }
+                        quranSearchResults(
+                            query = query,
+                            submitted = submitted,
+                            results = results,
+                            hasSurahs = shown,
+                            scoped = false,
+                            surahNames = state.catalog.surahs.associate { it.id to it.arabic },
+                            onOpen = { ayah ->
+                                search.record()
+                                onOpen(QuranReaderRoute(ayah.surah, ayah.number, query = submitted.trim()))
+                            },
+                            onLoadMore = search::loadMore,
+                            onRetry = search::retry,
+                        )
+                    }
                 }
             }
         }

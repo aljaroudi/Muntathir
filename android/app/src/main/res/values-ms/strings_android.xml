@@ -6,10 +6,6 @@
     <string name="move_down">Alih ke bawah</string>
     <string name="decrease_x">Kurangkan %1$s</string>
     <string name="increase_x">Tambah %1$s</string>
-    <string name="update_location">Kemas kini lokasi</string>
-    <string name="use_your_device_location_to_calculate_prayer_times">Gunakan lokasi peranti untuk mengira waktu solat dan kiblat.</string>
-    <string name="location_access_is_disabled_allow_it_in_settings">Akses lokasi dinyahdayakan. Benarkan dalam Tetapan untuk mengira waktu solat.</string>
-    <string name="could_not_find_your_location_try_again">Lokasi anda tidak ditemui. Cuba lagi.</string>
     <string name="system_default">Lalai sistem</string>
     <string name="exact_alarms">Penggera tepat pada minitnya</string>
     <string name="exact_alarms_footer">Tanpa kebenaran ini, peringatan mungkin lewat sehingga 10 minit.</string>
@@ -19,7 +15,6 @@
     <string name="adhan_sounds">Bunyi azan</string>
     <string name="duas_org_credit">Penggunaan semula bebas dibenarkan oleh Duas.org; sila nyatakan sumber.</string>
     <string name="clear_search">Kosongkan carian</string>
-    <string name="search">Cari</string>
     <string name="close_search">Tutup carian</string>
     <string name="download_waiting_for_confirmation">Menunggu Wi-Fi. Teruskan untuk memuat turun menggunakan data mudah alih.</string>
     <string name="allow_precise_location">Benarkan lokasi tepat</string>
@@ -27,4 +22,19 @@
     <string name="fonts">Fon</string>
     <string name="silence_notifications_while_praying">Senyapkan pemberitahuan semasa solat</string>
     <string name="silence_notifications_footer">Benarkan akses Jangan Ganggu supaya ia aktif semasa mengira dan dimatikan selepas selesai.</string>
+    <string name="qibla_finding_direction">Mencari arah…</string>
+    <string name="qibla_calibrate_compass">Tentukur kompas</string>
+    <string name="qibla_calibrate_compass_hint">Gerakkan telefon membentuk angka 8, jauh daripada logam dan magnet.</string>
+    <string name="qibla_low_accuracy">Ketepatan rendah (±%1$s)</string>
+    <string name="choose_a_language">Pilih bahasa</string>
+    <string name="choose_rakaat">Pilih bilangan rakaat</string>
+    <string name="continue_text">Teruskan</string>
+    <string name="horizontal_layout">Susun atur mendatar</string>
+    <string name="horizontal_prayer_times">Waktu solat mendatar</string>
+    <string name="language">Bahasa</string>
+    <string name="method">Kaedah</string>
+    <string name="month_adjustments">Pelarasan bulan</string>
+    <string name="other_books">Kitab lain</string>
+    <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">Gunakan pilihan penanda buku dalam tindakan ayat atau riwayat untuk menyimpannya.</string>
+    <string name="vertical_layout">Susun atur menegak</string>
 </resources>

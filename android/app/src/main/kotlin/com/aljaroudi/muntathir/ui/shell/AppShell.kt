@@ -40,6 +40,7 @@ import com.aljaroudi.muntathir.ui.calendar.EventsViewModel
 import com.aljaroudi.muntathir.ui.calendar.MonthAdjustmentsScreen
 import com.aljaroudi.muntathir.ui.components.isTwoPane
 import com.aljaroudi.muntathir.ui.downloads.DownloadsScreen
+import com.aljaroudi.muntathir.ui.figures.FigureAncestorsScreen
 import com.aljaroudi.muntathir.ui.figures.FigurePickerScreen
 import com.aljaroudi.muntathir.ui.figures.FigureProfileScreen
 import com.aljaroudi.muntathir.ui.figures.FiguresScreen
@@ -52,11 +53,13 @@ import com.aljaroudi.muntathir.ui.hadith.HadithIntroductionViewModel
 import com.aljaroudi.muntathir.ui.hadith.HadithSavedScreen
 import com.aljaroudi.muntathir.ui.hadith.HadithSavedViewModel
 import com.aljaroudi.muntathir.ui.hadith.HadithSessionStore
+import com.aljaroudi.muntathir.ui.literature.LiteratureScreen
 import com.aljaroudi.muntathir.ui.location.LocationScreen
 import com.aljaroudi.muntathir.ui.navigation.AppNavigator
 import com.aljaroudi.muntathir.ui.navigation.CreditsRoute
 import com.aljaroudi.muntathir.ui.navigation.DetailRoute
 import com.aljaroudi.muntathir.ui.navigation.DownloadsRoute
+import com.aljaroudi.muntathir.ui.navigation.FigureAncestorsRoute
 import com.aljaroudi.muntathir.ui.navigation.FigurePickerRoute
 import com.aljaroudi.muntathir.ui.navigation.FigureProfileRoute
 import com.aljaroudi.muntathir.ui.navigation.HadithBrowseRoute
@@ -68,6 +71,7 @@ import com.aljaroudi.muntathir.ui.navigation.HighlightPaletteRoute
 import com.aljaroudi.muntathir.ui.navigation.LocationRoute
 import com.aljaroudi.muntathir.ui.navigation.MonthAdjustmentsRoute
 import com.aljaroudi.muntathir.ui.navigation.OpenRequest
+import com.aljaroudi.muntathir.ui.navigation.PoemRoute
 import com.aljaroudi.muntathir.ui.navigation.QuranReaderRoute
 import com.aljaroudi.muntathir.ui.navigation.QuranSavedRoute
 import com.aljaroudi.muntathir.ui.navigation.RakaatSessionRoute
@@ -180,7 +184,6 @@ fun AppShell(
                             entry<TodayRoute> {
                                 TodayScreen(
                                     hiltViewModel(),
-                                    onChooseLocation = { navigator.push(LocationRoute) },
                                     onOpenCalendar = {
                                         val calendar = ToolRoute(AppTool.Calendar)
                                         if (calendar in tabs) navigator.select(calendar) else navigator.push(calendar)
@@ -254,8 +257,21 @@ fun AppShell(
                                     onBack = detailBack,
                                 )
                             }
+                            entry<PoemRoute>(metadata = ListDetailSceneStrategy.detailPane()) { route ->
+                                LiteratureScreen(
+                                    route.id,
+                                    detailBack,
+                                    open = { navigator.push(it) },
+                                    edition = route.edition,
+                                )
+                            }
                             entry<SermonRoute>(metadata = ListDetailSceneStrategy.detailPane()) { route ->
-                                SermonsScreen(route.id, onBack = detailBack, open = { navigator.push(it) }, destination = route)
+                                SermonsScreen(
+                                    route.id,
+                                    onBack = detailBack,
+                                    open = { navigator.push(it) },
+                                    destination = route,
+                                )
                             }
                             entry<RulingDetailRoute>(metadata = ListDetailSceneStrategy.detailPane()) { route ->
                                 RulingDetailScreen(
@@ -322,6 +338,9 @@ fun AppShell(
                             entry<FigureProfileRoute>(metadata = ListDetailSceneStrategy.detailPane()) { route ->
                                 FigureProfileScreen(route, open, detailBack)
                             }
+                            entry<FigureAncestorsRoute>(metadata = ListDetailSceneStrategy.detailPane()) { route ->
+                                FigureAncestorsScreen(route, open, detailBack)
+                            }
                             entry<FigurePickerRoute>(metadata = ListDetailSceneStrategy.detailPane()) { route ->
                                 FigurePickerScreen(route, open, detailBack)
                             }
@@ -340,6 +359,7 @@ private val LIST_TOOLS =
         ToolRoute(AppTool.Hadith),
         ToolRoute(AppTool.Supplications),
         ToolRoute(AppTool.Sermons),
+        ToolRoute(AppTool.Literature),
         ToolRoute(AppTool.Rulings),
         ToolRoute(AppTool.Figures),
     )
@@ -430,6 +450,10 @@ private fun ToolScreen(
         AppTool.Dictionary -> {
             com.aljaroudi.muntathir.ui.dictionary
                 .DictionaryScreen(onBack = onBack)
+        }
+
+        AppTool.Literature -> {
+            LiteratureScreen(null, onBack, open)
         }
 
         AppTool.Sermons -> {

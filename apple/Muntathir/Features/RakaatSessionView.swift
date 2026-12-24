@@ -6,6 +6,8 @@
     struct RakaatSessionView: View {
         @Environment(\.dismiss) private var dismiss
         @Environment(\.accessibilityReduceMotion) private var reduceMotion
+        /// Compact in landscape on iPhone, where the count and its actions need tighter spacing.
+        @Environment(\.verticalSizeClass) private var verticalSizeClass
         @Environment(\.scenePhase) private var scenePhase
         @Environment(\.openURL) private var openURL
         @State private var camera = RakaatCamera()
@@ -14,9 +16,7 @@
         @Environment(\.progressStore) private var history
         @State private var target: Int
         @State private var prayer: PrayerName?
-        /// Changing the session restarts counting; `resuming` keeps the previous calibration.
         @State private var session = 0
-        @State private var resuming = false
         @State private var recording = PrayerSessionRecording()
         @State private var update: RakaatCamera.Update?
         @State private var ended = false
@@ -46,8 +46,9 @@
                 .background { WindowScreenReader { screen = $0 }.allowsHitTesting(false) }
                 .toolbarColorScheme(.dark, for: .navigationBar)
                 .toolbar(.hidden, for: .tabBar)
-                .task(id: session) {
-                    await run(target: target, resuming: resuming)
+                .task(id: screen == nil ? nil : session) {
+                    guard let screen else { return }
+                    await run(target: target, screen: screen)
                 }
                 .task(id: ended) {
                     if ended {
@@ -80,6 +81,10 @@
                 }
                 .onChange(of: scenePhase) {
                     if scenePhase == .background || (scenePhase == .inactive && update != nil) {
+                        // Say counting stopped, as when the camera is interrupted, rather than leave the count looking live.
+                        if !ended, update?.complete != true {
+                            failed = true
+                        }
                         ended = true
                     }
                 }
@@ -158,6 +163,7 @@
                         .font(.headline)
                 }
                 .buttonStyle(.borderedProminent)
+                .disabled(dimmed != nil)
                 .accessibilityIdentifier("rakaat-next-prayer")
                 tasbihLink
                     .buttonStyle(.bordered)
@@ -191,52 +197,12 @@
                 .ignoresSafeArea()
                 .accessibilityHidden(true)
 
-                VStack(spacing: 20) {
-                    if let failure = update?.failure {
-                        Label(failure == .tooDark ? LocalizedStringKey("Too dark to count reliably") : LocalizedStringKey("Unable to calibrate"), systemImage: "exclamationmark.triangle")
-                            .font(.title2.bold())
-                        Text(failure == .tooDark ? LocalizedStringKey("Increase the light and keep the camera uncovered, then try again.") : LocalizedStringKey("Keep the phone still in steady light, then try again."))
-                        Button("Try again") { Task { await returnToSelection() } }
-                            .buttonStyle(.bordered)
-                    } else if denied || failed {
-                        Label("Camera unavailable", systemImage: "camera")
-                            .font(.title2.bold())
-                        if denied {
-                            Text("Allow camera access in Settings to count sujood.")
-                            Button("Open Settings") {
-                                if let url = URL(string: UIApplication.openSettingsURLString) {
-                                    openURL(url)
-                                }
-                            }
-                            .buttonStyle(.bordered)
-                        } else {
-                            Text("Camera capture ended. Start a new session to try again.")
-                        }
-                    } else if preparing {
-                        ProgressView().tint(.white)
-                        Text("Keep the camera uncovered in steady light while it calibrates.")
-                            .font(.body)
-                    } else {
-                        if let prayer {
-                            Text(prayer.title)
-                                .font(.largeTitle.scaled(by: 1.25).bold())
-                                .shadow(color: .black.opacity(0.6), radius: 8)
-                        }
-                        count
-                            .shadow(color: .black.opacity(0.6), radius: 8)
-                            .padding(24)
-                            .background { sujoodRing }
-                        if update?.complete == true {
-                            ViewThatFits {
-                                HStack(spacing: 12) { completionActions }
-                                VStack(spacing: 12) { completionActions }
-                            }
-                        }
-                    }
+                // Short screens (iPhone SE in landscape) and accessibility sizes scroll instead of clipping.
+                ViewThatFits(in: .vertical) {
+                    sessionContent
+                    ScrollView { sessionContent }
                 }
-                .multilineTextAlignment(.center)
-                .foregroundStyle(.white)
-                .padding(32)
+                .clearOfFold()
             }
             .safeAreaInset(edge: .top) {
                 if preparing {
@@ -250,19 +216,66 @@
             .accessibilityIdentifier("rakaat-prayer-screen")
         }
 
+        private var sessionContent: some View {
+            VStack(spacing: verticalSizeClass == .compact ? 8 : 20) {
+                if let failure = update?.failure {
+                    Label(failure == .tooDark ? LocalizedStringKey("Too dark to count reliably") : LocalizedStringKey("Unable to calibrate"), systemImage: "exclamationmark.triangle")
+                        .font(.title2.bold())
+                    Text(failure == .tooDark ? LocalizedStringKey("Increase the light and keep the camera uncovered, then try again.") : LocalizedStringKey("Keep the phone still in steady light, then try again."))
+                    Button("Try again") { Task { await returnToSelection() } }
+                        .buttonStyle(.bordered)
+                } else if denied || failed {
+                    Label("Camera unavailable", systemImage: "camera")
+                        .font(.title2.bold())
+                    if denied {
+                        Text("Allow camera access in Settings to count sujood.")
+                        Button("Open Settings") {
+                            if let url = URL(string: UIApplication.openSettingsURLString) {
+                                openURL(url)
+                            }
+                        }
+                        .buttonStyle(.bordered)
+                    } else {
+                        Text("Camera capture ended. Start a new session to try again.")
+                    }
+                } else if preparing {
+                    ProgressView().tint(.white)
+                    Text("Keep the camera uncovered in steady light while it calibrates.")
+                        .font(.body)
+                } else {
+                    if let prayer {
+                        Text(prayer.title)
+                            .font(.largeTitle.scaled(by: 1.25).bold())
+                            .shadow(color: .black.opacity(0.6), radius: 8)
+                    }
+                    count
+                        .shadow(color: .black.opacity(0.6), radius: 8)
+                        .padding(24)
+                        .background { sujoodRing }
+                    if update?.complete == true {
+                        ViewThatFits {
+                            HStack(spacing: 12) { completionActions }
+                            VStack(spacing: 12) { completionActions }
+                        }
+                    }
+                }
+            }
+            .multilineTextAlignment(.center)
+            .foregroundStyle(.white)
+            .padding(verticalSizeClass == .compact ? 16 : 32)
+        }
+
         private func continueWith(_ next: PrayerName) {
             prayer = next
             target = PrayerProgress.rakaat(for: next)
             recording = PrayerSessionRecording()
-            // Keep showing a calibrated count so the calibration message doesn't flash before the first frame.
-            update = .init(preview: update?.preview, count: 0, calibrated: true, complete: false)
+            update = nil
             failed = false
             ended = false
-            resuming = true
             session += 1
         }
 
-        private func run(target: Int, resuming: Bool) async {
+        private func run(target: Int, screen: UIScreen) async {
             guard !ended else { return }
             let authorized: Bool
             #if DEBUG
@@ -275,10 +288,8 @@
                     return
                 }
                 if ProcessInfo.processInfo.arguments.contains("--ui-testing"), ProcessInfo.processInfo.arguments.contains("--rakaat-demo") {
-                    if !resuming {
-                        update = .init(preview: nil, count: 0, calibrated: false, complete: false)
-                        do { try await Task.sleep(for: .seconds(2)) } catch { return }
-                    }
+                    update = .init(preview: nil, count: 0, calibrated: false, complete: false)
+                    do { try await Task.sleep(for: .seconds(2)) } catch { return }
                     guard !ended else { return }
                     accept(.init(preview: nil, count: 2, calibrated: true, complete: false))
                     do { try await Task.sleep(for: .seconds(3)) } catch { return }
@@ -299,17 +310,10 @@
             UIApplication.shared.isIdleTimerDisabled = true
             // Dim before the camera locks exposure and measures its baseline; changing screen light after
             // calibration would shift the measured light.
-            if let screen {
-                dimmed = (screen, screen.brightness)
-                screen.brightness = min(screen.brightness, 0.2)
-            }
+            dimmed = (screen, screen.brightness)
+            screen.brightness = min(screen.brightness, 0.2)
             do {
-                // Resuming relies on the screen being dimmed as it was during calibration; fall back to recalibrating.
-                let stream = if resuming, let resumed = try? await camera.resume(target: target) {
-                    resumed
-                } else {
-                    try await camera.start(target: target)
-                }
+                let stream = try await camera.start(target: target)
                 for await value in stream {
                     guard !Task.isCancelled, !ended else { break }
                     accept(value)
@@ -321,8 +325,6 @@
                     failed = true; ended = true
                 }
             } catch { failed = true; ended = true }
-            await camera.stop()
-            restoreScreen()
         }
 
         private func accept(_ value: RakaatCamera.Update) {

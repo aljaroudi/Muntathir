@@ -20,17 +20,21 @@ struct FigureEntity: IndexedEntity {
 }
 
 struct FigureQuery: EntityStringQuery {
+    var loadLibrary: @Sendable () async throws -> FigureLibrary = {
+        try await FigureStore.shared.load().get()
+    }
+
     func entities(for identifiers: [String]) async throws -> [FigureEntity] {
-        let library = try await FigureStore.shared.load().get()
+        let library = try await loadLibrary()
         return identifiers.compactMap { library.byID[$0] }.map(FigureEntity.init)
     }
 
     func entities(matching string: String) async throws -> [FigureEntity] {
-        try await FigureStore.shared.load().get().search(string, locale: .current).map(FigureEntity.init)
+        try await loadLibrary().search(string, locale: .current).map(FigureEntity.init)
     }
 
     func suggestedEntities() async throws -> [FigureEntity] {
-        try await FigureStore.shared.load().get().people.map(FigureEntity.init)
+        try await loadLibrary().people.map(FigureEntity.init)
     }
 }
 
@@ -77,20 +81,20 @@ struct IslamicEventEntity: IndexedEntity {
 
 struct IslamicEventQuery: EntityStringQuery {
     func entities(for identifiers: [String]) async throws -> [IslamicEventEntity] {
-        let events = Dictionary(ContentLibrary().events.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        let events = Dictionary(ContentLibrary.loadEvents().map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         return identifiers.compactMap { events[$0] }.map(IslamicEventEntity.init)
     }
 
     func entities(matching string: String) async throws -> [IslamicEventEntity] {
         let terms = QuranSearchText.queryTerms(string)
-        return ContentLibrary().events.filter { event in
+        return ContentLibrary.loadEvents().filter { event in
             let title = QuranSearchText.normalize(event.title(locale: .current)).lowercased()
             return !terms.isEmpty && terms.allSatisfy { title.contains($0) }
         }.map(IslamicEventEntity.init)
     }
 
     func suggestedEntities() async throws -> [IslamicEventEntity] {
-        ContentLibrary().events.map(IslamicEventEntity.init)
+        ContentLibrary.loadEvents().map(IslamicEventEntity.init)
     }
 }
 

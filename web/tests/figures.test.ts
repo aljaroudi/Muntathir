@@ -29,26 +29,36 @@ describe('legacy figures feed', () => {
     const person = source.people.find(person => person.id === 'ali-al-ridha')!
     Object.assign(person, {
       verified: true,
-      birth_place: { en: 'Birthplace' },
-      death_place: { en: 'Deathplace' },
+      birth: { ...person.birth, place: { en: 'Birthplace' } },
+      death: { ...person.death, place: { en: 'Deathplace' } },
     })
     const published = legacyDataset(source).people.find(person => person.id === 'ali-al-ridha')!
+    expect(published.death_dates[0].start).toEqual({ year: 203, month: 2, day: 29 })
+    expect('year' in published.death_dates[0]).toBe(false)
+    expect(legacySchema().$defs.dateClaim.required).toContain('start')
     expect(published.death_dates[0].notes).toBe('The last day of Safar.')
-    expect('birth_place' in published).toBe(false)
-    expect('death_place' in published).toBe(false)
+    expect('birth' in published).toBe(false)
+    expect('death' in published).toBe(false)
   })
 
   test('defaults missing citations to an empty list', () => {
     const source = structuredClone(dataset)
     const person = source.people.find(person => person.id === 'abbas-ibn-ali')!
     Object.assign(person, { verified: true })
-    Reflect.deleteProperty(person.death_dates[0], 'citations')
+    Reflect.deleteProperty(person.death.dates[0], 'citations')
     const published = legacyDataset(source).people.find(person => person.id === 'abbas-ibn-ali')!
     expect(published.death_dates[0].citations).toEqual([])
   })
 
   test('keeps notes and citations compatible with released decoders', () => {
     const published = legacyDataset()
+    expect(published.schema_version).toBe(1)
+    expect(legacySchema().properties.schema_version.const).toBe(1)
+    for (const person of published.people) {
+      for (const date of [...person.birth_dates, ...person.death_dates]) {
+        expect(date.calendar).toBe('hijri')
+      }
+    }
     const claims = [
       ...published.people.flatMap(person => [...person.birth_dates, ...person.death_dates]),
       ...published.parentages,

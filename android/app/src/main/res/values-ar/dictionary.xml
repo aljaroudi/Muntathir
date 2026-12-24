@@ -1,5 +1,4 @@
 <resources>
-    <string name="arabic_dictionary">المعجم العربي</string>
     <string name="dictionary_lookup">بحث في المعجم العربي</string>
     <string name="dictionary_entry">مادة معجمية</string>
     <string name="dictionary_history">السجل</string>

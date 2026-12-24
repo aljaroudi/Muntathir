@@ -92,6 +92,13 @@ data class HadithSavedRoute(
     DetailRoute
 
 @Serializable
+data class PoemRoute(
+    val id: String,
+    /** The edition to open in: the one a search match was found in. */
+    val edition: Int = 0,
+) : DetailRoute
+
+@Serializable
 data class SermonRoute(
     val id: String,
     val segment: String? = null,
@@ -136,6 +143,11 @@ data class RakaatSessionRoute(
 
 @Serializable
 data class FigureProfileRoute(
+    val id: String,
+) : DetailRoute
+
+@Serializable
+data class FigureAncestorsRoute(
     val id: String,
 ) : DetailRoute
 

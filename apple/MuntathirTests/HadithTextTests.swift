@@ -71,3 +71,36 @@ struct HadithTextTests {
         #expect(multi.runs.filter { $0.underlineStyle != nil }.count == 2)
     }
 }
+
+private final class HadithLayoutFixtures {}
+
+@MainActor
+extension HadithTextTests {
+    @Test func narrationLayoutKeepsSourceOffsets() throws {
+        let url = try #require(Bundle(for: HadithLayoutFixtures.self).url(forResource: "hadith-layout", withExtension: "json"))
+        for row in try JSONDecoder().decode([[String]].self, from: Data(contentsOf: url)) {
+            let source = row[0], layout = HadithLayout(source)
+            let preview = row[1].isEmpty ? source : row[1]
+            #expect(HadithLayout.preview(source, terms: []) == preview)
+            #expect(HadithLayout.preview(source, terms: ["زرارة"]) == (source.contains("زرارة") ? source : preview))
+            let shared = ShareHighlightText(text: AttributedString(source), highlights: [], block: "arabic", layout: layout)
+            #expect(shared.segments.map { String($0.text.characters) }.joined() == row[2])
+            for marks in [true, false] {
+                let display = ArabicDisplay(NSMutableAttributedString(string: source), showMarks: marks, honorifics: !marks, layout: layout)
+                if marks {
+                    #expect(display.attributed.string == row[2])
+                }
+                let all = NSRange(location: 0, length: source.utf16.count)
+                #expect(display.sourceRange(display.displayRange(all)) == all)
+                if let start = layout.matn {
+                    let range = NSRange(location: start, length: all.length - start)
+                    let visible = display.displayRange(range)
+                    #expect(display.sourceRange(visible) == range)
+                    let color = display.attributed.attribute(.foregroundColor, at: 0, effectiveRange: nil) as? PlatformColor
+                    #expect(abs((color?.cgColor.alpha ?? 0) - 0.65) < 0.01)
+                    #expect(display.attributed.attribute(.foregroundColor, at: visible.location, effectiveRange: nil) == nil)
+                }
+            }
+        }
+    }
+}

@@ -11,9 +11,6 @@ final class SemanticSearchUITests: XCTestCase {
         if arabic {
             app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
         }
-        if identifier == "figures", let url = Bundle(for: Self.self).url(forResource: "figures", withExtension: "json") {
-            app.launchEnvironment["UITEST_FIGURES"] = (try? Data(contentsOf: url))?.base64EncodedString()
-        }
         app.launch()
         app.openTool(identifier)
         XCTAssertTrue(app.searchFields.firstMatch.waitForExistence(timeout: identifier == "hadith" ? 30 : 10))

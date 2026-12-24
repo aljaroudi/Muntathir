@@ -68,7 +68,7 @@ One `AssetPackBackend` over `AssetPackManager`, mirroring `AssetPackBackend.swif
 - **Widgets:** Glance in `app/widgets` (prayer, daily ayah, Hijri date), reading `AppModel`, `QuranDatabase` and `QuranTranslations` via `WidgetEntryPoint`; text is RemoteViews XML for Plex and Hafs. `WidgetUpdater` re-renders on settings, location, corrections or translation changes, on time/zone/locale changes (`RescheduleReceiver`, `onConfigurationChanged`), and at one alarm for the next prayer, sunset or midnight; it's idle with no widgets placed.
 - **Tile and shortcuts:** `NextPrayerTileService` reads the next prayer when the panel opens. Static shortcuts (Quran, Qibla, Tasbih, Calendar), widgets and the tile pass an `OpenRequest` extra to the `singleTop` `MainActivity`; `AppNavigator.open` selects the tool's tab or pushes it onto Tools.
 - **Watch:** `app/wear/WatchSync` puts `WatchSnapshot.from(AppState)` at Data Layer path `/settings/v1` whenever it changes. On the watch, `SettingsListenerService` (and `MainActivity` on start) hand it to `WatchStore` (validated, saved in `filesDir`), then `Surfaces.refresh` asks the three complication services and `PrayerTileService` to re-render. Those render `WatchTimeline` spans as timeline entries.
-- **Fonts:** IBM Plex Sans Arabic (bundled) for the UI, through `Typography` and the View theme. Reader bodies keep Hafs, Lateef or the system font.
+- **Fonts:** IBM Plex Sans Arabic (bundled) for the UI, through `Typography` and the View theme. Reader bodies keep Hafs, Scheherazade New or the system font.
 
 ## Testing
 

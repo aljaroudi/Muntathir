@@ -242,7 +242,8 @@ actor HadithReader {
         """, parameters: ids.map(String.init)) { row in
             try Task.checkCancellation()
             var narration = Self.narration(row)
-            narration.arabicDisplay = HadithText.preview(narration.arabic, terms: terms)
+            let preview = HadithLayout.preview(narration.arabic, terms: terms)
+            narration.arabicDisplay = HadithText.preview(preview, terms: terms)
             narration.englishDisplay = HadithText.preview(narration.englishNarrator + " " + narration.english, terms: terms)
             return Hadith(id: narration.id, collectionID: narration.collectionID, number: narration.number,
                           chapter: narration.chapter, arabic: String(narration.arabicDisplay.characters), englishNarrator: "",
@@ -273,6 +274,9 @@ actor HadithReader {
         }
         let terms = QuranSearchText.queryTerms(query)
         narration.arabicDisplay = HadithText.highlighted(narration.arabic, terms: terms)
+        if !narration.isSupplication {
+            narration.layout = HadithLayout(HighlightTextContent.canonical(narration.arabicDisplay))
+        }
         narration.englishDisplay = HadithText.highlighted(narration.english, terms: terms)
         narration.narratorDisplay = HadithText.highlighted(narration.englishNarrator, terms: terms)
         if narration.isSupplication {
@@ -416,7 +420,22 @@ actor HadithReader {
         }.first
     }
 
+    private func revisedNahj(_ source: HadithSource) throws -> Int? {
+        guard source.isLegacyNahj else { return nil }
+        let db = try sharedConnection()
+        guard try db.query("PRAGMA user_version", row: { sqlite3_column_int($0, 0) }).first == 9 else { return nil }
+        return try db.query("SELECT hadith_id FROM nahj_legacy WHERE number = ?", parameters: [source.number]) {
+            Int(sqlite3_column_int($0, 0))
+        }.first
+    }
+
+    func revisedNarration(_ source: HadithSource) throws -> Hadith? {
+        guard let id = try revisedNahj(source) else { return nil }
+        return try detail(id: id).narration
+    }
+
     func resolve(_ source: HadithSource) throws -> Int? {
+        if let id = try revisedNahj(source) { return id }
         let matches = try sharedConnection().query("""
         SELECT h.id \(Self.joins) WHERE b.id = ? AND c.file_name = ?
         AND h.id_in_book = CAST(? AS INTEGER)
@@ -429,6 +448,7 @@ actor HadithReader {
 
     /// Compact search references omit source IDs; ambiguous assets must never open the wrong narration.
     func resolveSearch(book: String, chapter: String, number: Int) throws -> Int? {
+        if let id = try revisedNahj(HadithSource(book: book, chapterFile: chapter, number: number, sourceID: nil)) { return id }
         let matches = try sharedConnection().query("""
         SELECT h.id \(Self.joins) WHERE b.id = ? AND c.file_name = ?
         AND h.id_in_book = CAST(? AS INTEGER) LIMIT 2

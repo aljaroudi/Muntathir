@@ -1,5 +1,5 @@
-import MapKit
 import SwiftUI
+import UserNotifications
 
 /// Settings as a short list of pages, for layouts without room for the split view.
 struct SettingsView: View {
@@ -29,12 +29,28 @@ struct SettingsView: View {
 
 struct LocationSettingLabel: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
+    var isSelected = false
 
     var body: some View {
-        LabeledContent {
-            Text(model.location?.name ?? String(localized: "Not selected"))
-        } label: {
-            Label("Location", systemImage: "location")
+        let value = model.location == nil ? String(localized: "Not selected") : String(localized: "Current location")
+        if isSelected {
+            // Let List supply the selection foreground for both pieces of text.
+            let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout())
+            layout {
+                Label("Location", systemImage: "location")
+                if !typeSize.isAccessibilitySize {
+                    Spacer()
+                }
+                Text(value).multilineTextAlignment(typeSize.isAccessibilitySize ? .leading : .trailing)
+            }
+            .accessibilityElement(children: .combine)
+        } else {
+            LabeledContent {
+                Text(value)
+            } label: {
+                Label("Location", systemImage: "location")
+            }
         }
     }
 }
@@ -122,20 +138,6 @@ struct WeatherSettingsSection: View {
     }
 }
 
-struct HorizontalPrayerTimesToggle: View {
-    @Environment(AppModel.self) private var model
-
-    var body: some View {
-        Toggle(isOn: Binding(
-            get: { model.preferences.horizontalPrayerTimes },
-            set: { value in model.update { $0.horizontalPrayerTimes = value } }
-        )) {
-            Label("Horizontal prayer times", systemImage: "rectangle.split.3x1")
-        }
-        .accessibilityIdentifier("settings-horizontal-prayer-times")
-    }
-}
-
 struct MonthConfirmationsSection: View {
     @Environment(AppModel.self) private var model
 
@@ -158,8 +160,7 @@ struct MonthConfirmationsSection: View {
                                 }
                             } else {
                                 model.error = String(
-                                    localized:
-                                    "Notifications are disabled. Enable them in system Settings."
+                                    localized: "Notifications are disabled. Enable them in system Settings."
                                 )
                             }
                         }
@@ -209,78 +210,51 @@ struct SettingsSyncFooter: View {
     }
 }
 
-struct LocationPicker: View {
+struct LocationSettings: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.dismiss) private var dismissAction
-    @Environment(\.isSplitDetailRoot) private var isSplitDetailRoot
-    @State private var query = ""
-    @State private var usingDeviceLocation = false
-    var body: some View {
-        List {
-            Button("Use device location", systemImage: "location") {
-                usingDeviceLocation = true
-                model.locationService.locate()
-            }
-            if let current = model.locationService.current {
-                Button {
-                    model.applyLive(current)
-                    close()
-                } label: {
-                    Label(current.name, systemImage: "location.fill")
-                }
-            }
-            if model.locationService.isBusy {
-                ProgressView()
-            }
-            if let message = model.locationService.message {
-                Text(message).foregroundStyle(.secondary)
-            }
-            ForEach(model.locationService.results, id: \.self) { item in
-                Button {
-                    if let location = model.locationService.saved(item) {
-                        SearchHistory.shared.record(query, in: .locations)
-                        usingDeviceLocation = false
-                        model.select(location)
-                        close()
-                    }
-                } label: {
-                    VStack(alignment: .leading) {
-                        Text(
-                            item.name ?? String(localized: "Selected location")
-                        )
-                        Text(
-                            item.addressRepresentations?.fullAddress(
-                                includingRegion: true,
-                                singleLine: true
-                            ) ?? ""
-                        ).font(.caption).foregroundStyle(.secondary)
-                    }
-                }
-            }
-        }
-        .onChange(of: model.locationService.current) { _, location in
-            guard usingDeviceLocation, let location else { return }
-            model.applyLive(location)
-            close()
-        }
-        .navigationTitle("Choose a location").searchable(
-            text: $query,
-            placement: .alwaysVisible,
-            prompt: "Search for a city"
-        )
-        .searchHistory($query, area: .locations)
-        .task(id: query) {
-            do {
-                try await Task.sleep(for: .milliseconds(350))
-                await model.locationService.search(query)
-            } catch {}
-        }
-    }
 
-    /// Returns to the previous screen; as a settings page it stays, and the list row shows the new location.
-    private func close() {
-        if !isSplitDetailRoot {
-            dismissAction()
+    var body: some View {
+        @Bindable var model = model
+        let service = model.locationService
+        List {
+            Section {
+                Button {
+                    service.locate()
+                } label: {
+                    if model.location == nil {
+                        Label("Use device location", systemImage: "location")
+                    } else {
+                        Label("Update location", systemImage: "location")
+                    }
+                }
+                .disabled(service.isLocating)
+                if service.isLocating {
+                    ProgressView()
+                }
+                LocationFeedback(service: service)
+            }
+            Section {
+                Toggle("Automatically update location", isOn: $model.automaticallyUpdateLocation)
+                    .accessibilityIdentifier("automatic-location")
+            } footer: {
+                Text("Checks for changes when you open the app.")
+            }
+        }
+        .navigationTitle("Current location")
+    }
+}
+
+struct LocationFeedback: View {
+    let service: LocationService
+
+    var body: some View {
+        if let message = service.message {
+            Text(message).font(.footnote).foregroundStyle(.secondary)
+            #if os(iOS)
+                if service.accessDenied, let url = URL(string: UIApplication.openSettingsURLString) {
+                    Link("Open Settings", destination: url)
+                }
+            #endif
         }
     }
 }
@@ -313,7 +287,9 @@ struct PrayerVisibilitySection: View {
 struct PrayerNotificationSettings: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
-    @State private var permissionDenied = false
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var authorization: UNAuthorizationStatus?
+    @State private var requesting = false
 
     var body: some View {
         Form {
@@ -322,6 +298,19 @@ struct PrayerNotificationSettings: View {
                     model.update { $0.timeSensitiveNotifications = value }
                 })) {
                     Label("Time Sensitive", systemImage: "bell.badge")
+                }
+                if authorization == .notDetermined {
+                    Button("Enable notifications") {
+                        requesting = true
+                        Task {
+                            if await model.notifications.authorize() {
+                                model.reschedule()
+                            }
+                            authorization = await model.notifications.authorizationStatus()
+                            requesting = false
+                        }
+                    }
+                    .disabled(requesting)
                 }
                 Button("System notification settings", systemImage: "gear") {
                     #if os(macOS)
@@ -334,7 +323,7 @@ struct PrayerNotificationSettings: View {
                     }
                 }
             } footer: {
-                if permissionDenied {
+                if authorization == .denied {
                     Text("Notifications are disabled. Enable them in system Settings.")
                 }
                 Text("Allow Time Sensitive alerts in Settings and Focus. Sound follows Silent mode and your Ringtone and Alerts volume.")
@@ -357,14 +346,11 @@ struct PrayerNotificationSettings: View {
             CalendarEventNotificationsSection()
         }.navigationTitle("Notifications")
             .onDisappear { model.notifications.stopPreview() }
-            .task {
-                if !model.preferences.enabledPrayers.isEmpty {
-                    let authorized = await model.notifications.authorize()
-                    permissionDenied = !authorized
-                    if authorized {
-                        model.reschedule()
-                    }
-                }
+            .task(id: scenePhase) {
+                guard scenePhase == .active else { return }
+                let status = await model.notifications.authorizationStatus()
+                guard !Task.isCancelled else { return }
+                authorization = status
             }
     }
 

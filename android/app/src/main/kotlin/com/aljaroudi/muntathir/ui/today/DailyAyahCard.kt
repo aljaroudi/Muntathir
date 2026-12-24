@@ -4,6 +4,7 @@ import android.content.ClipData
 import android.os.Build
 import android.widget.Toast
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -11,8 +12,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -27,6 +32,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,6 +42,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
@@ -48,9 +55,12 @@ import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -155,40 +165,92 @@ fun AyahArabic(
     }
 }
 
-/** Swift `AyahShareArtwork` + `ShareArtwork`: 540 dp wide, light, on the ayah background. */
+/** Swift `ShareArtwork` palette: flat paper, dark ink and the brand emerald. */
+object ShareArtworkColors {
+    val Paper = Color(0xFFFAF6EC)
+    val Ink = Color(0xFF1F2A26)
+    val Secondary = Color(0xFF4A554F)
+    val Tertiary = Color(0xFF6B746F)
+    val Hairline = Color(0xFFD9D2C0)
+    val Accent = Color(0xFF0D664F)
+}
+
+/** Swift `AyahShareArtwork` + `ShareArtwork`: 540 dp wide, at least 4:3, centered text above a footer. */
 @Composable
 fun AyahShareArtwork(
     ayah: Ayah,
     translation: String?,
     reference: String,
 ) {
-    Box(Modifier.width(ShareImageSpec.WIDTH_DP.dp)) {
-        AyahBackground(Modifier.matchParentSize(), dark = false)
+    Column(
+        Modifier
+            .width(ShareImageSpec.WIDTH_DP.dp)
+            .heightIn(min = ShareImageSpec.MIN_HEIGHT_DP.dp)
+            .background(ShareArtworkColors.Paper)
+            .padding(start = 40.dp, end = 40.dp, top = 48.dp, bottom = 28.dp),
+    ) {
+        Spacer(Modifier.weight(1f))
         Column(
-            Modifier.padding(40.dp),
-            verticalArrangement = Arrangement.spacedBy(28.dp),
-            horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            AyahArabic(ayah.text, Modifier.padding(16.dp))
+            CompositionLocalProvider(LocalContentColor provides ShareArtworkColors.Ink) {
+                AyahArabic(ayah.text)
+            }
             translation?.let {
+                Box(Modifier.width(28.dp).height(1.dp).background(ShareArtworkColors.Accent))
                 Text(
                     it,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = Color(0xFF1C1B1F),
+                    // Follow the translation's own script, not the app language.
+                    style = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Content),
+                    color = ShareArtworkColors.Secondary,
+                    textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
+        }
+        // Weights split any room left under 4:3; long text keeps at least 40 dp above the footer.
+        Spacer(Modifier.height(40.dp))
+        Spacer(Modifier.weight(1f))
+        ShareFooter(reference)
+    }
+}
+
+@Composable
+private fun ShareFooter(reference: String) {
+    Column {
+        HorizontalDivider(thickness = 1.dp, color = ShareArtworkColors.Hairline)
+        Row(
+            Modifier.padding(top = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
             Text(
                 reference,
-                style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"),
-                color = Color(0xFF1C1B1F),
+                style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"),
+                color = ShareArtworkColors.Tertiary,
+                maxLines = 2,
+                modifier = Modifier.weight(1f),
             )
-            HorizontalDivider(color = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f))
-            Text(
-                stringResource(R.string.muntathir),
-                style = MaterialTheme.typography.titleSmall,
-                color = Color(0xFF49454F),
-            )
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Image(
+                    painterResource(R.drawable.ic_share_mark),
+                    contentDescription = null,
+                    modifier = Modifier.size(28.dp).clip(RoundedCornerShape(7.dp)),
+                )
+                Column {
+                    Text(
+                        stringResource(R.string.muntathir),
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                        color = ShareArtworkColors.Accent,
+                    )
+                    Text(
+                        "منتظر.com",
+                        style = MaterialTheme.typography.labelSmall.copy(textDirection = TextDirection.Ltr),
+                        color = ShareArtworkColors.Tertiary,
+                    )
+                }
+            }
         }
     }
 }

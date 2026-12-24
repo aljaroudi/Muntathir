@@ -11,6 +11,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import com.aljaroudi.muntathir.core.text.ArabicDisplay
+import com.aljaroudi.muntathir.core.text.HadithLayout
 import com.aljaroudi.muntathir.core.text.StyledText
 import com.aljaroudi.muntathir.core.text.TextStyle
 
@@ -21,18 +22,23 @@ fun String.readingDisplay(): String =
     if (LocalShowArabicDiacritics.current) this else remember(this) { filterNot(ArabicDisplay::isMark) }
 
 @Composable
-fun StyledText.readingDisplay(): ArabicDisplay? =
-    if (LocalShowArabicDiacritics.current) {
-        null
-    } else {
-        remember(this) {
-            if (text.any(ArabicDisplay::isMark)) ArabicDisplay(this) else null
+fun StyledText.readingDisplay(
+    honorifics: Boolean = false,
+    layout: HadithLayout? = null,
+): ArabicDisplay? {
+    val showMarks = LocalShowArabicDiacritics.current
+    return remember(this, showMarks, honorifics, layout) {
+        if (layout != null || honorifics || (!showMarks && text.any(ArabicDisplay::isMark))) {
+            ArabicDisplay(this, showMarks, honorifics, layout)
+        } else {
+            null
         }
     }
+}
 
-/** Compose text for previews and lists; search matches are underlined and bold, never color alone. */
 @Composable
-fun StyledText.toAnnotatedString(): AnnotatedString = (readingDisplay()?.text ?: this).annotated()
+fun StyledText.toAnnotatedString(honorifics: Boolean = false): AnnotatedString =
+    (readingDisplay(honorifics)?.text ?: this).annotated()
 
 private fun StyledText.annotated(): AnnotatedString =
     AnnotatedString

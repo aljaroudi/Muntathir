@@ -111,12 +111,13 @@ struct AppleAssetPackBackend: AssetPackBackend {
                 let marker = fixture.appending(path: "Removed")
                 return FileManager.default.fileExists(atPath: marker.path) ? nil : try HadithUITestFixture.url()
             }
-            // Capture builds stage Hadith/Supplications only; AssetPackManager traps without a managed pack.
+            // Capture builds stage Hadith and Supplications at their pack paths;
+            // AssetPackManager traps without a managed pack.
             if ProcessInfo.processInfo.arguments.contains("--ui-testing"),
                ProcessInfo.processInfo.arguments.contains("--marketing-capture")
             {
-                return Bundle.main.url(forResource: identifier, withExtension: "db",
-                                       subdirectory: identifier == "supplications" ? "Supplications" : "Hadith")
+                guard let staged = Bundle.main.resourceURL?.appending(path: resourcePath) else { return nil }
+                return FileManager.default.fileExists(atPath: staged.path) ? staged : nil
             }
             if ProcessInfo.processInfo.arguments.contains("--ui-testing"),
                (identifier == Self.packID && ProcessInfo.processInfo.arguments.contains("--ui-testing-hadith-fixture")) ||

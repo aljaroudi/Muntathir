@@ -208,7 +208,6 @@ struct HighlightEditor: View {
 }
 
 struct HighlightSummary: View {
-    @AppStorage("showArabicDiacritics") private var showMarks = true
     @Environment(\.locale) private var locale
 
     private var reference: String {
@@ -238,12 +237,12 @@ struct HighlightSummary: View {
                 }
                 if searching {
                     ForEach(visible, id: \.self) { index in
-                        SearchMatchText(SearchMatch.preview(blocks[index], compact: true))
+                        SearchMatchText(SearchMatch.preview(blocks[index], compact: true), honorifics: index == 0 && highlight.isHadith && !highlight.source.hasPrefix("sermon/"))
                             .font(index == 0 ? .body : .subheadline)
                             .lineLimit(2)
                     }
                 } else {
-                    Text(showMarks ? highlight.excerpt : ArabicDisplay.plain(highlight.excerpt))
+                    SearchMatchText(AttributedString(highlight.excerpt), honorifics: highlight.isHadith && !highlight.source.hasPrefix("sermon/"))
                         .accessibilityLabel(showReference ? highlight.excerpt : reference + ", " + highlight.color.title + ", " + highlight.excerpt)
                         .font(.body)
                         .foregroundStyle(.primary)

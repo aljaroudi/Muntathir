@@ -8,6 +8,9 @@ actor HadithLocalLibrary {
         root.appending(path: "library.db")
     }
 
+    /// Measuring reads every row of the library, so sizes are kept for the version of the file they came from.
+    private var estimates: (version: String, sizes: [String: Int64])?
+
     init(root: URL) {
         self.root = root
     }
@@ -16,12 +19,24 @@ actor HadithLocalLibrary {
         FileManager.default.fileExists(atPath: url.path) ? url : nil
     }
 
-    func books(includeEstimates: Bool = true) throws -> [DownloadedBook] {
+    /// - Parameter measure: Whether to measure each book's size if this version of the library hasn't been;
+    ///   otherwise sizes are given only when they're already known.
+    func books(measure: Bool = true) throws -> [DownloadedBook] {
         guard FileManager.default.fileExists(atPath: url.path) else { return [] }
+        // Read before opening, so a library replaced meanwhile is measured again rather than misfiled.
+        let attributes = try FileManager.default.attributesOfItem(atPath: url.path)
+        let modified = (attributes[.modificationDate] as? Date)?.timeIntervalSinceReferenceDate ?? 0
+        let version = "\(attributes[.systemFileNumber] ?? "")|\(attributes[.size] ?? "")|\(modified)"
         let db = try QuranConnection(path: url.path, flags: SQLITE_OPEN_READONLY)
-        let weights = includeEstimates ? try contentSizes(db) : [:]
+        var weights: [String: Int64] = [:]
+        if let estimates, estimates.version == version {
+            weights = estimates.sizes
+        } else if measure {
+            weights = try contentSizes(db)
+            estimates = (version, weights)
+        }
         let total = weights.values.reduce(Int64(0), +)
-        let bytes = try Int64(url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0)
+        let bytes = (attributes[.size] as? NSNumber)?.int64Value ?? 0
         return try db.query("""
         SELECT c.id,c.name_ar,c.name_en, EXISTS(
             SELECT 1 FROM hadith h JOIN book b ON b.id=h.book_id WHERE b.collection_id=c.id
@@ -85,7 +100,7 @@ actor HadithLocalLibrary {
         let stage = root.appending(path: "staging-\(UUID().uuidString).db")
         // The previous database remains usable until this entire replacement is validated.
         do {
-            var excluded = try Set(books(includeEstimates: false).filter { !$0.installed }.map(\.id))
+            var excluded = try Set(books(measure: false).filter { !$0.installed }.map(\.id))
             if let title {
                 excluded.remove(title)
             }
@@ -148,7 +163,9 @@ actor HadithLocalLibrary {
         // Contentless indexes cannot use ordinary DELETE. Rebuild from retained text.
         try db.execute("DROP TABLE IF EXISTS hadith_partial")
         try db.execute("DROP TABLE IF EXISTS hadith_fts")
-        try db.execute("PRAGMA user_version=8")
+        if try db.query("PRAGMA user_version", row: { sqlite3_column_int($0, 0) }).first == 7 {
+            try db.execute("PRAGMA user_version=8")
+        }
         for table in ["hadith_words"] {
             try db.execute("INSERT INTO \(table)(\(table)) VALUES('delete-all')")
         }

@@ -12,9 +12,7 @@
           "calendar": "hijri",
           "era": "BH",
           "precision": "approximate",
-          "start": {
-            "year": 40
-          },
+          "year": 40,
           "original": "Around 40 BH",
           "status": "unreviewed",
           "citations": [
@@ -27,14 +25,9 @@
         {
           "calendar": "hijri",
           "era": "BH",
-          "precision": "range",
-          "start": {
-            "year": 42
-          },
-          "end": {
-            "year": 39
-          },
-          "original": "Between 42 and 39 BH",
+          "precision": "approximate",
+          "year": 42,
+          "original": "Around 42 BH",
           "status": "unreviewed",
           "citations": [
             {

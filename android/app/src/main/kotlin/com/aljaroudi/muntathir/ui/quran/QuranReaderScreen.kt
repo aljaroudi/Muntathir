@@ -79,7 +79,7 @@ import com.aljaroudi.muntathir.core.text.TextRange
 import com.aljaroudi.muntathir.ui.components.EmptyState
 import com.aljaroudi.muntathir.ui.components.LoadingState
 import com.aljaroudi.muntathir.ui.components.ScreenScaffold
-import com.aljaroudi.muntathir.ui.components.SearchField
+import com.aljaroudi.muntathir.ui.components.TopBarSearch
 import com.aljaroudi.muntathir.ui.components.currentLocale
 import com.aljaroudi.muntathir.ui.components.plus
 import com.aljaroudi.muntathir.ui.navigation.QuranReaderRoute
@@ -119,19 +119,29 @@ fun QuranReaderScreen(
         } else {
             surahTitle
         }
+    val model = search
+    val query =
+        model
+            ?.query
+            ?.collectAsStateWithLifecycle()
+            ?.value
+            .orEmpty()
     ScreenScaffold(
         title = title,
         onBack = onBack,
+        search =
+            model?.let {
+                TopBarSearch(
+                    query = query,
+                    onQuery = it::setQuery,
+                    placeholder = stringResource(R.string.verse_number_or_quran_text),
+                    onClose = viewModel::closeSearch,
+                    onSubmit = it::submit,
+                )
+            },
         actions = {
-            IconButton(
-                onClick = { if (search == null) viewModel.openSearch() else viewModel.closeSearch() },
-                modifier = Modifier.testTag("quran-reader-search"),
-            ) {
-                if (search == null) {
-                    Icon(Icons.Outlined.Search, stringResource(R.string.search))
-                } else {
-                    Icon(Icons.Outlined.Close, stringResource(R.string.close_search))
-                }
+            IconButton(onClick = viewModel::openSearch, modifier = Modifier.testTag("quran-reader-search")) {
+                Icon(Icons.Outlined.Search, stringResource(R.string.search))
             }
             ReaderMenu(
                 mode = mode,
@@ -141,13 +151,7 @@ fun QuranReaderScreen(
             )
         },
     ) { padding ->
-        val model = search
-        val covered =
-            model
-                ?.query
-                ?.collectAsStateWithLifecycle()
-                ?.value
-                ?.isNotBlank() == true
+        val covered = query.isNotBlank()
         // Search results cover the reader without rebuilding it, so its place and layout survive.
         // Swift `trackReading(.quranReading)`: only while the verses or pages are on screen.
         val shown = mode == QuranReadingMode.Mushaf || chapter is ChapterState.Loaded
@@ -301,8 +305,6 @@ private fun ReaderSearch(
     val submitted by model.submitted.collectAsStateWithLifecycle()
     val results by model.results.collectAsStateWithLifecycle()
     val recent by model.recent.collectAsStateWithLifecycle()
-    val focus = remember { FocusRequester() }
-    LaunchedEffect(model) { focus.requestFocus() }
     val showsList = query.isNotBlank() || recent.isNotEmpty()
     LazyColumn(
         Modifier
@@ -316,15 +318,6 @@ private fun ReaderSearch(
                 bottom = if (showsList) padding.calculateBottomPadding() else 0.dp,
             ),
     ) {
-        item(key = "search") {
-            SearchField(
-                query = query,
-                onQuery = model::setQuery,
-                onSubmit = model::submit,
-                placeholder = stringResource(R.string.verse_number_or_quran_text),
-                focusRequester = focus,
-            )
-        }
         if (query.isBlank()) {
             recentSearches(
                 recent,

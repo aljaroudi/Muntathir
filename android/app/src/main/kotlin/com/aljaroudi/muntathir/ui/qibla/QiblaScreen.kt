@@ -14,6 +14,13 @@ import android.provider.Settings
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,7 +34,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.LocationOff
+import androidx.compose.material.icons.filled.ExploreOff
 import androidx.compose.material.icons.filled.RotateLeft
 import androidx.compose.material.icons.filled.RotateRight
 import androidx.compose.material.icons.outlined.LocationOn
@@ -52,13 +59,21 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
@@ -72,11 +87,15 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aljaroudi.muntathir.R
 import com.aljaroudi.muntathir.core.qibla.QiblaAlignment
+import com.aljaroudi.muntathir.core.qibla.QiblaSession.Compass
 import com.aljaroudi.muntathir.core.qibla.QiblaSession.Status
 import com.aljaroudi.muntathir.ui.components.ScreenScaffold
 import com.aljaroudi.muntathir.ui.components.currentLocale
 import java.util.Locale
+import kotlin.math.PI
 import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.sin
 
 private val LOCATION_PERMISSIONS =
     arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
@@ -179,6 +198,9 @@ fun QiblaScreen(
         AlignmentBadge(
             state.alignment,
             state.aligned,
+            state.reading.compass,
+            state.reading.heading?.accuracy,
+            bearing,
             Modifier
                 .align(Alignment.BottomCenter)
                 .navigationBarsPadding()
@@ -213,49 +235,155 @@ private fun QiblaTopBar(onBack: (() -> Unit)?) {
     )
 }
 
+/** Headings with a larger error (but within the session's 10°) get a "Low accuracy" line. */
+private const val LOW_ACCURACY_DEGREES = 5.0
+
+/**
+ * The turn cue, or why there is none: still waiting for the compass, the compass needs calibrating (Android has no
+ * system prompt for it), or there is no compass, in which case the bearing from true north is shown instead.
+ */
 @Composable
 private fun AlignmentBadge(
     alignment: QiblaAlignment?,
     aligned: Boolean,
+    compass: Compass,
+    headingError: Double?,
+    bearing: Double,
     modifier: Modifier = Modifier,
 ) {
     val locale = currentLocale()
     Surface(
-        modifier,
+        modifier.animateContentSize(),
         shape = MaterialTheme.shapes.extraLarge,
         color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),
         tonalElevation = 3.dp,
     ) {
-        Row(
+        if (compass == Compass.Uncalibrated) {
+            CalibrationPrompt()
+            return@Surface
+        }
+        Column(
             Modifier
                 .semantics(mergeDescendants = true) {}
                 .then(if (aligned) Modifier.testTag("qibla-aligned") else Modifier)
                 .padding(horizontal = 20.dp, vertical = 14.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            val style = MaterialTheme.typography.titleMedium
-            when {
-                aligned -> {
-                    Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = QiblaGreen)
-                    Text(stringResource(R.string.aligned_with_kaaba), style = style)
-                }
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                val style = MaterialTheme.typography.titleMedium
+                when {
+                    aligned -> {
+                        Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = QiblaGreen)
+                        Text(stringResource(R.string.aligned_with_kaaba), style = style)
+                    }
 
-                alignment != null -> {
-                    val left = alignment.error < 0
-                    // Counterclockwise for left in every language, as on iOS.
-                    @Suppress("DEPRECATION")
-                    Icon(if (left) Icons.Filled.RotateLeft else Icons.Filled.RotateRight, contentDescription = null)
-                    Text(stringResource(if (left) R.string.turn_left else R.string.turn_right), style = style)
-                    Text(degrees(abs(alignment.error), locale), style = style)
-                }
+                    alignment != null -> {
+                        val left = alignment.error < 0
+                        // Counterclockwise for left in every language, as on iOS.
+                        @Suppress("DEPRECATION")
+                        Icon(if (left) Icons.Filled.RotateLeft else Icons.Filled.RotateRight, contentDescription = null)
+                        Text(stringResource(if (left) R.string.turn_left else R.string.turn_right), style = style)
+                        Text(degrees(abs(alignment.error), locale), style = style)
+                    }
 
-                else -> {
-                    Icon(Icons.Filled.LocationOff, contentDescription = null)
-                    Text(stringResource(R.string.compass_unavailable), style = style)
+                    compass == Compass.Missing -> {
+                        Icon(Icons.Filled.ExploreOff, contentDescription = null)
+                        Text(degrees(bearing, locale), style = style, modifier = Modifier.testTag("qibla-bearing"))
+                    }
+
+                    else -> {
+                        CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+                        Text(stringResource(R.string.qibla_finding_direction), style = style)
+                    }
                 }
             }
+            val secondary = MaterialTheme.typography.bodySmall
+            val secondaryColor = MaterialTheme.colorScheme.onSurfaceVariant
+            if (compass == Compass.Missing) {
+                Text(
+                    stringResource(R.string.compass_unavailable_use_the_bearing_from_true_no),
+                    style = secondary,
+                    color = secondaryColor,
+                    textAlign = TextAlign.Center,
+                )
+            } else if (alignment != null && headingError != null && headingError > LOW_ACCURACY_DEGREES) {
+                Text(
+                    stringResource(R.string.qibla_low_accuracy, degrees(headingError, locale)),
+                    style = secondary,
+                    color = secondaryColor,
+                )
+            }
         }
+    }
+}
+
+/** Shown instead of a turn cue while the compass is too inaccurate to trust, so no wrong direction is shown. */
+@Composable
+private fun CalibrationPrompt() {
+    Column(
+        Modifier
+            .widthIn(max = 360.dp)
+            .testTag("qibla-calibrate")
+            .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
+            .padding(horizontal = 20.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        FigureEight(Modifier.size(width = 96.dp, height = 44.dp))
+        Text(
+            stringResource(R.string.qibla_calibrate_compass),
+            style = MaterialTheme.typography.titleMedium,
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            stringResource(R.string.qibla_calibrate_compass_hint),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+/** A phone tracing a figure-8 (a lemniscate), the motion that recalibrates the magnetometer. */
+@Composable
+private fun FigureEight(modifier: Modifier = Modifier) {
+    val track = MaterialTheme.colorScheme.outlineVariant
+    val phone = MaterialTheme.colorScheme.primary
+    val t by rememberInfiniteTransition(label = "figure-eight").animateFloat(
+        initialValue = 0f,
+        targetValue = (2 * PI).toFloat(),
+        animationSpec = infiniteRepeatable(tween(2_400, easing = LinearEasing)),
+        label = "t",
+    )
+    Canvas(modifier) {
+        val a = size.width / 2 - 8.dp.toPx()
+
+        fun point(t: Double): Offset {
+            val d = 1 + sin(t) * sin(t)
+            return Offset(center.x + (a * cos(t) / d).toFloat(), center.y + (a * sin(t) * cos(t) / d).toFloat())
+        }
+        val path =
+            Path().apply {
+                val steps = 64
+                for (i in 0..steps) {
+                    val p = point(2 * PI * i / steps)
+                    if (i == 0) moveTo(p.x, p.y) else lineTo(p.x, p.y)
+                }
+            }
+        drawPath(path, track, style = Stroke(2.dp.toPx(), cap = StrokeCap.Round))
+        val p = point(t.toDouble())
+        val w = 10.dp.toPx()
+        val h = 16.dp.toPx()
+        drawRoundRect(
+            phone,
+            topLeft = Offset(p.x - w / 2, p.y - h / 2),
+            size = Size(w, h),
+            cornerRadius = CornerRadius(2.dp.toPx()),
+        )
     }
 }
 

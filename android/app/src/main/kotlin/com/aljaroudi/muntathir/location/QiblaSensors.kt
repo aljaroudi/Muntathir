@@ -14,6 +14,14 @@ data class QiblaReading(
     val status: QiblaSession.Status = QiblaSession.Status.Locating,
     val fix: QiblaSession.Fix? = null,
     val heading: QiblaSession.Heading? = null,
+    val compass: QiblaSession.Compass =
+        if (heading !=
+            null
+        ) {
+            QiblaSession.Compass.Ready
+        } else {
+            QiblaSession.Compass.Waiting
+        },
 )
 
 /**

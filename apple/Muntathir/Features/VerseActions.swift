@@ -86,8 +86,7 @@ struct HadithShareArtwork: View {
     var body: some View {
         ShareArtwork(reference: content.reference) {
             if !content.narration.arabic.isEmpty {
-                HadithMarkdownView(text: HadithText.markdown(content.narration.arabic), arabic: true, adjustable: false, highlights: highlights, block: "arabic")
-                    .padding()
+                HadithMarkdownView(text: HadithText.markdown(content.narration.arabic), arabic: true, adjustable: false, highlights: highlights, block: "arabic", formatNarration: !content.narration.isSupplication)
                     .environment(\.layoutDirection, .rightToLeft)
             }
             if let translation = content.narration.translation {
@@ -108,21 +107,23 @@ struct HadithShareArtwork: View {
     }
 }
 
+/// A share sheet's items, for presenting a share sheet from a menu action.
+struct HadithShareItem: Identifiable {
+    let id = UUID()
+    let items: [Any]
+}
+
+/// A narration's copy, share, and reading actions, as the items of the reader's overflow menu.
+/// The reader presents the share sheet and copy alert, since views inside a menu go away when it closes.
 struct HadithActions: View {
     @Binding var textSizePresented: Bool
+    @Binding var shared: HadithShareItem?
+    @Binding var copied: Bool
     let narration: Hadith
     var translationLanguages: [String] = []
     @Environment(\.locale) private var locale
     @Environment(\.quranUserStore) private var store
     @AppStorage("hadithEnglishEnabled.v2") private var showEnglish = SupplicationTranslation.prefersEnglish()
-    private struct ShareItem: Identifiable {
-        let id = UUID()
-        let items: [Any]
-    }
-
-    @State private var shared: ShareItem?
-    @State private var copied = false
-    @State private var bookmarkFailed = false
 
     private var content: HadithShareContent {
         .init(narration: narration, showEnglish: showEnglish, locale: locale)
@@ -134,49 +135,34 @@ struct HadithActions: View {
     }
 
     var body: some View {
-        Menu {
-            let canShare = HadithImageRenderer.canShare(content, highlights: highlights)
-            Button("Copy text", systemImage: "doc.on.doc") {
-                Clipboard.copy(content.text)
-                copied = true
-            }
-            let shareTitle: LocalizedStringKey = canShare ? "Share as image" : "Share"
-            Button(shareTitle, systemImage: "square.and.arrow.up") {
-                if canShare, let image = HadithImageRenderer.image(for: content, highlights: highlights) {
-                    shared = ShareItem(items: [image])
-                } else {
-                    shared = ShareItem(items: [content.text])
-                }
-            }
-            Divider()
-            if narration.isSupplication {
-                TranslationPicker(supplicationLanguages: translationLanguages)
-            } else {
-                TranslationPicker()
-            }
-            ReadingSizeMenu(isPresented: $textSizePresented)
-            ArabicDiacriticsToggle()
-            BookmarkButton(source: narration.source?.key ?? "", isHadith: true, excerpt: content.body, reference: content.reference, failed: $bookmarkFailed)
-        } label: {
-            Label {
-                if narration.isSupplication {
-                    Text("Supplication actions")
-                } else {
-                    Text("Hadith actions")
-                }
-            } icon: {
-                Image(systemName: "ellipsis.circle")
-            }
-            .labelStyle(.iconOnly)
-            .frame(minWidth: 44, minHeight: 44)
+        let canShare = HadithImageRenderer.canShare(content, highlights: highlights)
+        Button("Copy text", systemImage: "doc.on.doc") {
+            Clipboard.copy(content.text)
+            copied = true
         }
-        .accessibilityIdentifier("hadith-actions")
-        .appTip(.translations)
-        .appTip(.reading)
-        .sheet(item: $shared) { AyahShareSheet(items: $0.items) }
-        .alert("Text copied", isPresented: $copied) { Button("OK", role: .cancel) {} }
-        .alert("Unable to save bookmark", isPresented: $bookmarkFailed) {
-            Button("OK", role: .cancel) {}
-        } message: { Text("Please try again.") }
+        let shareTitle: LocalizedStringKey = canShare ? "Share as image" : "Share"
+        Button(shareTitle, systemImage: "square.and.arrow.up") {
+            if canShare, let image = HadithImageRenderer.image(for: content, highlights: highlights) {
+                shared = HadithShareItem(items: [image])
+            } else {
+                shared = HadithShareItem(items: [content.text])
+            }
+        }
+        Divider()
+        if narration.isSupplication {
+            TranslationPicker(supplicationLanguages: translationLanguages)
+        } else {
+            TranslationPicker()
+        }
+        ReadingSizeMenu(isPresented: $textSizePresented)
+        ArabicDiacriticsToggle()
+    }
+}
+
+extension View {
+    /// Presents what the narration's actions produce: the share sheet and the copy confirmation.
+    func hadithActionPresentations(shared: Binding<HadithShareItem?>, copied: Binding<Bool>) -> some View {
+        sheet(item: shared) { AyahShareSheet(items: $0.items) }
+            .alert("Text copied", isPresented: copied) { Button("OK", role: .cancel) {} }
     }
 }

@@ -1,6 +1,8 @@
 package com.aljaroudi.muntathir.ui.components
 
+import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.calculateEndPadding
@@ -10,6 +12,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -20,15 +23,22 @@ import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.window.core.layout.WindowSizeClass
 import com.aljaroudi.muntathir.R
 import com.aljaroudi.muntathir.core.app.AppError
 import com.aljaroudi.muntathir.core.calendar.CalendarException
 
-/** A screen with a top app bar. [onBack] adds an Up button; pass `null` on tab roots and in a list-detail pane. */
+/**
+ * A screen with a top app bar. [onBack] adds an Up button; pass `null` on tab roots and in a list-detail pane.
+ * While [search] is set the bar is a search field instead: Up and Back close the search.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ScreenScaffold(
@@ -37,26 +47,52 @@ fun ScreenScaffold(
     onBack: (() -> Unit)? = null,
     actions: @Composable RowScope.() -> Unit = {},
     snackbar: SnackbarHostState = remember { SnackbarHostState() },
+    search: TopBarSearch? = null,
+    artworkBehindBar: Boolean = false,
     content: @Composable (PaddingValues) -> Unit,
 ) {
     val scroll = TopAppBarDefaults.pinnedScrollBehavior()
+    BackHandler(enabled = search != null) { search?.onClose() }
     Scaffold(
         modifier = modifier.nestedScroll(scroll.nestedScrollConnection),
         snackbarHost = { SnackbarHost(snackbar) },
         topBar = {
+            val surface = MaterialTheme.colorScheme.surface
             TopAppBar(
-                title = { Text(title) },
+                modifier =
+                    if (artworkBehindBar) {
+                        Modifier.background(
+                            Brush.verticalGradient(listOf(surface, surface.copy(alpha = 0.7f), Color.Transparent)),
+                        )
+                    } else {
+                        Modifier
+                    },
+                colors =
+                    if (artworkBehindBar) {
+                        TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
+                    } else {
+                        TopAppBarDefaults.topAppBarColors()
+                    },
+                title = {
+                    if (search != null) {
+                        TopBarSearchField(search)
+                    } else {
+                        Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                },
                 navigationIcon = {
-                    if (onBack != null) {
-                        IconButton(onClick = onBack) {
+                    val up = search?.onClose ?: onBack
+                    if (up != null) {
+                        IconButton(onClick = up, Modifier.testTag(if (search != null) "close-search" else "up")) {
                             Icon(
                                 Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = stringResource(R.string.back),
+                                contentDescription =
+                                    stringResource(if (search != null) R.string.close_search else R.string.back),
                             )
                         }
                     }
                 },
-                actions = actions,
+                actions = { if (search != null) TopBarSearchActions(search) else actions() },
                 scrollBehavior = scroll,
             )
         },

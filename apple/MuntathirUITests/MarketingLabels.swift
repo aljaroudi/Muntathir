@@ -6,27 +6,27 @@ private func captureLocale(_ identifier: String) -> Locale {
     Locale(identifier: identifier.isEmpty ? "en-US" : identifier)
 }
 
-/// Calendar, Next month, Tools, no-translation option, Highlight — in the capture language.
+/// Calendar, Next month, Tools, no-translation option, Highlight, Fajr — in the capture language.
 func marketingLabels(for identifier: String) throws -> [String] {
     let locale = captureLocale(identifier)
     let language = try XCTUnwrap(locale.language.languageCode?.identifier)
         + (locale.language.languageCode?.identifier == "zh" ? "-\(locale.language.script!.identifier)" : "")
     return try XCTUnwrap([
-        "en": ["Calendar", "Next month", "Tools", "None", "Highlight"],
-        "ar": ["التقويم", "الشهر التالي", "الأدوات", "بدون ترجمة", "تظليل"],
-        "fa": ["تقویم", "ماه بعد", "ابزارها", "هیچ‌کدام", "برجسته‌سازی"],
-        "fr": ["Calendrier", "Mois suivant", "Outils", "Aucune", "Surligner"],
-        "de": ["Kalender", "Nächster Monat", "Werkzeuge", "Keine", "Markieren"],
-        "id": ["Kalender", "Bulan berikutnya", "Alat", "Tidak ada", "Sorot"],
-        "it": ["Calendario", "Mese successivo", "Strumenti", "Nessuna", "Evidenzia"],
-        "ja": ["カレンダー", "次の月", "ツール", "なし", "ハイライト"],
-        "ms": ["Kalendar", "Bulan seterusnya", "Alatan", "Tiada", "Serlahkan"],
-        "ru": ["Календарь", "Следующий месяц", "Инструменты", "Нет", "Выделить"],
-        "es": ["Calendario", "Mes siguiente", "Herramientas", "Ninguna", "Resaltar"],
-        "tr": ["Takvim", "Sonraki ay", "Araçlar", "Yok", "Vurgula"],
-        "ur": ["تقویم", "اگلا مہینہ", "اوزار", "کوئی نہیں", "نمایاں کریں"],
-        "zh-Hans": ["日历", "下个月", "工具", "无", "高亮"],
-        "zh-Hant": ["行事曆", "下個月", "工具", "無", "螢光標記"],
+        "en": ["Calendar", "Next month", "Tools", "None", "Highlight", "Fajr"],
+        "ar": ["التقويم", "الشهر التالي", "الأدوات", "بدون ترجمة", "تظليل", "الفجر"],
+        "fa": ["تقویم", "ماه بعد", "ابزارها", "هیچ‌کدام", "برجسته‌سازی", "صبح"],
+        "fr": ["Calendrier", "Mois suivant", "Outils", "Aucune", "Surligner", "Fajr"],
+        "de": ["Kalender", "Nächster Monat", "Werkzeuge", "Keine", "Markieren", "Fajr"],
+        "id": ["Kalender", "Bulan berikutnya", "Alat", "Tidak ada", "Sorot", "Subuh"],
+        "it": ["Calendario", "Mese successivo", "Strumenti", "Nessuna", "Evidenzia", "Fajr"],
+        "ja": ["カレンダー", "次の月", "ツール", "なし", "ハイライト", "ファジュル"],
+        "ms": ["Kalendar", "Bulan seterusnya", "Alatan", "Tiada", "Serlahkan", "Subuh"],
+        "ru": ["Календарь", "Следующий месяц", "Инструменты", "Нет", "Выделить", "Фаджр"],
+        "es": ["Calendario", "Mes siguiente", "Herramientas", "Ninguna", "Resaltar", "Fajr"],
+        "tr": ["Takvim", "Sonraki ay", "Araçlar", "Yok", "Vurgula", "Sabah"],
+        "ur": ["تقویم", "اگلا مہینہ", "اوزار", "کوئی نہیں", "نمایاں کریں", "فجر"],
+        "zh-Hans": ["日历", "下个月", "工具", "无", "高亮", "晨礼"],
+        "zh-Hant": ["行事曆", "下個月", "工具", "無", "螢光標記", "晨禮"],
     ][language], "Unsupported capture language: \(identifier)")
 }
 

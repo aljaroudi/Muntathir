@@ -28,15 +28,17 @@ struct QiblaAlignment: Equatable {
         abs(error) <= (previously ? 8 : 5)
     }
 
-    func feedback(aligned: Bool) -> Feedback {
+    /// Like alignment, a band is left a little past its edge (`previously` is the band before), so compass jitter
+    /// at an edge doesn't switch bands back and forth.
+    func feedback(aligned: Bool, previously: Feedback = .none) -> Feedback {
         if aligned {
             return .aligned
         }
-        switch abs(error) {
-        case ...10: return .strong
-        case ...30: return .medium
-        case ...60: return .gentle
-        default: return .none
+        for (band, edge) in [(Feedback.strong, 10.0), (.medium, 30), (.gentle, 60)]
+            where abs(error) <= edge + (band == previously ? 2 : 0)
+        {
+            return band
         }
+        return .none
     }
 }

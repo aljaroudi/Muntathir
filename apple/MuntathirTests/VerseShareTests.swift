@@ -77,16 +77,20 @@ struct VerseShareTests {
         #expect(!AyahImageRenderer.canShare(verse, locale: Locale(identifier: "en"), translation: english))
     }
 
-    @MainActor @Test func hadithImagesAreContentSizedAndRejectOversizedContent() throws {
+    @MainActor @Test func hadithImagesAreFourByFiveGrowAndRejectOversizedContent() throws {
         let chapter = HadithChapter(id: 1, arabic: "كتاب", english: "Book", bookArabic: "كتاب", bookEnglish: "Book")
         func content(_ text: String, english: String = "") -> HadithShareContent {
             .init(narration: Hadith(id: 1, collectionID: "book", number: 1, chapter: chapter, arabic: text, englishNarrator: "", english: english), showEnglish: true, locale: Locale(identifier: "en"))
         }
         let short = try #require(HadithImageRenderer.image(for: content("نص الحديث")))
         let longer = try #require(HadithImageRenderer.image(for: content("نص الحديث", english: "A short English translation.")))
+        let long = try #require(HadithImageRenderer.image(for: content("نص الحديث", english: String(repeating: "A longer English translation. ", count: 55))))
+        try Attachment.record(#require(longer.pngData()), named: "hadith-share.png")
         #expect(short.cgImage?.width == 1080)
-        #expect(try #require(short.cgImage?.height) < 1920)
-        #expect(longer.size.height > short.size.height)
+        #expect(short.cgImage?.height == 810)
+        #expect(longer.size.height == short.size.height)
+        #expect(long.size.height > short.size.height)
+        #expect(try #require(long.cgImage?.height) <= 1920)
         let oversized = content(String(repeating: "نص الحديث الطويل ", count: 500))
         #expect(!HadithImageRenderer.canShare(oversized))
         #expect(HadithImageRenderer.image(for: oversized) == nil)

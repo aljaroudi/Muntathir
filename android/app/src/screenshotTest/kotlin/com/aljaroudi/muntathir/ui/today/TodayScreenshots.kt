@@ -1,6 +1,7 @@
 package com.aljaroudi.muntathir.ui.today
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
 import com.aljaroudi.muntathir.core.app.AppState
 import com.aljaroudi.muntathir.core.app.DeviceState
 import com.aljaroudi.muntathir.core.app.Preferences
@@ -62,4 +63,14 @@ fun TodayTwilightScreenshot() {
 @Composable
 fun TodayWithoutLocationScreenshot() {
     MuntathirTheme(dynamicColor = false) { TodayContent(state("2026-10-21T09:05:00Z", null), TodayActions()) }
+}
+
+@PreviewTest
+@Preview(name = "EN", widthDp = 540, heightDp = 405)
+@Preview(name = "AR", widthDp = 540, heightDp = 405, locale = "ar")
+@Composable
+fun ShareArtworkScreenshot() {
+    MuntathirTheme(darkTheme = false, dynamicColor = false) {
+        AyahShareArtwork(ayah, ayah.translations[QuranDatabase.ENGLISH], "Ash-Shu‘ara 26:114")
+    }
 }

@@ -1,5 +1,6 @@
 package com.aljaroudi.muntathir.core.qibla
 
+import com.aljaroudi.muntathir.core.qibla.QiblaSession.Compass
 import com.aljaroudi.muntathir.core.qibla.QiblaSession.Fix
 import com.aljaroudi.muntathir.core.qibla.QiblaSession.Heading
 import com.aljaroudi.muntathir.core.qibla.QiblaSession.Status
@@ -23,10 +24,16 @@ class QiblaSessionTest {
 
     @Test
     fun rejectsPoorAccuracy() {
-        for (accuracy in listOf(-1.0, 20.001, Double.NaN, Double.POSITIVE_INFINITY)) {
+        for (accuracy in listOf(-1.0, 50.001, Double.NaN, Double.POSITIVE_INFINITY)) {
             assertFalse(QiblaSession.accepts(fix(accuracy), since = now, now = now), "$accuracy")
         }
-        for (accuracy in listOf(0.0, 20.0)) assertTrue(QiblaSession.accepts(fix(accuracy), since = now, now = now))
+        for (accuracy in listOf(
+            0.0,
+            20.0,
+            50.0,
+        )) {
+            assertTrue(QiblaSession.accepts(fix(accuracy), since = now, now = now))
+        }
     }
 
     @Test
@@ -129,6 +136,32 @@ class QiblaSessionTest {
         session.stop()
         assertNull(session.heading)
         session.receiveHeading(Heading(90.0, 5.0, now + 17), now + 17)
+        assertNull(session.heading)
+    }
+
+    @Test
+    fun compassStateTellsUncalibratedFromMissing() {
+        val session = QiblaSession()
+        session.start(now)
+        assertEquals(Compass.Waiting, session.compass)
+        session.receiveHeading(Heading(90.0, Double.NaN, now), now)
+        assertEquals(Compass.Uncalibrated, session.compass)
+        session.receiveHeading(Heading(90.0, 25.0, now), now)
+        assertEquals(Compass.Uncalibrated, session.compass)
+        session.receiveHeading(Heading(90.0, 5.0, now), now)
+        assertEquals(Compass.Ready, session.compass)
+        // An invalid direction keeps the last state.
+        session.receiveHeading(Heading(Double.NaN, 5.0, now), now)
+        assertEquals(Compass.Ready, session.compass)
+        session.receiveHeading(Heading(90.0, 5.0, now), now)
+        session.refresh(now + 16)
+        assertEquals(Compass.Uncalibrated, session.compass)
+        session.start(now + 16)
+        assertEquals(Compass.Waiting, session.compass)
+        session.noCompass()
+        assertEquals(Compass.Missing, session.compass)
+        session.receiveHeading(Heading(90.0, 5.0, now + 16), now + 16)
+        assertEquals(Compass.Missing, session.compass)
         assertNull(session.heading)
     }
 

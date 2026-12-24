@@ -6,10 +6,6 @@
     <string name="move_down">انتقال به پایین</string>
     <string name="decrease_x">کاهش %1$s</string>
     <string name="increase_x">افزایش %1$s</string>
-    <string name="update_location">به‌روزرسانی مکان</string>
-    <string name="use_your_device_location_to_calculate_prayer_times">از مکان دستگاه برای محاسبهٔ اوقات نماز و قبله استفاده کنید.</string>
-    <string name="location_access_is_disabled_allow_it_in_settings">دسترسی به مکان غیرفعال است. برای محاسبهٔ اوقات نماز آن را در تنظیمات مجاز کنید.</string>
-    <string name="could_not_find_your_location_try_again">مکان شما پیدا نشد. دوباره تلاش کنید.</string>
     <string name="system_default">پیش‌فرض سیستم</string>
     <string name="exact_alarms">هشدار سر دقیقه</string>
     <string name="exact_alarms_footer">بدون این اجازه، هشدارها ممکن است تا ۱۰ دقیقه دیرتر برسند.</string>
@@ -19,7 +15,6 @@
     <string name="adhan_sounds">صداهای اذان</string>
     <string name="duas_org_credit">استفادهٔ مجدد آزاد با اجازهٔ Duas.org؛ ذکر منبع درخواست شده است.</string>
     <string name="clear_search">پاک کردن جستجو</string>
-    <string name="search">جستجو</string>
     <string name="close_search">بستن جستجو</string>
     <string name="download_waiting_for_confirmation">در انتظار Wi-Fi. برای دانلود با داده تلفن همراه ادامه دهید.</string>
     <string name="allow_precise_location">اجازه دادن به مکان دقیق</string>
@@ -27,4 +22,19 @@
     <string name="fonts">قلم‌ها</string>
     <string name="silence_notifications_while_praying">بی‌صدا کردن اعلان‌ها هنگام نماز</string>
     <string name="silence_notifications_footer">دسترسی «مزاحم نشوید» را مجاز کنید تا هنگام شمارش روشن و پس از پایان خاموش شود.</string>
+    <string name="qibla_finding_direction">در حال یافتن جهت…</string>
+    <string name="qibla_calibrate_compass">قطب‌نما را کالیبره کنید</string>
+    <string name="qibla_calibrate_compass_hint">گوشی را به شکل عدد ۸ حرکت دهید، دور از فلز و آهن‌ربا.</string>
+    <string name="qibla_low_accuracy">دقت پایین (±%1$s)</string>
+    <string name="choose_a_language">زبان را انتخاب کنید</string>
+    <string name="choose_rakaat">تعداد رکعت را انتخاب کنید</string>
+    <string name="continue_text">ادامه</string>
+    <string name="horizontal_layout">چیدمان افقی</string>
+    <string name="horizontal_prayer_times">اوقات نماز به‌صورت افقی</string>
+    <string name="language">زبان</string>
+    <string name="method">روش</string>
+    <string name="month_adjustments">تنظیم ماه‌ها</string>
+    <string name="other_books">کتاب‌های دیگر</string>
+    <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">برای ذخیرهٔ آیه یا روایت، از گزینهٔ نشانک در منوی آن استفاده کنید.</string>
+    <string name="vertical_layout">چیدمان عمودی</string>
 </resources>

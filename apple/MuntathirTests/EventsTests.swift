@@ -33,7 +33,7 @@ struct EventsTests {
         let date = engine.addingDays(2, to: engine.start(of: month))
         let preceding = engine.addingDays(-1, to: date)
         let earlier = engine.addingDays(-2, to: date)
-        let location = SavedLocation(latitude: 21.4225, longitude: 39.8262, name: "Mecca", countryCode: "SA", timeZoneID: zone.identifier)
+        let location = SavedLocation(latitude: 21.4225, longitude: 39.8262, countryCode: "SA", timeZoneID: zone.identifier)
         let settings = WidgetPrayerSettings(location: location, method: .jafari, hiddenPrayers: [.sunset])
         let opening = try #require(settings.sunset(on: preceding))
         let closing = try #require(settings.sunset(on: date))

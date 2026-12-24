@@ -25,4 +25,11 @@ include(":wear")
 include(":baselineprofile")
 
 // Play Asset Delivery packs; their databases are copied in by `just android-packs` (apple/AssetPacks/assets.py).
-include(":packs:hadith", ":packs:supplications", ":packs:quran_translations", ":packs:rulings", ":packs:lexicon")
+include(
+    ":packs:hadith",
+    ":packs:supplications",
+    ":packs:quran_translations",
+    ":packs:rulings",
+    ":packs:lexicon",
+    ":packs:figures",
+)

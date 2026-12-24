@@ -40,6 +40,9 @@ room {
 
 android {
     sourceSets.getByName("main").assets.srcDir("../../shared/release-notes")
+    sourceSets.getByName("main").assets.srcDir("../../shared/literature")
+    sourceSets.getByName("main").assets.srcDir("../../shared/figures/artwork")
+    sourceSets.getByName("androidTest").assets.srcDir("../../shared/fixtures")
     namespace = "com.aljaroudi.muntathir"
     compileSdk = 37
 
@@ -109,9 +112,16 @@ android {
     // The in-app picker can choose a language the system doesn't have, so every install needs all of them.
     bundle.language.enableSplit = false
 
-    // Content databases ship as Play Asset Delivery packs; only the Quran text is in the base APK.
+    // Content ships as Play Asset Delivery packs; only the Quran text is in the base APK.
     assetPacks +=
-        listOf(":packs:hadith", ":packs:supplications", ":packs:quran_translations", ":packs:rulings", ":packs:lexicon")
+        listOf(
+            ":packs:hadith",
+            ":packs:supplications",
+            ":packs:quran_translations",
+            ":packs:rulings",
+            ":packs:lexicon",
+            ":packs:figures",
+        )
     // Databases are copied out once; storing them uncompressed keeps that a plain stream copy.
     androidResources.noCompress += "db"
 
@@ -164,11 +174,14 @@ val licenseAssets =
         outputDir = layout.buildDirectory.dir("generated/shared/licenses")
     }
 
-// Religious figures and their family links (`shared/figures`), read offline by `FigureStore`.
-val figureAssets =
-    tasks.register<SharedContent>("figureAssets") {
+// Religious figures (`shared/figures`) ship in the install-time `figures` pack, which stays empty until
+// `just android-packs` stages it (pack assets are ignored by Git). Debug builds also carry a copy in the base, so
+// Android Studio runs, instrumented tests and the screenshot gallery work without that step. It uses another path
+// because bundletool rejects one path in two modules; `FigureStore.read` falls back to it.
+val debugFigureAssets =
+    tasks.register<SharedContent>("debugFigureAssets") {
         files.from(rootProject.file("../shared/figures/figures.json"))
-        subdirectory = "figures"
+        subdirectory = "figures-debug"
         lowercase = false
         outputDir = layout.buildDirectory.dir("generated/shared/figures")
     }
@@ -184,8 +197,10 @@ val sermonAssets =
 androidComponents.onVariants { variant ->
     variant.sources.assets?.addGeneratedSourceDirectory(sermonAssets, SharedContent::outputDir)
     variant.sources.assets?.addGeneratedSourceDirectory(quranAssets, SharedContent::outputDir)
-    variant.sources.assets?.addGeneratedSourceDirectory(figureAssets, SharedContent::outputDir)
     variant.sources.assets?.addGeneratedSourceDirectory(licenseAssets, SharedContent::outputDir)
+    if (variant.buildType == "debug") {
+        variant.sources.assets?.addGeneratedSourceDirectory(debugFigureAssets, SharedContent::outputDir)
+    }
     variant.sources.res?.addGeneratedSourceDirectory(alertSounds, SharedContent::outputDir)
 }
 

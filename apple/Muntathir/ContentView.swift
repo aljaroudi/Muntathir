@@ -14,11 +14,11 @@ struct ContentView: View {
     #if os(macOS)
         /// Mac windows always show the sidebar.
         @State private var isSidebarAvailable = true
-        @State private var isSidebarShowing = true
+        @State private var isRegularWidth = true
     #else
         @State private var isSidebarAvailable = false
-        /// Whether the sidebar is expanded rather than collapsed into the floating tab bar.
-        @State private var isSidebarShowing = false
+        /// Whether the selected tab is regular width, like iPad or an unfolded iPhone Duo, with or without a sidebar.
+        @State private var isRegularWidth = false
     #endif
     @State private var toolPaths: [AppTool: [FigureRoute]] = [:]
     @State private var toolsPath: [FigureRoute] = []
@@ -90,39 +90,33 @@ struct ContentView: View {
             .task { await QuranTranslationStore.shared.monitor() }
             .task { await AssetPackUpdates.shared.run(.launch) }
             .task { await MuntathirShortcuts.refresh() }
-            .onChange(of: model.locationService.current) { _, location in
-                if model.liveLocation != nil, let location {
-                    model.applyLive(location)
-                }
-            }
-            .onChange(of: scenePhase) { _, phase in
+            .onChange(of: scenePhase, initial: true) { _, phase in
                 if phase == .background {
                     hadithSession.save()
                     hadithAssets.cancelIntegrityCheck()
                     supplicationAssets.cancelIntegrityCheck()
                 }
                 if phase == .active {
+                    if model.onboardingCompleted, model.automaticallyUpdateLocation, !ProcessInfo.processInfo.arguments.contains("--ui-testing") {
+                        model.locationService.locate(automatically: true)
+                    }
                     model.reschedule()
                     Task { await AssetPackUpdates.shared.run(.foreground) }
                 }
             }
-            .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in model.reschedule() }
-            .onReceive(NotificationCenter.default.publisher(for: .NSSystemTimeZoneDidChange)) { _ in model.reschedule() }
-            .alert(
-                "Unable to update",
-                isPresented: Binding(
-                    get: { model.error != nil },
-                    set: {
-                        if !$0 {
-                            model.error = nil
-                        }
-                    }
-                )
-            ) {
-                Button("OK") { model.error = nil }
-            } message: {
-                Text(model.error ?? "")
+            // Foundation can post these on a background thread, including at midnight.
+            .task { @MainActor in
+                for await _ in NotificationCenter.default.notifications(named: .NSCalendarDayChanged).map({ _ in () }) {
+                    model.reschedule()
+                }
             }
+            .task { @MainActor in
+                for await _ in NotificationCenter.default.notifications(named: .NSSystemTimeZoneDidChange).map({ _ in () }) {
+                    model.reschedule()
+                }
+            }
+            // The Settings sheet shows errors from settings itself, since an alert can't present under it.
+            .modifier(AppErrorAlert(isEnabled: !isShowingSettings))
     }
 
     private var skyTestDate: Date? {
@@ -163,7 +157,7 @@ struct ContentView: View {
                         NavigationStack { SettingsView() }
                     }
                 }
-                .reportsTabSidebar(available: $isSidebarAvailable, showing: $isSidebarShowing, active: selectedTab == .settings)
+                .reportsTabLayout(sidebar: $isSidebarAvailable, regularWidth: $isRegularWidth, active: selectedTab == .settings)
             } label: {
                 Label("Settings", systemImage: "gearshape")
             }
@@ -189,34 +183,18 @@ struct ContentView: View {
             toolTab(tool, sidebar: false)
         }
         Tab("Tools", systemImage: "square.grid.2x2", value: AppTab.tools) {
-            NavigationStack(path: $toolsPath) {
-                List {
-                    ForEach(AppTool.groups) { group in
-                        let tools = group.tools.filter { !model.preferences.tabShortcuts.contains($0) }
-                        if !tools.isEmpty {
-                            Section(group.title) {
-                                ForEach(tools) { tool in
-                                    NavigationLink(value: FigureRoute.tool(tool)) {
-                                        Label { Text(tool.title) } icon: { Image(systemName: tool.symbol) }
-                                    }
-                                    .accessibilityIdentifier(tool.accessibilityID)
-                                }
-                            }
-                        }
-                    }
+            Group {
+                if let tool = hostedTool {
+                    // A split can't sit inside the stack, so it replaces the Tools list until closed.
+                    ToolDestination(tool: tool)
+                        .environment(\.splitState, splitSelections.state(for: tool))
+                        .environment(\.closeSplitTool, CloseSplitTool(tool: tool) { toolsPath = [] })
+                        .id(tool)
+                } else {
+                    toolsStack
                 }
-                .navigationTitle("Tools")
-                .toolbar {
-                    ToolbarItem(placement: .primaryAction) {
-                        Button("Settings", systemImage: "gearshape") {
-                            isShowingSettings = true
-                        }
-                        .accessibilityIdentifier("settings")
-                    }
-                }
-                .figureDestinations(hadithAssets: hadithAssets, supplicationAssets: supplicationAssets)
             }
-            .reportsTabSidebar(available: $isSidebarAvailable, showing: $isSidebarShowing, active: selectedTab == .tools)
+            .reportsTabLayout(sidebar: $isSidebarAvailable, regularWidth: $isRegularWidth, active: selectedTab == .tools)
             .sheet(isPresented: $isShowingSettings) {
                 NavigationStack {
                     SettingsView()
@@ -227,7 +205,44 @@ struct ContentView: View {
                             }
                         }
                 }
+                .modifier(AppErrorAlert())
             }
+        }
+    }
+
+    /// The split tool filling the Tools tab at regular width, like Quran opened on an unfolded iPhone Duo.
+    private var hostedTool: AppTool? {
+        guard splitsActive, case let .tool(tool) = toolsPath.first, tool.isSplitCapable else { return nil }
+        return tool
+    }
+
+    private var toolsStack: some View {
+        NavigationStack(path: $toolsPath) {
+            List {
+                ForEach(AppTool.groups) { group in
+                    let tools = group.tools.filter { !model.preferences.tabShortcuts.contains($0) }
+                    if !tools.isEmpty {
+                        Section(group.title) {
+                            ForEach(tools) { tool in
+                                NavigationLink(value: FigureRoute.tool(tool)) {
+                                    Label { Text(tool.title) } icon: { Image(systemName: tool.symbol) }
+                                }
+                                .accessibilityIdentifier(tool.accessibilityID)
+                            }
+                        }
+                    }
+                }
+            }
+            .navigationTitle("Tools")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button("Settings", systemImage: "gearshape") {
+                        isShowingSettings = true
+                    }
+                    .accessibilityIdentifier("settings")
+                }
+            }
+            .figureDestinations(hadithAssets: hadithAssets, supplicationAssets: supplicationAssets)
         }
     }
 
@@ -240,20 +255,27 @@ struct ContentView: View {
         Layout(sidebar: isSidebarAvailable, splits: splitsActive)
     }
 
-    /// Split views only fit beside an expanded sidebar; under the floating tab bar, tools push as on iPhone.
+    /// Split tools show a list beside its detail at regular width, with or without a sidebar,
+    /// like an unfolded iPhone Duo; one opened from the Tools list fills that tab.
     private var splitsActive: Bool {
-        isSidebarAvailable && isSidebarShowing
+        isRegularWidth
+    }
+
+    /// Whether `tool` has its own tab rather than opening inside the Tools stack.
+    private func hasTab(_ tool: AppTool) -> Bool {
+        isSidebarAvailable || model.preferences.tabShortcuts.contains(tool)
     }
 
     /// Carries what's open across layouts: split selections become stack paths before the tabs change, and back after.
     private func adapt(from old: Layout, to new: Layout) {
-        if old.splits, !new.splits {
+        let retabbing = old.sidebar != new.sidebar
+        if old.splits, !new.splits || retabbing {
             handOffSplits()
         }
-        if old.sidebar != new.sidebar {
+        if retabbing {
             adaptSelection(sidebar: new.sidebar)
         }
-        if !old.splits, new.splits {
+        if new.splits, !old.splits || retabbing {
             adoptSplits()
         }
     }
@@ -267,6 +289,14 @@ struct ContentView: View {
                 toolPaths[tool] = Array(toolsPath.dropFirst())
             }
             toolsPath = []
+            #if os(iOS)
+                // The sidebar has its own Settings page. Left open, the Tools tab's sheet would come back
+                // when the sidebar goes away.
+                if isShowingSettings {
+                    isShowingSettings = false
+                    selectedTab = .settings
+                }
+            #endif
         } else {
             let shortcuts = model.preferences.tabShortcuts
             if case let .tool(tool) = selectedTab, !shortcuts.contains(tool) {
@@ -279,14 +309,26 @@ struct ContentView: View {
     /// A split tool hands what the person opened to its stack; automatic picks aren't pushed.
     private func handOffSplits() {
         for tool in AppTool.available where tool.isSplitCapable {
-            toolPaths[tool] = splitSelections.state(for: tool).handOff()
+            let state = splitSelections.state(for: tool)
+            if tool.restoresOwnSession {
+                state.clear()
+            } else if toolsPath.first == .tool(tool) {
+                // It filled the Tools tab, so it continues on that stack.
+                toolsPath = [.tool(tool)] + (state.handOff() ?? [])
+            } else {
+                toolPaths[tool] = state.handOff()
+            }
         }
     }
 
     /// A split tool shows the first screen pushed in its stack as the selection.
     private func adoptSplits() {
         for tool in AppTool.available where tool.isSplitCapable {
-            if let path = toolPaths.removeValue(forKey: tool) {
+            if toolsPath.first == .tool(tool) {
+                splitSelections.state(for: tool).adopt(Array(toolsPath.dropFirst()))
+                toolsPath = [.tool(tool)]
+            }
+            if let path = toolPaths.removeValue(forKey: tool), hasTab(tool) {
                 splitSelections.state(for: tool).adopt(path)
             }
         }
@@ -295,12 +337,16 @@ struct ContentView: View {
     /// Shows what an App Intent asked for, in whichever layout is active.
     private func open(_ destination: IntentRouter.Destination) {
         router.pending = nil
+        // What Siri or Spotlight opened would otherwise wait behind Settings.
+        isShowingSettings = false
         switch destination {
         case let .tool(tool, path):
             open(tool, path: path)
         case let .hadith(source):
             var state = HadithSessionState()
             state.selection = source
+            // The rebuilt list reopens the session's narration, in the split or on the stack.
+            splitSelections.state(for: .hadith).clear()
             hadithSession.reset(to: state)
             open(.hadith, path: [])
         case let .search(tool, term):
@@ -308,6 +354,7 @@ struct ContentView: View {
             if tool == .hadith {
                 var state = HadithSessionState()
                 state.request.query = term
+                splitSelections.state(for: .hadith).clear()
                 hadithSession.reset(to: state)
             } else {
                 router.search = IntentRouter.Search(tool: tool, term: term)
@@ -321,8 +368,13 @@ struct ContentView: View {
         guard tool.isAvailable else { return }
         if splitsActive, tool.isSplitCapable {
             splitSelections.state(for: tool).adopt(path)
-            selectedTab = .tool(tool)
-        } else if isSidebarAvailable || model.preferences.tabShortcuts.contains(tool) {
+            if hasTab(tool) {
+                selectedTab = .tool(tool)
+            } else {
+                toolsPath = [.tool(tool)]
+                selectedTab = .tools
+            }
+        } else if hasTab(tool) {
             toolPaths[tool] = path
             selectedTab = .tool(tool)
         } else {
@@ -333,9 +385,11 @@ struct ContentView: View {
 
     private func shell(_ tab: AppTab, @ViewBuilder content: () -> some View) -> some View {
         NavigationStack {
+            // Screens pushed from here (such as the calendar from Today) link figures and other routes by value.
             content()
+                .figureDestinations(hadithAssets: hadithAssets, supplicationAssets: supplicationAssets)
         }
-        .reportsTabSidebar(available: $isSidebarAvailable, showing: $isSidebarShowing, active: selectedTab == tab)
+        .reportsTabLayout(sidebar: $isSidebarAvailable, regularWidth: $isRegularWidth, active: selectedTab == tab)
     }
 
     private func toolShell(_ tool: AppTool) -> some View {
@@ -356,21 +410,21 @@ struct ContentView: View {
             }
         }
         .id(tool)
-        .reportsTabSidebar(available: $isSidebarAvailable, showing: $isSidebarShowing, active: selectedTab == .tool(tool))
+        .reportsTabLayout(sidebar: $isSidebarAvailable, regularWidth: $isRegularWidth, active: selectedTab == .tool(tool))
     }
 }
 
 private extension View {
-    /// `isTabViewSidebarAvailable` and `tabBarPlacement` are only meaningful inside tab content, so tabs report them upward.
+    /// `isTabViewSidebarAvailable` and the size class are only meaningful inside tab content, so tabs report them upward.
     /// Only the selected tab reports; tabs in the background can hold stale values.
-    func reportsTabSidebar(available: Binding<Bool>, showing: Binding<Bool>, active: Bool) -> some View {
-        modifier(TabSidebarAvailabilityReporter(isAvailable: available, isShowing: showing, isActive: active))
+    func reportsTabLayout(sidebar: Binding<Bool>, regularWidth: Binding<Bool>, active: Bool) -> some View {
+        modifier(TabLayoutReporter(isSidebarAvailable: sidebar, isRegularWidth: regularWidth, isActive: active))
     }
 }
 
-private struct TabSidebarAvailabilityReporter: ViewModifier {
-    @Binding var isAvailable: Bool
-    @Binding var isShowing: Bool
+private struct TabLayoutReporter: ViewModifier {
+    @Binding var isSidebarAvailable: Bool
+    @Binding var isRegularWidth: Bool
     let isActive: Bool
 
     func body(content: Content) -> some View {
@@ -379,13 +433,12 @@ private struct TabSidebarAvailabilityReporter: ViewModifier {
         #else
             Group {
                 if #available(iOS 27, *) {
-                    content.modifier(SidebarAvailabilityReader(isAvailable: $isAvailable, isActive: isActive))
+                    content.modifier(SidebarAvailabilityReader(isAvailable: $isSidebarAvailable, isActive: isActive))
                 } else {
-                    // Before iOS 27, regular width implies a sidebar.
-                    content.modifier(SizeClassSidebarReader(isAvailable: $isAvailable, isActive: isActive))
+                    content.modifier(PlacementSidebarReader(isAvailable: $isSidebarAvailable, isActive: isActive))
                 }
             }
-            .modifier(SidebarPlacementReader(isShowing: $isShowing, isActive: isActive))
+            .modifier(RegularWidthReader(isRegular: $isRegularWidth, isActive: isActive))
         #endif
     }
 }
@@ -402,23 +455,26 @@ private struct TabSidebarAvailabilityReporter: ViewModifier {
         }
     }
 
-    private struct SidebarPlacementReader: ViewModifier {
-        @Binding var isShowing: Bool
+    /// Before iOS 27, regular width implies a sidebar unless the tab bar sits at the bottom, like iPhone in landscape.
+    private struct PlacementSidebarReader: ViewModifier {
+        @Binding var isAvailable: Bool
         let isActive: Bool
+        @Environment(\.horizontalSizeClass) private var horizontalSizeClass
         @Environment(\.tabBarPlacement) private var tabBarPlacement
 
         func body(content: Content) -> some View {
-            content.modifier(ActiveTabReporter(value: tabBarPlacement == .sidebar, isActive: isActive, target: $isShowing))
+            content.modifier(ActiveTabReporter(value: horizontalSizeClass == .regular && tabBarPlacement != .bottomBar,
+                                               isActive: isActive, target: $isAvailable))
         }
     }
 
-    private struct SizeClassSidebarReader: ViewModifier {
-        @Binding var isAvailable: Bool
+    private struct RegularWidthReader: ViewModifier {
+        @Binding var isRegular: Bool
         let isActive: Bool
         @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
         func body(content: Content) -> some View {
-            content.modifier(ActiveTabReporter(value: horizontalSizeClass == .regular, isActive: isActive, target: $isAvailable))
+            content.modifier(ActiveTabReporter(value: horizontalSizeClass == .regular, isActive: isActive, target: $isRegular))
         }
     }
 
@@ -461,20 +517,6 @@ struct Card<Content: View>: View {
                     RoundedRectangle(cornerRadius: 24).fill(.background)
                 }
             }
-    }
-}
-
-struct Page<Content: View>: View {
-    var transparentBackground = false
-    @ViewBuilder var content: Content
-    var body: some View {
-        ScrollView {
-            VStack(spacing: 18) { content }
-                .containerRelativeFrame(.horizontal) { width, _ in min(760, max(0, width - 32)) }
-                .padding()
-                .frame(maxWidth: .infinity)
-        }
-        .background(transparentBackground ? Color.clear : Color.groupedBackground)
     }
 }
 
@@ -535,6 +577,32 @@ struct EventRows: View {
             } icon: {
                 Image(systemName: "sparkle")
             }
+        }
+    }
+}
+
+/// Shows `AppModel.error`. The main window, the Settings sheet and the Mac Settings window each attach it, so an
+/// error shows where it happened; `appearsActive`, true only for the focused window on macOS, keeps it to one.
+struct AppErrorAlert: ViewModifier {
+    @Environment(AppModel.self) private var model
+    @Environment(\.appearsActive) private var appearsActive
+    var isEnabled = true
+
+    func body(content: Content) -> some View {
+        content.alert(
+            "Unable to update",
+            isPresented: Binding(
+                get: { isEnabled && appearsActive && model.error != nil },
+                set: {
+                    if !$0 {
+                        model.error = nil
+                    }
+                }
+            )
+        ) {
+            Button("OK") { model.error = nil }
+        } message: {
+            Text(model.error ?? "")
         }
     }
 }

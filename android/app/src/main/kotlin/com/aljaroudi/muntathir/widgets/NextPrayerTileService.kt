@@ -26,7 +26,7 @@ class NextPrayerTileService : TileService() {
         tile.label = next?.let { getString(it.name.title) } ?: getString(R.string.next_prayer)
         val detail =
             when {
-                location == null -> getString(R.string.choose_a_location_in_muntathir)
+                location == null -> getString(R.string.enable_location_in_muntathir)
                 next == null -> getString(R.string.prayer_times_unavailable_for_this_location_and_d)
                 else -> Formats.time(next.time, location.zone, widgetLocale)
             }

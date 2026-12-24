@@ -1,6 +1,7 @@
 package com.aljaroudi.muntathir.core.figures
 
 import com.aljaroudi.muntathir.core.calendar.IslamicEvent
+import com.aljaroudi.muntathir.core.calendar.ResolvedDay
 import com.aljaroudi.muntathir.core.text.QuranSearchText
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
@@ -18,8 +19,23 @@ import kotlinx.serialization.json.JsonDecoder
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.JsonTransformingSerializer
+import java.text.Collator
 import java.text.Normalizer
 import java.util.Locale
+
+private typealias LegacyDate =
+    @Serializable(with = LegacyDateSerializer::class)
+    FigureDate
+
+// Early version 1 packs stored the date components under start.
+private object LegacyDateSerializer : JsonTransformingSerializer<FigureDate>(FigureDate.serializer()) {
+    override fun transformDeserialize(element: JsonElement): JsonElement {
+        val claim = element as? JsonObject ?: return element
+        val start = claim["start"] as? JsonObject ?: return element
+        return JsonObject(start + claim)
+    }
+}
 
 /** One person in `shared/figures/figures.json`. Port of Swift `Figure`. */
 @Serializable
@@ -28,12 +44,27 @@ data class Figure(
     val verified: Boolean? = null,
     @SerialName("display_names") val displayNames: Map<String, String>,
     val names: Map<String, Names>,
-    @SerialName("birth_place") val birthPlace: Map<String, String>? = null,
-    @SerialName("death_place") val deathPlace: Map<String, String>? = null,
-    @SerialName("birth_dates") val birthDates: List<FigureDate>,
-    @SerialName("death_dates") val deathDates: List<FigureDate>,
+    val gender: String? = null,
+    @SerialName("lineage_name") val lineageName: Map<String, String>? = null,
+    val birth: LifeEvent? = null,
+    val death: LifeEvent? = null,
+    @SerialName("birth_place") private val legacyBirthPlace: Map<String, String>? = null,
+    @SerialName("death_place") private val legacyDeathPlace: Map<String, String>? = null,
+    @SerialName("birth_dates") private val legacyBirthDates: List<LegacyDate>? = null,
+    @SerialName("death_dates") private val legacyDeathDates: List<LegacyDate>? = null,
     val notes: Map<String, String>? = null,
 ) {
+    @Serializable
+    data class LifeEvent(
+        val dates: List<FigureDate>,
+        val place: Map<String, String>? = null,
+    )
+
+    val birthDates get() = birth?.dates ?: requireNotNull(legacyBirthDates)
+    val deathDates get() = death?.dates ?: requireNotNull(legacyDeathDates)
+    val birthPlace get() = birth?.place ?: legacyBirthPlace
+    val deathPlace get() = death?.place ?: legacyDeathPlace
+
     enum class NameKind(
         val key: String,
     ) {
@@ -58,28 +89,22 @@ data class Figure(
     }
 
     /** Swift `age`: an estimate at the precision shared by the recorded dates. */
-    val age: FigureAge?
-        get() {
-            val births = birthDates.filter { it.status == FigureClaimStatus.Accepted }
-            val deaths = deathDates.filter { it.status == FigureClaimStatus.Accepted }
-            for (birth in births.ifEmpty { birthDates }) {
-                for (death in deaths.ifEmpty { deathDates }) {
-                    if (birth.calendar != death.calendar) continue
-                    val years = death.signedYear - birth.signedYear
-                    if (years < 0) continue
-                    val birthMonth = birth.start.month
-                    val deathMonth = death.start.month
-                    if (birthMonth == null || deathMonth == null) return FigureAge(years)
-                    var months = years * 12 + deathMonth - birthMonth
-                    val birthDay = birth.start.day
-                    val deathDay = death.start.day
-                    if (birthDay != null && deathDay != null && deathDay < birthDay) months -= 1
-                    if (months < 0) continue
-                    return FigureAge(months / 12, months % 12)
-                }
+    val age: FigureAge? get() = ageOn(null)
+
+    fun ageOn(today: ResolvedDay?): FigureAge? {
+        val births = birthDates.filter { it.status == FigureClaimStatus.Accepted }
+        val deaths = deathDates.filter { it.status == FigureClaimStatus.Accepted }
+        for (birth in births.ifEmpty { birthDates }) {
+            if (id == "muhammad-al-mahdi" && birth.calendar == FigureDate.CalendarKind.Hijri && today != null) {
+                return birth.elapsed(today.month.year, today.month.month, today.day)
             }
-            return null
+            for (death in deaths.ifEmpty { deathDates }) {
+                if (birth.calendar != death.calendar) continue
+                birth.elapsed(death.signedYear, death.month, death.day)?.let { return it }
+            }
         }
+        return null
+    }
 
     fun title(locale: Locale): String = localized(displayNames, locale) ?: id
 
@@ -152,11 +177,12 @@ data class FigureCitation(
 /** A birth or death claim. Equality ignores evidence (citations and notes), like Swift. */
 @Serializable
 class FigureDate(
-    val calendar: CalendarKind,
+    val calendar: CalendarKind = CalendarKind.Hijri,
     val era: Era,
     val precision: Precision,
-    val start: Point,
-    val end: Point? = null,
+    val year: Int,
+    val month: Int? = null,
+    val day: Int? = null,
     val original: String,
     val status: FigureClaimStatus,
     val citations: List<FigureCitation> = emptyList(),
@@ -189,22 +215,25 @@ class FigureDate(
 
         @SerialName("approximate")
         Approximate,
-
-        @SerialName("range")
-        Range,
     }
 
-    @Serializable
-    data class Point(
-        val year: Int,
-        val month: Int? = null,
-        val day: Int? = null,
-    )
+    internal val signedYear: Int get() = if (era == Era.BH || era == Era.BCE) 1 - year else year
 
-    /** The start year on one axis: there is no year zero, so 1 BH/BCE is 0. */
-    internal val signedYear: Int get() = if (era == Era.BH || era == Era.BCE) 1 - start.year else start.year
+    internal fun elapsed(
+        endYear: Int,
+        endMonth: Int?,
+        endDay: Int?,
+    ): FigureAge? {
+        val years = endYear - signedYear
+        if (years < 0) return null
+        if (month == null || endMonth == null) return FigureAge(years)
+        var months = years * 12 + endMonth - month
+        if (day != null && endDay != null && endDay < day) months -= 1
+        if (months < 0) return null
+        return FigureAge(months / 12, months % 12)
+    }
 
-    private val identity get() = listOf(calendar, era, precision, start, end, original, status)
+    private val identity get() = listOf(calendar, era, precision, year, month, day, original, status)
 
     override fun equals(other: Any?): Boolean = other is FigureDate && identity == other.identity
 
@@ -283,12 +312,15 @@ class FigureLibrary(
     data class BrowserSection(
         val id: String,
         val figures: List<Figure>,
+        val childByMother: Map<String, Figure> = emptyMap(),
     )
 
     @Serializable
     private data class BrowserGroup(
         val id: String,
         @SerialName("figure_ids") val figureIds: List<String>,
+        @SerialName("sort_by_name") val sortByName: Boolean = false,
+        @SerialName("mother_of") val motherOf: List<String> = emptyList(),
     )
 
     @Serializable
@@ -325,7 +357,7 @@ class FigureLibrary(
 
     init {
         val dataset = json.decodeFromString<Dataset>(text)
-        if (dataset.schemaVersion != 1) fail(FigureLibraryException.Failure.UnsupportedVersion)
+        if (dataset.schemaVersion !in 1..2) fail(FigureLibraryException.Failure.UnsupportedVersion)
         val ids = dataset.people.map { it.id }.toSet()
         val unionIDs = dataset.unions.map { it.id }.toSet()
         val valid =
@@ -400,9 +432,21 @@ class FigureLibrary(
         locale: Locale,
     ): List<BrowserSection> {
         val matches = search(query, locale).map { it.id }.toSet()
+        val byName = compareBy<Figure, String>(Collator.getInstance(locale)) { it.title(locale) }
         return browserGroups.mapNotNull { group ->
             val figures = group.figureIds.filter { it in matches }.mapNotNull { byID[it] }
-            if (figures.isEmpty()) null else BrowserSection(group.id, figures)
+            if (figures.isEmpty()) return@mapNotNull null
+            val ordered = if (group.sortByName) figures.sortedWith(byName) else figures
+            val childByMother =
+                buildMap {
+                    for (childId in group.motherOf) {
+                        val child = byID[childId] ?: continue
+                        for (claim in parents[childId].orEmpty()) {
+                            if (claim.isDefault) claim.motherId?.let { put(it, child) }
+                        }
+                    }
+                }
+            BrowserSection(group.id, ordered, childByMother)
         }
     }
 
@@ -420,6 +464,88 @@ class FigureLibrary(
                     .mapValues { (_, terms) -> terms.map { fold(it, locale) } }
                     .also { foldedTerms = locale to it }
         return people.filter { person -> folded[person.id].orEmpty().any { it.contains(needle) } }
+    }
+
+    fun lineage(
+        id: String,
+        locale: Locale,
+    ): String? {
+        var person = byID[id] ?: return null
+        if (person.gender == null) return null
+        val arabic = locale.language in setOf("ar", "fa", "ur")
+        val tag = if (arabic) "ar" else "en"
+
+        fun name(figure: Figure) =
+            figure.lineageName?.get(tag) ?: figure.names[tag]?.get(Figure.NameKind.Personal)?.firstOrNull()
+        val first = name(person) ?: return null
+        // A kunya takes the nominative only at the head of the chain.
+        var result = first.replaceFirst(Regex("^أبي "), "أبو ").replaceFirst(Regex("^Abi "), "Abu ")
+        val seen = mutableSetOf(id)
+        while (true) {
+            val next =
+                parents[person.id]
+                    .orEmpty()
+                    .filter { it.isDefault }
+                    .mapNotNull { it.fatherId }
+                    .distinct()
+                    .singleOrNull()
+                    ?: break
+            if (next in seen) break
+            val father = byID[next] ?: break
+            val fatherName = name(father) ?: break
+            val female = person.gender == "female"
+            val connector =
+                when {
+                    arabic -> if (female) "بنت" else "بن"
+                    locale.language in setOf("ms", "id", "in") -> if (female) "binti" else "bin"
+                    female -> "bint"
+                    else -> "ibn"
+                }
+            result += " $connector $fatherName"
+            seen.add(next)
+            person = father
+        }
+        return result.takeIf { seen.size > 1 }
+    }
+
+    data class Ancestor(
+        val person: Figure,
+        val isMother: Boolean,
+        val column: Int,
+        val childColumn: Int,
+    )
+
+    /** Reserve the first parent's entire subtree before placing the other parent. */
+    fun ancestors(id: String): List<List<Ancestor>> {
+        val seen = mutableSetOf(id)
+        val rows = mutableListOf<MutableList<Ancestor>>()
+        var lastColumn = 0
+
+        fun visit(
+            child: String,
+            column: Int,
+            depth: Int,
+        ) {
+            var first = true
+            for (claim in parents[child].orEmpty()) {
+                if (!claim.isDefault) continue
+                for (parent in claim.parentIDs) {
+                    val person = byID[parent] ?: continue
+                    if (!seen.add(parent)) continue
+                    if (depth == rows.size) rows.add(mutableListOf())
+                    // A leaf can sit beside its partner even if the next row is wider.
+                    val continues = parents[parent].orEmpty().any { it.isDefault }
+                    val occupied = if (continues) lastColumn else rows[depth].lastOrNull()?.column ?: column
+                    val position = if (first) column else occupied + 1
+                    lastColumn = maxOf(lastColumn, position)
+                    first = false
+                    rows[depth].add(Ancestor(person, parent == claim.motherId, position, column))
+                    visit(parent, position, depth + 1)
+                }
+            }
+        }
+        visit(id, 0, 0)
+        return rows
     }
 
     /** Siblings by degree from the selected parentage [account]; only default claims count. */

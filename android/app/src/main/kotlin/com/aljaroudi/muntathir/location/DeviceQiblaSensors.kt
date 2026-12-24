@@ -59,7 +59,7 @@ class DeviceQiblaSensors
                 session.start(now())
 
                 fun emit() {
-                    trySend(QiblaReading(session.status, session.fix, session.heading))
+                    trySend(QiblaReading(session.status, session.fix, session.heading, session.compass))
                 }
 
                 val locations = context.getSystemService<LocationManager>()
@@ -123,7 +123,7 @@ class DeviceQiblaSensors
                     .Builder(Priority.PRIORITY_HIGH_ACCURACY, UPDATE_MS)
                     .setMinUpdateIntervalMillis(UPDATE_MS)
                     // The most accurate fix GPS gives: precise granularity, and no coarse first fixes
-                    // (the session rejects anything over 20 m anyway).
+                    // (the session rejects anything over 50 m anyway).
                     .setGranularity(Granularity.GRANULARITY_FINE)
                     .setWaitForAccurateLocation(true)
                     .build()
@@ -170,8 +170,13 @@ class DeviceQiblaSensors
             private var declination: Pair<QiblaSession.Fix, Double>? = null
 
             fun start() {
-                // No compass: the heading stays null and the screen shows "Compass unavailable".
-                sensor?.let { sensors?.registerListener(this, it, SensorManager.SENSOR_DELAY_UI) }
+                // No compass: the screen shows "Compass unavailable" with the bearing from true north.
+                if (sensor == null) {
+                    session.noCompass()
+                    emit()
+                    return
+                }
+                sensors?.registerListener(this, sensor, SensorManager.SENSOR_DELAY_UI)
             }
 
             fun stop() {

@@ -6,7 +6,6 @@ struct TodayView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.locale) private var locale
     @Environment(\.verticalSizeClass) private var verticalSizeClass
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.dynamicTypeSize) private var typeSize
 
     @State private var weather: CurrentWeatherStore = {
@@ -32,7 +31,11 @@ struct TodayView: View {
     @State private var translationStore = QuranTranslationStore.shared
     @State private var dailyAyah: Ayah?
     @Environment(\.scenePhase) private var scenePhase
-    @State private var skyTitleHeight: CGFloat = 52
+    #if os(macOS)
+        @State private var skyTitleHeight: CGFloat = 52
+        @State private var skyTitleWidth: CGFloat = 0
+        @ScaledMetric(relativeTo: .body) private var minimumColumnWidth: CGFloat = 320
+    #endif
     @State private var refreshedAt = Date.now
     @ScaledMetric(relativeTo: .body) private var prayerSymbolWidth: CGFloat = 28
     @ScaledMetric(relativeTo: .body) private var prayerCardWidth: CGFloat = 84
@@ -53,30 +56,18 @@ struct TodayView: View {
                                        imsakMinutes: model.preferences.imsakMinutes)
                     .filter { model.preferences.isVisible($0.name) }
             } ?? []
+            let dateStyle = Date.FormatStyle(locale: locale, calendar: engine.gregorian, timeZone: engine.timeZone)
+            let gregorianDate = now.formatted(dateStyle.weekday(.abbreviated).month(.abbreviated).day())
             TodayPage(transparentBackground: sun != nil) {
                 Card(skyBackground: sun != nil, spacing: 8) {
-                    let dateStyle = Date.FormatStyle(locale: locale, calendar: engine.gregorian, timeZone: engine.timeZone)
-                    Text(now.formatted(dateStyle.weekday(.abbreviated).month(.abbreviated).day()))
-                        .font(.headline)
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal, 36)
-                        .frame(maxWidth: .infinity)
-                        .accessibilityAddTraits(.isHeader)
-                        .accessibilityIdentifier("gregorian-date")
-                        .overlay(alignment: .trailing) {
-                            // Overlaid so the date stays centred in the card.
-                            if model.location != nil, !prayers.isEmpty {
-                                let horizontal = model.preferences.horizontalPrayerTimes
-                                Button(horizontal ? "Vertical layout" : "Horizontal layout",
-                                       systemImage: horizontal ? "list.bullet" : "rectangle.split.3x1")
-                                {
-                                    model.update { $0.horizontalPrayerTimes.toggle() }
-                                }
-                                .labelStyle(.iconOnly)
-                                .buttonStyle(.borderless)
-                                .accessibilityIdentifier("prayer-layout")
-                            }
-                        }
+                    #if os(macOS)
+                        Text(gregorianDate)
+                            .font(.headline)
+                            .multilineTextAlignment(.center)
+                            .frame(maxWidth: .infinity)
+                            .accessibilityAddTraits(.isHeader)
+                            .accessibilityIdentifier("gregorian-date")
+                    #endif
                     if let location = model.location {
                         let tomorrow = engine.addingDays(1, to: now)
                         let next =
@@ -92,82 +83,19 @@ struct TodayView: View {
                                     && $0.date > now
                             }
                         if prayers.isEmpty {
-                            ContentUnavailableView {
-                                Label("Prayer Times Unavailable", systemImage: "clock")
-                            } description: {
-                                Text("This location needs to be updated to calculate prayer times.")
-                            } actions: {
-                                NavigationLink("Choose a location") {
-                                    LocationPicker()
-                                }
-                            }
-                        } else if model.preferences.horizontalPrayerTimes {
-                            Divider()
+                            LocationPrompt(message: "This location needs to be updated to calculate prayer times.")
+                        } else {
+                            #if os(macOS)
+                                Divider()
+                            #endif
                             HorizontalPrayerTimes(prayers: prayers, next: next?.name) { prayer in
                                 prayerCard(prayer, next: prayer.name == next?.name ? next : nil, now: now)
                             }
-                        } else {
-                            Divider()
-                            VStack(spacing: 16) {
-                                ForEach(prayers) { prayer in
-                                    let rowLayout = typeSize.isAccessibilitySize
-                                        ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
-                                        : AnyLayout(HStackLayout(spacing: 8))
-                                    rowLayout {
-                                        rowLayout {
-                                            Label {
-                                                Text(prayer.name.title)
-                                            } icon: {
-                                                Image(systemName: prayer.name.symbol)
-                                                    .frame(width: prayerSymbolWidth)
-                                            }
-                                            if !typeSize.isAccessibilitySize {
-                                                Spacer(minLength: 8)
-                                            }
-                                            if prayer.name == next?.name, let next {
-                                                Text(PrayerCountdownFormat(target: next.date, locale: locale).format(now))
-                                                    .font(.caption).monospacedDigit()
-                                                    .padding(.horizontal, 8).padding(.vertical, 4)
-                                                    .background(Color.accentColor.opacity(0.1), in: .capsule)
-                                            }
-                                        }
-                                        prayerTime(prayer.date)
-                                    }
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .foregroundStyle(
-                                        prayer.name == next?.name
-                                            ? Color.accentColor : Color.primary
-                                    )
-                                    .padding(.vertical, 5)
-                                    .accessibilityElement(children: .combine)
-                                    .contentShape(.rect)
-                                    .accessibilityIdentifier("prayer-\(prayer.name.rawValue)")
-                                    .contextMenu { prayerMenu(prayer.name) }
-                                    if prayer.id != prayers.last?.id {
-                                        Divider()
-                                            .gridCellUnsizedAxes(.horizontal)
-                                    }
-                                }
-                            }
                         }
                     } else {
-                        ContentUnavailableView {
-                            Label(
-                                "Prayer Times Unavailable",
-                                systemImage: "clock"
-                            )
-                        } description: {
-                            Text("Set a location to view prayer times.")
-                        } actions: {
-                            NavigationLink {
-                                LocationPicker()
-                            } label: {
-                                Label(
-                                    "Choose a location",
-                                    systemImage: "location"
-                                )
-                            }
-                        }
+                        LocationPrompt(
+                            message: "Allow location access to see prayer times for where you are. Your location stays on this device."
+                        )
                     }
                 }
                 .appTip(.prayers, enabled: !prayers.isEmpty)
@@ -182,27 +110,41 @@ struct TodayView: View {
             .safeAreaInset(edge: .top, spacing: 0) {
                 if sun != nil {
                     // Reserve sky, not a card: the sun stays visible while the prayer list scrolls.
-                    VStack(spacing: 0) {
-                        Text(title(now, engine: engine))
-                            .font(.largeTitle.bold())
-                            .foregroundStyle(.white)
-                            .shadow(color: .black.opacity(0.45), radius: 4, y: 1)
-                            .frame(maxWidth: horizontalSizeClass == .regular && !typeSize.isAccessibilitySize ? 1120 : 760,
-                                   alignment: .leading)
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 6)
-                            .frame(maxWidth: .infinity, alignment: .center)
-                            .accessibilityAddTraits(.isHeader)
-                            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { skyTitleHeight = $0 }
-                        Color.clear.frame(height: skyHeight)
-                            .accessibilityHidden(true)
-                    }
-                    .allowsHitTesting(false)
+                    #if os(macOS)
+                        VStack(spacing: 0) {
+                            // Aligned with the page's content, which widens once it has two columns.
+                            let twoColumns = TodayPage<EmptyView>.usesColumns(width: skyTitleWidth, minimumColumnWidth: minimumColumnWidth,
+                                                                              folded: false, typeSize: typeSize)
+                            Text(title(now, engine: engine))
+                                .font(verticalSizeClass == .compact ? .title.bold() : .largeTitle.bold())
+                                .foregroundStyle(.white)
+                                .shadow(color: .black.opacity(0.45), radius: 4, y: 1)
+                                .frame(maxWidth: TodayPage<EmptyView>.maximumWidth(twoColumns: twoColumns), alignment: .leading)
+                                .padding(.horizontal, 16)
+                                .padding(.vertical, verticalSizeClass == .compact ? 2 : 6)
+                                .frame(maxWidth: .infinity, alignment: .center)
+                                .accessibilityAddTraits(.isHeader)
+                                .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
+                                    skyTitleHeight = size.height
+                                    skyTitleWidth = size.width
+                                }
+                            Color.clear.frame(height: skyHeight)
+                                .accessibilityHidden(true)
+                        }
+                        .allowsHitTesting(false)
+                    #else
+                        Color.clear.frame(height: skyHeight).accessibilityHidden(true).allowsHitTesting(false)
+                    #endif
                 }
             }
             .background {
                 if let sun {
-                    TodaySkyBackground(sun: sun, bandHeight: skyHeight, headerHeight: skyTitleHeight, moon: moon,
+                    #if os(macOS)
+                        let headerHeight = skyTitleHeight
+                    #else
+                        let headerHeight: CGFloat = 0
+                    #endif
+                    TodaySkyBackground(sun: sun, bandHeight: skyHeight, headerHeight: headerHeight, moon: moon,
                                        markers: model.location.map { SolarArcMarker.make(prayers: prayers, now: now, location: $0) } ?? [],
                                        mirrored: (model.location?.latitude ?? 0) < 0)
                 }
@@ -210,31 +152,35 @@ struct TodayView: View {
             #if os(iOS)
             .toolbarBackground(sun == nil ? .automatic : .hidden, for: .navigationBar)
             .toolbarColorScheme(sun == nil ? nil : .dark, for: .navigationBar)
-            #endif
+            .navigationTitle(title(now, engine: engine))
+            .navigationSubtitle(gregorianDate)
+            .navigationBarTitleDisplayMode(sun == nil ? .large : .inline)
+            #else
             .navigationTitle(sun == nil ? title(now, engine: engine) : "")
-            #if os(iOS)
-                .navigationBarTitleDisplayMode(sun == nil ? .large : .inline)
             #endif
-                .task(id: "\(engine.timeZone.identifier)-\(verseDay.month.index)-\(verseDay.day)-\(translationStore.revision)-\(String(describing: model.location))") {
-                    #if DEBUG
-                        dailyAyah = ProcessInfo.processInfo.arguments.contains("--marketing-capture")
-                            ? (ProcessInfo.processInfo.arguments.contains("--screenshot-verse")
-                                ? (try? QuranDatabase().verse(surah: 94, number: 6)) : exampleAyah) : ContentLibrary().verse(on: verseDay)
-                    #else
-                        dailyAyah = ContentLibrary().verse(on: verseDay)
-                    #endif
-                    guard referenceDate == nil,
-                          let boundary = versePrayerSettings.dailyVerseTimelineDates(from: now, engine: engine).dropFirst().first else { return }
-                    let midnight = engine.addingDays(1, to: engine.gregorian.startOfDay(for: now))
-                    do {
-                        if midnight < boundary {
-                            try await Task.sleep(for: .seconds(max(0, midnight.timeIntervalSinceNow)))
-                            refreshedAt = .now
-                        }
-                        try await Task.sleep(for: .seconds(max(0, boundary.timeIntervalSinceNow)))
+            .task(id: "\(engine.timeZone.identifier)-\(verseDay.month.index)-\(verseDay.day)-\(translationStore.revision)-\(String(describing: model.location))") {
+                #if DEBUG
+                    if ProcessInfo.processInfo.arguments.contains("--marketing-capture") {
+                        dailyAyah = ProcessInfo.processInfo.arguments.contains("--screenshot-verse")
+                            ? (try? QuranDatabase().verse(surah: 94, number: 6)) : exampleAyah
+                    } else {
+                        await loadDailyAyah(on: verseDay)
+                    }
+                #else
+                    await loadDailyAyah(on: verseDay)
+                #endif
+                guard referenceDate == nil,
+                      let boundary = versePrayerSettings.dailyVerseTimelineDates(from: now, engine: engine).dropFirst().first else { return }
+                let midnight = engine.addingDays(1, to: engine.gregorian.startOfDay(for: now))
+                do {
+                    if midnight < boundary {
+                        try await Task.sleep(for: .seconds(max(0, midnight.timeIntervalSinceNow)))
                         refreshedAt = .now
-                    } catch {}
-                }
+                    }
+                    try await Task.sleep(for: .seconds(max(0, boundary.timeIntervalSinceNow)))
+                    refreshedAt = .now
+                } catch {}
+            }
         }
         .task(id: "\(scenePhase)-\(String(describing: model.location))") {
             guard scenePhase == .active else { return }
@@ -250,34 +196,39 @@ struct TodayView: View {
         }
     }
 
+    /// Reading the daily verses opens the Quran and translation databases, so it happens off the main actor.
+    private func loadDailyAyah(on day: ResolvedDay) async {
+        let ayah = await Self.dailyAyah(on: day)
+        if !Task.isCancelled {
+            dailyAyah = ayah
+        }
+    }
+
+    @concurrent private nonisolated static func dailyAyah(on day: ResolvedDay) async -> Ayah? {
+        ContentLibrary().verse(on: day)
+    }
+
     #if DEBUG
         /// Display-linked updates keep marketing animation continuous in Simulator.
         private var timelineSchedule: AnimationTimelineSchedule {
             .animation(minimumInterval: captureClock?.isAnimated == true ? 1.0 / 30 : 60)
         }
     #else
-        private var timelineSchedule: PeriodicTimelineSchedule {
-            .periodic(from: .now, by: 60)
+        /// On the minute, so a prayer becomes current and its countdown steps exactly when the clock changes.
+        private var timelineSchedule: EveryMinuteTimelineSchedule {
+            .everyMinute
         }
     #endif
 
-    /// `padded` reserves a leading digit's width so list rows align; centred cards don't need it.
-    private func prayerTime(_ date: Date, padded: Bool = true) -> some View {
+    private func prayerTime(_ date: Date) -> some View {
         let style = Date.FormatStyle.dateTime.locale(locale).inZone(model.zone)
         let time = date.formatted(style.hour(.defaultDigits(amPM: .omitted)).minute())
-        let digits = time.filter(\.isWholeNumber)
-        var displayTime = AttributedString(time)
-        if padded, digits.count == 3, let digit = digits.first {
-            // An invisible localized digit reserves the exact width in either writing direction.
-            var padding = AttributedString(String(digit))
-            padding.foregroundColor = .clear
-            displayTime.insert(padding, at: displayTime.startIndex)
-        }
-        return Text(displayTime)
+        return Text(verbatim: time)
             .font(.title3.weight(.medium))
             .monospacedDigit()
             .fixedSize(horizontal: true, vertical: false)
-            .accessibilityLabel(Text(date, format: style.hour().minute()))
+            // SwiftUI's date Text can override the device location's zone with the environment zone.
+            .accessibilityLabel(Text(verbatim: date.formatted(style.hour().minute())))
     }
 
     @ViewBuilder private func prayerMenu(_ name: PrayerName) -> some View {
@@ -300,8 +251,7 @@ struct TodayView: View {
         }
     }
 
-    /// One equal-width column in the horizontal layout. `next` is set only on the upcoming prayer's column,
-    /// which is tinted and shows its countdown, like the upcoming row in the list.
+    /// Only the upcoming prayer is tinted and shows a countdown.
     private func prayerCard(_ prayer: PrayerMoment, next: PrayerMoment?, now: Date) -> some View {
         let isNext = next != nil
         let countdown = next.map { PrayerCountdownFormat(target: $0.date, locale: locale).format(now) }
@@ -313,7 +263,7 @@ struct TodayView: View {
                 .font(.caption.weight(isNext ? .semibold : .regular))
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
-            prayerTime(prayer.date, padded: false)
+            prayerTime(prayer.date)
                 .fontWeight(isNext ? .semibold : .medium)
             // Other columns reserve the countdown's height so every column matches.
             Text(countdown ?? " ")
@@ -345,8 +295,9 @@ struct TodayView: View {
         return referenceDate ?? max(date, refreshedAt)
     }
 
+    /// iPhone landscape keeps a thin band of sky so the cards, not the header, fill the short screen.
     private var skyHeight: CGFloat {
-        verticalSizeClass == .compact ? 96 : 148
+        verticalSizeClass == .compact ? 56 : 148
     }
 
     private func title(_ date: Date, engine: CalendarEngine) -> String {
@@ -360,7 +311,7 @@ struct TodayView: View {
     }
 }
 
-/// A sideways-scrolling row of prayer columns, divided like the list's rows, that keeps the upcoming prayer in view.
+/// A sideways-scrolling row of prayer columns that keeps the upcoming prayer in view.
 private struct HorizontalPrayerTimes<Card: View>: View {
     let prayers: [PrayerMoment]
     let next: PrayerName?
@@ -448,6 +399,8 @@ struct UpcomingEventCard: View {
         let formatter = RelativeDateTimeFormatter()
         formatter.locale = locale
         formatter.dateTimeStyle = .named
+        // It heads the card, so "Today" rather than the mid-sentence "today", matching "Tonight".
+        formatter.formattingContext = .beginningOfSentence
         return formatter.localizedString(from: DateComponents(day: days))
     }
 }
@@ -457,13 +410,11 @@ struct UpcomingEventCard: View {
         let date: String
         @State private var model: AppModel
 
-        init(date: String, horizontal: Bool = false) {
+        init(date: String) {
             self.date = date
-            // Separate suites so the layout choice doesn't leak into the other previews.
-            let defaults = UserDefaults(suiteName: horizontal ? "Muntathir.SkyPreview.horizontal" : "Muntathir.SkyPreview")!
+            let defaults = UserDefaults(suiteName: "Muntathir.SkyPreview")!
             let model = AppModel(defaults: defaults, cloud: nil)
-            model.select(SavedLocation(latitude: 21.4225, longitude: 39.8262, name: "Mecca", countryCode: "SA", timeZoneID: "Asia/Riyadh"))
-            model.update { $0.horizontalPrayerTimes = horizontal }
+            model.applyLive(SavedLocation(latitude: 21.4225, longitude: 39.8262, countryCode: "SA", timeZoneID: "Asia/Riyadh"))
             _model = State(initialValue: model)
         }
 
@@ -477,7 +428,7 @@ struct UpcomingEventCard: View {
     #Preview("Today — sunrise") { TodaySkyPreview(date: "2026-10-21T03:19:00Z") }
     #Preview("Today — noon") { TodaySkyPreview(date: "2026-10-21T09:05:00Z") }
     #Preview("Today — sunset") { TodaySkyPreview(date: "2026-10-21T14:52:00Z") }
-    #Preview("Today — horizontal, evening") { TodaySkyPreview(date: "2026-10-21T15:40:00Z", horizontal: true) }
+    #Preview("Today — evening") { TodaySkyPreview(date: "2026-10-21T15:40:00Z") }
     #Preview("Today — twilight, dark Arabic") {
         TodaySkyPreview(date: "2026-10-21T15:25:00Z")
             .preferredColorScheme(.dark)
@@ -490,3 +441,33 @@ struct UpcomingEventCard: View {
             .environment(\.dynamicTypeSize, .accessibility2)
     }
 #endif
+
+/// Today's empty prayer card: asks for the device location in place, so prayer times appear without
+/// leaving Today.
+private struct LocationPrompt: View {
+    var message: LocalizedStringKey
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        let service = model.locationService
+        ContentUnavailableView {
+            Label("Prayer Times Unavailable", systemImage: "clock")
+        } description: {
+            Text(message)
+        } actions: {
+            Button {
+                service.locate()
+            } label: {
+                if service.isLocating {
+                    ProgressView()
+                } else {
+                    Label("Use device location", systemImage: "location")
+                }
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(service.isLocating)
+            .accessibilityIdentifier("use-device-location")
+            LocationFeedback(service: service)
+        }
+    }
+}

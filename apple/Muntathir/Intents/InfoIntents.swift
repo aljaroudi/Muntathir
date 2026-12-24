@@ -114,8 +114,11 @@ struct DailyAyahIntent: AppIntent {
             throw MuntathirIntentError.notFound
         }
         let entity = AyahEntity(ayah)
+        let language = QuranTranslation.catalog.first { ayah.translations[$0.id] != nil }?.language
+        let translationRightToLeft = language.map { Locale(identifier: $0).language.characterDirection == .rightToLeft } ?? false
         return .result(value: entity, dialog: "\(entity.reference)") {
-            AyahSnippet(text: entity.text, translation: entity.translation, reference: entity.reference)
+            AyahSnippet(text: entity.text, translation: entity.translation, translationRightToLeft: translationRightToLeft,
+                        reference: entity.reference)
         }
     }
 }
@@ -144,17 +147,23 @@ private struct PrayerSnippet: View {
 private struct AyahSnippet: View {
     let text: String
     let translation: String?
+    /// Urdu and Farsi translations read right to left, whatever the app's language.
+    var translationRightToLeft = false
     let reference: String
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
+            // Each text takes its own direction outermost, so leading is its reading edge in any app language.
             Text(text)
                 .font(.title3)
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .environment(\.layoutDirection, .rightToLeft)
-                .frame(maxWidth: .infinity, alignment: .trailing)
-                .multilineTextAlignment(.trailing)
             if let translation {
                 Text(translation).font(.callout)
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .environment(\.layoutDirection, translationRightToLeft ? .rightToLeft : .leftToRight)
             }
             Text(reference).font(.caption).foregroundStyle(.secondary)
         }

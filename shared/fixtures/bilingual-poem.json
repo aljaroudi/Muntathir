@@ -1,0 +1,122 @@
+{
+  "id": "reader-fixture",
+  "title": "Two voices",
+  "authors": [
+    "First poet",
+    "Second poet"
+  ],
+  "reciters": [
+    {
+      "name": "First reciter",
+      "url": "https://example.com/recording.mp3"
+    },
+    {
+      "name": "Second reciter"
+    }
+  ],
+  "subjectIDs": [
+    "ali"
+  ],
+  "people": [
+    {
+      "id": "ali",
+      "figureID": "ali-ibn-abi-talib"
+    },
+    {
+      "id": "traveller",
+      "name": "The traveller"
+    }
+  ],
+  "editions": [
+    {
+      "language": "ar",
+      "source": "Test fixture",
+      "translator": "",
+      "description": "قصيدة للاختبار.",
+      "runs": [
+        {
+          "text": "نُورٌ\n\n"
+        },
+        {
+          "text": "نُورٌ",
+          "noteIDs": [
+            "word",
+            "image"
+          ]
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "عَلِيّ",
+          "noteIDs": [
+            "name"
+          ]
+        }
+      ],
+      "notes": {
+        "word": {
+          "kind": "meaning",
+          "body": "ضياء"
+        },
+        "image": {
+          "kind": "general",
+          "body": "تكرار"
+        },
+        "name": {
+          "kind": "person",
+          "personIDs": ["ali"],
+          "body": "اسم الشخص المذكور."
+        }
+      }
+    },
+    {
+      "language": "en",
+      "source": "Test fixture",
+      "translator": "Fixture translator",
+      "runs": [
+        {
+          "text": "Light\n\n"
+        },
+        {
+          "text": "Light for ",
+          "speakerID": "ali",
+          "addresseeID": "traveller"
+        },
+        {
+          "text": "Ali",
+          "noteIDs": [
+            "ali"
+          ],
+          "speakerID": "ali",
+          "addresseeID": "traveller"
+        },
+        {
+          "text": " and ",
+          "speakerID": "ali",
+          "addresseeID": "traveller"
+        },
+        {
+          "text": "the traveller",
+          "noteIDs": [
+            "traveller"
+          ],
+          "speakerID": "ali",
+          "addresseeID": "traveller"
+        }
+      ],
+      "notes": {
+        "ali": {
+          "kind": "person",
+          "personIDs": ["ali"],
+          "body": "Named in both editions."
+        },
+        "traveller": {
+          "kind": "person",
+          "personIDs": ["traveller"],
+          "body": "An unnamed visitor."
+        }
+      }
+    }
+  ]
+}

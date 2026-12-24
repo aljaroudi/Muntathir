@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "poem.schema.json",
+  "title": "Annotated poem",
+  "description": "One *.poem.json file. The literature editor also checks what a schema can't: note and person references, speaker parts on whole lines, addressees only on speaker parts, and verified Figures.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "authors", "people", "editions"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-zA-Z0-9_-]+$" },
+    "title": { "type": "string" },
+    "authors": { "type": "array", "items": { "$ref": "#/$defs/filled" } },
+    "reciters": {
+      "description": "Who recited the poem, with an optional link to the recording.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": { "$ref": "#/$defs/filled" },
+          "url": { "type": "string", "pattern": "^https?://" }
+        }
+      }
+    },
+    "subjectIDs": {
+      "description": "Who the poem is about: ids in people.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/filled" }
+    },
+    "people": {
+      "description": "Everyone the poem's notes, speaker parts, addressees and subjects refer to.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id"],
+        "properties": {
+          "id": { "$ref": "#/$defs/filled" },
+          "name": { "$ref": "#/$defs/filled" },
+          "figureID": { "$ref": "#/$defs/filled", "description": "An id in shared/figures/figures.json." }
+        },
+        "anyOf": [{ "required": ["name"] }, { "required": ["figureID"] }]
+      }
+    },
+    "editions": {
+      "description": "The original first, then translations.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/edition" }
+    }
+  },
+  "$defs": {
+    "filled": { "type": "string", "pattern": "\\S" },
+    "edition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["language", "source", "translator", "runs", "notes"],
+      "properties": {
+        "language": { "type": "string", "description": "A BCP 47 language tag." },
+        "source": { "type": "string" },
+        "translator": { "type": "string" },
+        "description": {
+          "type": "string",
+          "description": "What the poem is about and why it matters, in this edition's language."
+        },
+        "runs": {
+          "description": "The text, split where notes and speaker parts start and end.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text"],
+            "properties": {
+              "text": { "type": "string" },
+              "noteIDs": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/filled" } },
+              "speakerID": {
+                "type": "string",
+                "description": "The person (in people) whose voice (لسان الحال) this run is in."
+              },
+              "addresseeID": {
+                "type": "string",
+                "description": "The person (in people) the speaker addresses in this part. Only with speakerID."
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/note" }
+        }
+      }
+    },
+    "note": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "body"],
+      "properties": {
+        "kind": { "enum": ["general", "meaning", "person"] },
+        "body": { "type": "string" },
+        "personIDs": {
+          "description": "Who a person note is about: ids in people.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string" }
+        }
+      },
+      "if": { "properties": { "kind": { "const": "person" } } },
+      "then": { "required": ["personIDs"] },
+      "else": { "properties": { "body": { "$ref": "#/$defs/filled" }, "personIDs": false } }
+    }
+  }
+}

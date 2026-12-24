@@ -1,0 +1,353 @@
+{
+  "id": "hal-nawh-ya-zahra",
+  "title": "هالنوح يا زهراء",
+  "authors": [
+    "علي بن فايز"
+  ],
+  "subjectIDs": [
+    "husayn-ibn-ali",
+    "fatima-al-zahra"
+  ],
+  "people": [
+    {
+      "id": "fatima-al-zahra",
+      "figureID": "fatima-al-zahra"
+    },
+    {
+      "id": "husayn-ibn-ali",
+      "figureID": "husayn-ibn-ali"
+    },
+    {
+      "id": "hasan-ibn-ali",
+      "figureID": "hasan-ibn-ali"
+    },
+    {
+      "id": "ali-ibn-abi-talib",
+      "figureID": "ali-ibn-abi-talib"
+    },
+    {
+      "id": "ibn-muljam",
+      "name": "ابن ملجم"
+    }
+  ],
+  "editions": [
+    {
+      "language": "ar",
+      "source": "لطمية على لسان الزهراء، للشاعر ملا علي بن فايز، من إصدار كليم الحسين ١٤٢٨هـ؛ عن قناة القصائد المكتوبة. لم أجد شاهداً مكتوباً ثانياً كاملاً.",
+      "translator": "",
+      "runs": [
+        {
+          "text": "هالنوح يا ",
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "زهراء",
+          "noteIDs": [
+            "zahra"
+          ],
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": " على منهو تنوحين\n",
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "نوحچ",
+          "noteIDs": [
+            "ch"
+          ],
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": " على ",
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "المسموم",
+          "noteIDs": [
+            "masmum"
+          ],
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": " لو نوحچ على ",
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "حسين",
+          "noteIDs": [
+            "husayn"
+          ],
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "\n\nحنت او نادت والدمع بالخد بادي\nان تسئلوني يا خلگ كلهم أولادي\nلكن مصاب ",
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "حسين",
+          "noteIDs": [
+            "acdf48dc-9720-49fa-bb9a-c3686e37488e"
+          ],
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": " ساطي في افادي\nكل العزا والنوح والصيحة على ",
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "حسين",
+          "noteIDs": [
+            "14734937-e938-4100-b0d9-c5087ed4b2a2"
+          ],
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "\n\nابچي على أولادي فنوا بالسيف والسم\nوابچي على ",
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "بوهم",
+          "noteIDs": [
+            "abu"
+          ],
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": " قتيلٍ ل",
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "ابن ملجم",
+          "noteIDs": [
+            "muljam"
+          ],
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "\nوإن چان بالله تسألوني يا هو أعظم\nكل المصايب هونتها مصيبة ",
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "حسين",
+          "noteIDs": [
+            "08705765-c364-4695-8504-dda544cbdedd"
+          ],
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "\n\nدهري رماني بالرزايا بكل غالي\nوشتّت أولادي عن يميني وعن شمالي\nماشوف ساعة فارغ من النوح بالي\nوأعظم عليّ ",
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "لي نعى",
+          "noteIDs": [
+            "015623dc-77cb-49d1-a454-86c14a6d4e15"
+          ],
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": " الناعي على ",
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "حسين",
+          "noteIDs": [
+            "2d656083-4511-44b6-89e6-eb124208d43a"
+          ],
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "\n\nأبچي على أولادي ذبايح يوم عاشور\nوأنا نصبت العزاء ليهم وسط الگبور\nونسيت ضلعي اللي ",
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "بصير",
+          "noteIDs": [
+            "ca8a2a63-6839-4d87-b2f0-cf967404658d"
+          ],
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": " الباب مسكور\nكل العزاء والنوح والضجة على ",
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "حسين",
+          "noteIDs": [
+            "26e1f3d7-a978-40e3-9866-346ba8afebf3"
+          ],
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "\n\nفرگت يا دهر الخنا بحصة الأمجاد\nطيبة حوت الآباء وبارض الطف الأولاد\nبأرض الغري منهم و",
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "سامراء",
+          "noteIDs": [
+            "4b988e85-db13-4b72-95a1-6cde240c2dfa"
+          ],
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": " و",
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "بغداد",
+          "noteIDs": [
+            "eb875b12-891a-4d6c-b442-5c53b2088600"
+          ],
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "\nكل المصايب هونتها مصيبة ",
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "حسين",
+          "noteIDs": [
+            "b31601f4-be58-46c5-b8ff-2db51b231883"
+          ],
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "\n\nلا تحسبوني للرضا في طوس ما جيت\nولا إلى بغداد ما رحت و تعنيت\nكلهم عليهم نوحت والجيب شگيت\nوأعظم عليه لي ذكرت مصيبة ",
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "حسين",
+          "noteIDs": [
+            "cb19ca5f-7348-4ec9-9454-bb94b7c704d7"
+          ],
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "\n\nمادري شجنيتوا في دهركم يا أهل البيت\nحتى رماكم في البلا وي ذي التشتيت\nوشلك عليهم يادهر حتى استوفيت\nكل المصايب هونتها مصيبة ",
+          "speakerID": "fatima-al-zahra"
+        },
+        {
+          "text": "حسين",
+          "noteIDs": [
+            "ea1e276f-f886-4fcc-8faa-c21acce8dac8"
+          ],
+          "speakerID": "fatima-al-zahra"
+        }
+      ],
+      "notes": {
+        "zahra": {
+          "kind": "person",
+          "body": "فاطمة الزهراء، المتكلمة.",
+          "personIDs": [
+            "fatima-al-zahra"
+          ]
+        },
+        "husayn": {
+          "kind": "person",
+          "body": "الإمام الحسين. النوح الأعظم عليه.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        },
+        "masmum": {
+          "kind": "person",
+          "body": "المسموم: الإمام الحسن بن علي.",
+          "personIDs": [
+            "hasan-ibn-ali"
+          ]
+        },
+        "abu": {
+          "kind": "person",
+          "body": "أبوهم: الإمام علي، قتيل ابن ملجم.",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
+        },
+        "muljam": {
+          "kind": "person",
+          "body": "عبد الرحمن بن ملجم، قاتل أمير المؤمنين",
+          "personIDs": [
+            "ibn-muljam"
+          ]
+        },
+        "ch": {
+          "kind": "meaning",
+          "body": "كاف الخطاب للمؤنث: نوحكِ."
+        },
+        "acdf48dc-9720-49fa-bb9a-c3686e37488e": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        },
+        "14734937-e938-4100-b0d9-c5087ed4b2a2": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        },
+        "08705765-c364-4695-8504-dda544cbdedd": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        },
+        "015623dc-77cb-49d1-a454-86c14a6d4e15": {
+          "kind": "meaning",
+          "body": "إذا نعى أو حينما ينعى"
+        },
+        "2d656083-4511-44b6-89e6-eb124208d43a": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        },
+        "ca8a2a63-6839-4d87-b2f0-cf967404658d": {
+          "kind": "meaning",
+          "body": "بصير: المقصود به صائر الباب أو مفصلته ومحوره الذي يدور عليه، ويُعنى به هنا جانب الباب أو ما خلفه عند ردّه"
+        },
+        "26e1f3d7-a978-40e3-9866-346ba8afebf3": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        },
+        "b31601f4-be58-46c5-b8ff-2db51b231883": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        },
+        "4b988e85-db13-4b72-95a1-6cde240c2dfa": {
+          "kind": "meaning",
+          "body": "سامراء: مدينة في العراق، والمقصود بها مرقد الإمامين علي الهادي والحسن العسكري المدفونين فيها"
+        },
+        "eb875b12-891a-4d6c-b442-5c53b2088600": {
+          "kind": "meaning",
+          "body": "المراد بها هنا الكاظمية في بغداد حيث مرقد الإمامين موسى الكاظم ومحمد الجواد المدفونين فيها"
+        },
+        "cb19ca5f-7348-4ec9-9454-bb94b7c704d7": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        },
+        "ea1e276f-f886-4fcc-8faa-c21acce8dac8": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -209,3 +209,53 @@ import SwiftData
 }
 
 enum QuranUserStoreError: Error { case unavailable, invalidHighlight, invalidBookmark }
+
+extension ReadingHighlight {
+    func migratedNahj(to key: String, blocks: [String: String]) -> Self {
+        var result = self
+        result.source = key
+        guard let block else { return result }
+        // An old offset can still match a different occurrence after a merge.
+        let text = blocks[block] ?? ""
+        let moved = ranges.compactMap { range -> HighlightRange? in
+            guard !range.quote.isEmpty, let first = text.range(of: range.quote),
+                  first == text.range(of: range.quote, options: .backwards) else { return nil }
+            return HighlightRange(NSRange(first, in: text), in: text)
+        }
+        if moved.count == ranges.count {
+            result.ranges = moved
+        } else {
+            result.block = "legacy:" + block
+        }
+        return result
+    }
+}
+
+extension QuranUserStore {
+    var legacyNahjKeys: Set<String> {
+        let keys = highlights.filter(\.isHadith).map(\.source) + bookmarks.filter(\.isHadith).map(\.source)
+        return Set(keys.filter { HadithSource(key: $0)?.isLegacyNahj == true })
+    }
+
+    func migrateNahj(using reader: HadithReader) async throws {
+        for key in legacyNahjKeys.sorted() {
+            guard let source = HadithSource(key: key),
+                  let narration = try await reader.revisedNarration(source),
+                  let target = narration.source else { continue }
+            try Task.checkCancellation()
+            let saved = highlights(for: key, isHadith: true)
+            if !saved.isEmpty {
+                let blocks = narration.highlightBlocks
+                try save(saved.map { $0.migratedNahj(to: target.key, blocks: blocks) })
+            }
+            if let old = bookmark(for: key, isHadith: true) {
+                // Write the destination first so a retry after interruption only needs to remove the old key.
+                if bookmark(for: target.key, isHadith: true) == nil {
+                    try save(ReadingBookmark(source: target.key, isHadith: true, excerpt: old.excerpt,
+                                             reference: old.reference, createdAt: old.createdAt))
+                }
+                try delete(old)
+            }
+        }
+    }
+}

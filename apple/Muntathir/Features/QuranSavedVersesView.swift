@@ -9,6 +9,8 @@ struct QuranSavedVersesView: View {
     @State private var loading = true
     @State private var failed = false
     @State private var retry = 0
+    /// The request the shown verses answer.
+    @State private var loaded: Request?
 
     private struct Request: Equatable {
         let ids: [String]
@@ -29,6 +31,7 @@ struct QuranSavedVersesView: View {
     }
 
     var body: some View {
+        let request = Request(ids: savedIDs, retry: retry, translationRevision: translationStore.revision)
         SavedList(highlights: highlights, bookmarks: bookmarks, canOpen: { entry in
             verses.contains { ayah in ayah.id == entry.source && surahs.contains(where: { $0.id == ayah.surah }) }
         }, available: { highlight in
@@ -66,17 +69,25 @@ struct QuranSavedVersesView: View {
             }
         }
         .navigationTitle("Saved")
-        .task(id: Request(ids: savedIDs, retry: retry, translationRevision: translationStore.revision)) { await load() }
+        .task(id: request) {
+            await load(request)
+        }
     }
 
-    private func load() async {
-        loading = true
+    private func load(_ request: Request) async {
+        // Runs again whenever Saved reappears, such as returning from a verse; only a change needs a reload.
+        guard failed || request != loaded else { return }
+        // After the first load, refresh in place, so the list and VoiceOver's place in it stay put.
+        if loaded == nil {
+            loading = true
+        }
         failed = false
         do {
-            let loaded = try await reader.verses(references: savedIDs)
+            let found = try await reader.verses(references: request.ids)
             try Task.checkCancellation()
-            verses = loaded
+            verses = found
             loading = false
+            loaded = request
         } catch is CancellationError {
         } catch {
             guard !Task.isCancelled else { return }

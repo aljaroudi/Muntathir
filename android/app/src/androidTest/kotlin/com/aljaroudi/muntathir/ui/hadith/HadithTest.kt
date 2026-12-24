@@ -28,6 +28,8 @@ import com.aljaroudi.muntathir.data.user.UserDataModule
 import com.aljaroudi.muntathir.data.user.UserDatabase
 import com.aljaroudi.muntathir.location.DeviceLocator
 import com.aljaroudi.muntathir.location.LocationModule
+import com.aljaroudi.muntathir.search.SearchModule
+import com.aljaroudi.muntathir.search.SmartSearch
 import dagger.hilt.android.testing.BindValue
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
@@ -46,7 +48,13 @@ import javax.inject.Inject
 
 /** Swift `HadithUITests`: download, browse a book, read and bookmark a narration, and search. */
 @HiltAndroidTest
-@UninstallModules(StorageModule::class, LocationModule::class, UserDataModule::class, AssetPackModule::class)
+@UninstallModules(
+    StorageModule::class,
+    LocationModule::class,
+    UserDataModule::class,
+    AssetPackModule::class,
+    SearchModule::class,
+)
 class HadithTest {
     private val hilt = HiltAndroidRule(this)
     private val compose = createAndroidComposeRule<MainActivity>()
@@ -68,6 +76,10 @@ class HadithTest {
 
     @BindValue @JvmField
     val locator: DeviceLocator = FakeLocator()
+
+    // These assertions use the local fixture's IDs. SmartSearchTest covers remote rankings.
+    @BindValue @JvmField
+    val smartSearch = SmartSearch(null)
 
     private val database = UserDatabase.inMemory(context)
 

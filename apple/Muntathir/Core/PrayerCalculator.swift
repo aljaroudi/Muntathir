@@ -4,7 +4,6 @@ import Foundation
 struct SavedLocation: Codable, Hashable, Sendable {
     var latitude: Double
     var longitude: Double
-    var name: String
     var countryCode: String
     var timeZoneID: String
     var timeZone: TimeZone {
@@ -16,7 +15,7 @@ struct SavedLocation: Codable, Hashable, Sendable {
     }
 
     var isValid: Bool {
-        hasValidCoordinates && TimeZone(identifier: timeZoneID) != nil && !name.isEmpty
+        hasValidCoordinates && TimeZone(identifier: timeZoneID) != nil
     }
 }
 

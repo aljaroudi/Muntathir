@@ -55,14 +55,18 @@ import com.aljaroudi.muntathir.core.highlight.QuranUserStore
 import com.aljaroudi.muntathir.core.highlight.ReadingBookmark
 import com.aljaroudi.muntathir.core.highlight.ReadingHighlight
 import com.aljaroudi.muntathir.core.highlight.SavedEntry
+import com.aljaroudi.muntathir.core.text.HadithLayout
 import com.aljaroudi.muntathir.core.text.HadithText
+import com.aljaroudi.muntathir.core.text.QuranSearchText
 import com.aljaroudi.muntathir.core.text.SearchArea
+import com.aljaroudi.muntathir.core.text.StyledText
 import com.aljaroudi.muntathir.data.ReadingSettings
 import com.aljaroudi.muntathir.data.SearchHistoryStore
 import com.aljaroudi.muntathir.data.library.ContentLibraries
 import com.aljaroudi.muntathir.ui.components.EmptyState
 import com.aljaroudi.muntathir.ui.components.Formats
 import com.aljaroudi.muntathir.ui.components.LoadingState
+import com.aljaroudi.muntathir.ui.components.PinnedSearchLayout
 import com.aljaroudi.muntathir.ui.components.ScreenScaffold
 import com.aljaroudi.muntathir.ui.components.SearchField
 import com.aljaroudi.muntathir.ui.components.SectionHeader
@@ -72,7 +76,7 @@ import com.aljaroudi.muntathir.ui.navigation.HadithSavedRoute
 import com.aljaroudi.muntathir.ui.reader.HighlightDraft
 import com.aljaroudi.muntathir.ui.reader.HighlightEditorSheet
 import com.aljaroudi.muntathir.ui.reader.highlightSwatch
-import com.aljaroudi.muntathir.ui.reader.readingDisplay
+import com.aljaroudi.muntathir.ui.reader.toAnnotatedString
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -274,89 +278,99 @@ fun HadithSavedScreen(
                                 emptyMap(),
                             )
                         }
-                    LazyColumn(Modifier.fillMaxSize().testTag("saved-list"), contentPadding = padding) {
-                        item(key = "kind") {
-                            SingleChoiceSegmentedButtonRow(
-                                Modifier.fillMaxWidth().padding(horizontal = 16.dp).testTag("saved-kind"),
-                            ) {
-                                for ((index, label) in listOf(R.string.highlights, R.string.bookmarks).withIndex()) {
-                                    SegmentedButton(
-                                        selected = showingBookmarks == (index == 1),
-                                        onClick = { viewModel.showingBookmarks.value = index == 1 },
-                                        shape = SegmentedButtonDefaults.itemShape(index, 2),
-                                    ) { Text(stringResource(label)) }
-                                }
+                    PinnedSearchLayout(padding, header = {
+                        SingleChoiceSegmentedButtonRow(
+                            Modifier.fillMaxWidth().padding(horizontal = 16.dp).testTag("saved-kind"),
+                        ) {
+                            for ((index, label) in listOf(R.string.highlights, R.string.bookmarks).withIndex()) {
+                                SegmentedButton(
+                                    selected = showingBookmarks == (index == 1),
+                                    onClick = { viewModel.showingBookmarks.value = index == 1 },
+                                    shape = SegmentedButtonDefaults.itemShape(index, 2),
+                                ) { Text(stringResource(label)) }
                             }
                         }
-                        item(key = "search") {
-                            SearchField(
-                                query = query,
-                                onQuery = { viewModel.query.value = it },
-                                onSubmit = viewModel::record,
-                                placeholder = stringResource(searchHint),
-                            )
-                        }
-                        when {
-                            entries.isEmpty() -> {
-                                item(key = "empty") {
-                                    EmptyState(
-                                        stringResource(empty),
-                                        message =
-                                            stringResource(
-                                                if (showingBookmarks) {
-                                                    R.string.use_bookmark_in_a_verse_or_narration_s_actions_t
-                                                } else {
-                                                    R.string.select_text_to_highlight_it
-                                                },
-                                            ),
-                                    )
+                        SearchField(
+                            query = query,
+                            onQuery = { viewModel.query.value = it },
+                            onSubmit = viewModel::record,
+                            placeholder = stringResource(searchHint),
+                        )
+                    }) { insets ->
+                        LazyColumn(Modifier.fillMaxSize().testTag("saved-list"), contentPadding = insets) {
+                            when {
+                                entries.isEmpty() -> {
+                                    item(key = "empty") {
+                                        EmptyState(
+                                            stringResource(empty),
+                                            message =
+                                                stringResource(
+                                                    if (showingBookmarks) {
+                                                        R.string.use_bookmark_in_a_verse_or_narration_s_actions_t
+                                                    } else {
+                                                        R.string.select_text_to_highlight_it
+                                                    },
+                                                ),
+                                        )
+                                    }
                                 }
-                            }
 
-                            sections.isEmpty() -> {
-                                item(key = "no-matches") { EmptyState(stringResource(R.string.no_results)) }
-                            }
+                                sections.isEmpty() -> {
+                                    item(key = "no-matches") { EmptyState(stringResource(R.string.no_results)) }
+                                }
 
-                            else -> {
-                                for (section in sections) {
-                                    if (byDate || query.isNotBlank()) {
-                                        item(key = "header-${section.id}") {
-                                            SectionHeader(
-                                                if (query.isNotBlank()) {
-                                                    val related = section.id == "related"
-                                                    stringResource(
-                                                        if (related) R.string.related_matches else R.string.matches,
-                                                    )
-                                                } else {
-                                                    Formats.date(section.date!!, "yMMMMd", locale)
+                                else -> {
+                                    for (section in sections) {
+                                        if (byDate || query.isNotBlank()) {
+                                            item(key = "header-${section.id}") {
+                                                SectionHeader(
+                                                    if (query.isNotBlank()) {
+                                                        val related = section.id == "related"
+                                                        stringResource(
+                                                            if (related) R.string.related_matches else R.string.matches,
+                                                        )
+                                                    } else {
+                                                        Formats.date(section.date!!, "yMMMMd", locale)
+                                                    },
+                                                )
+                                            }
+                                        }
+                                        items(section.entries, key = { it.id }) { entry ->
+                                            val id = loaded.ids[entry.source]
+                                            SavedNarrationRow(
+                                                entry = entry,
+                                                preview =
+                                                    remember(entry.excerpt, query, supplications) {
+                                                        if (entry.bookmark != null && !supplications) {
+                                                            HadithLayout.preview(
+                                                                entry.excerpt,
+                                                                QuranSearchText.queryTerms(query),
+                                                            )
+                                                        } else {
+                                                            entry.excerpt
+                                                        }
+                                                    },
+                                                available =
+                                                    id != null &&
+                                                        entry.highlight.let { it == null || it.id in loaded.available },
+                                                onOpen = {
+                                                    viewModel.record()
+                                                    if (id != null) {
+                                                        onOpen(
+                                                            HadithDetailRoute(
+                                                                id,
+                                                                highlight = entry.highlight?.id,
+                                                                supplication = supplications,
+                                                            ),
+                                                        )
+                                                    } else {
+                                                        entry.highlight?.let(viewModel::edit)
+                                                    }
                                                 },
+                                                onEdit = { entry.highlight?.let(viewModel::edit) },
+                                                onRemove = { entry.bookmark?.let(viewModel::remove) },
                                             )
                                         }
-                                    }
-                                    items(section.entries, key = { it.id }) { entry ->
-                                        val id = loaded.ids[entry.source]
-                                        SavedNarrationRow(
-                                            entry = entry,
-                                            available =
-                                                id != null &&
-                                                    entry.highlight.let { it == null || it.id in loaded.available },
-                                            onOpen = {
-                                                viewModel.record()
-                                                if (id != null) {
-                                                    onOpen(
-                                                        HadithDetailRoute(
-                                                            id,
-                                                            highlight = entry.highlight?.id,
-                                                            supplication = supplications,
-                                                        ),
-                                                    )
-                                                } else {
-                                                    entry.highlight?.let(viewModel::edit)
-                                                }
-                                            },
-                                            onEdit = { entry.highlight?.let(viewModel::edit) },
-                                            onRemove = { entry.bookmark?.let(viewModel::remove) },
-                                        )
                                     }
                                 }
                             }
@@ -388,6 +402,7 @@ private fun savedEntries(
 @Composable
 private fun SavedNarrationRow(
     entry: SavedEntry,
+    preview: String,
     available: Boolean,
     onOpen: () -> Unit,
     onEdit: () -> Unit,
@@ -418,7 +433,7 @@ private fun SavedNarrationRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                entry.excerpt.readingDisplay(),
+                StyledText(preview).toAnnotatedString(honorifics = true),
                 maxLines = 4,
                 overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.bodyLarge,

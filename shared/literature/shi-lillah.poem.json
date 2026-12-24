@@ -1,0 +1,265 @@
+{
+  "id": "shi-lillah",
+  "title": "شي لله يا أبا الحسن",
+  "authors": [],
+  "subjectIDs": [
+    "ali-ibn-abi-talib"
+  ],
+  "people": [
+    {
+      "id": "ali-ibn-abi-talib",
+      "figureID": "ali-ibn-abi-talib"
+    },
+    {
+      "id": "prophet-muhammad",
+      "figureID": "prophet-muhammad"
+    },
+    {
+      "id": "fatima-al-zahra",
+      "figureID": "fatima-al-zahra"
+    },
+    {
+      "id": "marhab",
+      "name": "مرحب"
+    }
+  ],
+  "editions": [
+    {
+      "language": "ar",
+      "source": "أهزوجة معاريس من تراث القطيف، والنص نفسه متعارف في البحرين؛ عن منتدى تاروت، والافتتاح موافق لنقل ملتقى الشعراء. في الشاهد «أبفاطم»، والمعنى بفاطم. في البحرين تُكتب «عگب» و«خلايگ». الأداء يعيد المطلع، والنص المكتوب يورده مرة.",
+      "translator": "",
+      "runs": [
+        {
+          "text": "شي الله يا "
+        },
+        {
+          "text": "با الحسن",
+          "noteIDs": [
+            "fcc22b6b-908c-4e5f-9f79-e878b51aa68c"
+          ]
+        },
+        {
+          "text": " شي الله\nوالشمس ردت لعلي "
+        },
+        {
+          "text": "عقب الصلاة",
+          "noteIDs": [
+            "aqb"
+          ]
+        },
+        {
+          "text": "\n\nالشمس ردت ردها "
+        },
+        {
+          "text": "المولى علي",
+          "noteIDs": [
+            "d6e34c4a-66ad-493a-9593-5f9bc6f04c7f"
+          ]
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "text": "بو الأيمة",
+          "noteIDs": [
+            "04045576-475f-4860-8b3b-78ad33b07d27"
+          ]
+        },
+        {
+          "text": " يا "
+        },
+        {
+          "text": "خلايق",
+          "noteIDs": [
+            "khala"
+          ]
+        },
+        {
+          "text": " "
+        },
+        {
+          "text": "ما حلاه",
+          "noteIDs": [
+            "08257989-76f8-4fb7-ac54-a9d416c6d2c6"
+          ]
+        },
+        {
+          "text": "\n\nردت الشمس إليه عقب "
+        },
+        {
+          "text": "الأفول",
+          "noteIDs": [
+            "1c0511b7-ec33-4ef5-bdc4-d270cc426add"
+          ]
+        },
+        {
+          "text": "\nإن شاء الله يوم الحشر كلنا معاه\n\nحين ردت ل"
+        },
+        {
+          "text": "علي",
+          "noteIDs": [
+            "3d8928c4-f6cd-469f-bbae-96f20276c10a"
+          ]
+        },
+        {
+          "text": " جاه السرور\nوالخلايق "
+        },
+        {
+          "text": "بو الحسن",
+          "noteIDs": [
+            "25b7cd4b-be64-40a0-afd7-be72346e0b94"
+          ]
+        },
+        {
+          "text": " تخضع وراه\n\nخصه بالإكرام من دون الأنامل\nفارس الفرسان متى عيني تراه\n\nلو ينوزن "
+        },
+        {
+          "text": "حيدر",
+          "noteIDs": [
+            "haydar"
+          ]
+        },
+        {
+          "text": " بالخلق رجح\nفاز من حبه وخابت "
+        },
+        {
+          "text": "عِداه",
+          "noteIDs": [
+            "3ca4b478-139a-43c1-888b-9f4bfbce49e7"
+          ]
+        },
+        {
+          "text": "\n\nمن رقى كتف النبي "
+        },
+        {
+          "text": "محمد",
+          "noteIDs": [
+            "nabi"
+          ]
+        },
+        {
+          "text": "\nوكسر الأصنام والعالم تراه\n\nمن خصه ربه "
+        },
+        {
+          "text": "بفاطم التقى",
+          "noteIDs": [
+            "fatima"
+          ]
+        },
+        {
+          "text": "\nوحظه علاه في سابع سماه\n\nوالله صلى عليه الله ما سار سرى\n"
+        },
+        {
+          "text": "أبو الحسنين",
+          "noteIDs": [
+            "abu"
+          ]
+        },
+        {
+          "text": " فوق ما نقدر صفاه\n\nقاتل "
+        },
+        {
+          "text": "المرحب",
+          "noteIDs": [
+            "marhab"
+          ]
+        },
+        {
+          "text": " ولا خفت بعد\nهام الراس كل من سيفه علاه\n\nالتجى بك يا حبيبي ومهجتي\nكان تشفي كل مريض من بلاه\n\nألف صلى الله عليك يا با الحسن\nكل شيعي يرتجيك أنت رجاه"
+        }
+      ],
+      "notes": {
+        "aqb": {
+          "kind": "meaning",
+          "body": "بعد الصلاة"
+        },
+        "khala": {
+          "kind": "meaning",
+          "body": "خلائق"
+        },
+        "haydar": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
+        },
+        "nabi": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "prophet-muhammad"
+          ]
+        },
+        "fatima": {
+          "kind": "person",
+          "body": "فاطمة الزهراء. زوّجه الله إياها.",
+          "personIDs": [
+            "fatima-al-zahra"
+          ]
+        },
+        "marhab": {
+          "kind": "person",
+          "body": "مرحب اليهودي، قتله الإمام علي في خيبر",
+          "personIDs": [
+            "marhab"
+          ]
+        },
+        "abu": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
+        },
+        "fcc22b6b-908c-4e5f-9f79-e878b51aa68c": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
+        },
+        "d6e34c4a-66ad-493a-9593-5f9bc6f04c7f": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
+        },
+        "04045576-475f-4860-8b3b-78ad33b07d27": {
+          "kind": "person",
+          "body": "أبو الأئمة",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
+        },
+        "08257989-76f8-4fb7-ac54-a9d416c6d2c6": {
+          "kind": "meaning",
+          "body": "ما أحلاه"
+        },
+        "1c0511b7-ec33-4ef5-bdc4-d270cc426add": {
+          "kind": "meaning",
+          "body": "الغياب والغروب"
+        },
+        "3d8928c4-f6cd-469f-bbae-96f20276c10a": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
+        },
+        "25b7cd4b-be64-40a0-afd7-be72346e0b94": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
+        },
+        "3ca4b478-139a-43c1-888b-9f4bfbce49e7": {
+          "kind": "meaning",
+          "body": "أعداؤه"
+        }
+      }
+    }
+  ]
+}

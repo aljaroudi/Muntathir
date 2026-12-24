@@ -31,8 +31,10 @@ struct TodaySkyBackground: View {
     }
 }
 
-/// A deliberately enlarged sun on a schematic daily arc, not a compass or angular sky projection.
+/// The Sun and Moon have nearly equal apparent diameters in the sky.
 private struct SolarArc: View {
+    private let discDiameter: CGFloat = 26
+
     let sun: SolarPosition
     let markers: [SolarArcMarker]
     let moon: MoonPosition?
@@ -60,14 +62,14 @@ private struct SolarArc: View {
                 }
                 if let moon, let moonProgress = moon.visibleProgress {
                     MoonDisc(moon: moon, sun: sun)
-                        .frame(width: 20, height: 20)
+                        .frame(width: discDiameter, height: discDiameter)
                         .opacity(progress == nil ? 0.9 : 0.65)
                         .position(SolarArcLayout.point(progress: moonProgress, elevation: moon.elevation, in: bounds, mirrored: mirrored))
                 }
                 if let progress {
                     let center = SolarArcLayout.point(progress: progress, elevation: sun.elevation, in: bounds, mirrored: mirrored)
                     SunDisc(elevation: sun.elevation, animated: true, hdr: true)
-                        .frame(width: 30, height: 30)
+                        .frame(width: discDiameter, height: discDiameter)
                         .position(center)
 
                     ForEach(markers) { marker in

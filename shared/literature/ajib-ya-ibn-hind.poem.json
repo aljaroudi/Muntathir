@@ -1,0 +1,472 @@
+{
+  "id": "ajib-ya-ibn-hind",
+  "title": "عجيب يا ابن هند",
+  "authors": [
+    "جابر الكاظمي"
+  ],
+  "reciters": [
+    {
+      "name": "باسم الكربلائي"
+    }
+  ],
+  "subjectIDs": [
+    "zaynab-bint-ali"
+  ],
+  "people": [
+    {
+      "id": "zaynab-bint-ali",
+      "figureID": "zaynab-bint-ali"
+    },
+    {
+      "id": "yazid",
+      "name": "يزيد بن معاوية"
+    },
+    {
+      "id": "husayn-ibn-ali",
+      "figureID": "husayn-ibn-ali"
+    },
+    {
+      "id": "hasan-ibn-ali",
+      "figureID": "hasan-ibn-ali"
+    },
+    {
+      "id": "ali-ibn-abi-talib",
+      "figureID": "ali-ibn-abi-talib"
+    },
+    {
+      "id": "prophet-muhammad",
+      "figureID": "prophet-muhammad"
+    }
+  ],
+  "editions": [
+    {
+      "language": "ar",
+      "source": "قصيدة مُلمّعة على لسان زينب، للشاعر جابر الكاظمي؛ عن قناة القصائد المكتوبة. «أنا زينب أنا وأخت الحسن وحسين» بندٌ فيها لا قصيدة مستقلة. نُسبت في نقل آخر إلى علي حسين تلال، والمشهور نسبتها إلى جابر.",
+      "translator": "",
+      "runs": [
+        {
+          "text": "عجيبٌ يا ",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "ابنَ هندٍ",
+          "noteIDs": [
+            "hind"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": " كيفَ تجرى\nبأن تأتي بنا للشامِ أسرى ؟\nفكِد كيدَك علينا واسعَ سعيَك\nفلن تمحو لآلِ البيتِ ذكرا !\n\n",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "أنا زينب",
+          "noteIDs": [
+            "zaynab",
+            "zaynab-p"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": " أنا وأخت ",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "الحسن",
+          "noteIDs": [
+            "hasan"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": " و",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "حسين",
+          "noteIDs": [
+            "husayn"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "\nأنا بنت ",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "الوصي",
+          "noteIDs": [
+            "wasi"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": " اللي ضارب بسيفين\nأنا الـ ما كانت ",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "خيالي",
+          "noteIDs": [
+            "67f98183-b07b-49c8-8a21-5ad71ba9369a"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": " تشوفه العين\nجبتني ",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "ميسّرة",
+          "noteIDs": [
+            "ef5dc7af-6498-4d3c-aac3-c7775f7a780f"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": " و",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "أشقب",
+          "noteIDs": [
+            "5455c802-0c74-4b73-a996-75f6eaf3bece"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": " ",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "مرامي البين",
+          "noteIDs": [
+            "7bbace4a-995f-4dd5-bbcf-8dd4e28a0e36"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "\n",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "عفت",
+          "noteIDs": [
+            "6e77ec60-7a00-489d-a1f6-7b3d9b7faf20"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": " ",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "ولياني",
+          "noteIDs": [
+            "e4fc8b2a-5101-4ebc-8631-dbe853fe1507"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": " صرعى وتدري ظلوا وين\nوبهذا اليسر تعرف إجيت ",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "منين",
+          "noteIDs": [
+            "40c59041-ae28-41a1-82f8-253bed688978"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "!\n",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "حسينٌ",
+          "noteIDs": [
+            "a9505f17-832d-41a7-8d74-197afefd3006"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": " جسمُه فوقَ الوهادِ\nو",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "أنتَ",
+          "noteIDs": [
+            "0195cabe-4714-4e52-a0ee-0b3c6a3fc8e5"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": " منعمٌ وسكنتَ قصرا\nومهما زادَ ظلمُكَ والتمادي\nفلن تمحو لآلِ البيتِ ذكرا !\n\nتظن عرشَك يدوم وملكك وقصرَك\nأبد لا والله مو دايم إلك دهرَك\nأشوفك وأحتقر سلطانك وقدرَك\nذبح آل النبوة صدّرت أمرَك!\nأخوتي تذبحت بسيوفك وغدرَك\nلهيب الحاطمة وجمرتها تنتظرك\nذليلٌ أنت رغمَ القصرِ هذا\nونحنُ أعزةٌ والله أدرى\nستُمحى أنت واعلم يا ابنَ هندٍ\nفلن تمحو لآلِ البيتِ ذكرا !\n\nجنود تحيط قصرَك يا ابن أبو سفيان\nغرورك بالعرش والدولة والسلطان\nتظن تمحي ذكرنا يا رجس غلطان!\nذكر آل النبي خالد مدى الأزمان!\nإذا ربك يريد يعلّي أي إنسان\nبعد ما ينقصه لو تجتمع إنس وجان!\nسيبقى من يرى في الموتِ عزاً\nويفنى من سعى في الأرضِ جورا\nإذاً لا غروَ أن تفنى ونبقى\nفلن تمحو لآلِ البيتِ ذكرا !\n\nتحذر يا يزيد وهالأمر معلوم\nلا تصدق حكم ظالم يظل ويدوم\nكل مجرم إله بأحكامه ساعة ويوم\nندامة ما تنفعه ولا يفيده اللوم\nإذا يوم القيامة ينشدك القيوم\nيقلّك ليش ",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "أبو اليمة",
+          "noteIDs": [
+            "yama"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": " انذبح مظلوم !\nفلم تقتل حسيناً لا ولكن\nقتلتَ ",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "محمداً",
+          "noteIDs": [
+            "nabi"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": " ب",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "الطّف",
+          "noteIDs": [
+            "3a0450bd-2ecd-4eac-8052-a7a2c9658c70"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": " جهرا\nوآلُ البيتِ لو قتلوا جميعاً\nفلم تمحو لآلِ البيتِ ذكرا !\n\nتظن بذبح أخوتي تحصل أمجادك\nتعادلها بغدر وبمصرع أجدادك\nأبد لا والله هذا الفعل ما فادك\nعجيبة العبد إنته وتذبح أسيادك !\nمثل سيف الضلالة ورمح إلحادك\nتنصب راس ",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "أخويه",
+          "noteIDs": [
+            "5af19fdc-4de4-43c6-b240-5ba62232c795"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": " براس ",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "ميّاد",
+          "noteIDs": [
+            "735b6cbd-3ac4-445c-9c78-3f9353572c6d"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "ك\n",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "حسينٌ",
+          "noteIDs": [
+            "ff58ba87-c198-493e-98dc-8a94440aed21"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": " والدُنا تبكي عليهِ\nو سيفُ البغيِ منهُ احتز نحرا\nستلقى حتفَ أنفك يا ابنَ هندٍ\nفلن تمحو لآلِ البيتِ ذكرا !\n\nأخويه الـ فصّلوا ب",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "الذاري",
+          "noteIDs": [
+            "4d7103a9-37e0-4500-924b-b6319d38fba4"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": " أكفانه\nطلع و",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "بكتره",
+          "noteIDs": [
+            "6b060522-cb6d-4932-9859-402e405d01b1"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": " قومه وجثث فتيانه\nرمي سهامك تقصد حتى رضعانه\nقضت جنب النهر والهفي عطشانة!\nعقب ذبح ",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "الغريب",
+          "noteIDs": [
+            "5ba3d665-f819-4e12-a876-f9dea7137c17"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": " وحرق ",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "صيوانه",
+          "noteIDs": [
+            "3eb05dd9-6814-478f-b2a6-ce41c60b6630"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "\nخذونا لليسر والروس ويّانا\nتركنا أهلنا في الطف صرعى\nسلكنا مسلكاً في الأسرِ وعرا\nبرغمِ البيضِ والسمرِ العوالي\nفلن تمحو لآلِ البيتِ ذكرا !\n\nجثث عفناها بيها مشجّرة الأشفار\nعلى رماح السمر روس الأهل تندار\nهذا اللي جرى بولياني هذا ال صار\nصريعة بلا دفن واحنا على الأكوار\nهذا من هوان الدنيا يا غدار\nأجيك بيسر وأنا بضعة ",
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "الكرار",
+          "noteIDs": [
+            "b48259f7-f7a4-4e98-9b9b-1d4c1fa5c593"
+          ],
+          "speakerID": "zaynab-bint-ali"
+        },
+        {
+          "text": "!\nكأن العقلَ أوحى لي ستفنى\nولم تملك من الأرجاءِ قبرا\nوأما نحنُ آلُ البيتِ نحيى\nفلن تمحو لآلِ البيتِ ذكرا !",
+          "speakerID": "zaynab-bint-ali"
+        }
+      ],
+      "notes": {
+        "hind": {
+          "kind": "person",
+          "body": "ابن هند: يزيد. هند جدة أبيه معاوية، والخطاب في مجلس الشام.",
+          "personIDs": [
+            "yazid"
+          ]
+        },
+        "zaynab": {
+          "kind": "general",
+          "body": "هذا البند العامي هو الشطر الذي تُعرف به القصيدة أيضاً. هي والبند الفصيح قصيدة واحدة."
+        },
+        "zaynab-p": {
+          "kind": "person",
+          "body": "زينب بنت علي، المتكلمة.",
+          "personIDs": [
+            "zaynab-bint-ali"
+          ]
+        },
+        "hasan": {
+          "kind": "person",
+          "body": "الإمام الحسن بن علي.",
+          "personIDs": [
+            "hasan-ibn-ali"
+          ]
+        },
+        "husayn": {
+          "kind": "person",
+          "body": "الإمام الحسين.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        },
+        "wasi": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
+        },
+        "yama": {
+          "kind": "meaning",
+          "body": "الأئمة. «أبو اليمة»: أبو الأئمة، الحسين."
+        },
+        "nabi": {
+          "kind": "person",
+          "body": "رسول الله. قتل الحسين قتلٌ له في المعنى.",
+          "personIDs": [
+            "prophet-muhammad"
+          ]
+        },
+        "67f98183-b07b-49c8-8a21-5ad71ba9369a": {
+          "kind": "meaning",
+          "body": "ظلّي أو شَخصي، والمقصود شدّة التستّر والحجاب بحيث لم يكن يُرى لها ظلّ."
+        },
+        "ef5dc7af-6498-4d3c-aac3-c7775f7a780f": {
+          "kind": "meaning",
+          "body": "أسيرة مقيدة ومساقة في السبي."
+        },
+        "5455c802-0c74-4b73-a996-75f6eaf3bece": {
+          "kind": "meaning",
+          "body": "لهجة عراقية، وأصلها أشكَب أو أشجب: أقاسي وأتحمّل البلاء والمشقّة، والمعنى هنا مقاساة سهام الفراق ومصائبه."
+        },
+        "7bbace4a-995f-4dd5-bbcf-8dd4e28a0e36": {
+          "kind": "meaning",
+          "body": "سهام الفراق ومصائب الدهر ونوائبه التي يُرمى بها المرء."
+        },
+        "6e77ec60-7a00-489d-a1f6-7b3d9b7faf20": {
+          "kind": "meaning",
+          "body": "لهجة عراقية، وأصلها تركتُ، والمعنى هنا تركتُ أهلي وحماتي صرعى مجندلين."
+        },
+        "e4fc8b2a-5101-4ebc-8631-dbe853fe1507": {
+          "kind": "meaning",
+          "body": "جمع وَليّ باللهجة العراقية"
+        },
+        "40c59041-ae28-41a1-82f8-253bed688978": {
+          "kind": "meaning",
+          "body": "من أين، أداة استفهام عن المكان باللهجة العراقية، والمعنى من أيّ مكان جئتُ."
+        },
+        "a9505f17-832d-41a7-8d74-197afefd3006": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        },
+        "0195cabe-4714-4e52-a0ee-0b3c6a3fc8e5": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "yazid"
+          ]
+        },
+        "3a0450bd-2ecd-4eac-8052-a7a2c9658c70": {
+          "kind": "meaning",
+          "body": "أرض معركة كربلاء التي قُتل فيها الحسين"
+        },
+        "5af19fdc-4de4-43c6-b240-5ba62232c795": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        },
+        "735b6cbd-3ac4-445c-9c78-3f9353572c6d": {
+          "kind": "meaning",
+          "body": "الرمح اللدن اللطيف الاهتزاز والاضطراب عند الحركة."
+        },
+        "ff58ba87-c198-493e-98dc-8a94440aed21": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        },
+        "4d7103a9-37e0-4500-924b-b6319d38fba4": {
+          "kind": "meaning",
+          "body": "تراب الأرض وسفا الريح، والمراد هنا تراب المعركة الذي غطى الجسد فصار له كالكفن."
+        },
+        "6b060522-cb6d-4932-9859-402e405d01b1": {
+          "kind": "meaning",
+          "body": "بجانبه أو بناحيته، والكتر في اللهجة العراقية هو الجانب والناحية."
+        },
+        "b48259f7-f7a4-4e98-9b9b-1d4c1fa5c593": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
+        },
+        "5ba3d665-f819-4e12-a876-f9dea7137c17": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        },
+        "3eb05dd9-6814-478f-b2a6-ce41c60b6630": {
+          "kind": "meaning",
+          "body": "الصيوان هو الخيمة الكبيرة والسرادق، والمراد هنا خيام الحسين وأهل بيته التي أُحرقت بعد مقتله."
+        }
+      }
+    }
+  ]
+}

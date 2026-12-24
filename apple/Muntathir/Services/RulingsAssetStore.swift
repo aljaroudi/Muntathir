@@ -35,12 +35,22 @@ extension LibraryPackStore where Reader == RulingsReader {
     /// An explicit download may replace an unreadable copy, even with the same pack version.
     private var replaceRequested = false
     private var signature: String?
+    private let updates = SharedLoop()
     private let defaults: UserDefaults
     /// The app-owned copy that is read. Without one (tests and UI tests), the managed pack is read in place.
     private let library: URL?
     private let packID: String
     private var installedVersionKey: String {
         "\(packID).installedPackVersion"
+    }
+
+    /// An OS-managed update can finish after removal, even across a relaunch.
+    private var removedKey: String {
+        "\(packID).removedByUser"
+    }
+
+    private var wasRemoved: Bool {
+        library != nil && defaults.bool(forKey: removedKey)
     }
 
     private var installedVersion: Int? {
@@ -67,14 +77,16 @@ extension LibraryPackStore where Reader == RulingsReader {
         checkingForUpdates = true
         defer { checkingForUpdates = false }
         do {
-            guard let remote = try await backend.remoteVersion() else { return }
+            guard let remote = try await backend.remoteVersion(), !wasRemoved, !Task.isCancelled else { return }
             policy.markChecked(now)
             guard policy.accepts(remote, over: installedVersion) else { return }
             if let installedVersion {
                 Logger(subsystem: "com.aljaroudi.Muntathir", category: "AssetPacks")
                     .notice("Updating \(self.packID) from \(installedVersion) to \(remote).")
             }
-            if await backend.localVersion() != remote {
+            let localVersion = await backend.localVersion()
+            guard !wasRemoved, !downloading, !Task.isCancelled else { return }
+            if localVersion != remote {
                 try await backend.download()
             }
             await refresh()
@@ -88,6 +100,12 @@ extension LibraryPackStore where Reader == RulingsReader {
     /// or one this app version cannot read, never displaces working rulings. The managed pack is then removed.
     private func currentURL() async throws -> URL? {
         guard let library else { return try await backend.localURL() }
+        if wasRemoved {
+            if await (try? backend.localURL()) != nil {
+                do { try await backend.remove() } catch { storageError = true }
+            }
+            return nil
+        }
         let local = FileManager.default.fileExists(atPath: library.path) ? library : nil
         let replacing = replaceRequested
         replaceRequested = false
@@ -140,7 +158,7 @@ extension LibraryPackStore where Reader == RulingsReader {
         return library
     }
 
-    /// Copies a pack next to the library so the final swap is an atomic rename on the same volume.
+    /// Copies a pack (a file or a folder) next to the library so the final swap is a rename on the same volume.
     @concurrent private nonisolated static func stage(_ source: URL, beside destination: URL) async throws -> URL {
         let fm = FileManager.default
         var directory = destination.deletingLastPathComponent()
@@ -148,7 +166,8 @@ extension LibraryPackStore where Reader == RulingsReader {
         var values = URLResourceValues()
         values.isExcludedFromBackup = true
         try directory.setResourceValues(values)
-        let staged = directory.appending(path: "staging-\(UUID().uuidString).db")
+        let staged = directory.appending(path: "staging-\(UUID().uuidString)")
+            .appendingPathExtension(destination.pathExtension)
         do {
             try fm.copyItem(at: source, to: staged)
         } catch {
@@ -158,26 +177,34 @@ extension LibraryPackStore where Reader == RulingsReader {
         return staged
     }
 
+    /// Folder packs have no file size of their own.
+    @concurrent private nonisolated static func size(ofDirectory url: URL) async -> Int64 {
+        let files = FileManager.default.enumerator(at: url, includingPropertiesForKeys: [.fileSizeKey])
+        return files?.reduce(into: Int64(0)) { total, item in
+            total += Int64((try? (item as? URL)?.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0)
+        } ?? 0
+    }
+
     func refresh() async {
         guard !busy else { pendingRefresh = true; return }
         busy = true
         do {
             if let url = try await currentURL() {
-                let values = try url.resourceValues(forKeys: [.fileSizeKey, .contentModificationDateKey, .fileResourceIdentifierKey])
+                let values = try url.resourceValues(forKeys: [.fileSizeKey, .contentModificationDateKey, .fileResourceIdentifierKey, .isDirectoryKey])
                 let current = "\(url.path)|\(values.fileSize ?? 0)|\(values.contentModificationDate?.timeIntervalSince1970 ?? 0)|\(String(describing: values.fileResourceIdentifier))"
                 if current != signature {
                     try await reader.install(url)
                     signature = current
                     revision += 1
                 }
-                installedBytes = Int64(values.fileSize ?? 0)
+                installedBytes = values.isDirectory == true ? await Self.size(ofDirectory: url) : Int64(values.fileSize ?? 0)
                 state = .ready
             } else {
                 try await reader.install(nil)
                 signature = nil
                 installedBytes = 0
                 let active = await backend.isDownloading()
-                state = downloading || active ? .downloading : .missing
+                state = !wasRemoved && (downloading || active) ? .downloading : .missing
             }
         } catch {
             signature = nil
@@ -197,6 +224,9 @@ extension LibraryPackStore where Reader == RulingsReader {
 
     func download() async {
         guard !downloading, !busy else { return }
+        if library != nil {
+            defaults.removeObject(forKey: removedKey)
+        }
         downloading = true
         state = .downloading
         progress = nil
@@ -230,9 +260,11 @@ extension LibraryPackStore where Reader == RulingsReader {
     func remove() async {
         guard !busy, !downloading, state != .downloading else { return }
         busy = true
+        storageError = false
         do {
             let managed = try await backend.localURL()
-            if library == nil || managed != nil {
+            let active = await backend.isDownloading()
+            if library == nil || managed != nil || active {
                 try await backend.remove()
             }
             try await reader.install(nil)
@@ -240,6 +272,9 @@ extension LibraryPackStore where Reader == RulingsReader {
                 try FileManager.default.removeItem(at: library)
             }
             defaults.removeObject(forKey: installedVersionKey)
+            if library != nil {
+                defaults.set(true, forKey: removedKey)
+            }
             policy.resetSchedule()
             signature = nil
             installedBytes = 0
@@ -252,9 +287,21 @@ extension LibraryPackStore where Reader == RulingsReader {
         }
     }
 
+    /// Follows the pack's downloads until the calling task is cancelled. Each window and screen that shows the pack
+    /// can call this; one loop serves them all, so a finished download is installed once.
     func monitor() async {
+        await updates.join { [self] in await followUpdates() }
+    }
+
+    private func followUpdates() async {
         for await event in backend.updates() {
             guard !Task.isCancelled else { return }
+            if wasRemoved {
+                if case .finished = event {
+                    await refresh()
+                }
+                continue
+            }
             // A background update keeps ready rulings readable and silent.
             switch event {
             case .began:

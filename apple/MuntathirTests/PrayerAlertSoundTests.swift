@@ -5,6 +5,34 @@ import Testing
 import UserNotifications
 
 struct PrayerAlertSoundTests {
+    @MainActor @Test func overlappingAnnouncementsKeepBothReceiptsAndSendOnce() async throws {
+        let suite = UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        func row(_ id: String) -> Announcement {
+            Announcement(id: id, revision: 1, method: .nakedEye, sourceID: CalendarSource.middleEast,
+                         coverage: .init(countries: ["SA"], polygons: []), month: .init(year: 1448, month: 1),
+                         start: .init(year: 2026, month: 6, day: 16))
+        }
+        var pending: CheckedContinuation<Void, Never>?
+        var sent: [String] = []
+        let service = NotificationService { request in
+            sent.append(request.identifier)
+            if sent.count == 1 {
+                await withCheckedContinuation { pending = $0 }
+            }
+        }
+        let first = Task { await service.announce([row("first")], enabled: true, sound: .silent, defaults: defaults) }
+        while pending == nil {
+            await Task.yield()
+        }
+        await service.announce([row("first"), row("second")], enabled: true, sound: .silent, defaults: defaults)
+        pending?.resume()
+        await first.value
+        #expect(sent == ["announcement.first.1", "announcement.second.1"])
+        #expect(Set(defaults.stringArray(forKey: "announcements.delivered") ?? []) == ["first.1", "second.1"])
+    }
+
     @Test func roundTripsSharedNotificationSound() throws {
         var preferences = try JSONDecoder().decode(Preferences.self, from: Data(#"{"enabledPrayers":["fajr"]}"#.utf8))
         #expect(preferences.enabledPrayers == [.fajr])

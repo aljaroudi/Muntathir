@@ -1,3 +1,9 @@
 {
-    "json.schemaDownload.enable": true
+    "json.schemaDownload.enable": true,
+    "json.schemas": [
+        {
+            "fileMatch": ["/shared/literature/*.poem.json", "/shared/fixtures/bilingual-poem.json"],
+            "url": "./shared/literature/poem.schema.json"
+        }
+    ]
 }

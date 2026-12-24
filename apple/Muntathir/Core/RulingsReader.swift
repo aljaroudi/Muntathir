@@ -77,11 +77,8 @@ actor RulingsReader {
             let db = try HadithConnection(url: url)
             version = try db.query("PRAGMA user_version") { sqlite3_column_int($0, 0) }.first ?? 0
             guard try db.query("PRAGMA application_id", row: { sqlite3_column_int($0, 0) }).first == 1_179_809_601,
-                  [1, 2].contains(version)
-            else {
-                throw HadithDatabaseError.incompatible
-            }
-            guard try db.query("PRAGMA quick_check", row: { Self.text($0, 0) }) == ["ok"],
+                  [1, 2].contains(version),
+                  try db.query("PRAGMA quick_check", row: { Self.text($0, 0) }) == ["ok"],
                   try db.query("PRAGMA foreign_key_check", row: { Self.text($0, 0) }).isEmpty
             else {
                 throw HadithDatabaseError.incompatible

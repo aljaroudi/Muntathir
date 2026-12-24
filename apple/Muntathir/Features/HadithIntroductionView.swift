@@ -3,14 +3,59 @@ import SwiftUI
 struct HadithIntroductionRow: View {
     let introduction: HadithIntroduction
     let reader: HadithReader
+    @Environment(\.adaptiveSplitActive) private var splitActive
 
     var body: some View {
-        NavigationLink {
-            HadithIntroductionView(introduction: introduction, reader: reader)
-        } label: {
-            Text("Introduction").font(.headline)
+        Group {
+            // The list column drills into books on its own stack, so the introduction opens beside it instead;
+            // the list tags the row.
+            if splitActive {
+                label
+            } else {
+                NavigationLink {
+                    HadithIntroductionView(introduction: introduction, reader: reader)
+                } label: {
+                    label
+                }
+            }
         }
         .accessibilityIdentifier("hadith-introduction-\(introduction.id)")
+    }
+
+    private var label: some View {
+        Text("Introduction").font(.headline)
+    }
+}
+
+/// Loads an introduction a split view opened by ID.
+struct HadithIntroductionDestination: View {
+    let id: Int
+    let reader: HadithReader
+    @State private var introduction: HadithIntroduction?
+    @State private var failed = false
+
+    var body: some View {
+        Group {
+            if let introduction {
+                HadithIntroductionView(introduction: introduction, reader: reader)
+            } else if failed {
+                HadithLoadError { Task { await load() } }
+            } else {
+                ProgressView()
+            }
+        }
+        .task(id: id) { await load() }
+    }
+
+    private func load() async {
+        failed = false
+        do {
+            introduction = try await reader.introduction(id: id)
+        } catch {
+            if !Task.isCancelled {
+                failed = true
+            }
+        }
     }
 }
 

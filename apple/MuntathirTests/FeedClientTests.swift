@@ -54,8 +54,9 @@ private final class FeedURLProtocol: URLProtocol, @unchecked Sendable {
     }
 }
 
+@MainActor
 extension FeedClientTests {
-    @MainActor @Test func backgroundRefreshAppliesSampleJSONAndRecoversCache() async throws {
+    @Test func backgroundRefreshAppliesSampleJSONAndRecoversCache() async throws {
         let fixture = try #require(Bundle(for: FixtureBundle.self).url(forResource: "corrections-v1", withExtension: "json"))
         let good = try Data(contentsOf: fixture)
         let row = try #require(CorrectionsFeed.decode(good).announcements.first)
@@ -78,7 +79,7 @@ extension FeedClientTests {
         let preferences = Preferences()
         try defaults.set(JSONEncoder().encode(preferences), forKey: "preferences.v1")
         let model = AppModel(defaults: defaults, cloud: nil, feedClient: client)
-        model.select(.init(latitude: 24, longitude: 46, name: "Fixture coverage", countryCode: "SA", timeZoneID: "Asia/Riyadh"))
+        model.applyLive(.init(latitude: 24, longitude: 46, countryCode: "SA", timeZoneID: "Asia/Riyadh"))
         for _ in 0 ..< 4 {
             #expect(await model.refreshInBackground())
             #expect(model.confirmations == [row])
@@ -95,7 +96,7 @@ extension FeedClientTests {
 
         // Following a source is independent of physical coverage.
         FeedURLProtocol.state.withLock { $0 = .init(statuses: [304], bodies: [Data()], tags: []) }
-        model.select(.init(latitude: 21.4225, longitude: 39.8262, name: "Mecca", countryCode: "SA", timeZoneID: "Asia/Riyadh"))
+        model.applyLive(.init(latitude: 21.4225, longitude: 39.8262, countryCode: "SA", timeZoneID: "Asia/Riyadh"))
         #expect(await model.refreshInBackground())
         #expect(model.confirmations == [row])
     }
@@ -103,14 +104,15 @@ extension FeedClientTests {
 
 private final class FixtureBundle: NSObject {}
 
+@MainActor
 extension FeedClientTests {
-    @MainActor @Test func conflictingRefreshPreservesLastAppliedCalendar() async throws {
+    @Test func conflictingRefreshPreservesLastAppliedCalendar() async throws {
         let suite = "FeedConflict.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let model = AppModel(defaults: defaults, cloud: nil)
-        let location = SavedLocation(latitude: 51.5, longitude: -0.1, name: "London", countryCode: "GB", timeZoneID: "Europe/London")
-        model.select(location)
+        let location = SavedLocation(latitude: 51.5, longitude: -0.1, countryCode: "GB", timeZoneID: "Europe/London")
+        model.applyLive(location)
         let month = HijriMonth(year: 1448, month: 1)
         let baseline = try CalendarEngine(timeZone: location.timeZone)
         let original = Announcement(id: "first", revision: 1, method: .nakedEye, sourceID: CalendarSource.middleEast,
@@ -133,8 +135,9 @@ extension FeedClientTests {
     }
 }
 
+@MainActor
 extension FeedClientTests {
-    @MainActor @Test func staleResponseCannotOverwriteChangedPreferences() async throws {
+    @Test func staleResponseCannotOverwriteChangedPreferences() async throws {
         let suite = "FeedStale.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suite))
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -153,7 +156,7 @@ extension FeedClientTests {
         let client = try FeedClient(url: #require(URL(string: "https://example.invalid/feed.json")),
                                     cacheURL: folder.appendingPathComponent("cache.json"), session: session)
         let model = AppModel(defaults: defaults, cloud: nil, feedClient: client)
-        model.select(.init(latitude: 24, longitude: 46, name: "Riyadh", countryCode: "SA", timeZoneID: "Asia/Riyadh"))
+        model.applyLive(.init(latitude: 24, longitude: 46, countryCode: "SA", timeZoneID: "Asia/Riyadh"))
         FeedURLProtocol.state.withLock {
             $0 = .init(statuses: [200], bodies: [body], beforeDelivery: {
                 _ = await MainActor.run { model.update { $0.tabShortcuts = [.events] } }
@@ -165,13 +168,14 @@ extension FeedClientTests {
     }
 }
 
+@MainActor
 extension FeedClientTests {
-    @MainActor @Test func incompatibleAdjustmentKeepsSavedCalendar() async throws {
+    @Test func incompatibleAdjustmentKeepsSavedCalendar() async throws {
         let suite = "SourceConflict.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let model = AppModel(defaults: defaults, cloud: nil)
-        model.select(.init(latitude: 24, longitude: 46, name: "Riyadh", countryCode: "SA", timeZoneID: "Asia/Riyadh"))
+        model.applyLive(.init(latitude: 24, longitude: 46, countryCode: "SA", timeZoneID: "Asia/Riyadh"))
         let base = try CalendarEngine(timeZone: model.zone)
         let month = try #require((1 ... 12).map { HijriMonth(year: 1448, month: $0) }.first { base.baselineLength($0) == 29 })
         let next = month.advanced(1)

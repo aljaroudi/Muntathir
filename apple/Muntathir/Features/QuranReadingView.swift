@@ -16,13 +16,15 @@ struct QuranReadingView: View {
     @State private var surahs: [QuranSurah] = []
     @Environment(\.splitState) private var splitState
 
+    /// Beside the surah list only the list searches, since it already finds verses and Quran text.
     /// On macOS a split view puts every column's search field in the one window toolbar, and AppKit
-    /// aborts on a second one, so beside the surah list only the list searches.
+    /// aborts on a second one, so there the reader never searches in a split. Elsewhere a full-width
+    /// Mushaf hides the list, so it keeps its own search.
     private var hasOwnSearch: Bool {
         #if os(macOS)
             splitState == nil
         #else
-            true
+            splitState == nil || mode == .mushaf
         #endif
     }
 
@@ -80,8 +82,7 @@ struct QuranReadingView: View {
     }
 
     private func updatePosition(_ surah: Int, _ verse: Int) {
-        guard !showingResults else { return }
-        guard position?.surah != surah || position?.verse != verse else { return }
+        guard !showingResults, position?.surah != surah || position?.verse != verse else { return }
         position = (surah, verse)
     }
 }

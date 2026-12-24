@@ -24,15 +24,25 @@ final class TasbihUITests: XCTestCase {
 
     @MainActor func testPullValidationAndFreshVisit() {
         let app = open()
+        attachScreen(app, named: "Tasbih on first open")
         pull(app, dy: 25)
         pull(app, dy: -80)
         pull(app, dx: 100, dy: 10)
         XCTAssertEqual(stageCounter(app).label, "0")
         pull(app, dy: 180)
         XCTAssertEqual(stageCounter(app).label, "1")
+        attachScreen(app, named: "Tasbih after one pull")
         app.navigationBars.buttons.element(boundBy: 0).tap()
         app.buttons["tasbih"].tap()
         XCTAssertEqual(stageCounter(app).label, "0")
+        attachScreen(app, named: "Tasbih after reopening")
+    }
+
+    @MainActor private func attachScreen(_ app: XCUIApplication, named name: String) {
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
     }
 
     @MainActor func testStagesCompletion() {

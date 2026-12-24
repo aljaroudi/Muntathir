@@ -41,7 +41,7 @@ interface DeviceLocator {
     fun hasPermission(): Boolean
 
     /** One recent coarse fix within 5 km, with its time zone, or `null` when none arrives. */
-    suspend fun locate(): SavedLocation?
+    suspend fun locate(allowGpsFallback: Boolean = true): SavedLocation?
 }
 
 /**
@@ -62,7 +62,7 @@ class FusedDeviceLocator
             ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) ==
                 PackageManager.PERMISSION_GRANTED
 
-        override suspend fun locate(): SavedLocation? {
+        override suspend fun locate(allowGpsFallback: Boolean): SavedLocation? {
             if (!hasPermission()) return null
             // Only a fix within 5 km that is at most a minute old counts: a just-taken cached fix answers at once,
             // otherwise ask for a new one (Wi-Fi/cell first, then GPS when that isn't close enough). Never fall
@@ -70,7 +70,15 @@ class FusedDeviceLocator
             val fix =
                 lastLocation()?.takeIf { it.isUsable }
                     ?: currentLocation(Priority.PRIORITY_BALANCED_POWER_ACCURACY)?.takeIf { it.isUsable }
-                    ?: currentLocation(Priority.PRIORITY_HIGH_ACCURACY)?.takeIf { it.isUsable }
+                    ?: (
+                        if (allowGpsFallback) {
+                            currentLocation(
+                                Priority.PRIORITY_HIGH_ACCURACY,
+                            )?.takeIf { it.isUsable }
+                        } else {
+                            null
+                        }
+                    )
                     ?: return null
             return SavedLocation(fix.latitude, fix.longitude, zone(fix.latitude, fix.longitude)).takeIf { it.isValid }
         }

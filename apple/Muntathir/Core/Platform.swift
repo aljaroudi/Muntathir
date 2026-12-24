@@ -84,8 +84,20 @@ extension ToolbarItemPlacement {
     }
 }
 
+extension ToolbarContent {
+    /// Keeps a screen's primary action in the bar longest as it runs short of room, such as in iPhone Duo's vertical bar.
+    @ToolbarContentBuilder func primaryVisibility() -> some ToolbarContent {
+        if #available(iOS 27, macOS 26.1, *) {
+            visibilityPriority(.high)
+        } else {
+            self
+        }
+    }
+}
+
 extension SearchFieldPlacement {
     /// A search field that stays visible below the navigation bar on iOS, and in the toolbar on macOS.
+    /// `.automatic` and `.toolbar` collapse it into a hidden drawer on iPhone, since the tab bar holds the bottom edge.
     static var alwaysVisible: SearchFieldPlacement {
         #if os(iOS)
             .navigationBarDrawer(displayMode: .always)
@@ -96,6 +108,101 @@ extension SearchFieldPlacement {
 }
 
 extension View {
+    /// Tracks whether the system hosts bars vertically here (iPhone Duo, landscape iPhone). Bottom-bar items move into
+    /// that side bar, but in portrait iPhone's floating tab bar covers them, so controls there stay in a bar inset.
+    func readsVerticalBar(_ vertical: Binding<Bool>) -> some View {
+        background {
+            #if os(iOS)
+                if #available(iOS 27.1, *) {
+                    VerticalBarProbe(vertical: vertical)
+                }
+            #endif
+        }
+    }
+
+    /// Controls under the content: system bottom-bar items where bars are vertical, so they join the side bar;
+    /// otherwise, and on macOS, a bar inset above the tab bar, with the controls spread across it.
+    func bottomControls(isPresented: Bool = true, status: Text? = nil, @ViewBuilder _ controls: () -> some View) -> some View {
+        modifier(BottomControls(isPresented: isPresented, status: status, controls: controls()))
+    }
+}
+
+#if os(iOS)
+    @available(iOS 27.1, *)
+    private struct VerticalBarProbe: View {
+        @Environment(\.toolbarVerticalEdge) private var edge
+        @Binding var vertical: Bool
+
+        var body: some View {
+            Color.clear.onChange(of: edge != nil, initial: true) { vertical = $1 }
+        }
+    }
+#endif
+
+private struct BottomControls<Controls: View>: ViewModifier {
+    let isPresented: Bool
+    let status: Text?
+    let controls: Controls
+    @State private var vertical = false
+
+    func body(content: Content) -> some View {
+        // Both stay applied and only their contents change, so the content keeps its identity and scroll position.
+        content
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if isPresented, !vertical {
+                    VStack(spacing: 8) {
+                        HStack {
+                            Group(subviews: controls) { subviews in
+                                ForEach(subviews.indices, id: \.self) { index in
+                                    if index > 0 {
+                                        Spacer()
+                                    }
+                                    subviews[index]
+                                }
+                            }
+                        }
+                        status?
+                            .monospacedDigit().font(.footnote).foregroundStyle(.secondary)
+                    }
+                    .padding(.horizontal).padding(.vertical, 8)
+                    .frame(maxWidth: 640)
+                    .frame(maxWidth: .infinity)
+                    .background(.bar)
+                }
+            }
+        #if os(iOS)
+            .toolbar {
+                if isPresented, vertical {
+                    ToolbarItemGroup(placement: .bottomBar) {
+                        controls
+                    }
+                    .primaryVisibility()
+                    if let status {
+                        ToolbarItem(placement: .status) {
+                            status.monospacedDigit().font(.footnote).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
+        #endif
+            .readsVerticalBar($vertical)
+    }
+}
+
+extension View {
+    /// On task screens, keeps toolbar items in the vertical bar before the tab bar when room runs short.
+    @ViewBuilder func prefersToolbarItems() -> some View {
+        #if os(iOS)
+            if #available(iOS 27.1, *) {
+                toolbarVerticalCompressionBehavior(.prefersToolbarItems)
+            } else {
+                self
+            }
+        #else
+            self
+        #endif
+    }
+
     /// Inline navigation titles are an iOS concept; macOS shows titles in the window toolbar.
     func inlineNavigationTitle() -> some View {
         #if os(iOS)

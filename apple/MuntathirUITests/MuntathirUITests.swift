@@ -45,12 +45,8 @@ final class MuntathirUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
-        if app.usesTabSidebar {
-            app.showTabSidebar()
-        } else {
-            app.buttons["Tools"].firstMatch.tap()
-        }
-        XCTAssertTrue(app.descendants(matching: .any)["Qibla"].firstMatch.waitForExistence(timeout: 5))
+        let qibla = app.revealTool("qibla")
+        XCTAssertEqual(qibla.label, "Qibla")
         XCTAssertFalse(app.descendants(matching: .any)["Prayer counter"].firstMatch.exists)
         XCTAssertFalse(app.tabBars.buttons["Qibla"].exists)
         XCTAssertFalse(app.tabBars.buttons["Prayer counter"].exists)
@@ -158,12 +154,11 @@ final class MuntathirUITests: XCTestCase {
         app.launchArguments = ["--ui-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         XCTAssertTrue(app.buttons["Today"].firstMatch.waitForExistence(timeout: 10))
-        app.buttons["Choose a location"].firstMatch.tap()
-        XCTAssertTrue(app.searchFields["Search for a city"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["Use device location"].exists)
+        XCTAssertTrue(app.buttons["use-device-location"].firstMatch.exists)
+        XCTAssertFalse(app.buttons["search-for-a-city"].exists)
     }
 
-    @MainActor func testSettingsLocationOpensCityPicker() {
+    @MainActor func testSettingsLocationOffersAutomaticUpdates() {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
@@ -174,7 +169,7 @@ final class MuntathirUITests: XCTestCase {
             app.swipeUp()
         }
         location.tap()
-        XCTAssertTrue(app.searchFields["Search for a city"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.switches["automatic-location"].firstMatch.waitForExistence(timeout: 5))
     }
 
     @MainActor private func capture(_ name: String, in app: XCUIApplication) {
@@ -185,8 +180,9 @@ final class MuntathirUITests: XCTestCase {
     }
 }
 
+@MainActor
 extension MuntathirUITests {
-    @MainActor func testPrayerContextMenuPreservesRequiredVisibility() {
+    func testPrayerContextMenuPreservesRequiredVisibility() {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()

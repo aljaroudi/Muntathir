@@ -6,10 +6,6 @@
     <string name="move_down">Pindah ke bawah</string>
     <string name="decrease_x">Kurangi %1$s</string>
     <string name="increase_x">Tambah %1$s</string>
-    <string name="update_location">Perbarui lokasi</string>
-    <string name="use_your_device_location_to_calculate_prayer_times">Gunakan lokasi perangkat untuk menghitung waktu salat dan kiblat.</string>
-    <string name="location_access_is_disabled_allow_it_in_settings">Akses lokasi dinonaktifkan. Izinkan di Setelan untuk menghitung waktu salat.</string>
-    <string name="could_not_find_your_location_try_again">Lokasi Anda tidak ditemukan. Coba lagi.</string>
     <string name="system_default">Default sistem</string>
     <string name="exact_alarms">Alarm tepat waktu</string>
     <string name="exact_alarms_footer">Tanpa izin ini, pengingat dapat terlambat hingga 10 menit.</string>
@@ -19,7 +15,6 @@
     <string name="adhan_sounds">Suara azan</string>
     <string name="duas_org_credit">Duas.org mengizinkan penggunaan ulang secara bebas; mohon cantumkan sumbernya.</string>
     <string name="clear_search">Hapus pencarian</string>
-    <string name="search">Cari</string>
     <string name="close_search">Tutup pencarian</string>
     <string name="download_waiting_for_confirmation">Menunggu Wi-Fi. Lanjutkan untuk mengunduh dengan data seluler.</string>
     <string name="allow_precise_location">Izinkan lokasi akurat</string>
@@ -27,4 +22,19 @@
     <string name="fonts">Font</string>
     <string name="silence_notifications_while_praying">Senyapkan notifikasi saat salat</string>
     <string name="silence_notifications_footer">Izinkan akses Jangan Ganggu agar aktif selama penghitungan dan mati setelah selesai.</string>
+    <string name="qibla_finding_direction">Mencari arah…</string>
+    <string name="qibla_calibrate_compass">Kalibrasi kompas</string>
+    <string name="qibla_calibrate_compass_hint">Gerakkan ponsel membentuk angka 8, jauh dari logam dan magnet.</string>
+    <string name="qibla_low_accuracy">Akurasi rendah (±%1$s)</string>
+    <string name="choose_a_language">Pilih bahasa</string>
+    <string name="choose_rakaat">Pilih jumlah rakaat</string>
+    <string name="continue_text">Lanjutkan</string>
+    <string name="horizontal_layout">Tata letak horizontal</string>
+    <string name="horizontal_prayer_times">Waktu salat horizontal</string>
+    <string name="language">Bahasa</string>
+    <string name="method">Metode</string>
+    <string name="month_adjustments">Penyesuaian bulan</string>
+    <string name="other_books">Kitab lainnya</string>
+    <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">Gunakan opsi penanda pada tindakan ayat atau riwayat untuk menyimpannya.</string>
+    <string name="vertical_layout">Tata letak vertikal</string>
 </resources>

@@ -112,6 +112,7 @@ struct Hadith: Identifiable, Hashable, Sendable {
     let englishNarrator: String
     let english: String
     var source: HadithSource?
+    var layout: HadithLayout?
     var arabicDisplay: AttributedString = .init()
     var englishDisplay: AttributedString = .init()
     var narratorDisplay: AttributedString = .init()
@@ -258,6 +259,11 @@ struct HadithSource: Codable, Hashable, Sendable {
         try container.encode(chapterFile, forKey: .chapterFile)
         try container.encode(number, forKey: .number)
         try container.encodeIfPresent(sourceID, forKey: .sourceID)
+    }
+
+    var isLegacyNahj: Bool {
+        book == "additional-Nahj-al-Balagha-Radi" && chapterFile == "32.json" &&
+            number > 0 && (sourceID == nil || sourceID == number)
     }
 
     init?(key: String) {

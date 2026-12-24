@@ -5,6 +5,17 @@ import Testing
 import UIKit
 
 @MainActor struct HighlightTextTests {
+    @Test func translationDirectionOverridesOpeningQuote() throws {
+        for (quote, direction, alignment) in [("الله is", NSWritingDirection.leftToRight, NSTextAlignment.left),
+                                              ("Allah خدا", .rightToLeft, .right)]
+        {
+            let text = HighlightTextContent.attributed(text: quote, markdown: nil, arabic: false, size: 17, alignment: .natural, direction: direction)
+            let style = try #require(text.attribute(.paragraphStyle, at: 0, effectiveRange: nil) as? NSParagraphStyle)
+            #expect(style.baseWritingDirection == direction)
+            #expect(style.alignment == alignment)
+        }
+    }
+
     @Test func pearlSheenFollowsVisibleHighlightColor() {
         let pearl = ReadingHighlight(source: "1:1", isHadith: false, excerpt: "mercy", reference: "1:1", color: .cyan)
         var newer = pearl

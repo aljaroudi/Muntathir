@@ -28,5 +28,5 @@ Background refresh asks to run no sooner than 12 hours out, and iOS decides when
 ## Content
 
 - Quran: `Resources/Quran/quran.db` holds all 6,236 Arabic verses. Translations are sibling `<id>.db` files keyed by verse `index` (see [asset packs](../AssetPacks/)). Never edit the Arabic text.
-- Events: repository-root `shared/events.json` stores `id`, `month`, `day`, an optional `year` (AH; negative means before the Hijra), and a `title` dictionary keyed by language code. `en` is required and is the fallback.
+- Events: repository-root `shared/generated/events.json` stores `id`, `month`, `day`, an optional `year` (AH; negative means before the Hijra), and a `title` dictionary keyed by language code. `en` is required and is the fallback.
 - Prayer fixtures: copied from [Adhan Swift 1.5.0](https://github.com/batoulapps/adhan-swift/tree/1.5.0/Tests/Resources/Times). The test bundle carries a copy of [`shared/fixtures`](../../shared/fixtures/); keep the two identical.

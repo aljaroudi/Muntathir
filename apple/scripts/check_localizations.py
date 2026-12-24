@@ -23,6 +23,9 @@ def arguments(text):
 
 def main():
     catalog = json.loads((APPLE / "Muntathir/Localizable.xcstrings").read_text())["strings"]
+    lessons = json.loads((APPLE / "Muntathir/Features/PrayerGuide/PrayerLessons.json").read_text())
+    lesson_labels = {step["label"] for steps in lessons.values() for step in steps}
+    assert lesson_labels <= catalog.keys(), f"Missing prayer steps: {lesson_labels - catalog.keys()}"
     manual_keys = sorted(key for key, entry in catalog.items() if entry.get("extractionState") == "manual")
     if manual_keys:
         raise SystemExit("Manual localization entries:\n" + "\n".join(repr(key) for key in manual_keys))
@@ -39,7 +42,7 @@ def main():
                 assert value.strip(), f"Empty text: {locale}: {key}"
                 assert arguments(key) == arguments(value), f"Placeholder mismatch: {locale}: {key}"
                 assert "{apple}" not in value and "{events}" not in value, f"Unresolved link: {locale}: {key}"
-    events = json.loads((APPLE.parent / "shared/events.json").read_text())
+    events = json.loads((APPLE.parent / "shared/generated/events.json").read_text())
     figures = json.loads((APPLE.parent / "shared/figures/figures.json").read_text())
     figure_ids = {person["id"] for person in figures["people"]}
     for event in events:

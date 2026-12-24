@@ -65,11 +65,10 @@ final class TodayInfoCardsUITests: XCTestCase {
         app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "--ui-testing-weather", "--sky-date", "2026-10-21T21:30:00Z",
                                "-AppleLanguages", "(en)", "-AppleLocale", "en_GB"]
         app.launch()
-        let date = app.staticTexts["gregorian-date"]
+        let date = navigationSubtitle("Thu 22 Oct", in: app)
         let fajr = app.descendants(matching: .any)["prayer-fajr"].firstMatch
         XCTAssertTrue(date.waitForExistence(timeout: 10))
         XCTAssertTrue(fajr.exists)
-        XCTAssertEqual(date.label, "Thu 22 Oct")
         XCTAssertLessThan(date.frame.maxY, fajr.frame.minY)
 
         let weather = app.otherElements["weather-card"]
@@ -139,12 +138,17 @@ final class TodayInfoCardsUITests: XCTestCase {
         add(capture)
     }
 
-    @MainActor func testArabicCards() {
+    @MainActor func testArabicCards() throws {
         let app = XCUIApplication()
-        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "--ui-testing-weather",
+        let referenceDate = "2026-10-21T21:30:00Z"
+        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "--ui-testing-weather", "--sky-date", referenceDate,
                                "-AppleLanguages", "(ar)", "-AppleLocale", "ar_SA"]
         app.launch()
-        let date = app.staticTexts["gregorian-date"]
+        let instant = try XCTUnwrap(ISO8601DateFormatter().date(from: referenceDate))
+        let zone = try XCTUnwrap(TimeZone(identifier: "Asia/Riyadh"))
+        let style = Date.FormatStyle(locale: Locale(identifier: "ar_SA"), calendar: Calendar(identifier: .gregorian), timeZone: zone)
+            .weekday(.abbreviated).month(.abbreviated).day()
+        let date = navigationSubtitle(instant.formatted(style), in: app)
         XCTAssertTrue(date.waitForExistence(timeout: 10))
         let weather = app.otherElements["weather-card"]
         for _ in 0 ..< 8 where !weather.isHittable {
@@ -156,5 +160,10 @@ final class TodayInfoCardsUITests: XCTestCase {
         capture.name = "Arabic weather card"
         capture.lifetime = .keepAlways
         add(capture)
+    }
+
+    @MainActor private func navigationSubtitle(_ label: String, in app: XCUIApplication) -> XCUIElement {
+        app.navigationBars.firstMatch.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS %@", label)).firstMatch
     }
 }

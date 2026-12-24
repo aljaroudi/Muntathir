@@ -51,7 +51,8 @@
                         .buttonStyle(.borderedProminent)
                         .accessibilityIdentifier("rakaat-prayer-\(suggested.rawValue)")
                 }
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: 12)], spacing: 12) {
+                // Two even columns keep the four remaining prayers in a 2×2 block at every width.
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 2), spacing: 12) {
                     ForEach(PrayerProgress.prayers.filter { $0 != suggested }) { prayer in
                         Button { start(prayer) } label: { prayerLabel(prayer, prominent: false) }
                             .buttonStyle(.bordered)
@@ -99,8 +100,8 @@
                     .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 24))
                 }
                 .frame(maxWidth: 520)
-                .frame(maxWidth: .infinity)
                 .padding(24)
+                .clearOfFold()
             }
         }
     }

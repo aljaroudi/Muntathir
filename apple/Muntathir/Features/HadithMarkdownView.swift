@@ -6,10 +6,12 @@ struct HadithMarkdownView: View {
     var adjustable = true
     var highlights: [ReadingHighlight] = []
     var block = ""
+    var formatNarration = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             ForEach(HadithText.paragraphs(text)) { paragraph in
+                let layout = formatNarration ? HadithLayout(String(paragraph.text.characters), opening: paragraph.id == 0) : nil
                 HStack(alignment: .top, spacing: 8) {
                     if let marker = paragraph.marker {
                         Text(marker).readingText(arabic: arabic, hadith: true, heading: paragraph.heading, adjustable: adjustable)
@@ -20,10 +22,10 @@ struct HadithMarkdownView: View {
                     Group {
                         if highlights.isEmpty, adjustable {
                             HighlightText(text: HighlightTextContent.canonical(paragraph.text), source: "", block: block,
-                                          isHadith: true, arabic: arabic, markdown: paragraph.text, heading: paragraph.heading)
+                                          isHadith: true, honorifics: true, arabic: arabic, markdown: paragraph.text, layout: layout, heading: paragraph.heading)
                         } else {
                             ShareHighlightText(text: paragraph.text, highlights: highlights, block: block,
-                                               sourceText: HighlightTextContent.canonical(text), offset: offset(for: paragraph))
+                                               sourceText: HighlightTextContent.canonical(text), offset: offset(for: paragraph), layout: layout)
                         }
                     }
                     .readingText(arabic: arabic, hadith: true, heading: paragraph.heading, adjustable: adjustable)

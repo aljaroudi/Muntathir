@@ -1,5 +1,4 @@
 <resources>
-    <string name="arabic_dictionary">Arabic Dictionary</string>
     <string name="dictionary_lookup">Look Up in Arabic Dictionary</string>
     <string name="dictionary_entry">Entry</string>
     <string name="dictionary_history">History</string>

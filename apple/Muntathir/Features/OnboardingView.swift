@@ -2,7 +2,6 @@ import SwiftUI
 
 struct OnboardingView: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.locale) private var locale
     private var step: Int {
         model.onboardingStep
     }
@@ -14,22 +13,11 @@ struct OnboardingView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
-                    Text("Step \(step + 1, format: .number) of \(5, format: .number)")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                    ProgressView(value: Double(step + 1), total: 5)
-                        .accessibilityHidden(true)
                     stepContent
-                    if step < 4 {
-                        Button(step == 0 ? "Get started" : "Continue") { model.moveOnboarding(by: 1) }
-                            .buttonStyle(.borderedProminent)
-                            .disabled(step == 2 && model.location?.isValid != true)
-                            .accessibilityIdentifier("onboarding-continue")
-                    }
                 }
                 .frame(maxWidth: 560, alignment: .leading)
                 .padding(24)
-                .frame(maxWidth: .infinity)
+                .clearOfFold()
             }
             .background(Color.groupedBackground)
             .navigationTitle("Set up Muntathir")
@@ -47,9 +35,10 @@ struct OnboardingView: View {
         .tint(.accentColor)
     }
 
+    /// Welcome (with the app language), then prayer reminders. The location is asked for on Today,
+    /// and the calculation method keeps its default until changed in Settings.
     @ViewBuilder private var stepContent: some View {
-        switch step {
-        case 0:
+        if step == 0 {
             Image(systemName: "moon.stars")
                 .font(.largeTitle)
                 .foregroundStyle(Color.accentColor)
@@ -61,51 +50,19 @@ struct OnboardingView: View {
             Label("Prayer times for your location", systemImage: "sun.max")
             Label("Hijri calendar and observances", systemImage: "calendar")
             Label("Find the direction of Qibla", systemImage: "location.north.circle")
-        case 1:
-            Text("Choose your app language")
-                .font(.title.bold())
-                .accessibilityAddTraits(.isHeader)
-            Text(locale.localizedString(forIdentifier: locale.identifier) ?? locale.identifier)
-                .font(.title2)
-            #if os(macOS)
-                Text("Choose your preferred language in System Settings. Return here to continue setup.")
-            #else
-                Text("Choose your preferred language in iOS Settings. Return here to continue setup.")
-            #endif
-            AppLanguageLink()
-                .buttonStyle(.bordered)
-        case 2:
-            Text("Choose your location")
-                .font(.title.bold())
-                .accessibilityAddTraits(.isHeader)
-            Text("Choose a city or use your device location to calculate prayer times and Qibla.")
-            NavigationLink {
-                LocationPicker()
-            } label: {
-                Label("Choose a location", systemImage: "location")
-            }
-            .buttonStyle(.bordered)
-            if let location = model.location {
-                Label(location.name, systemImage: "checkmark.circle.fill")
-            }
-            Text("Device location stays on this device.")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-        case 3:
-            Text("Prayer calculations")
-                .font(.title.bold())
-                .accessibilityAddTraits(.isHeader)
-            Text("Choose the calculation method you follow. You can change it later in Settings.")
-            Picker("Method", selection: Binding(
-                get: { model.preferences.prayerMethod },
-                set: { value in model.update { $0.prayerMethod = value } }
-            )) {
-                ForEach(PrayerMethod.allCases) { method in
-                    Text(method.title).tag(method)
+            VStack(spacing: 12) {
+                Button { model.moveOnboarding(by: 1) } label: {
+                    Text("Get started").frame(maxWidth: .infinity)
                 }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .accessibilityIdentifier("onboarding-continue")
+                AppLanguageLink()
+                    .frame(maxWidth: .infinity)
+                    .buttonStyle(.bordered)
+                    .controlSize(.large)
             }
-            .pickerStyle(.menu)
-        default:
+        } else {
             Text("Prayer reminders")
                 .font(.title.bold())
                 .accessibilityAddTraits(.isHeader)

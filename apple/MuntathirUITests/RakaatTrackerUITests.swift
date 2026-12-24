@@ -15,15 +15,23 @@ final class RakaatTrackerUITests: XCTestCase {
         app.chooseRakaat(target)
     }
 
-    @MainActor func testDhuhrOffersAsrWithoutRecalibrating() {
+    @MainActor func testDhuhrToAsrRecalibrates() {
+        checkNextPrayer(after: "dhuhr", nextTitle: "Asr")
+    }
+
+    @MainActor func testMaghribToIshaRecalibrates() {
+        checkNextPrayer(after: "maghrib", nextTitle: "Isha")
+    }
+
+    @MainActor private func checkNextPrayer(after prayer: String, nextTitle: String) {
         let app = open("--rakaat-demo")
-        app.buttons["rakaat-prayer-dhuhr"].tap()
+        app.buttons["rakaat-prayer-\(prayer)"].tap()
         let next = app.buttons["rakaat-next-prayer"]
         XCTAssertTrue(next.waitForExistence(timeout: 8))
-        XCTAssertEqual(next.label, "Start Asr")
+        XCTAssertEqual(next.label, "Start \(nextTitle)")
         XCTAssertTrue(app.buttons["rakaat-complete"].exists)
         next.tap()
-        XCTAssertFalse(app.staticTexts["Keep the camera uncovered in steady light while it calibrates."].exists)
+        XCTAssertTrue(app.staticTexts["Keep the camera uncovered in steady light while it calibrates."].waitForExistence(timeout: 3))
         XCTAssertTrue(app.descendants(matching: .any)["rakaat-complete"].waitForExistence(timeout: 8))
         XCTAssertEqual(app.staticTexts["rakaat-count"].label, "4 rakaat")
         XCTAssertFalse(app.buttons["rakaat-next-prayer"].exists)
@@ -100,6 +108,18 @@ final class RakaatTrackerUITests: XCTestCase {
         XCTAssertTrue(app.buttons["rakaat-other"].waitForExistence(timeout: 3))
     }
 
+    @MainActor func testLeavingTheAppSaysCountingStopped() {
+        let app = open("--rakaat-demo")
+        choose(4, in: app)
+        let count = app.staticTexts["rakaat-count"]
+        XCTAssertTrue(count.waitForExistence(timeout: 4))
+        XCTAssertEqual(count.label, "1 rakaat")
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        XCTAssertTrue(app.staticTexts["Camera capture ended. Start a new session to try again."].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.descendants(matching: .any)["rakaat-complete"].exists)
+    }
+
     @MainActor func testCameraPermissionDenied() {
         let app = open("--rakaat-denied")
         choose(2, in: app)
@@ -111,8 +131,9 @@ final class RakaatTrackerUITests: XCTestCase {
     }
 }
 
+@MainActor
 extension RakaatTrackerUITests {
-    @MainActor func testPlacementDiagramLayouts() {
+    func testPlacementDiagramLayouts() {
         for (name, arguments) in [
             ("System appearance", []),
             ("Arabic", ["-AppleLanguages", "(ar)", "-AppleLocale", "ar_SA"]),
@@ -129,10 +150,11 @@ extension RakaatTrackerUITests {
     }
 }
 
+@MainActor
 extension XCUIApplication {
     /// Picks a rakaat count from the Other menu. Menu items lose their identifiers on iOS 27,
     /// so this also matches the item's title: the count in the app's locale.
-    @MainActor func chooseRakaat(_ target: Int) {
+    func chooseRakaat(_ target: Int) {
         buttons["rakaat-other"].tap()
         let locale = Locale(identifier: launchArguments.contains("(ar)") ? "ar_SA" : "en_US")
         let item = buttons.matching(NSPredicate(format: "identifier == %@ OR label CONTAINS %@",

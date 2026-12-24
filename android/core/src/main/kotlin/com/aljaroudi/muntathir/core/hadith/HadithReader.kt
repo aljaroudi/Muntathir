@@ -3,6 +3,7 @@ package com.aljaroudi.muntathir.core.hadith
 import com.aljaroudi.muntathir.core.sql.ContentSql
 import com.aljaroudi.muntathir.core.sql.SqlDriver
 import com.aljaroudi.muntathir.core.sql.query
+import com.aljaroudi.muntathir.core.text.HadithLayout
 import com.aljaroudi.muntathir.core.text.HadithText
 import com.aljaroudi.muntathir.core.text.QuranSearchText
 import com.aljaroudi.muntathir.core.text.ReadingTime
@@ -24,7 +25,7 @@ import java.util.Locale
  * until the library changes.
  *
  * Unlike Swift there's no SQLite progress handler: cancellation is checked between statements, and the v7-only
- * `hadith_literal_rank` filter is skipped (Android packs are always v8).
+ * `hadith_literal_rank` filter is skipped (Android packs are v8 or newer).
  */
 class HadithReader(
     private val driver: SqlDriver,
@@ -89,6 +90,16 @@ class HadithReader(
         file = destination
         reset()
     }
+
+    suspend fun hasLegacyNahj(): Boolean =
+        read { sql ->
+            sql
+                .query(
+                    "SELECT 1 FROM chapter WHERE book_id = ? AND file_name = '32.json' AND hadith_count > 0 LIMIT 1",
+                    "additional-Nahj-al-Balagha-Radi",
+                ) { it.int(0) }
+                .isNotEmpty()
+        }
 
     suspend fun catalog(): List<HadithCollection> =
         read { sql ->
@@ -291,7 +302,7 @@ class HadithReader(
             sql
                 .query("SELECT $COLUMNS $JOINS WHERE h.id IN (${ids.joinToString(",") { "?" }})", ids) { row ->
                     val narration = narration(row)
-                    val arabic = HadithText.preview(narration.arabic, terms)
+                    val arabic = HadithText.preview(HadithLayout.preview(narration.arabic, terms), terms)
                     val english = HadithText.preview(narration.englishNarrator + " " + narration.english, terms)
                     narration.copy(
                         arabic = arabic.text,
@@ -310,72 +321,79 @@ class HadithReader(
         query: String = "",
         translation: String = SupplicationTranslation.AUTO,
         languages: List<Locale> = listOf(Locale.getDefault()),
-    ): HadithDetail =
-        read { sql ->
-            var narration =
-                sql.query("SELECT $COLUMNS $JOINS WHERE h.id = ?", id, row = ::narration).firstOrNull()
-                    ?: throw HadithDatabaseException.InvalidReference()
-            val terms = QuranSearchText.queryTerms(query)
-            if (narration.isSupplication) {
-                narration =
-                    narration.copy(
-                        translation = SupplicationTranslation.selected(translations(sql, id), translation, languages),
-                    )
-            }
-            val author =
-                sql
-                    .query(
-                        "SELECT COALESCE(b.author, ''), b.author_ar FROM hadith h JOIN book b ON b.id = h.book_id WHERE h.id = ?",
-                        id,
-                    ) { it.text(0) to it.text(1) }
-                    .firstOrNull() ?: ("" to "")
-            val gradings =
-                sql.query(
-                    """
-                    SELECT g.id, g.grader_id, COALESCE(r.name_ar, ''), COALESCE(r.name_en, ''),
-                           g.grade_ar, g.grade_en, g.reference_ar, g.reference_en, g.status, g.original_text
-                    FROM hadith_grading g LEFT JOIN grader r ON r.id = g.grader_id
-                    WHERE g.hadith_id = ? ORDER BY g.id
-                    """.trimIndent(),
-                    id,
-                ) {
-                    HadithGrading(
-                        it.int(0),
-                        it.textOrNull(1),
-                        it.text(2),
-                        it.text(3),
-                        it.text(4),
-                        it.text(5),
-                        it.text(6),
-                        it.text(7),
-                        it.text(8),
-                        it.text(9),
-                    )
-                }
+    ): HadithDetail = read { sql -> detail(sql, id, query, translation, languages) }
 
-            fun adjacent(
-                comparison: String,
-                order: String,
-            ) = sql
-                .query(
-                    "SELECT h.id FROM hadith h JOIN book b ON b.id = h.book_id " +
-                        "WHERE b.collection_id = ? AND h.id $comparison ? ORDER BY h.id $order LIMIT 1",
-                    narration.collectionID,
-                    id,
-                ) { it.int(0) }
-                .firstOrNull()
-            HadithDetail(
-                narration = narration,
-                author = author.first,
-                authorArabic = author.second,
-                gradings = gradings,
-                previousID = adjacent("<", "DESC"),
-                nextID = adjacent(">", "ASC"),
-                arabicText = HadithText.highlighted(narration.arabic, terms),
-                englishText = HadithText.highlighted(narration.english, terms),
-                narratorText = HadithText.highlighted(narration.englishNarrator, terms),
-            )
+    private fun detail(
+        sql: ContentSql,
+        id: Int,
+        query: String = "",
+        translation: String = SupplicationTranslation.AUTO,
+        languages: List<Locale> = listOf(Locale.getDefault()),
+    ): HadithDetail {
+        var narration =
+            sql.query("SELECT $COLUMNS $JOINS WHERE h.id = ?", id, row = ::narration).firstOrNull()
+                ?: throw HadithDatabaseException.InvalidReference()
+        val terms = QuranSearchText.queryTerms(query)
+        if (narration.isSupplication) {
+            narration =
+                narration.copy(
+                    translation = SupplicationTranslation.selected(translations(sql, id), translation, languages),
+                )
         }
+        val author =
+            sql
+                .query(
+                    "SELECT COALESCE(b.author, ''), b.author_ar FROM hadith h JOIN book b ON b.id = h.book_id WHERE h.id = ?",
+                    id,
+                ) { it.text(0) to it.text(1) }
+                .firstOrNull() ?: ("" to "")
+        val gradings =
+            sql.query(
+                """
+                SELECT g.id, g.grader_id, COALESCE(r.name_ar, ''), COALESCE(r.name_en, ''),
+                       g.grade_ar, g.grade_en, g.reference_ar, g.reference_en, g.status, g.original_text
+                FROM hadith_grading g LEFT JOIN grader r ON r.id = g.grader_id
+                WHERE g.hadith_id = ? ORDER BY g.id
+                """.trimIndent(),
+                id,
+            ) {
+                HadithGrading(
+                    it.int(0),
+                    it.textOrNull(1),
+                    it.text(2),
+                    it.text(3),
+                    it.text(4),
+                    it.text(5),
+                    it.text(6),
+                    it.text(7),
+                    it.text(8),
+                    it.text(9),
+                )
+            }
+
+        fun adjacent(
+            comparison: String,
+            order: String,
+        ) = sql
+            .query(
+                "SELECT h.id FROM hadith h JOIN book b ON b.id = h.book_id " +
+                    "WHERE b.collection_id = ? AND h.id $comparison ? ORDER BY h.id $order LIMIT 1",
+                narration.collectionID,
+                id,
+            ) { it.int(0) }
+            .firstOrNull()
+        return HadithDetail(
+            narration = narration,
+            author = author.first,
+            authorArabic = author.second,
+            gradings = gradings,
+            previousID = adjacent("<", "DESC"),
+            nextID = adjacent(">", "ASC"),
+            arabicText = HadithText.highlighted(narration.arabic, terms),
+            englishText = HadithText.highlighted(narration.english, terms),
+            narratorText = HadithText.highlighted(narration.englishNarrator, terms),
+        )
+    }
 
     suspend fun translationLanguages(): List<String> =
         read { sql ->
@@ -492,9 +510,29 @@ class HadithReader(
                 }.firstOrNull()
         }
 
+    private fun revisedNahj(
+        sql: ContentSql,
+        source: HadithSource,
+    ): Int? {
+        if (!source.isLegacyNahj || sql.query("PRAGMA user_version") { it.int(0) }.single() != 9) return null
+        return sql
+            .query(
+                "SELECT hadith_id FROM nahj_legacy WHERE number = ?",
+                source.number,
+            ) { it.int(0) }
+            .singleOrNull()
+    }
+
+    suspend fun revisedDetail(source: HadithSource): HadithDetail? =
+        read { sql ->
+            val id = revisedNahj(sql, source) ?: return@read null
+            detail(sql, id)
+        }
+
     /** The narration a saved [source] names, or `null` unless exactly one row matches. */
     suspend fun resolve(source: HadithSource): Int? =
         read { sql ->
+            revisedNahj(sql, source)?.let { return@read it }
             val sourceID = source.sourceID?.toString() ?: ""
             sql
                 .query(
@@ -516,6 +554,7 @@ class HadithReader(
         number: Int,
     ): Int? =
         read { sql ->
+            revisedNahj(sql, HadithSource(book, chapter, number))?.let { return@read it }
             sql
                 .query(
                     "SELECT h.id $JOINS WHERE b.id = ? AND c.file_name = ? AND h.id_in_book = ? LIMIT 2",

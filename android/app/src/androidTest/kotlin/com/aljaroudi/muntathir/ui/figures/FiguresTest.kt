@@ -2,6 +2,7 @@ package com.aljaroudi.muntathir.ui.figures
 
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -9,6 +10,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import com.aljaroudi.muntathir.FakeLocator
 import com.aljaroudi.muntathir.MainActivity
@@ -26,7 +28,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
 
-/** Swift `FiguresUITests`: browse, search, profile, relatives (no family tree), and observance links. */
+/** Swift `FiguresUITests`: browse, search, profile, relatives, ancestors, and observance links. */
 @HiltAndroidTest
 @UninstallModules(StorageModule::class, LocationModule::class)
 class FiguresTest {
@@ -53,19 +55,48 @@ class FiguresTest {
         compose.onNodeWithTag("tab-tools").performClick()
         compose.onNodeWithTag("figures").performClick()
         waitFor("figure-prophet-muhammad")
-        compose.onNodeWithTag("search-field").performTextInput("Hasan")
+
+        fun waitForCard() =
+            compose.waitUntil(10_000) {
+                compose
+                    .onAllNodes(hasTestTag("figure-card-prophet-muhammad"), useUnmergedTree = true)
+                    .fetchSemanticsNodes()
+                    .isNotEmpty()
+            }
+
+        val search = compose.onNodeWithTag("search-field")
+        waitForCard()
+        search.performTextInput("Hasan")
         waitFor("figure-hasan-ibn-ali")
+        search.performTextClearance()
+        compose.onNodeWithTag("figures-list").performScrollToNode(hasTestTag("figure-prophet-muhammad"))
+        waitForCard()
+        search.performTextInput("Hasan")
+        waitFor("figure-hasan-ibn-ali")
+        compose.waitUntil(10_000) {
+            compose
+                .onAllNodes(
+                    hasTestTag("figure-thumbnail-hasan-ibn-ali"),
+                    useUnmergedTree = true,
+                ).fetchSemanticsNodes()
+                .isNotEmpty()
+        }
+        compose.onNodeWithTag("figure-thumbnail-hasan-ibn-ali", useUnmergedTree = true).assertIsDisplayed()
         compose.onNodeWithTag("figure-hasan-ibn-ali").performClick()
 
         // Profile → the father among the relatives.
         waitFor("figure-profile-hasan-ibn-ali")
+        waitFor("figure-artwork")
+        compose.onNodeWithTag("figure-artwork").assertIsDisplayed()
         val profile = compose.onNodeWithTag("figure-profile-hasan-ibn-ali")
         profile.performScrollToNode(hasTestTag("figure-age"))
         profile.performScrollToNode(hasTestTag("figure-relative-ali-ibn-abi-talib"))
         compose.onNodeWithTag("figure-relative-ali-ibn-abi-talib").performClick()
         waitFor("figure-profile-ali-ibn-abi-talib")
-        // Like iOS, there is no family tree for now.
-        compose.onNodeWithTag("figure-family-tree").assertDoesNotExist()
+        compose.onNodeWithTag("figure-profile-ali-ibn-abi-talib").performScrollToNode(hasTestTag("figure-ancestors"))
+        compose.onNodeWithTag("figure-ancestors").performClick()
+        compose.onNodeWithTag("ancestor-abu-talib").performClick()
+        waitFor("figure-profile-abu-talib")
     }
 
     @Test

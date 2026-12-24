@@ -1,0 +1,297 @@
+{
+  "id": "ya-abu-al-sabtayn",
+  "title": "يا أبو السبطين",
+  "authors": [
+    "جابر الكاظمي"
+  ],
+  "subjectIDs": [
+    "abbas-ibn-ali"
+  ],
+  "people": [
+    {
+      "id": "abbas-ibn-ali",
+      "figureID": "abbas-ibn-ali"
+    },
+    {
+      "id": "ali-ibn-abi-talib",
+      "figureID": "ali-ibn-abi-talib"
+    },
+    {
+      "id": "husayn-ibn-ali",
+      "figureID": "husayn-ibn-ali"
+    },
+    {
+      "id": "zaynab-bint-ali",
+      "figureID": "zaynab-bint-ali"
+    }
+  ],
+  "editions": [
+    {
+      "language": "ar",
+      "source": "لطمية على لسان العباس، للشاعر جابر الكاظمي؛ عن قناة القصائد المكتوبة (باسم الكربلائي)، مقابلةً بشبكة رافد. في رافد «ناتف ضرغام» وهي تصحيف «بنات الضرغام». وفي شعراء أهل البيت نقلٌ أقصر أبدل «الجفين» بـ«الكفين».",
+      "translator": "",
+      "runs": [
+        {
+          "text": "يابو السبطين",
+          "noteIDs": [
+            "abu"
+          ],
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": " جيت ",
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": "بلا عين",
+          "noteIDs": [
+            "503286fd-cd12-4d32-a147-25b3af45ae72"
+          ],
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": " .. يا ",
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": "حيدر",
+          "noteIDs": [
+            "fdf73e48-364f-422c-b9c9-7711c210eefd"
+          ],
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": "\nبقطع الچفين ماعفت ",
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": "حسين",
+          "noteIDs": [
+            "husayn"
+          ],
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": " .. يا ",
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": "حيدر",
+          "noteIDs": [
+            "f6dca83b-d3b6-4f44-9c66-25e68c0d7bb9"
+          ],
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": "\nأنت الـ وصيت وأنا الـ وفيت .. يا ",
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": "حيدر",
+          "noteIDs": [
+            "c6982147-221f-42db-a118-4e5e885b6092"
+          ],
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": "\n\nقبل ما يفصل المقدور\nيحيدر بينك وبيني\nاقعدت ",
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": "بالطبرة",
+          "noteIDs": [
+            "tabra"
+          ],
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": " تتسند\n",
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": "يبوي",
+          "noteIDs": [
+            "buya"
+          ],
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": " تريد توصيني\nقلت هذا أنت يا ",
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": "عباس",
+          "noteIDs": [
+            "abbas"
+          ],
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": "\nأريدك يا ابني توفيني\nوفيتك يا علي بدمي\nونطيت يساري ويميني\nنورك من غاب .. دلالي انصاب .. وتفطر\nومصابك صاب .. قلبي المرتاب .. وتفطر\nياما ونيت .. الفقدك حنيت .. يا حيدر\n\nبوداعك ودعت ",
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": "زينب",
+          "noteIDs": [
+            "zaynab"
+          ],
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": "\nوديعة تعيش بحمايَ\nخذت مني ثلاثة وياك\nوثلاثة تركت ويايَ\nخذت روحي وخذت عمري\nوخذت وياك دنيايَ\nتركت يا ",
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": "أبا الحسن",
+          "noteIDs": [
+            "d39d1740-3d56-4fe2-9b66-1cf8702e7528"
+          ],
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": " جودك\nوسيفك عندي والراية\nحاميت حدود .. هالراية ابزود .. والخدر\nوثلاثة شهود .. سيفك والجود .. والخدر\nلهن حاميت .. للحق أديت .. يا حيدر\n\nكفلت عيلة ورحت للطف\nبجلالة وهيبة ممشاها\nعواسل غالب تحفها\nورفيف الراية فوقاها\nبنات خدور يا بويَ\nبناتك هذا مسراها\nاذا مالت هوادجها\nتميل الدنيا وياها\nبنات الضرغام .. خدر بخيام .. تتستر\nبعزه وإقدام .. بعفّة وإكرام .. تتستر\nحارسها بقيت .. وأحرس تميت .. يا حيدر\n\nيبوي رايتك بيدي\nوعلى الراية الفلك يندار\nأخويه ",
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": "حسين",
+          "noteIDs": [
+            "0581e8ec-010f-40a4-bef0-b45fbcafafb5"
+          ],
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": " سلمني\nقيادة أهله والأنصار\nالمعارك دارت وأنظر\nجثث فوق الأرض نثار\nوأشوف أطفال عطشانة\nالعطش بيها يتواقد نار\nأطفال اتلوب .. وبهمها تذوب .. تتحسر\nتصبر جم ذوب .. عطشانة قلوب .. تتحسر\nحي تمنيت .. تنظرهم ريت .. يا حيدر\n\nرميت على المتن جودي\nطلعت من باب المخيم\nعلى رأس الموت خطواتي\nأذبها وقلبي ما متهم\nأشوف جيوش من الخوف\nابغبار الخيل تتلثم\nالشريعة ما وصلت إلها\nإلا وخطت موج الدم\nصارت طوفان .. دموم الفرسان .. والعسكر\nبهمة وإيمان .. سحقت الميدان .. والعسكر\nبكل حارة وبيت .. مأتم خليت .. يا حيدر\n\nسحقت الجيش بأجدامي\nيبوي ورايتك وياي\nالشاطي المشرعة احتليت\nوعالماي وضعت يمناي\nاغرفت غرفة عذب منه\nردت أخمد لهيب حشاي\nذكرت ",
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": "حسين",
+          "noteIDs": [
+            "f95fe18b-da2d-4339-b4e1-c11eb38138d7"
+          ],
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": " وأطفاله\nومن چفي رميت الماي\nأتهنى شلون .. بالخيمة عيون .. تتنطر\nماي يريدون .. وبهالمضمون .. تتنطر\nللماي رميت .. للجود امليت .. يا حيدر\n\nتركت المشرعة وقصدي\nأريد أوصل للمخيم\nلن سهم الأجل بالعين\nرماني وحان المحتّم\nقطعوا يسرتي و يمناي\nومن رأسي يتفايض دم\nمثل طبرتك يا ",
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": "كرار",
+          "noteIDs": [
+            "19449fe0-8451-4b2f-8e70-9fac8b9e7124"
+          ],
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": "\nرأسي انطبر وتهشم\nما بالحسبان .. فوق التربان .. ",
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": "أتوذر",
+          "noteIDs": [
+            "d892065f-02ea-4bf6-af1d-d7f0ecbbfea8"
+          ],
+          "speakerID": "abbas-ibn-ali"
+        },
+        {
+          "text": "\nبين العدوان .. بسيوف وزان ..  أتوذر\nبالدم ضحيت .. وأنزف ظليت .. يا حيدر",
+          "speakerID": "abbas-ibn-ali"
+        }
+      ],
+      "notes": {
+        "abu": {
+          "kind": "person",
+          "body": "أبو السبطين: الإمام علي بن أبي طالب.",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
+        },
+        "buya": {
+          "kind": "meaning",
+          "body": "يا أبي."
+        },
+        "tabra": {
+          "kind": "meaning",
+          "body": "الضربة التي قُتل بها علي."
+        },
+        "abbas": {
+          "kind": "person",
+          "body": "العباس بن علي، المتكلم في القصيدة.",
+          "personIDs": [
+            "abbas-ibn-ali"
+          ]
+        },
+        "husayn": {
+          "kind": "person",
+          "body": "الإمام الحسين.",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        },
+        "zaynab": {
+          "kind": "person",
+          "body": "زينب بنت علي.",
+          "personIDs": [
+            "zaynab-bint-ali"
+          ]
+        },
+        "503286fd-cd12-4d32-a147-25b3af45ae72": {
+          "kind": "meaning",
+          "body": "فاقداً لعيني، إشارة إلى سهم حرملة الذي أصاب عين العباس"
+        },
+        "fdf73e48-364f-422c-b9c9-7711c210eefd": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
+        },
+        "f6dca83b-d3b6-4f44-9c66-25e68c0d7bb9": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
+        },
+        "c6982147-221f-42db-a118-4e5e885b6092": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
+        },
+        "d39d1740-3d56-4fe2-9b66-1cf8702e7528": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
+        },
+        "0581e8ec-010f-40a4-bef0-b45fbcafafb5": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        },
+        "f95fe18b-da2d-4339-b4e1-c11eb38138d7": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "husayn-ibn-ali"
+          ]
+        },
+        "19449fe0-8451-4b2f-8e70-9fac8b9e7124": {
+          "kind": "person",
+          "body": "",
+          "personIDs": [
+            "ali-ibn-abi-talib"
+          ]
+        },
+        "d892065f-02ea-4bf6-af1d-d7f0ecbbfea8": {
+          "kind": "meaning",
+          "body": "أُقطّع إرباً إرباً وقِطعاً صغيرة"
+        }
+      }
+    }
+  ]
+}

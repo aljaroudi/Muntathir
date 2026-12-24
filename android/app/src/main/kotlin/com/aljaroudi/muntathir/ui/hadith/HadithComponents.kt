@@ -62,9 +62,9 @@ fun HadithPreviewRow(
             preferred = if (locale.language == "ar" || !showEnglish) 0 else 1,
         )
     val lines = if (searching) 2 else 5
-    Box(Modifier.fillMaxWidth().clickable(onClick = onClick), contentAlignment = Alignment.TopCenter) {
+    Box(modifier.fillMaxWidth().clickable(onClick = onClick), contentAlignment = Alignment.TopCenter) {
         Column(
-            modifier
+            Modifier
                 .widthIn(max = 640.dp)
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 12.dp)
@@ -82,7 +82,16 @@ fun HadithPreviewRow(
             if (narration.arabic.isNotEmpty() && (!searching || 0 in visible)) {
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                     Text(
-                        (if (searching) SearchMatch.preview(arabic, compact = true) else arabic).toAnnotatedString(),
+                        (
+                            if (searching) {
+                                SearchMatch.preview(
+                                    arabic,
+                                    compact = true,
+                                )
+                            } else {
+                                arabic
+                            }
+                        ).toAnnotatedString(honorifics = true),
                         style = hadithArabicStyle(),
                         maxLines = lines,
                         overflow = TextOverflow.Ellipsis,
@@ -93,7 +102,16 @@ fun HadithPreviewRow(
             if (showEnglish && narration.english.isNotEmpty() && (!searching || 1 in visible)) {
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                     Text(
-                        (if (searching) SearchMatch.preview(english, compact = true) else english).toAnnotatedString(),
+                        (
+                            if (searching) {
+                                SearchMatch.preview(
+                                    english,
+                                    compact = true,
+                                )
+                            } else {
+                                english
+                            }
+                        ).toAnnotatedString(honorifics = true),
                         style = MaterialTheme.typography.bodyLarge,
                         maxLines = lines,
                         overflow = TextOverflow.Ellipsis,
@@ -109,7 +127,7 @@ fun HadithPreviewRow(
 private fun Caption(text: String) =
     Text(text, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
-/** Lateef at the Arabic reading size, for previews. */
+/** Scheherazade New at the Arabic reading size, for previews. */
 @Composable
 fun hadithArabicStyle(): TextStyle =
     MaterialTheme.typography.bodyLarge.copy(

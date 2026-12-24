@@ -1,0 +1,25 @@
+{
+  "name": "literature-editor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun src/server.ts",
+    "test": "bun test",
+    "typecheck": "tsc",
+    "format": "prettier --write src",
+    "check": "tsc && prettier --check src && bun test"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.128",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.2",
+    "ai": "^7.0.183",
+    "ajv": "^8.20.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "prettier": "^3.10.1",
+    "typescript": "^5.9.3"
+  }
+}

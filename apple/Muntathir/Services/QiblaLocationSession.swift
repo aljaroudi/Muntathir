@@ -12,6 +12,8 @@
         private(set) var heading: CLHeading?
         private(set) var startedAt: Date?
         private let manager: CLLocationManager
+        /// Whether Precise Location was asked for. It stays set when the session starts again, as it does after the
+        /// prompt itself: asking again then would show the prompt again the moment it's declined.
         private var requestedPrecision = false
         private let usesDeviceLocation: Bool
         private let optional: Bool
@@ -33,7 +35,7 @@
         static func accepts(_ location: CLLocation, since start: Date, now: Date) -> Bool {
             CLLocationCoordinate2DIsValid(location.coordinate)
                 && location.horizontalAccuracy.isFinite
-                && (0 ... 20).contains(location.horizontalAccuracy)
+                && (0 ... 50).contains(location.horizontalAccuracy)
                 && location.timestamp >= start
                 && (0 ... 15).contains(now.timeIntervalSince(location.timestamp))
         }
@@ -44,11 +46,16 @@
                 && (0 ... 15).contains(now.timeIntervalSince(timestamp))
         }
 
+        /// Starts again, asking for Precise Location again if it was declined, as when someone taps Retry.
+        func retry() {
+            requestedPrecision = false
+            start()
+        }
+
         func start(now: Date = .now) {
             stop()
             startedAt = now
             status = .locating
-            requestedPrecision = false
             #if DEBUG
                 if ProcessInfo.processInfo.arguments.contains("--ui-testing") {
                     if ProcessInfo.processInfo.arguments.contains("--qibla-ready") {

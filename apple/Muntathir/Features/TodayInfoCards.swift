@@ -9,6 +9,7 @@ struct TodayInfoCards: View {
     var event: (events: [IslamicEvent], timing: ContentLibrary.EventTiming)?
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var availableWidth: CGFloat = 0
     @ScaledMetric(relativeTo: .body) private var minimumWidth = 160
 
@@ -39,7 +40,7 @@ struct TodayInfoCards: View {
     }
 
     private func tile(@ViewBuilder content: () -> some View, @ViewBuilder decoration: () -> some View = { EmptyView() }) -> some View {
-        InfoCardLayout(square: !typeSize.isAccessibilitySize) {
+        InfoCardLayout(square: !typeSize.isAccessibilitySize, maximumSquareHeight: verticalSizeClass == .compact ? minimumWidth : .infinity) {
             content()
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(20)
@@ -73,7 +74,7 @@ struct TodayInfoCards: View {
                 }
             } else {
                 Label("Weather", systemImage: "cloud.sun").font(.headline)
-                NavigationLink("Choose a location") { LocationPicker() }.font(.caption)
+                NavigationLink("Current location") { LocationSettings() }.font(.caption)
             }
         }
         .accessibilityElement(children: .contain)

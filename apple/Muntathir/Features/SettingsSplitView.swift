@@ -62,8 +62,8 @@ struct SettingsSplitView: View {
 
     var body: some View {
         NavigationSplitView(columnVisibility: .constant(.all)) {
-            List(SettingsPage.available, selection: selection) { page in
-                SettingsPageLabel(page: page)
+            List(SettingsPage.available, selection: selection) { item in
+                SettingsPageLabel(page: item, isSelected: item == page)
             }
             .navigationTitle("Settings")
             .toolbar(removing: .sidebarToggle)
@@ -86,12 +86,13 @@ struct SettingsSplitView: View {
 /// A settings page's row in either settings list.
 struct SettingsPageLabel: View {
     let page: SettingsPage
+    var isSelected = false
 
     var body: some View {
         Group {
             if page == .location {
-                // Shows the current location, which is also how a pick on that page confirms itself.
-                LocationSettingLabel()
+                // Shows the current location, if available.
+                LocationSettingLabel(isSelected: isSelected)
             } else {
                 Label(page.title, systemImage: page.symbol)
             }
@@ -113,11 +114,10 @@ struct SettingsPageView: View {
             }
             .navigationTitle("General")
         case .location:
-            LocationPicker()
+            LocationSettings()
         case .prayers:
             Form {
                 PrayerCalculationSection()
-                Section { HorizontalPrayerTimesToggle() }
                 PrayerVisibilitySection(header: "Visibility")
             }
             .navigationTitle("Prayer times")

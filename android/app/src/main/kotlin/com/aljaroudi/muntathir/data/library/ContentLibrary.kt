@@ -72,6 +72,7 @@ class ContentLibrary(
     init {
         main.launch {
             store.refresh()
+            store.updateLegacyNahj()
             if (autoDownload && state.value.status == LibraryStatus.Missing && !store.userRemoved) store.download()
         }
         main.launch { assetPack.events().collect { store.receive(it) } }

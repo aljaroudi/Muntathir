@@ -66,6 +66,7 @@ import com.aljaroudi.muntathir.core.text.StyledText
 import com.aljaroudi.muntathir.data.library.RulingsLibrary
 import com.aljaroudi.muntathir.ui.components.EmptyState
 import com.aljaroudi.muntathir.ui.components.InlineProgress
+import com.aljaroudi.muntathir.ui.components.PinnedSearchLayout
 import com.aljaroudi.muntathir.ui.components.ScreenScaffold
 import com.aljaroudi.muntathir.ui.components.SearchField
 import com.aljaroudi.muntathir.ui.components.currentLocale
@@ -202,67 +203,72 @@ fun RulingsScreen(
     var focused by remember { mutableStateOf(false) }
     val locale = currentLocale()
     ScreenScaffold(stringResource(R.string.rulings), onBack = onBack) { padding ->
-        LazyColumn(Modifier.fillMaxSize().testTag("rulings-list"), contentPadding = padding) {
-            if (library.status != RulingsStatus.Ready) {
+        if (library.status != RulingsStatus.Ready) {
+            LazyColumn(Modifier.fillMaxSize().testTag("rulings-list"), contentPadding = padding) {
                 intro { onOpen(RulingsSavedRoute) }
                 rulingsDownload(viewModel.library, library)
-                return@LazyColumn
             }
-            item(key = "search") {
-                SearchField(
-                    query = query,
-                    onQuery = viewModel::search,
-                    onSubmit = viewModel::submit,
-                    placeholder = stringResource(R.string.search),
-                    onFocusChange = { focused = it },
-                )
-            }
-            if (focused && query.isBlank()) {
-                recentSearches(recent, {
-                    viewModel.search(it)
-                    viewModel.submit()
-                }, viewModel::removeRecent, viewModel::clearRecent)
-            }
-            intro { onOpen(RulingsSavedRoute) }
-            when (val current = scope) {
-                Loadable.Loading -> {
-                    item(key = "loading") { InlineProgress() }
+            return@ScreenScaffold
+        }
+        PinnedSearchLayout(padding, header = {
+            SearchField(
+                query = query,
+                onQuery = viewModel::search,
+                onSubmit = viewModel::submit,
+                placeholder = stringResource(R.string.search),
+                onFocusChange = { focused = it },
+            )
+        }) { insets ->
+            LazyColumn(Modifier.fillMaxSize().testTag("rulings-list"), contentPadding = insets) {
+                if (focused && query.isBlank()) {
+                    recentSearches(recent, {
+                        viewModel.search(it)
+                        viewModel.submit()
+                    }, viewModel::removeRecent, viewModel::clearRecent)
                 }
-
-                Loadable.Failed -> {
-                    item(key = "failed") { EmptyState(stringResource(R.string.try_again), onAction = viewModel::retry) }
-                }
-
-                is Loadable.Loaded -> {
-                    val value = current.value
-                    item(key = "authority") {
-                        Picker(
-                            label = stringResource(R.string.religious_authority),
-                            selected = value.authorityName(locale),
-                            options = value.authorities.map { it.id to it.name(locale) },
-                            onSelect = viewModel::setAuthority,
-                            tag = "rulings-authority",
-                        )
+                intro { onOpen(RulingsSavedRoute) }
+                when (val current = scope) {
+                    Loadable.Loading -> {
+                        item(key = "loading") { InlineProgress() }
                     }
-                    item(key = "language") {
-                        Picker(
-                            label = stringResource(R.string.language),
-                            selected = value.language?.name ?: stringResource(R.string.choose_a_language),
-                            options = value.languages.map { it.id to it.name },
-                            onSelect = viewModel::setLanguage,
-                            tag = "rulings-language",
-                        )
-                    }
-                    val language = value.language
-                    if (language == null) {
-                        item(key = "choose") { EmptyState(stringResource(R.string.choose_a_language)) }
-                    } else {
-                        val open: (Ruling) -> Unit = { ruling ->
-                            viewModel.record()
-                            onOpen(RulingDetailRoute(ruling.id.authority, ruling.id.language, ruling.id.siteID))
+
+                    Loadable.Failed -> {
+                        item(key = "failed") {
+                            EmptyState(stringResource(R.string.try_again), onAction = viewModel::retry)
                         }
-                        if (query.isBlank()) sectionRows(value.contents, value.authority, language.id, onOpen)
-                        rulingRows(questions, language, true, viewModel::retry, open)
+                    }
+
+                    is Loadable.Loaded -> {
+                        val value = current.value
+                        item(key = "authority") {
+                            Picker(
+                                label = stringResource(R.string.religious_authority),
+                                selected = value.authorityName(locale),
+                                options = value.authorities.map { it.id to it.name(locale) },
+                                onSelect = viewModel::setAuthority,
+                                tag = "rulings-authority",
+                            )
+                        }
+                        item(key = "language") {
+                            Picker(
+                                label = stringResource(R.string.language),
+                                selected = value.language?.name ?: stringResource(R.string.choose_a_language),
+                                options = value.languages.map { it.id to it.name },
+                                onSelect = viewModel::setLanguage,
+                                tag = "rulings-language",
+                            )
+                        }
+                        val language = value.language
+                        if (language == null) {
+                            item(key = "choose") { EmptyState(stringResource(R.string.choose_a_language)) }
+                        } else {
+                            val open: (Ruling) -> Unit = { ruling ->
+                                viewModel.record()
+                                onOpen(RulingDetailRoute(ruling.id.authority, ruling.id.language, ruling.id.siteID))
+                            }
+                            if (query.isBlank()) sectionRows(value.contents, value.authority, language.id, onOpen)
+                            rulingRows(questions, language, true, viewModel::retry, open)
+                        }
                     }
                 }
             }
@@ -387,7 +393,6 @@ fun RulingDetailScreen(
         stringResource(R.string.rulings),
         onBack = onBack,
         actions = {
-            ReadingOptionsMenu(onTextSize = { sizing = true })
             if (loaded != null) {
                 IconButton(onClick = { viewModel.toggleBookmark(loaded) }, Modifier.testTag("rulings-bookmark")) {
                     Icon(
@@ -396,6 +401,7 @@ fun RulingDetailScreen(
                     )
                 }
             }
+            ReadingOptionsMenu(onTextSize = { sizing = true })
         },
     ) { padding ->
         if (library.status != RulingsStatus.Ready) {

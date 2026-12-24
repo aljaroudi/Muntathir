@@ -5,27 +5,32 @@
 
     struct QiblaView: View {
         @Environment(\.scenePhase) private var scenePhase
+        @Environment(\.isPresented) private var isPresented
         @Environment(\.openURL) private var openURL
         @State private var session = QiblaLocationSession()
         @State private var visible = false
         @State private var aligned = false
+        /// The haptic band, kept between compass samples so it changes only past an edge.
+        @State private var band: QiblaAlignment.Feedback = .none
+        /// Moves the fix and its heading ring beside an active fold, to the centre of the larger side.
+        @State private var foldOffset: CGFloat = 0
 
         private var alignment: QiblaAlignment? {
             guard let location = session.location, let heading = session.heading else { return nil }
             let saved = SavedLocation(latitude: location.coordinate.latitude, longitude: location.coordinate.longitude,
-                                      name: "", countryCode: "", timeZoneID: TimeZone.current.identifier)
+                                      countryCode: "", timeZoneID: TimeZone.current.identifier)
             return QiblaAlignment(bearing: PrayerCalculator.qibla(saved), heading: heading.trueHeading)
         }
 
         private var feedback: QiblaAlignment.Feedback {
             guard visible, scenePhase == .active else { return .none }
-            return alignment?.feedback(aligned: aligned) ?? .none
+            return band
         }
 
         var body: some View {
             Group {
                 if let location = session.location {
-                    QiblaMap(location: location, aligned: aligned, onOrientationChange: session.orientHeading)
+                    QiblaMap(location: location, aligned: aligned, focusOffset: foldOffset, onOrientationChange: session.orientHeading)
                         .accessibilityLabel(Text("Current location and direction to the Kaaba"))
                         .accessibilityIdentifier("qibla-map-ready")
                         .overlay {
@@ -43,11 +48,17 @@
                                         .accessibilityIdentifier("qibla-heading-indicator")
                                 }
                                 .shadow(color: .black.opacity(0.6), radius: 3)
+                                .offset(x: foldOffset)
                                 .allowsHitTesting(false)
                             }
                         }
                         .environment(\.layoutDirection, .leftToRight)
                         .ignoresSafeArea()
+                        .onGeometryChange(for: CGFloat.self) { proxy in
+                            let width = proxy.size.width
+                            let side = TodayPageGeometry.read(proxy).clearSide(in: width, content: width / 2 - 38 ... width / 2 + 38)
+                            return side.map { ($0.lowerBound + $0.upperBound - width) / 2 } ?? 0
+                        } action: { foldOffset = $0 }
                         .overlay(alignment: .bottom) {
                             alignmentBadge
                                 .padding(.horizontal, 24)
@@ -76,7 +87,7 @@
                                     }
                                 }
                             }
-                            Button("Retry") { session.start() }
+                            Button("Retry") { session.retry() }
                         }
                     }
                     .accessibilityIdentifier("qibla-location-required")
@@ -84,21 +95,24 @@
             }
             .navigationTitle("Qibla")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar(.hidden, for: .tabBar)
+            // Full screen when pushed from Tools. As a tab of its own it's the tab's first screen, and without the
+            // tab bar there would be no way to another tab.
+            .toolbar(isPresented ? .hidden : .automatic, for: .tabBar)
             .toolbarBackground(.hidden, for: .navigationBar)
             .onChange(of: alignment, initial: true) {
                 aligned = alignment?.isAligned(previously: aligned) ?? false
+                band = alignment?.feedback(aligned: aligned, previously: band) ?? .none
             }
             .task(id: feedback) {
                 if feedback == .aligned {
                     UINotificationFeedbackGenerator().notificationOccurred(.success)
                 } else if let pulse = feedback.pulse {
+                    // Pulse on entering a band, then at its pace, so the pace changes the moment the band does.
                     let generator = UIImpactFeedbackGenerator(style: .medium)
-                    while !Task.isCancelled {
+                    while !Task.isCancelled, visible, scenePhase == .active {
+                        generator.impactOccurred(intensity: pulse.intensity)
                         generator.prepare()
                         do { try await Task.sleep(for: .seconds(pulse.interval)) } catch { return }
-                        guard !Task.isCancelled, visible, scenePhase == .active else { return }
-                        generator.impactOccurred(intensity: pulse.intensity)
                     }
                 }
             }
@@ -142,8 +156,12 @@
         }
 
         private func updateSession() {
-            if visible, scenePhase == .active {
-                session.start()
+            // Inactive passes, as while Control Center or a permission prompt is up, so only leaving the screen or
+            // the app stops the compass. Starting again would also clear the fix and map.
+            if visible, scenePhase != .background {
+                if session.startedAt == nil {
+                    session.start()
+                }
             } else {
                 session.stop()
             }
@@ -155,6 +173,8 @@
         static let kaaba = CLLocationCoordinate2D(latitude: 21.4225241, longitude: 39.8261818)
         let location: CLLocation
         var aligned = false
+        /// How far right of centre the fix sits.
+        var focusOffset: CGFloat = 0
         var onOrientationChange: (UIInterfaceOrientation) -> Void = { _ in }
 
         func makeCoordinator() -> Coordinator {
@@ -178,11 +198,16 @@
         }
 
         func updateUIView(_ map: QiblaMapView, context: Context) {
-            context.coordinator.aligned = aligned
-            map.tintColor = aligned ? .systemGreen : .systemTeal
-            for overlay in map.overlays {
-                if let renderer = map.renderer(for: overlay) as? MKPolylineRenderer {
-                    renderer.strokeColor = aligned ? .systemGreen : .systemTeal
+            map.focusOffset = focusOffset
+            // The screen redraws with every compass sample; recolour only when alignment changes.
+            if context.coordinator.colored != aligned {
+                context.coordinator.colored = aligned
+                context.coordinator.aligned = aligned
+                map.tintColor = aligned ? .systemGreen : .systemTeal
+                for overlay in map.overlays {
+                    if let renderer = map.renderer(for: overlay) as? MKPolylineRenderer {
+                        renderer.strokeColor = aligned ? .systemGreen : .systemTeal
+                    }
                 }
             }
             // Supply only the validated fix; MapKit must not start a second location stream.
@@ -206,6 +231,8 @@
             var coordinate: CLLocationCoordinate2D?
             var location: CLLocation?
             var aligned = false
+            /// The alignment the map's colours show, if they've been set.
+            var colored: Bool?
 
             func mapView(_: MKMapView, viewFor annotation: any MKAnnotation) -> MKAnnotationView? {
                 let view = MKUserLocationView(annotation: annotation, reuseIdentifier: nil)
@@ -243,6 +270,13 @@
         private var lastOrientation: UIInterfaceOrientation?
         private var focus: CLLocationCoordinate2D?
         private var lastSize: CGSize = .zero
+        var focusOffset: CGFloat = 0 {
+            didSet {
+                if focusOffset != oldValue {
+                    updateRegion()
+                }
+            }
+        }
 
         func centerOnFix(_ coordinate: CLLocationCoordinate2D) {
             focus = coordinate
@@ -264,6 +298,10 @@
             guard let focus, bounds.width > 0, bounds.height > 0 else { return }
             setRegion(MKCoordinateRegion(center: focus, latitudinalMeters: 150 * bounds.height / bounds.width,
                                          longitudinalMeters: 150), animated: false)
+            if focusOffset != 0 {
+                // Shift the map so the fix lands under the offset heading ring.
+                setCenter(convert(CGPoint(x: bounds.midX - focusOffset, y: bounds.midY), toCoordinateFrom: self), animated: false)
+            }
         }
     }
 #endif

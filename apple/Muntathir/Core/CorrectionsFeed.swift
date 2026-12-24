@@ -118,8 +118,7 @@ struct CorrectionsFeed: Codable, Sendable {
     }
 
     func matching(location: SavedLocation, sourceID: String?) throws -> [Announcement] {
-        guard let sourceID else { return [] }
-        guard let method = CalendarSource.sightingMethod(for: sourceID) else { return [] }
+        guard let sourceID, let method = CalendarSource.sightingMethod(for: sourceID) else { return [] }
         let rows = announcements.filter { $0.sourceID == sourceID && $0.method == method }
         var months: [HijriMonth: Announcement] = [:]
         for row in rows {

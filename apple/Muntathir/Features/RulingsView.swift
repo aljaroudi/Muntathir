@@ -61,6 +61,8 @@ private struct RulingsBrowser: View {
     @AppStorage("rulings.authority") private var authority = "sistani"
     @State private var search = RulingsSearchState()
     @State private var contents: [String: [RulingsSection]] = [:]
+    /// The authority `contents` were loaded for.
+    @State private var contentsAuthority: String?
     @State private var counts: [String: Int] = [:]
     @State private var authorities: [RulingsAuthority] = []
     @State private var languages: [RulingsLanguage] = []
@@ -75,14 +77,19 @@ private struct RulingsBrowser: View {
     }
 
     var body: some View {
-        AdaptiveSplit(restorationKey: "rulings", defaultSelection: firstSection, scope: authority) { selection in
+        // Sections in the sidebar, the selected section's sub-sections and questions beside them, and the answer in the detail.
+        AdaptiveSplit(restorationKey: "rulings", scope: authority, placeholder: ("Rulings", "text.page"),
+                      threeColumn: true, defaultContent: firstSection)
+        { selection in
             browser(selection: selection)
         }
     }
 
     /// The first top-level section of the leading language.
     private var firstSection: FigureRoute? {
-        guard let language = languages.first, let section = contents[language.id]?.first else { return nil }
+        // Right after the authority changes, the previous authority's sections are still loaded.
+        guard contentsAuthority == authority,
+              let language = languages.first, let section = contents[language.id]?.first else { return nil }
         return .rulings(.section(authority: authority, language: language.id, id: section.id, title: section.title))
     }
 
@@ -174,6 +181,7 @@ private struct RulingsBrowser: View {
                 let preferred = RulingsReader.preferredLanguage(saved: nil, locale: locale.identifier, available: available)
                 languages = available.filter { $0.id == preferred } + available.filter { $0.id != preferred }
                 contents = found
+                contentsAuthority = authority
                 counts = totals
                 loading = false
             } catch {
@@ -245,6 +253,7 @@ private struct RulingsResults: View {
     var loading = true
     var failed = false
     var retry = 0
+    private(set) var loaded = false
 
     func load(reader: RulingsReader, authority: String, language: String, section: RulingsSection) async {
         loading = true
@@ -254,6 +263,7 @@ private struct RulingsResults: View {
             try Task.checkCancellation()
             questions = found
             loading = false
+            loaded = true
         } catch {
             guard !Task.isCancelled else { return }
             failed = true
@@ -343,10 +353,11 @@ private struct RulingsSectionView: View {
     @State private var children: [RulingsSection] = []
 
     var body: some View {
-        List {
+        AdaptiveList {
             ForEach(children) { child in
-                NavigationLink(child.title, value: FigureRoute.rulings(.section(authority: authority, language: language.id, id: child.id,
-                                                                                title: child.title)))
+                AdaptiveLink(route: .rulings(.section(authority: authority, language: language.id, id: child.id, title: child.title))) {
+                    Text(child.title)
+                }
             }
             if children.isEmpty || !results.questions.isEmpty {
                 RulingsResults(reader: reader, authorityName: authorityName, language: language, questions: results.questions,
@@ -357,8 +368,16 @@ private struct RulingsSectionView: View {
         .navigationTitle(section.title)
         .readingBackground()
         .task(id: results.retry) {
+            // Runs again whenever the section reappears; only a retry reloads what's already shown.
+            guard !results.loaded || results.failed else { return }
             do { children = try await reader.contents(authority: authority, language: language.id, parent: section.id) }
-            catch { results.failed = true; return }
+            catch {
+                guard !Task.isCancelled else { return }
+                // `RulingsResults` shows the spinner while loading, so end it for "Try again" to appear.
+                results.loading = false
+                results.failed = true
+                return
+            }
             await results.load(reader: reader, authority: authority, language: language.id, section: section)
         }
     }
@@ -376,6 +395,8 @@ private struct RulingsDetailView: View {
     @State private var notes: [RulingFootnote] = []
     @State private var expandedNotes: Set<RulingFootnote.ID> = []
     @State private var translationTarget: Locale.Language?
+    /// The ruling whose notes, sections and saved-highlight scroll are ready.
+    @State private var prepared: Rulings.ID?
     var highlight: ReadingHighlight?
 
     var body: some View {
@@ -421,7 +442,11 @@ private struct RulingsDetailView: View {
                 }
                 details
             }
+            .readingListColumn()
             .task(id: rulings.id) {
+                // Runs again when the ruling reappears (after a topic, or a tab switch). Preparing it once
+                // keeps the notes the reader opened and their place, instead of scrolling back to the highlight.
+                guard prepared != rulings.id else { return }
                 if let found = try? await reader.footnotes(for: rulings.id), !Task.isCancelled {
                     notes = found
                     // Reveal the note a saved highlight points to.
@@ -436,6 +461,9 @@ private struct RulingsDetailView: View {
                 if let found = try? await reader.sections(for: rulings.id), !Task.isCancelled {
                     sections = found
                 }
+                if !Task.isCancelled {
+                    prepared = rulings.id
+                }
             }
         }
         .navigationTitle("Rulings")
@@ -444,17 +472,20 @@ private struct RulingsDetailView: View {
             translationTarget = await MachineTranslation.supportedTarget(from: Locale.Language(identifier: language.id))
         }
         .toolbar {
-            Menu {
-                ReadingSizeMenu(isPresented: $textSizePresented)
-                ArabicDiacriticsToggle()
-            } label: {
-                Label("Reading options", systemImage: "textformat")
+            ToolbarItemGroup(placement: .trailingBar) {
+                Menu {
+                    ReadingSizeMenu(isPresented: $textSizePresented)
+                    ArabicDiacriticsToggle()
+                } label: {
+                    Label("Reading options", systemImage: "textformat")
+                }
+                .accessibilityIdentifier("reading-options")
+                .readingSizePresentation(isPresented: $textSizePresented, compact: sizeClass != .regular)
+                BookmarkButton(source: rulings.id.siteID, isHadith: false, excerpt: rulings.preview,
+                               reference: authorityName, ruling: rulings.id, failed: $bookmarkFailed)
+                    .appTip(.bookmarks)
             }
-            .accessibilityIdentifier("reading-options")
-            .readingSizePresentation(isPresented: $textSizePresented, compact: sizeClass != .regular)
-            BookmarkButton(source: rulings.id.siteID, isHadith: false, excerpt: rulings.preview,
-                           reference: authorityName, ruling: rulings.id, failed: $bookmarkFailed)
-                .appTip(.bookmarks)
+            .primaryVisibility()
         }
         .alert("Unable to save bookmark", isPresented: $bookmarkFailed) {
             Button("OK", role: .cancel) {}
@@ -506,6 +537,8 @@ private struct RulingsDetailView: View {
 enum RulingsRoute: Hashable, Codable, Sendable {
     case section(authority: String, language: String, id: Int64, title: String)
     case question(Rulings.ID)
+    /// A ruling opened from Saved, with the id of the saved highlight to bring into view, if any.
+    case savedQuestion(Rulings.ID, highlight: String?)
     case saved
 }
 
@@ -526,6 +559,8 @@ struct RulingsRouteView: View {
     var body: some View {
         if case .saved = route {
             RulingsSavedView()
+        } else if case let .savedQuestion(id, highlight) = route {
+            SavedRulingDestination(id: id, highlightID: highlight)
         } else if let assets, let loaded {
             switch route {
             case let .section(authority, _, id, title):
@@ -536,7 +571,7 @@ struct RulingsRouteView: View {
                     RulingsDetailView(reader: assets.reader, rulings: question, authorityName: loaded.authorityName, language: loaded.language)
                         .onscreenEntity(RulingEntity.self, id: question.id.key)
                 }
-            case .saved:
+            case .saved, .savedQuestion:
                 EmptyView()
             }
         } else if failed {
@@ -550,7 +585,7 @@ struct RulingsRouteView: View {
         guard let reader = assets?.reader else { failed = true; return }
         let (authority, languageID): (String, String) = switch route {
         case let .section(authority, language, _, _): (authority, language)
-        case let .question(id): (id.authority, id.language)
+        case let .question(id), let .savedQuestion(id, _): (id.authority, id.language)
         case .saved: ("", "")
         }
         do {
@@ -586,7 +621,8 @@ private struct RulingsIntroSection: View {
 private struct RulingsSavedView: View {
     @Environment(\.quranUserStore) private var store
     @Environment(\.rulingsAssets) private var assets
-    @State private var availableHighlights: Set<String> = []
+    /// Nil until checked, so no highlight is called unavailable before its ruling has been looked at.
+    @State private var availableHighlights: Set<String>?
 
     private var highlights: [ReadingHighlight] {
         store?.highlights.filter { $0.ruling != nil } ?? []
@@ -604,12 +640,9 @@ private struct RulingsSavedView: View {
                 }
             } else {
                 SavedList(highlights: highlights, bookmarks: store?.bookmarks.filter { $0.kind == .ruling } ?? [],
-                          canOpen: { $0.ruling != nil }, available: { availableHighlights.contains($0.id) })
-                { entry in
-                    if let id = entry.ruling {
-                        SavedRulingDestination(id: id, highlight: entry.highlight)
-                    }
-                }
+                          canOpen: { $0.ruling != nil }, available: { availableHighlights?.contains($0.id) ?? true },
+                          route: { entry in entry.ruling.map { .rulings(.savedQuestion($0, highlight: entry.highlight?.id)) } })
+                { _ in EmptyView() }
             }
         }
         .navigationTitle("Saved")
@@ -634,7 +667,8 @@ private struct RulingsSavedView: View {
 
 private struct SavedRulingDestination: View {
     let id: Rulings.ID
-    var highlight: ReadingHighlight?
+    var highlightID: String?
+    @Environment(\.quranUserStore) private var store
     @Environment(\.rulingsAssets) private var assets
     @Environment(\.locale) private var locale
     @State private var ruling: Rulings?
@@ -643,11 +677,16 @@ private struct SavedRulingDestination: View {
     @State private var loading = true
     @State private var retry = 0
 
+    /// The saved highlight to bring into view, as the store has it now.
+    private var highlight: ReadingHighlight? {
+        highlightID.flatMap { id in store?.highlights.first { $0.id == id } }
+    }
+
     var body: some View {
         Group {
             if let assets, assets.state != .ready {
                 List { RulingsDownloadSection(assets: assets) }
-            } else if let assets, let ruling, let language {
+            } else if let assets, let ruling, ruling.id == id, let language {
                 RulingsDetailView(reader: assets.reader, rulings: ruling, authorityName: authorityName, language: language, highlight: highlight)
             } else if loading {
                 ProgressView()
@@ -657,11 +696,9 @@ private struct SavedRulingDestination: View {
                 } actions: { Button("Try again") { retry += 1 } }
             }
         }
-        .task(id: "\(assets?.revision ?? 0)|\(retry)|\(locale.identifier)") {
+        .task(id: "\(id)|\(assets?.revision ?? 0)|\(retry)|\(locale.identifier)") {
             guard let assets, assets.state == .ready else { loading = false; return }
             loading = true
-            ruling = nil
-            language = nil
             do {
                 let found = try await assets.reader.question(id)
                 let languages = try await assets.reader.languages(authority: id.authority)
@@ -674,6 +711,8 @@ private struct SavedRulingDestination: View {
                 loading = false
             } catch {
                 guard !Task.isCancelled else { return }
+                ruling = nil
+                language = nil
                 loading = false
             }
         }

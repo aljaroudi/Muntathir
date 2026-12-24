@@ -30,6 +30,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.ViewCompat
 import com.aljaroudi.muntathir.R
 import com.aljaroudi.muntathir.core.highlight.ReadingHighlight
+import com.aljaroudi.muntathir.core.text.ArabicDisplay
 import com.aljaroudi.muntathir.core.text.StyledText
 import com.aljaroudi.muntathir.core.text.TextRange
 import com.aljaroudi.muntathir.core.text.TextStyle
@@ -63,6 +64,17 @@ class HighlightTextView(
     private var shapesLayout: Layout? = null
     private var shapesKey: Triple<Int, Int, Float>? = null
     private val highlightPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
+
+    /**
+     * Reader text always shows in full, so it never scrolls its own content. Selectable text has a movement
+     * method that keeps the cursor in view: in a lazy list Compose can lay the view out at height 0 before its
+     * real size, and the TextView then scrolls a line down and stays there, drawing its text out of bounds
+     * (blank passages while flinging).
+     */
+    override fun scrollTo(
+        x: Int,
+        y: Int,
+    ) = super.scrollTo(0, 0)
 
     private val taps =
         GestureDetector(
@@ -147,6 +159,21 @@ class HighlightTextView(
 
                 override fun onDestroyActionMode(mode: ActionMode) = Unit
             }
+    }
+
+    var copyDisplay: ArabicDisplay? = null
+
+    override fun onTextContextMenuItem(id: Int): Boolean {
+        val display = copyDisplay
+        val selected = selection()
+        if (id != android.R.id.copy || display == null || selected == null) return super.onTextContextMenuItem(id)
+        val range = display.sourceRange(selected)
+        val original = display.source.text.substring(range.location, range.end)
+        context
+            .getSystemService(android.content.ClipboardManager::class.java)
+            ?.setPrimaryClip(android.content.ClipData.newPlainText(null, original))
+        (text as? Spannable)?.let { Selection.removeSelection(it) }
+        return true
     }
 
     /** The current selection, or `null` when nothing is selected. */

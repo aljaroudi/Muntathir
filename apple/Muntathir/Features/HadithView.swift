@@ -4,6 +4,10 @@ struct HadithView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.hadithAssets) private var assets
     @Environment(\.hadithSession) private var session
+    @Environment(\.splitState) private var splitState
+    /// Inherited by chapters pushed on the list column's stack, which open narrations in the detail too.
+    @Environment(\.adaptiveSplitActive) private var splitActive
+    @Environment(\.splitListKeepsSidebarToggle) private var keepsSidebarToggle
     @State private var restored = false
     @State private var scrollTracking = HadithScrollTracking()
     @State private var restoredRow: String?
@@ -15,6 +19,10 @@ struct HadithView: View {
     let reader: HadithReader
     var initialRequest: HadithRequest?
     var restoredState: HadithSessionState?
+    /// The split's library selection, when this is the library in its sidebar: books open in the middle column, and the library has no search of its own.
+    var librarySelection: Binding<FigureRoute?>?
+    /// Lists Saved and the books when nothing is searched; off for the split's All Books, which sits beside the library.
+    var showsLibrary = true
     @State private var collection: HadithCollection?
     @State private var collectionRestoration: HadithSessionState?
     @State private var catalog: [HadithCollection] = []
@@ -98,6 +106,11 @@ struct HadithView: View {
         }
     }
 
+    /// The library in the split's sidebar.
+    private var isLibrarySidebar: Bool {
+        librarySelection != nil && splitState != nil
+    }
+
     private var selectedBook: HadithCollection? {
         catalog.first { $0.id == request.collectionID }
     }
@@ -114,35 +127,53 @@ struct HadithView: View {
 
     var body: some View {
         ScrollViewReader { proxy in
-            List {
-                if query.isEmpty, request.collectionID == nil, request.chapterID == nil, request.group == nil {
+            AdaptiveList(selection: librarySelection ?? splitSelection) {
+                if showsLibrary, query.isEmpty, request.collectionID == nil, request.chapterID == nil, request.group == nil {
                     Section {
-                        NavigationLink { HadithSavedView(reader: reader) } label: { Label("Saved", systemImage: "bookmark") }
-                            .accessibilityIdentifier("hadith-saved")
+                        Group {
+                            if splitActive {
+                                Label("Saved", systemImage: "bookmark").tag(FigureRoute.hadithSaved)
+                            } else {
+                                NavigationLink { HadithSavedView(reader: reader) } label: { Label("Saved", systemImage: "bookmark") }
+                            }
+                        }
+                        .accessibilityIdentifier("hadith-saved")
+                        if isLibrarySidebar {
+                            // Like Mail's All Inboxes: search across every book, beside the library.
+                            Label("All Books", systemImage: "magnifyingglass")
+                                .tag(allBooksRoute)
+                                .accessibilityIdentifier("hadith-all-books")
+                        }
                     }
                 }
-                if !matchingBooks.isEmpty {
+                if !showsLibrary, query.isEmpty {
+                    ContentUnavailableView("Search All Books", systemImage: "magnifyingglass",
+                                           description: Text("Find narrations and chapters in every book."))
+                }
+                if showsLibrary || !query.isEmpty, !matchingBooks.isEmpty {
                     ForEach(HadithBookGroup.allCases) { group in
                         let books = groupedBooks[group] ?? []
                         if !books.isEmpty {
                             Section(group.title) {
                                 ForEach(books) { book in
-                                    Button { SearchHistory.shared.record(searchText, in: .hadith); saveVisibleRow(); searchFocused = false; collectionRestoration = nil; collection = book } label: {
-                                        VStack(alignment: .leading, spacing: 6) {
-                                            Text(book.title(locale: locale)).font(.headline)
-                                            if locale.language.languageCode?.identifier != "ar" {
-                                                Text(book.arabic).environment(\.layoutDirection, .rightToLeft)
+                                    Group {
+                                        if isLibrarySidebar {
+                                            bookLabel(book)
+                                        } else {
+                                            Button { opening(); openBook(book) } label: {
+                                                bookLabel(book)
+                                                    .foregroundStyle(.primary)
+                                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                                    .contentShape(.rect)
                                             }
-                                            Text("\(book.count, format: .number) narrations").font(.caption).foregroundStyle(.secondary)
+                                            .tint(.primary)
                                         }
-                                        .foregroundStyle(.primary)
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                        .contentShape(.rect)
                                     }
                                     .accessibilityIdentifier("hadith-book-\(book.id)")
-                                    .tint(.primary)
                                     .modifier(HadithListAnchor(id: "book:" + book.id, tracking: scrollTracking, settled: saveVisibleRow))
                                     .id("book:" + book.id)
+                                    // Outermost, since `id` would hide it from the list; the sidebar highlights the book open beside it.
+                                    .tag(FigureRoute.hadithBook(book.id))
                                 }
                             }
                         }
@@ -154,6 +185,7 @@ struct HadithView: View {
                             HadithIntroductionRow(introduction: introduction, reader: reader)
                                 .modifier(HadithListAnchor(id: "introduction:\(introduction.id)", tracking: scrollTracking, settled: saveVisibleRow))
                                 .id("introduction:\(introduction.id)")
+                                .tag(FigureRoute.hadithIntroduction(id: introduction.id))
                         }
                     }
                 }
@@ -178,6 +210,9 @@ struct HadithView: View {
                                 searchFocused = false
                                 if request.collectionID == nil {
                                     update { $0.group = nil }
+                                } else if splitActive, let splitState {
+                                    // Like picking All Books in the library beside it.
+                                    splitState.selectContent(.hadithSearch(query: request.query))
                                 } else {
                                     route = SearchRoute(request: HadithRequest(query: request.query))
                                 }
@@ -227,44 +262,16 @@ struct HadithView: View {
             }
         }
 
-        .safeAreaInset(edge: .bottom) {
-            if showsNarrations, !searchFocused, !history.isEmpty || page.hasMore {
-                HStack {
-                    Button("Previous") {
-                        guard let previous = history.popLast() else { return }
-                        scrollTracking.offset = 0
-                        restoredRow = nil
-                        scrollTracking.visibleRows = [:]
-                        session?.state.listRow = nil
-                        session?.state.listOffset = 0
-                        request.cursor = previous
-                    }
-                    .disabled(history.isEmpty || loading)
-                    .accessibilityIdentifier("hadith-previous-page")
-                    Spacer()
-                    Button("Next") {
-                        guard let next = page.nextCursor else { return }
-                        history.append(request.cursor)
-                        scrollTracking.offset = 0
-                        restoredRow = nil
-                        scrollTracking.visibleRows = [:]
-                        session?.state.listRow = nil
-                        session?.state.listOffset = 0
-                        request.cursor = next
-                    }
-                    .disabled(!page.hasMore || loading)
-                    .accessibilityIdentifier("hadith-next-page")
-                }
-                .padding()
-                .background(.bar)
-            }
+        .bottomControls(isPresented: showsPaging) {
+            previousPageButton
+            nextPageButton
         }
         .readingBackground()
         .navigationTitle(navigationTitle)
         .inlineNavigationTitle()
-        .searchable(text: $searchText, isPresented: $searchPresented, placement: .alwaysVisible, prompt: "Search Hadith")
-        .searchHistory($searchText, area: .hadith)
-        .modifier(HadithGroupScopes(enabled: request.collectionID == nil, group: groupScope))
+        // Beside a split, the middle column searches, like Mail's message list; the library only picks.
+        .modifier(HadithSearchField(enabled: !isLibrarySidebar, text: $searchText, presented: $searchPresented,
+                                    scopes: request.collectionID == nil, group: groupScope))
         .onChange(of: searchText) { _, value in
             // Searches run on submit; clearing the field resets right away.
             guard value.isEmpty else { return }
@@ -290,16 +297,20 @@ struct HadithView: View {
         .scrollDismissesKeyboard(.interactively)
         .autocorrectionDisabled()
         .toolbar {
-            ToolbarItem(placement: .trailingBar) {
-                Menu { TranslationPicker() } label: {
-                    Label("Hadith actions", systemImage: "ellipsis.circle")
+            // The narration beside the list has the same picker in its own menu, and the library leaves it to the column it affects.
+            if splitState?.detailHasReadingOptions != true, !isLibrarySidebar {
+                ToolbarItem(placement: .trailingBar) {
+                    Menu { TranslationPicker() } label: {
+                        Label("Reading options", systemImage: "textformat")
+                    }
+                    .accessibilityIdentifier("hadith-library-menu")
+                    .appTip(.translations)
                 }
-                .accessibilityIdentifier("hadith-library-menu")
-                .appTip(.translations)
             }
         }
         .navigationDestination(item: $collection) { book in
             HadithContentsView(book: book, reader: reader, restoredState: collectionRestoration)
+                .splitListColumn(splitActive, sidebarToggle: keepsSidebarToggle)
         }
         .onChange(of: collection) { old, value in
             if old != nil, value == nil {
@@ -310,6 +321,7 @@ struct HadithView: View {
             HadithView(reader: reader, initialRequest: destination.request,
                        restoredState: destination.restoresChapter ? restoredState : nil)
                 .environment(\.hadithSession, destination.request.collectionID == nil ? nil : session)
+                .splitListColumn(splitActive, sidebarToggle: keepsSidebarToggle)
         }
         .onChange(of: route) { old, value in
             if old != nil, value == nil {
@@ -344,6 +356,39 @@ struct HadithView: View {
                 session?.state.listOffset = scrollTracking.offset
             }
         }
+    }
+
+    private var showsPaging: Bool {
+        showsNarrations && !searchFocused && (!history.isEmpty || page.hasMore)
+    }
+
+    private var previousPageButton: some View {
+        Button("Previous", systemImage: "chevron.backward") {
+            guard let previous = history.popLast() else { return }
+            scrollTracking.offset = 0
+            restoredRow = nil
+            scrollTracking.visibleRows = [:]
+            session?.state.listRow = nil
+            session?.state.listOffset = 0
+            request.cursor = previous
+        }
+        .disabled(history.isEmpty || loading)
+        .accessibilityIdentifier("hadith-previous-page")
+    }
+
+    private var nextPageButton: some View {
+        Button("Next", systemImage: "chevron.forward") {
+            guard let next = page.nextCursor else { return }
+            history.append(request.cursor)
+            scrollTracking.offset = 0
+            restoredRow = nil
+            scrollTracking.visibleRows = [:]
+            session?.state.listRow = nil
+            session?.state.listOffset = 0
+            request.cursor = next
+        }
+        .disabled(!page.hasMore || loading)
+        .accessibilityIdentifier("hadith-next-page")
     }
 
     @ViewBuilder private var chapterResults: some View {
@@ -498,7 +543,7 @@ struct HadithView: View {
                 request = restoredRequest
                 history = restoredHistory
                 if let source = saved.selection, let id = try await reader.resolve(source) {
-                    selected = try await reader.detail(id: id, query: query).narration
+                    try await open(reader.detail(id: id, query: query).narration)
                 } else if saved.selection != nil {
                     session?.state.selection = nil
                     session?.state.detailOffset = 0
@@ -551,17 +596,21 @@ struct HadithView: View {
                     .accessibilityIdentifier("hadith-ordered-fallback")
             }
             ForEach(narrations) { narration in
-                Button { SearchHistory.shared.record(searchText, in: .hadith); saveVisibleRow(); searchFocused = false; selected = narration } label: {
-                    HadithPreviewRow(narration: narration, searching: !query.isEmpty)
-                        .foregroundStyle(.primary)
+                Group {
+                    if splitActive {
+                        HadithPreviewRow(narration: narration, searching: !query.isEmpty)
+                    } else {
+                        Button { opening(); open(narration) } label: {
+                            HadithPreviewRow(narration: narration, searching: !query.isEmpty)
+                                .foregroundStyle(.primary)
+                        }
+                        .tint(.primary)
+                    }
                 }
-                .tint(.primary)
                 .contextMenu {
                     Button("Open", systemImage: "arrow.up.forward") {
-                        SearchHistory.shared.record(searchText, in: .hadith)
-                        saveVisibleRow()
-                        searchFocused = false
-                        selected = narration
+                        opening()
+                        open(narration)
                     }
                 } preview: {
                     HadithPeekView(id: narration.id, reader: reader)
@@ -569,9 +618,73 @@ struct HadithView: View {
                 .accessibilityIdentifier("hadith-result-\(narration.id)")
                 .modifier(HadithListAnchor(id: "hadith:" + (narration.source?.key ?? String(narration.id)), tracking: scrollTracking, settled: saveVisibleRow))
                 .id("hadith:" + (narration.source?.key ?? String(narration.id)))
+                // Outermost, since `id` would hide it from the list; a split highlights the narration open beside it.
+                .tag(route(narration, orderedFallback: orderedFallback))
             }
         } header: {
             Text("Hadith")
+        }
+    }
+
+    /// Opens a narration beside the list in a split view, or pushes it.
+    private func open(_ narration: Hadith) {
+        if splitActive, let splitState {
+            splitState.select(route(narration, orderedFallback: page.usedOrderedFallback))
+        } else {
+            selected = narration
+        }
+    }
+
+    private func route(_ narration: Hadith, orderedFallback: Bool) -> FigureRoute {
+        .hadithNarration(id: narration.id, query: request.query, orderedFallback: orderedFallback)
+    }
+
+    /// Records the search that led to a narration and keeps the list's place before it opens.
+    private func opening() {
+        SearchHistory.shared.record(searchText, in: .hadith)
+        saveVisibleRow()
+        searchFocused = false
+    }
+
+    private func bookLabel(_ book: HadithCollection) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(book.title(locale: locale)).font(.headline)
+            if locale.language.languageCode?.identifier != "ar" {
+                Text(book.arabic).environment(\.layoutDirection, .rightToLeft)
+            }
+            Text("\(book.count, format: .number) narrations").font(.caption).foregroundStyle(.secondary)
+        }
+    }
+
+    /// What the list highlights: the open book in the split's sidebar, otherwise what the detail shows.
+    /// Picking a row records it like a tap would.
+    private var splitSelection: Binding<FigureRoute?> {
+        Binding {
+            splitState?.selection
+        } set: { route in
+            guard let route, let splitState else { return }
+            if case .hadithNarration = route {
+                opening()
+            }
+            splitState.select(route)
+        }
+    }
+
+    /// The All Books row's route, carrying the search it has open so the row stays highlighted.
+    private var allBooksRoute: FigureRoute {
+        if case let .hadithSearch(query)? = splitState?.content {
+            return .hadithSearch(query: query)
+        }
+        return .hadithSearch(query: "")
+    }
+
+    /// Opens a book in the split's middle column, or pushes it.
+    private func openBook(_ book: HadithCollection) {
+        if splitActive, let splitState {
+            splitState.selectContent(.hadithBook(book.id))
+        } else {
+            collectionRestoration = nil
+            collection = book
         }
     }
 
@@ -631,6 +744,10 @@ struct HadithView: View {
                 try Task.checkCancellation()
                 guard current == request else { return }
                 page = result
+                // Like other split lists, an empty detail shows the first item rather than a placeholder.
+                if splitActive, let splitState, splitState.route == nil, let first = result.rows.first {
+                    splitState.selectAutomatically(.hadithNarration(id: first.id, query: current.query, orderedFallback: result.usedOrderedFallback))
+                }
             } else {
                 page = HadithPage(rows: [], hasMore: false)
             }
@@ -657,7 +774,15 @@ struct HadithLoadError: View {
     let retry: () -> Void
     var body: some View {
         ContentUnavailableView {
-            Label(LocalizedStringKey(supplications ? "Unable to load supplications" : "Unable to load Hadith"), systemImage: "exclamationmark.triangle")
+            Label {
+                if supplications {
+                    Text("Unable to load supplications")
+                } else {
+                    Text("Unable to load Hadith")
+                }
+            } icon: {
+                Image(systemName: "exclamationmark.triangle")
+            }
         } description: {
             Text("Please try again.")
         } actions: {
@@ -672,11 +797,21 @@ struct HadithSavedView: View {
     var supplications = false
     @Environment(\.quranUserStore) private var store
     @State private var rows: [String: Int] = [:]
+    @State private var bookmarkPreviews: [String: String] = [:]
     @State private var introductions: [String: HadithIntroduction] = [:]
     @State private var availableHighlights: Set<String> = []
     @State private var loading = true
     @State private var failed = false
     @State private var retry = 0
+    /// What the shown rows were resolved for: the saved items (not their notes or colors) and the retry.
+    @State private var loadedKey: String?
+
+    private struct Resolved: Sendable {
+        var rows: [String: Int] = [:]
+        var previews: [String: String] = [:]
+        var introductions: [String: HadithIntroduction] = [:]
+        var available: Set<String> = []
+    }
 
     private var highlights: [ReadingHighlight] {
         store?.highlights.filter {
@@ -700,7 +835,8 @@ struct HadithSavedView: View {
     }
 
     var body: some View {
-        SavedList(highlights: highlights, bookmarks: bookmarks, canOpen: { rows[$0.source] != nil || introductions[$0.source] != nil },
+        let key = highlights.map(\.id).joined(separator: "|") + ":" + bookmarks.map(\.id).joined(separator: "|") + "-\(retry)"
+        SavedList(bookmarkPreviews: bookmarkPreviews, highlights: highlights, bookmarks: bookmarks, canOpen: { rows[$0.source] != nil || introductions[$0.source] != nil },
                   available: { availableHighlights.contains($0.id) })
         { entry in
             if let introduction = introductions[entry.source] {
@@ -732,41 +868,22 @@ struct HadithSavedView: View {
         }
         .readingBackground()
         .navigationTitle("Saved")
-        .task(id: highlights.map { $0.id + String($0.modifiedAt.timeIntervalSince1970) }.joined(separator: "|") + bookmarks.map(\.id).joined(separator: "|") + "-\(retry)") {
-            loading = true
+        .task(id: key) {
+            guard failed || loadedKey != key else { return }
+            // After the first load, refresh in place, so the list and VoiceOver's place in it stay put.
+            if loadedKey == nil {
+                loading = true
+            }
             failed = false
             do {
-                var loaded: [String: Int] = [:]
-                var loadedIntroductions: [String: HadithIntroduction] = [:]
-                var available: Set<String> = []
-                for key in keys {
-                    if key.hasPrefix(HadithIntroduction.highlightPrefix) {
-                        guard let introduction = try await reader.introduction(book: String(key.dropFirst(HadithIntroduction.highlightPrefix.count))) else { continue }
-                        loadedIntroductions[key] = introduction
-                        let blocks = introduction.highlightBlocks
-                        for highlight in highlights where highlight.source == key && highlight.isAvailable(in: blocks) {
-                            available.insert(highlight.id)
-                        }
-                        continue
-                    }
-                    guard let source = HadithSource(key: key), let id = try await reader.resolve(source) else { continue }
-                    let narration = try await reader.detail(id: id).narration
-                    loaded[key] = id
-                    var blocks = narration.highlightBlocks
-                    if narration.isSupplication {
-                        for translation in try await reader.translations(id: id) {
-                            blocks[translation.block] = HighlightTextContent.canonical(HadithText.markdown(translation.text))
-                        }
-                    }
-                    for highlight in highlights where highlight.source == key && highlight.isAvailable(in: blocks) {
-                        available.insert(highlight.id)
-                    }
-                    try Task.checkCancellation()
-                }
-                rows = loaded
-                introductions = loadedIntroductions
-                availableHighlights = available
+                let resolved = try await Self.resolve(keys, highlights: highlights, reader: reader)
+                try Task.checkCancellation()
+                rows = resolved.rows
+                bookmarkPreviews = resolved.previews
+                introductions = resolved.introductions
+                availableHighlights = resolved.available
                 loading = false
+                loadedKey = key
             } catch is CancellationError {
             } catch {
                 if !Task.isCancelled {
@@ -775,6 +892,40 @@ struct HadithSavedView: View {
                 }
             }
         }
+    }
+
+    /// Finds where each saved item opens and which highlights still match their text. Parsing
+    /// book-length introductions and narrations is too slow for the main actor.
+    @concurrent private nonisolated static func resolve(_ keys: [String], highlights: [ReadingHighlight], reader: HadithReader) async throws -> Resolved {
+        var resolved = Resolved()
+        for key in keys {
+            try Task.checkCancellation()
+            if key.hasPrefix(HadithIntroduction.highlightPrefix) {
+                guard let introduction = try await reader.introduction(book: String(key.dropFirst(HadithIntroduction.highlightPrefix.count))) else { continue }
+                resolved.introductions[key] = introduction
+                let blocks = introduction.highlightBlocks
+                for highlight in highlights where highlight.source == key && highlight.isAvailable(in: blocks) {
+                    resolved.available.insert(highlight.id)
+                }
+                continue
+            }
+            guard let source = HadithSource(key: key), let id = try await reader.resolve(source) else { continue }
+            let narration = try await reader.detail(id: id).narration
+            resolved.rows[key] = id
+            var blocks = narration.highlightBlocks
+            if let start = narration.layout?.matn, let arabic = blocks["arabic"] {
+                resolved.previews[key] = String((arabic as NSString).substring(from: start).prefix(260))
+            }
+            if narration.isSupplication {
+                for translation in try await reader.translations(id: id) {
+                    blocks[translation.block] = HighlightTextContent.canonical(HadithText.markdown(translation.text))
+                }
+            }
+            for highlight in highlights where highlight.source == key && highlight.isAvailable(in: blocks) {
+                resolved.available.insert(highlight.id)
+            }
+        }
+        return resolved
     }
 }
 
@@ -791,6 +942,25 @@ extension Hadith {
 }
 
 /// Native search scope bar for the library; a single book has nothing to scope.
+private struct HadithSearchField: ViewModifier {
+    let enabled: Bool
+    @Binding var text: String
+    @Binding var presented: Bool
+    let scopes: Bool
+    @Binding var group: HadithBookGroup?
+
+    func body(content: Content) -> some View {
+        if enabled {
+            content
+                .searchable(text: $text, isPresented: $presented, placement: .alwaysVisible, prompt: "Search Hadith")
+                .searchHistory($text, area: .hadith)
+                .modifier(HadithGroupScopes(enabled: scopes, group: $group))
+        } else {
+            content
+        }
+    }
+}
+
 private struct HadithGroupScopes: ViewModifier {
     let enabled: Bool
     @Binding var group: HadithBookGroup?

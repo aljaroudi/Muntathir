@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Literature editor</title>
+    <link rel="stylesheet" href="./editor.css" />
+  </head>
+  <body>
+    <header>
+      <div role="tablist" id="tabs" aria-label="Editions"></div>
+      <button id="commands" tabindex="-1">Commands <kbd id="shortcut"></kbd></button>
+    </header>
+    <main>
+      <nav id="library" aria-label="Poems in shared/literature"></nav>
+      <div class="writing">
+        <input id="title" dir="auto" aria-label="Poem title" placeholder="Untitled poem" />
+        <section id="details" hidden aria-labelledby="detailsTitle">
+          <header class="details-head">
+            <h2 id="detailsTitle">Poem details</h2>
+            <span class="hint" id="detailsHint"></span>
+          </header>
+          <fieldset class="group">
+            <legend>Poem <small>shared by every edition</small></legend>
+            <label class="field"
+              ><span class="name">Authors</span
+              ><textarea id="authors" dir="auto" rows="1"></textarea
+              ><span class="help">One per line</span>
+            </label>
+            <label class="field"
+              ><span class="name">Reciters</span
+              ><textarea
+                id="reciters"
+                dir="auto"
+                rows="1"
+                placeholder="باسم الكربلائي https://…"
+              ></textarea
+              ><span class="help"
+                >One per line, a recording link after the name if there is one</span
+              >
+            </label>
+            <div class="field wide" id="aboutField">
+              <span class="name" id="aboutLabel">About</span>
+              <div class="people" id="subjects" role="group" aria-labelledby="aboutLabel"></div>
+              <span class="help"
+                >Who the poem is about. Type a name or Figure; ⌫ in the empty field removes the
+                last.</span
+              >
+            </div>
+          </fieldset>
+          <fieldset class="group">
+            <legend>This edition <small id="editionName"></small></legend>
+            <label class="field wide"
+              ><span class="name">Description</span
+              ><textarea id="description" dir="auto" rows="2"></textarea
+              ><span class="help"
+                >The poem's significance or backstory, in this edition's language</span
+              >
+            </label>
+            <label class="field"><span class="name">Language tag</span><input id="lang" /></label>
+            <label class="field"
+              ><span class="name">Source credit</span><input id="source" dir="auto"
+            /></label>
+            <label class="field" id="translatorLabel"
+              ><span class="name">Translator</span><input id="translator" dir="auto"
+            /></label>
+          </fieldset>
+        </section>
+        <div id="editor"></div>
+      </div>
+      <aside id="rail" aria-label="Notes">
+        <ol></ol>
+        <p class="empty">No notes yet. Select words and press ⌘↵.</p>
+      </aside>
+    </main>
+    <footer id="statusbar">
+      <span id="hint" role="status" aria-live="polite"></span>
+      <span id="position"></span>
+      <span id="meta"></span>
+    </footer>
+    <dialog id="palette" aria-label="Commands">
+      <div class="prompt" hidden></div>
+      <input
+        aria-label="Search commands"
+        placeholder="Type a command…"
+        autocomplete="off"
+        role="combobox"
+        aria-controls="results"
+        aria-expanded="true"
+      />
+      <div id="results" role="listbox"></div>
+    </dialog>
+    <dialog id="cheatsheet" aria-label="Keyboard shortcuts">
+      <h2>Keyboard shortcuts</h2>
+      <div class="sheet"></div>
+      <p class="foot">Esc to close</p>
+    </dialog>
+    <dialog id="figureEditor" aria-labelledby="figureTitle">
+      <form method="dialog">
+        <header class="details-head">
+          <h2 id="figureTitle">Edit figure</h2>
+          <span class="hint" id="figureHint"></span>
+        </header>
+        <p class="error" role="alert" hidden></p>
+        <fieldset class="group">
+          <legend>Figure <small>shared/figures/figures.json</small></legend>
+          <label class="field"
+            ><span class="name">ID</span
+            ><input
+              name="id"
+              spellcheck="false"
+              autocomplete="off"
+              pattern="[a-z0-9]+(-[a-z0-9]+)*"
+              required
+            /><span class="help">Permanent once saved</span></label
+          >
+          <label class="field"
+            ><span class="name">Browser group</span
+            ><select name="group"></select
+          ></label>
+          <label class="field"
+            ><span class="name">Gender for lineage</span>
+            <select name="gender" required>
+              <option value="">Choose…</option>
+              <option value="male">Male · بن</option>
+              <option value="female">Female · بنت</option>
+            </select>
+          </label>
+          <label class="field check"
+            ><input type="checkbox" name="verified" /><span class="name">Verified</span
+            ><span class="help"
+              >Reviewed; only verified figures show in the apps and pickers</span
+            ></label
+          >
+        </fieldset>
+        <div id="figureDates"></div>
+        <div class="languages"></div>
+        <footer>
+          <button type="button" id="figureAddLanguage">Add language…</button>
+          <span class="spacer"></span>
+          <button type="button" id="figureCancel">Cancel</button>
+          <button type="submit" class="primary">Save figure</button>
+        </footer>
+      </form>
+    </dialog>
+    <input id="file" hidden type="file" accept=".json" />
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

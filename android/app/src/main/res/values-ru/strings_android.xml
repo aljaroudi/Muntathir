@@ -6,10 +6,6 @@
     <string name="move_down">Переместить вниз</string>
     <string name="decrease_x">Уменьшить: %1$s</string>
     <string name="increase_x">Увеличить: %1$s</string>
-    <string name="update_location">Обновить местоположение</string>
-    <string name="use_your_device_location_to_calculate_prayer_times">Используйте местоположение устройства, чтобы рассчитать время молитв и киблу.</string>
-    <string name="location_access_is_disabled_allow_it_in_settings">Доступ к местоположению отключён. Разрешите его в настройках, чтобы рассчитать время молитв.</string>
-    <string name="could_not_find_your_location_try_again">Не удалось определить местоположение. Повторите попытку.</string>
     <string name="system_default">Как в системе</string>
     <string name="exact_alarms">Будильники с точностью до минуты</string>
     <string name="exact_alarms_footer">Без этого разрешения напоминания могут приходить с опозданием до 10 минут.</string>
@@ -19,7 +15,6 @@
     <string name="adhan_sounds">Звуки азана</string>
     <string name="duas_org_credit">Duas.org разрешает свободное повторное использование; просим указывать источник.</string>
     <string name="clear_search">Очистить поиск</string>
-    <string name="search">Поиск</string>
     <string name="close_search">Закрыть поиск</string>
     <string name="download_waiting_for_confirmation">Ожидание Wi-Fi. Продолжите, чтобы скачать через мобильный интернет.</string>
     <string name="allow_precise_location">Разрешить точную геопозицию</string>
@@ -27,4 +22,19 @@
     <string name="fonts">Шрифты</string>
     <string name="silence_notifications_while_praying">Без уведомлений во время молитвы</string>
     <string name="silence_notifications_footer">Разрешите доступ к режиму «Не беспокоить», чтобы он включался на время подсчёта и выключался после.</string>
+    <string name="qibla_finding_direction">Определение направления…</string>
+    <string name="qibla_calibrate_compass">Откалибруйте компас</string>
+    <string name="qibla_calibrate_compass_hint">Подвигайте телефон восьмёркой вдали от металла и магнитов.</string>
+    <string name="qibla_low_accuracy">Низкая точность (±%1$s)</string>
+    <string name="choose_a_language">Выберите язык</string>
+    <string name="choose_rakaat">Выберите число ракаатов</string>
+    <string name="continue_text">Продолжить</string>
+    <string name="horizontal_layout">Горизонтальный вид</string>
+    <string name="horizontal_prayer_times">Время молитв в ряд</string>
+    <string name="language">Язык</string>
+    <string name="method">Метод</string>
+    <string name="month_adjustments">Корректировки месяцев</string>
+    <string name="other_books">Другие книги</string>
+    <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">Чтобы сохранить аят или предание, добавьте закладку в меню действий.</string>
+    <string name="vertical_layout">Вертикальный вид</string>
 </resources>

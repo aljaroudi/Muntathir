@@ -36,15 +36,15 @@ enum HighlightTextContent {
         return rendered
     }
 
-    static func attributed(text: String, markdown: AttributedString?, arabic: Bool, hadith: Bool = false, heading: Int? = nil, size: CGFloat, alignment: NSTextAlignment) -> NSMutableAttributedString {
-        var font = arabic ? PlatformFont(name: hadith ? "Lateef-Light" : "KFGQPCHAFSUthmanicScript-Regula", size: size) ?? .systemFont(ofSize: size) : .systemFont(ofSize: size)
+    static func attributed(text: String, markdown: AttributedString?, arabic: Bool, hadith: Bool = false, heading: Int? = nil, size: CGFloat, alignment: NSTextAlignment, direction: NSWritingDirection = .natural) -> NSMutableAttributedString {
+        var font = arabic ? PlatformFont(name: hadith ? "ScheherazadeNew-Regular" : "KFGQPCHAFSUthmanicScript-Regula", size: size) ?? .systemFont(ofSize: size) : .systemFont(ofSize: size)
         if let heading {
             // Matches the markdown heading scale below for plain-text headings.
             font = font.with(bold: true, size: size * (heading <= 2 ? 1.3 : 1.1))
         }
         let style = NSMutableParagraphStyle()
-        style.alignment = alignment
-        style.baseWritingDirection = arabic ? .rightToLeft : .natural
+        style.alignment = alignment == .natural && direction != .natural ? (direction == .rightToLeft ? .right : .left) : alignment
+        style.baseWritingDirection = arabic ? .rightToLeft : direction
         style.lineSpacing = max(0, size * 1.75 - font.lineHeight)
         let result = NSMutableAttributedString(string: text, attributes: [.font: font, .foregroundColor: PlatformColor.label, .paragraphStyle: style])
         if let markdown {
@@ -174,10 +174,12 @@ struct HighlightText: View {
     let source: String
     let block: String
     var isHadith = false
+    var honorifics = false
     var reference: String = ""
     var arabic = false
     var centered = false
     var markdown: AttributedString?
+    var layout: HadithLayout?
     var focusWholeItem = false
     var ruling: Rulings.ID?
     var heading: Int?
@@ -186,6 +188,7 @@ struct HighlightText: View {
     var offset = 0
     var emphasizedMatch: NSRange?
     var textColor: Color?
+    var direction: NSWritingDirection = .natural
     @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiate
     @Environment(\.quranUserStore) private var store
     @Environment(\.focusedHighlight) private var focused
@@ -202,7 +205,7 @@ struct HighlightText: View {
         let size = (arabic ? arabicSize : bodySize) * CGFloat(min(160, max(80, percent))) / 100
         let highlights = store?.highlights(for: source, isHadith: isHadith, ruling: ruling) ?? []
         let passage = HighlightTextContent.attributed(text: text, markdown: markdown, arabic: arabic, hadith: isHadith || ruling != nil,
-                                                      heading: heading, size: size, alignment: centered ? .center : .natural)
+                                                      heading: heading, size: size, alignment: centered ? .center : .natural, direction: direction)
         let display = displayText(passage)
         let ranges = Dictionary(uniqueKeysWithValues: highlights.map { ($0.id, displayRanges(of: $0, display: display)) })
         SelectableHighlightText(
@@ -223,7 +226,8 @@ struct HighlightText: View {
                     tappedHighlights = matches
                     choosingHighlight = true
                 }
-            }, mappedRanges: ranges, canHighlight: { _ in !source.isEmpty }
+            }, mappedRanges: ranges, canHighlight: { _ in !source.isEmpty },
+            copySource: honorifics ? (text, display) : nil
         )
         .frame(maxWidth: .infinity)
         .fixedSize(horizontal: false, vertical: true)
@@ -236,9 +240,7 @@ struct HighlightText: View {
         }
         .accessibilityActions {
             ForEach(highlights.filter { ranges[$0.id]?.isEmpty == false }) { highlight in
-                let preview = String((highlight.note.isEmpty ? highlight.excerpt : highlight.note).prefix(60))
-                let label = highlight.note.isEmpty ? preview : String(localized: "Highlight note") + ": " + preview
-                Button(label) {
+                Button(highlight.accessibilityActionName) {
                     editing = highlight
                 }
             }
@@ -257,7 +259,7 @@ struct HighlightText: View {
         if let emphasizedMatch, NSMaxRange(emphasizedMatch) <= matched.length {
             matched.addAttribute(.underlineStyle, value: NSUnderlineStyle.double.rawValue, range: emphasizedMatch)
         }
-        return ArabicDisplay(matched, showMarks: showMarks)
+        return ArabicDisplay(matched, showMarks: showMarks, honorifics: honorifics, layout: layout)
     }
 
     private func displayRanges(of highlight: ReadingHighlight, display: ArabicDisplay) -> [NSRange] {
@@ -266,7 +268,7 @@ struct HighlightText: View {
             let start = max(range.location - offset, 0), end = min(NSMaxRange(range) - offset, length)
             guard start < end else { return nil }
             let local = NSRange(location: start, length: end - start)
-            return showMarks ? local : display.displayRange(local)
+            return display.displayRange(local)
         }
     }
 }
@@ -294,6 +296,7 @@ struct HighlightTextAction {
         var additionalActions: ([NSRange]) -> [HighlightTextAction] = { _ in [] }
         var selectionChanged: (NSRange) -> Void = { _ in }
         var canHighlight: ([NSRange]) -> Bool = { _ in true }
+        var copySource: (String, ArabicDisplay)?
 
         func ranges(for highlight: ReadingHighlight) -> [NSRange] {
             mappedRanges?[highlight.id] ?? highlight.ranges(in: attributed.string, block: block)
@@ -330,6 +333,7 @@ struct HighlightTextAction {
             let rendered = HighlightTextContent.applying(highlights, to: attributed, block: block, differentiate: differentiate, mappedRanges: mappedRanges)
             view.sheenEnabled = !reduceMotion && scenePhase == .active
             view.setRenderedText(rendered)
+            view.accessibilityLabel = copySource?.0
             if let focused, let range = ranges(for: focused).first {
                 view.focusID = focused.id
                 view.focusRange = range
@@ -557,6 +561,12 @@ struct HighlightTextAction {
     }
 
     final class HighlightUITextView: UITextView {
+        override func copy(_ sender: Any?) {
+            guard let (text, display) = (delegate as? SelectableHighlightText.Coordinator)?.parent.copySource,
+                  selectedRange.length > 0 else { return super.copy(sender) }
+            UIPasteboard.general.string = (text as NSString).substring(with: display.sourceRange(selectedRange))
+        }
+
         private var renderedText: NSAttributedString?
         private let sheen = CAGradientLayer()
         private var needsSheen = true
@@ -650,6 +660,9 @@ struct HighlightTextAction {
             while let current = ancestor {
                 if let scroll = current as? UIScrollView {
                     scrolledID = focusID
+                    // Rows are made again as they scroll back into view, without this view's memory of the first
+                    // scroll. Moving the reader under someone's finger would pull them back to the highlight.
+                    guard !scroll.isTracking, !scroll.isDecelerating else { break }
                     let target = convert(rect.insetBy(dx: 0, dy: -30), to: scroll)
                     Task { @MainActor [weak scroll] in
                         await Task.yield()
@@ -669,5 +682,14 @@ extension SearchMatch {
             text.addAttributes([.underlineStyle: NSUnderlineStyle.thick.rawValue, .underlineColor: PlatformColor(Color.accentColor)], range: range)
         }
         return text
+    }
+}
+
+extension ReadingHighlight {
+    /// The VoiceOver action that opens the highlight, for text that opens highlights with a tap: its note,
+    /// or else the highlighted words.
+    var accessibilityActionName: String {
+        let preview = String((note.isEmpty ? excerpt : note).prefix(60))
+        return note.isEmpty ? preview : String(localized: "Highlight note") + ": " + preview
     }
 }

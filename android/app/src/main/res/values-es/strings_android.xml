@@ -6,10 +6,6 @@
     <string name="move_down">Bajar</string>
     <string name="decrease_x">Reducir %1$s</string>
     <string name="increase_x">Aumentar %1$s</string>
-    <string name="update_location">Actualizar ubicación</string>
-    <string name="use_your_device_location_to_calculate_prayer_times">Usa la ubicación del dispositivo para calcular los horarios de oración y la alquibla.</string>
-    <string name="location_access_is_disabled_allow_it_in_settings">El acceso a la ubicación está desactivado. Permítelo en Ajustes para calcular los horarios de oración.</string>
-    <string name="could_not_find_your_location_try_again">No se pudo encontrar tu ubicación. Inténtalo de nuevo.</string>
     <string name="system_default">Predeterminado del sistema</string>
     <string name="exact_alarms">Alarmas al minuto</string>
     <string name="exact_alarms_footer">Sin este permiso, los avisos pueden llegar hasta 10 minutos tarde.</string>
@@ -19,7 +15,6 @@
     <string name="adhan_sounds">Sonidos del adhan</string>
     <string name="duas_org_credit">Duas.org permite su libre reutilización; se solicita citar la fuente.</string>
     <string name="clear_search">Borrar búsqueda</string>
-    <string name="search">Buscar</string>
     <string name="close_search">Cerrar búsqueda</string>
     <string name="download_waiting_for_confirmation">Esperando Wi-Fi. Continúa para descargar con datos móviles.</string>
     <string name="allow_precise_location">Permitir ubicación exacta</string>
@@ -27,4 +22,19 @@
     <string name="fonts">Fuentes</string>
     <string name="silence_notifications_while_praying">Silenciar notificaciones al rezar</string>
     <string name="silence_notifications_footer">Permite el acceso a No molestar para activarlo durante el conteo y desactivarlo al terminar.</string>
+    <string name="qibla_finding_direction">Buscando la dirección…</string>
+    <string name="qibla_calibrate_compass">Calibra la brújula</string>
+    <string name="qibla_calibrate_compass_hint">Mueve el teléfono trazando un ocho, lejos de metales e imanes.</string>
+    <string name="qibla_low_accuracy">Precisión baja (±%1$s)</string>
+    <string name="choose_a_language">Elegir un idioma</string>
+    <string name="choose_rakaat">Elige las rakaat</string>
+    <string name="continue_text">Continuar</string>
+    <string name="horizontal_layout">Diseño horizontal</string>
+    <string name="horizontal_prayer_times">Horarios de oración en horizontal</string>
+    <string name="language">Idioma</string>
+    <string name="method">Método</string>
+    <string name="month_adjustments">Ajustes de meses</string>
+    <string name="other_books">Otros libros</string>
+    <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">Usa la opción de marcador en las acciones de una aleya o narración para guardarla.</string>
+    <string name="vertical_layout">Diseño vertical</string>
 </resources>

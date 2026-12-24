@@ -13,7 +13,7 @@ struct WatchEntry: TimelineEntry {
     }
 
     static var preview: Self {
-        .init(date: .now, settings: .init(prayers: .init(location: .init(latitude: 21.4225, longitude: 39.8262, name: "Mecca", countryCode: "SA", timeZoneID: "Asia/Riyadh"), method: .tehran, hiddenPrayers: [.asr, .isha]), calendar: .init(timeZoneID: "Asia/Riyadh")))
+        .init(date: .now, settings: .init(prayers: .init(location: .init(latitude: 21.4225, longitude: 39.8262, countryCode: "SA", timeZoneID: "Asia/Riyadh"), method: .tehran, hiddenPrayers: [.asr, .isha]), calendar: .init(timeZoneID: "Asia/Riyadh")))
     }
 }
 
@@ -153,7 +153,7 @@ struct WatchNextPrayerWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "WatchNextPrayer", provider: WatchProvider()) { WatchPrayerWidgetView(entry: $0) }
             .configurationDisplayName("Upcoming prayer")
-            .description("Prayer times for your saved location.")
+            .description("Prayer times for your location")
             .supportedFamilies([.accessoryInline, .accessoryCircular, .accessoryRectangular, .accessoryCorner])
     }
 }

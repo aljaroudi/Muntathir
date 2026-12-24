@@ -6,10 +6,6 @@
     <string name="move_down">下へ移動</string>
     <string name="decrease_x">%1$sを減らす</string>
     <string name="increase_x">%1$sを増やす</string>
-    <string name="update_location">位置情報を更新</string>
-    <string name="use_your_device_location_to_calculate_prayer_times">デバイスの位置情報を使って礼拝時刻とキブラを計算します。</string>
-    <string name="location_access_is_disabled_allow_it_in_settings">位置情報へのアクセスがオフです。礼拝時刻を計算するには設定で許可してください。</string>
-    <string name="could_not_find_your_location_try_again">現在地が見つかりませんでした。もう一度お試しください。</string>
     <string name="system_default">システムのデフォルト</string>
     <string name="exact_alarms">正確な時刻のアラーム</string>
     <string name="exact_alarms_footer">この権限がない場合、通知が最大10分遅れることがあります。</string>
@@ -19,7 +15,6 @@
     <string name="adhan_sounds">アザーンの音声</string>
     <string name="duas_org_credit">Duas.orgにより自由な再利用が許可されています。出典の明記をお願いします。</string>
     <string name="clear_search">検索をクリア</string>
-    <string name="search">検索</string>
     <string name="close_search">検索を閉じる</string>
     <string name="download_waiting_for_confirmation">Wi-Fiを待っています。続行するとモバイルデータでダウンロードします。</string>
     <string name="allow_precise_location">正確な位置情報を許可</string>
@@ -27,4 +22,19 @@
     <string name="fonts">フォント</string>
     <string name="silence_notifications_while_praying">礼拝中は通知を消音</string>
     <string name="silence_notifications_footer">「サイレント モード」へのアクセスを許可すると、カウント中はオンになり、終了後にオフになります。</string>
+    <string name="qibla_finding_direction">方角を確認中…</string>
+    <string name="qibla_calibrate_compass">コンパスを調整してください</string>
+    <string name="qibla_calibrate_compass_hint">金属や磁石から離れて、スマートフォンを8の字に動かしてください。</string>
+    <string name="qibla_low_accuracy">精度が低い（±%1$s）</string>
+    <string name="choose_a_language">言語を選択</string>
+    <string name="choose_rakaat">ラカア数を選択</string>
+    <string name="continue_text">続ける</string>
+    <string name="horizontal_layout">横並びレイアウト</string>
+    <string name="horizontal_prayer_times">礼拝時刻を横に並べる</string>
+    <string name="language">言語</string>
+    <string name="method">方式</string>
+    <string name="month_adjustments">月の調整</string>
+    <string name="other_books">その他の書籍</string>
+    <string name="use_bookmark_in_a_verse_or_narration_s_actions_t">節や伝承の操作メニューからブックマークに追加して保存できます。</string>
+    <string name="vertical_layout">縦並びレイアウト</string>
 </resources>

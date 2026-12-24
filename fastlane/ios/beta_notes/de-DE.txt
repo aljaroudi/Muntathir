@@ -1,7 +1,5 @@
-Öffne einen Hadith und ein Rechtsgutachten und fordere eine Übersetzung in eine andere Sprache an. Prüfe, dass die Übersetzung mit dem Hinweis auf maschinelle Übersetzung erscheint.
-Durchsuche die Rechtsgutachten und prüfe, dass neu hinzugefügte Gutachten erscheinen und sich korrekt öffnen.
-Öffne den neuen Bereich „Predigten“. Prüfe, dass die Predigten laden und ein Tipp auf einen Redner dessen Profil öffnet.
-Prüfe die neu gestalteten Bildschirme „Heute“ und „Rakaat“ auf iPhone und iPad im hellen und dunklen Erscheinungsbild.
-Navigiere durch Koran, Hadith, Rechtsgutachten und Gespeichertes. Prüfe, dass Scrollen, Suchen und das Öffnen von Einträgen schnell und flüssig sind.
-Öffne „Heute“ und prüfe die neue Sonnen- und Mondanimation am Himmel sowie die Wetterquelle in deiner Sprache.
-Nutze auf dem iPad die Seitenleisten-Tabs. Prüfe, ob der Kalender seine Position behält und den heutigen Tag hervorhebt.
+Aktiviere nach der Installation vor dem ersten Start den Flugmodus. Prüfe unter „Beten lernen“, ob bei allen fünf Gebeten die Gebetshaltungen angezeigt und die Rezitationen ohne Download abgespielt werden.
+Öffne im Flugmodus das Profil des Propheten Muhammad und prüfe, ob Text und Bild ohne Download erscheinen.
+Öffne „Literatur“ und prüfe, ob die Gedichte nach Autor gruppiert sind.
+Öffne ein Gedicht und sieh dir Beschreibung, Rezitatoren und die Verse an, die aus der Sicht einer anderen Person gesprochen werden.
+Lies ein arabisches Gedicht in verschiedenen Schriftgrößen, prüfe den gleichmäßigen Blocksatz und tippe auf unterstrichene Wörter.

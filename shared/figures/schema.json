@@ -9,7 +9,7 @@
       "const": "./schema.json"
     },
     "schema_version": {
-      "const": 1
+      "const": 2
     },
     "browser_groups": {
       "type": "array",
@@ -17,14 +17,31 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "id": { "type": "string" },
-          "figure_ids": {
+          "id": {
+            "type": "string"
+          },
+          "sort_by_name": {
+            "type": "boolean",
+            "default": false
+          },
+          "mother_of": {
+            "description": "Child IDs whose accepted biological mothers receive a relationship subtitle.",
             "type": "array",
             "uniqueItems": true,
             "items": { "type": "string" }
+          },
+          "figure_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
           }
         },
-        "required": ["id", "figure_ids"]
+        "required": [
+          "id",
+          "figure_ids"
+        ]
       }
     },
     "people": {
@@ -60,10 +77,22 @@
     "sources"
   ],
   "$defs": {
-    "datePoint": {
+    "dateClaim": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "era": {
+          "enum": [
+            "AH",
+            "BH"
+          ]
+        },
+        "precision": {
+          "enum": [
+            "exact",
+            "approximate"
+          ]
+        },
         "year": {
           "type": "integer",
           "minimum": 1
@@ -76,49 +105,7 @@
         "day": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 31
-        }
-      },
-      "required": [
-        "year"
-      ],
-      "dependentRequired": {
-        "day": [
-          "month"
-        ]
-      }
-    },
-    "dateClaim": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "calendar": {
-          "enum": [
-            "gregorian",
-            "julian",
-            "hijri"
-          ]
-        },
-        "era": {
-          "enum": [
-            "CE",
-            "BCE",
-            "AH",
-            "BH"
-          ]
-        },
-        "precision": {
-          "enum": [
-            "exact",
-            "approximate",
-            "range"
-          ]
-        },
-        "start": {
-          "$ref": "#/$defs/datePoint"
-        },
-        "end": {
-          "$ref": "#/$defs/datePoint"
+          "maximum": 30
         },
         "original": {
           "type": "string",
@@ -142,65 +129,18 @@
         }
       },
       "required": [
-        "calendar",
         "era",
         "precision",
-        "start",
+        "year",
         "original",
         "status"
       ],
-      "allOf": [
-        {
-          "if": {
-            "properties": {
-              "calendar": {
-                "const": "hijri"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "era": {
-                "enum": [
-                  "AH",
-                  "BH"
-                ]
-              }
-            }
-          },
-          "else": {
-            "properties": {
-              "era": {
-                "enum": [
-                  "CE",
-                  "BCE"
-                ]
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "precision": {
-                "const": "range"
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "end"
-            ]
-          },
-          "else": {
-            "not": {
-              "required": [
-                "end"
-              ]
-            }
-          }
-        }
-      ]
+      "dependentRequired": {
+        "day": [
+          "month"
+        ]
+      },
+      "description": "Hijri date. AH and BH are the only supported eras."
     },
     "citation": {
       "type": "object",
@@ -332,18 +272,6 @@
             }
           }
         },
-        "birth_dates": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/dateClaim"
-          }
-        },
-        "death_dates": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/dateClaim"
-          }
-        },
         "notes": {
           "$ref": "#/$defs/localizedText"
         },
@@ -351,10 +279,19 @@
           "const": true,
           "description": "Reviewed for publication in the app and legacy feed."
         },
-        "birth_place": {
-          "$ref": "#/$defs/localizedText"
+        "birth": {
+          "$ref": "#/$defs/lifeEvent"
         },
-        "death_place": {
+        "death": {
+          "$ref": "#/$defs/lifeEvent"
+        },
+        "gender": {
+          "enum": [
+            "male",
+            "female"
+          ]
+        },
+        "lineage_name": {
           "$ref": "#/$defs/localizedText"
         }
       },
@@ -362,8 +299,9 @@
         "id",
         "display_names",
         "names",
-        "birth_dates",
-        "death_dates"
+        "gender",
+        "birth",
+        "death"
       ]
     },
     "parentage": {
@@ -500,6 +438,24 @@
       "additionalProperties": {
         "type": "string",
         "minLength": 1
+      }
+    },
+    "lifeEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dates"
+      ],
+      "properties": {
+        "dates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dateClaim"
+          }
+        },
+        "place": {
+          "$ref": "#/$defs/localizedText"
+        }
       }
     }
   }

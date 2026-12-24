@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rebuild only basic offline search indexes without reimporting reader content.
 
-Writes a separate schema-8 database. Never replace a published pack until its
+Writes a separate schema-8 or newer database. Never replace a published pack until its
 compatible app build is available; schema-7 readers cannot open this output.
 """
 import argparse
@@ -23,8 +23,9 @@ def compact(source: Path, destination: Path):
                 CREATE VIRTUAL TABLE hadith_words USING fts5(text,content='',tokenize='unicode61 remove_diacritics 2');
                 CREATE VIRTUAL TABLE hadith_words_vocab USING fts5vocab(hadith_words,col);
                 CREATE VIRTUAL TABLE hadith_en USING fts5(text,content='hadith_english_content',content_rowid='id',tokenize='unicode61 remove_diacritics 2');
-                PRAGMA user_version=8;
             """)
+            if db.execute("PRAGMA user_version").fetchone()[0] < 8:
+                db.execute("PRAGMA user_version=8")
             build_fts(db)
             finalize(db, destination.name)
             # The backup and index-only changes preserve every reader row and stable reference.

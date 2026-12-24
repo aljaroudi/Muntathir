@@ -27,7 +27,7 @@ Core sources live in `Muntathir/Core` and are shared by all Apple targets. Praye
 
 - Never edit Quran Arabic text.
 - `AppIcon.icon` (Icon Composer) is the single icon source for iPhone/iPad and Watch.
-- Fonts: `QPCHafs.woff2` for Quran (registered through `UIAppFonts`, PostScript name `KFGQPCHAFSUthmanicScript-Regula`) and the bundled `Lateef-Light.ttf` for Arabic Hadith.
+- Fonts: `QPCHafs.woff2` for Quran (registered through `UIAppFonts`, PostScript name `KFGQPCHAFSUthmanicScript-Regula`) and the bundled `ScheherazadeNew-Regular.ttf` for Arabic Hadith.
 - Apple Weather marks in `Muntathir/Resources/WeatherAttribution.xcassets` are Apple's original `logoLight@3x` / `logoDark@3x` PNGs from `https://weatherkit.apple.com/attribution/{language}`. Keep the original artwork and filenames. Persian and Urdu use the English marks; Chinese uses `zh-CN` / `zh-TW`.
 
 ## Hadith data

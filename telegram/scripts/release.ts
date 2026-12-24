@@ -9,7 +9,7 @@ import { domain, isLoaded, paths, PORT, root, SERVICE, serviceEnvironment } from
 // Everything the bundle is built from.
 const INPUTS = [
   'telegram',
-  'shared/events.json',
+  'shared/generated/events.json',
   'shared/ummalqura.json',
   'web/src/calendar.ts',
   'web/public/calendar/corrections-v1.json',

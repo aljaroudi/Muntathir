@@ -1,18 +1,19 @@
 import CoreLocation
-import MapKit
+import Foundation
 import Observation
 
 @MainActor @Observable
 final class LocationService: NSObject, CLLocationManagerDelegate {
-    var results: [MKMapItem] = []
-    var current: SavedLocation?
+    var onFix: ((SavedLocation, Bool) -> Void)?
+    private var automatic = false
+    private(set) var accessDenied = false
     var heading: Double?
     var headingAccuracy: Double?
     var message: String?
-    var isBusy = false
+    private(set) var isLocating = false
+
     private let manager = CLLocationManager()
     private(set) var headingOwners: Set<UUID> = []
-    private var requestID = UUID()
     private var awaitingAuthorization = false
 
     var hasAccurateHeading: Bool {
@@ -28,74 +29,36 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         manager.desiredAccuracy = kCLLocationAccuracyKilometer
     }
 
-    func search(_ query: String) async {
-        let id = UUID()
-        requestID = id
-        guard !query.trimmingCharacters(in: .whitespaces).isEmpty else {
-            results = []
+    func locate(automatically: Bool = false) {
+        guard !isLocating, !awaitingAuthorization else { return }
+        let status = manager.authorizationStatus
+        if automatically, status == .notDetermined || status == .denied || status == .restricted {
             return
         }
-        isBusy = true
+        automatic = automatically
         message = nil
-        defer {
-            if requestID == id {
-                isBusy = false
-            }
-        }
-        do {
-            let request = MKLocalSearch.Request()
-            request.naturalLanguageQuery = query
-            request.resultTypes = .address
-            let response = try await MKLocalSearch(request: request).start()
-            guard requestID == id, !Task.isCancelled else { return }
-            results = response.mapItems
-            if results.isEmpty {
-                message = String(localized: "No places found.")
-            }
-        } catch {
-            if requestID == id, !Task.isCancelled {
-                message = String(
-                    localized:
-                    "Place search is unavailable. Try again when online."
-                )
-            }
-        }
-    }
-
-    func saved(_ item: MKMapItem) -> SavedLocation? {
-        guard let zone = item.timeZone else {
-            message = String(
-                localized: "This place has no time zone. Choose a nearby city."
-            )
-            return nil
-        }
-        let name = [item.addressRepresentations?.cityWithContext, item.name]
-            .compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines) }
-            .first { !$0.isEmpty }
-        return SavedLocation(
-            latitude: item.location.coordinate.latitude,
-            longitude: item.location.coordinate.longitude,
-            name: name ?? String(localized: "Selected location"),
-            countryCode: item.addressRepresentations?.region?.identifier ?? "",
-            timeZoneID: zone.identifier
-        )
-    }
-
-    func locate() {
-        message = nil
-        switch manager.authorizationStatus {
+        accessDenied = false
+        switch status {
         case .notDetermined:
             awaitingAuthorization = true
             manager.requestWhenInUseAuthorization()
         case .authorizedWhenInUse, .authorizedAlways:
-            isBusy = true
-            manager.requestLocation()
+            isLocating = true
+            if automatically, let cached = manager.location, Self.usable(cached) {
+                locationManager(manager, didUpdateLocations: [cached])
+            } else {
+                manager.requestLocation()
+            }
         default:
-            message = String(
-                localized:
-                "Location access is disabled. Search for a city instead."
-            )
+            accessDenied = true
+            message = String(localized: "Location access is disabled. Allow it in Settings.")
         }
+    }
+
+    static func usable(_ location: CLLocation, now: Date = .now) -> Bool {
+        (0 ... 5000).contains(location.horizontalAccuracy)
+            && (0 ... 60).contains(now.timeIntervalSince(location.timestamp))
+            && CLLocationCoordinate2DIsValid(location.coordinate)
     }
 
     func startHeading(owner: UUID) {
@@ -111,8 +74,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         #endif
         guard CLLocationManager.headingAvailable() else {
             message = String(
-                localized:
-                "Compass unavailable. Use the bearing from true north."
+                localized: "Compass unavailable. Use the bearing from true north."
             )
             return
         }
@@ -138,32 +100,37 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     }
 
     func locationManager(
-        _: CLLocationManager,
+        _ manager: CLLocationManager,
         didUpdateLocations locations: [CLLocation]
     ) {
-        guard let location = locations.last, location.horizontalAccuracy >= 0,
-              CLLocationCoordinate2DIsValid(location.coordinate)
-        else { return }
+        guard let location = locations.last, Self.usable(location)
+        else {
+            locationManager(manager, didFailWithError: CLError(.locationUnknown))
+            return
+        }
         // Coordinates are sufficient. Device time zone supplies local civil time.
-        current = SavedLocation(
+        let fix = SavedLocation(
             latitude: location.coordinate.latitude,
             longitude: location.coordinate.longitude,
-            name: String(localized: "Device location"),
             countryCode: "",
             timeZoneID: TimeZone.current.identifier
         )
-        isBusy = false
+        isLocating = false
+        message = nil
+        onFix?(fix, automatic)
     }
 
     func locationManager(
         _: CLLocationManager,
-        didFailWithError _: Error
+        didFailWithError error: Error
     ) {
-        isBusy = false
-        message = String(
-            localized:
-            "Could not find your location. Search for a city instead."
-        )
+        isLocating = false
+        if automatic {
+            return
+        }
+        accessDenied = (error as? CLError)?.code == .denied
+        message = accessDenied ? String(localized: "Location access is disabled. Allow it in Settings.")
+            : String(localized: "Could not find your location. Try again.")
     }
 
     func locationManager(
