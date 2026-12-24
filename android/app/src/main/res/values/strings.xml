@@ -68,12 +68,14 @@
     <string name="aligned_with_kaaba">Aligned with Kaaba</string>
     <string name="all">All</string>
     <string name="all_books">All Books</string>
+    <string name="all_of">All of</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">Allow camera access in Settings to count sujood.</string>
     <string name="allow_location_access_and_precise_location_in_se">Allow location access and Precise Location in Settings to find Qibla.</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">Allow location access to see prayer times for where you are. Your location stays on this device.</string>
     <string name="ancestors">Ancestors</string>
     <string name="announcement_notifications">Announcement notifications</string>
     <string name="answer">Answer</string>
+    <string name="any_of">Any of</string>
     <string name="app_language">App language</string>
     <string name="apple_intelligence_picks_the_key_passages_of_eac">Apple Intelligence picks the key passages of each root’s definitions on this device.</string>
     <string name="apple_weather_attribution">Apple Weather attribution</string>
@@ -111,6 +113,7 @@
     <string name="camera_capture_ended_start_a_new_session_to_try">Camera capture ended. Start a new session to try again.</string>
     <string name="camera_unavailable">Camera unavailable</string>
     <string name="cancel">Cancel</string>
+    <string name="category">Category</string>
     <string name="chapter_note">Chapter note</string>
     <string name="checking_hadith_download">Checking Hadith download…</string>
     <string name="checking_supplications_download">Checking supplications download…</string>
@@ -155,6 +158,7 @@
     <string name="downloads">Downloads</string>
     <string name="drag_colors_to_reorder_them_the_first_colors_app">Drag colors to reorder them. The first colors appear in the picker.</string>
     <string name="edit_highlight">Edit highlight</string>
+    <string name="elegies">Elegies</string>
     <string name="enable_location_in_muntathir">Enable location in Muntathir</string>
     <string name="enable_location_in_muntathir_to_see_prayer_times">Enable location in Muntathir to see prayer times.</string>
     <string name="enable_notifications">Enable notifications</string>
@@ -176,6 +180,7 @@
     <string name="figure">Figure</string>
     <string name="figures">Figures</string>
     <string name="figures_unavailable">Figures unavailable</string>
+    <string name="filters">Filters</string>
     <string name="final_tashahhud">Final tashahhud</string>
     <string name="find_in_sermon">Find in sermon</string>
     <string name="find_narrations_and_chapters_in_every_book">Find narrations and chapters in every book.</string>
@@ -269,6 +274,7 @@
     <string name="machine_translations_may_be_inaccurate_refer_to">Machine translations may be inaccurate; refer to the original text.</string>
     <string name="maghrib">Maghrib</string>
     <string name="maghrib_prayer">Maghrib prayer</string>
+    <string name="main_subjects">Main subjects</string>
     <string name="manual_month_correction">Manual month correction</string>
     <string name="matches">Matches</string>
     <string name="midnight">Midnight</string>
@@ -354,7 +360,9 @@
     <string name="place_the_phone_screen_up_with_the_front_camera">Place the phone screen-up, with the front camera just behind your mouth’s position during sujood, so your face covers it.</string>
     <string name="play">Play</string>
     <string name="please_try_again">Please try again.</string>
+    <string name="poets">Poets</string>
     <string name="practice">Practice</string>
+    <string name="praise">Praise</string>
     <string name="prayer">Prayer</string>
     <string name="prayer_times_b7eef1">Prayer Times</string>
     <string name="prayer_times_unavailable_2f8f47">Prayer Times Unavailable</string>
@@ -553,6 +561,7 @@
     <string name="unable_to_save_or_load_prayer_history">Unable to save or load prayer history.</string>
     <string name="unable_to_sync_settings_open_muntathir_on_your_i">Unable to sync settings. Open Muntathir on your iPhone.</string>
     <string name="unable_to_update">Unable to update</string>
+    <string name="unknown_poet">Unknown poet</string>
     <string name="upcoming_prayer">Upcoming prayer</string>
     <string name="update_location">Update location</string>
     <string name="use_bookmark_to_save_a_passage">Use Bookmark to save a passage.</string>

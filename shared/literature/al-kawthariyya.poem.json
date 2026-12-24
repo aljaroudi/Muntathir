@@ -9,8 +9,16 @@
       "name": "محمد الحجيرات"
     }
   ],
+  "category": "madh",
   "subjectIDs": [
     "ali-ibn-abi-talib"
+  ],
+  "mentionedIDs": [
+    "ali-ibn-abi-talib",
+    "prophet-muhammad",
+    "hasan-ibn-ali",
+    "qanbar",
+    "malik-al-ashtar"
   ],
   "people": [
     {

@@ -1,6 +1,31 @@
 import XCTest
 
 final class LiteratureUITests: XCTestCase {
+    @MainActor func testFiltersSurviveCategorySwitch() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "-AppleLanguages", "(en)"]
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "bilingual-poem", withExtension: "json"))
+        app.launchEnvironment["UITEST_POEM"] = try Data(contentsOf: url).base64EncodedString()
+        app.launch()
+        app.openTool("literature")
+        let filter = app.buttons["poem-filters"]
+        XCTAssertTrue(filter.waitForExistence(timeout: 5))
+        filter.tap()
+        app.buttons["Poets"].firstMatch.tap()
+        app.staticTexts["First poet"].firstMatch.tap()
+        app.navigationBars.buttons.firstMatch.tap()
+        app.buttons["Done"].firstMatch.tap()
+        app.buttons["Praise"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["No results"].waitForExistence(timeout: 5))
+        app.buttons["Elegies"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Two voices"].waitForExistence(timeout: 5))
+        filter.tap()
+        XCTAssertTrue(app.buttons["Reset"].isEnabled)
+        app.buttons["Reset"].tap()
+        XCTAssertFalse(app.buttons["Reset"].isEnabled)
+    }
+
     @MainActor func testBundledArabicReaderAndReadingOptions() {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "--ui-testing-mecca", "-AppleLanguages", "(en)"]

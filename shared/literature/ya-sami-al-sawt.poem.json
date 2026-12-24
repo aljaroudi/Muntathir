@@ -2,6 +2,19 @@
   "id": "ya-sami-al-sawt",
   "title": "يا سامع الصوت صل على النبي",
   "authors": [],
+  "category": "madh",
+  "subjectIDs": [
+    "prophet-muhammad",
+    "ali-ibn-abi-talib"
+  ],
+  "mentionedIDs": [
+    "prophet-muhammad",
+    "ali-ibn-abi-talib",
+    "fatima-al-zahra",
+    "jibril",
+    "hasan-ibn-ali",
+    "husayn-ibn-ali"
+  ],
   "people": [
     {
       "id": "prophet-muhammad",
@@ -18,6 +31,14 @@
     {
       "id": "jibril",
       "name": "جبريل"
+    },
+    {
+      "id": "hasan-ibn-ali",
+      "figureID": "hasan-ibn-ali"
+    },
+    {
+      "id": "husayn-ibn-ali",
+      "figureID": "husayn-ibn-ali"
     }
   ],
   "editions": [

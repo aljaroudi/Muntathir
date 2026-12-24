@@ -4,8 +4,14 @@
   "authors": [
     "دعبل بن علي الخزاعي"
   ],
+  "category": "ritha",
   "subjectIDs": [
     "husayn-ibn-ali"
+  ],
+  "mentionedIDs": [
+    "husayn-ibn-ali",
+    "prophet-muhammad",
+    "umar-ibn-sad"
   ],
   "people": [
     {

@@ -9,9 +9,20 @@
       "name": "باسم الكربلائي"
     }
   ],
+  "category": "ritha",
   "subjectIDs": [
     "husayn-ibn-ali",
     "zaynab-bint-ali"
+  ],
+  "mentionedIDs": [
+    "zaynab-bint-ali",
+    "husayn-ibn-ali",
+    "fatima-al-zahra",
+    "ali-al-akbar",
+    "qasim-ibn-al-hasan",
+    "abbas-ibn-ali",
+    "abdullah-al-radi",
+    "shimr"
   ],
   "people": [
     {
@@ -40,7 +51,12 @@
     },
     {
       "id": "abdullah-al-radi",
-      "name": "عبد الله الرضيع"
+      "name": "عبد الله الرضيع",
+      "figureID": "abdullah-al-radi"
+    },
+    {
+      "id": "shimr",
+      "name": "شمر بن ذي الجوشن"
     }
   ],
   "editions": [

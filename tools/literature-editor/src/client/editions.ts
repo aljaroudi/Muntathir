@@ -1,6 +1,6 @@
 import { app, edition, choices, aliases } from "./state.ts";
 import { searchNames } from "./figures.ts";
-import { input, authors, reciters, description, el, k, details } from "./dom.ts";
+import { input, category, authors, reciters, description, el, k, details } from "./dom.ts";
 import { formatReciters, newEdition } from "../poem.ts";
 import { editionKey } from "./keys.ts";
 import { closeComposer } from "./notes.ts";
@@ -21,6 +21,7 @@ export function editionName(i: number) {
 
 export function metadata() {
   input("title").value = app.poem.title;
+  category.value = app.poem.category;
   authors.value = app.poem.authors.join("\n");
   // Don't reformat the reciters while they're being typed.
   if (document.activeElement !== reciters) reciters.value = formatReciters(app.poem.reciters);

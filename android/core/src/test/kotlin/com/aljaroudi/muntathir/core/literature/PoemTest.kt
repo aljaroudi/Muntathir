@@ -43,7 +43,8 @@ class PoemTest {
         val poem =
             Json.decodeFromString<Poem>(
                 """
-                {"id": "p", "title": "T", "authors": [], "people": [{"id": "a"}, {"id": "b"}],
+                {"id": "p", "title": "T", "authors": [], "category": "madh", "mentionedIDs": ["b"],
+                 "people": [{"id": "a", "name": "A"}, {"id": "b", "name": "B"}],
                  "editions": [{"language": "en", "source": "", "translator": "", "notes": {},
                    "runs": [{"text": "x\n", "speakerID": "a"}, {"text": "y\n", "speakerID": "a", "addresseeID": "b"}]}]}
                 """.trimIndent(),
@@ -57,8 +58,27 @@ class PoemTest {
                 .runs
                 .map { it.addresseeID },
         )
-        // The addressee counts as a mention, after the speaker who addresses them.
-        assertEquals(listOf("a", "b"), poem.mentions.map { it.id })
+        assertEquals(Poem.Category.Madh, poem.category)
+        assertEquals(listOf("b"), poem.mentions.map { it.id })
+        assertTrue(PoemFilters(authors = setOf("")).matches(poem))
+        assertFalse(PoemFilters(mentions = setOf("A")).matches(poem))
+    }
+
+    @Test
+    fun filtersCombineRolesAndUseSharedIdentities() {
+        val poem = Json.decodeFromString<Poem>(Fixtures.text("bilingual-poem.json"))
+        assertEquals(Poem.Category.Ritha, poem.category)
+        val both = setOf("ali-ibn-abi-talib", "The traveller")
+        val filters = PoemFilters(mentions = both, subjects = both, authors = setOf("Second poet", "Someone else"))
+        assertEquals(6, filters.count)
+        assertTrue(filters.matches(poem))
+        assertTrue(filters.copy(allMentions = true).matches(poem))
+        assertFalse(filters.copy(allSubjects = true).matches(poem))
+        assertTrue(filters.copy(allSubjects = true).matches(poem.copy(subjectIDs = listOf("ali", "traveller"))))
+        assertFalse(filters.copy(mentions = both + "Zayd", allMentions = true).matches(poem))
+        assertFalse(filters.copy(mentions = setOf("ali")).matches(poem))
+        assertFalse(filters.copy(authors = setOf("Someone else")).matches(poem))
+        assertTrue(PoemFilters().matches(poem))
     }
 
     @Test
@@ -85,7 +105,15 @@ class PoemTest {
         fun poem(
             id: String,
             vararg authors: String,
-        ) = Poem(id, id, authors.toList(), people = emptyList(), editions = emptyList())
+        ) = Poem(
+            id,
+            id,
+            authors.toList(),
+            Poem.Category.Ritha,
+            emptyList(),
+            people = emptyList(),
+            editions = emptyList(),
+        )
         val groups =
             Poem.byAuthor(listOf(poem("a", "Zayd"), poem("b", "Amr", "Zayd"), poem("c", "Zayd"), poem("d", "Amr"))) {
                 it.joinToString(" and ")

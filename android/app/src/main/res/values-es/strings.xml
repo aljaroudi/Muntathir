@@ -61,12 +61,14 @@
     <string name="aligned_with_kaaba">Alineado con la Kaaba</string>
     <string name="all">Todos</string>
     <string name="all_books">Todos los libros</string>
+    <string name="all_of">Todas</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">Permite el acceso a la cámara en Ajustes para contar las postraciones.</string>
     <string name="allow_location_access_and_precise_location_in_se">Permite el acceso a la ubicación y la ubicación precisa en Ajustes para encontrar la alquibla.</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">Permite el acceso a la ubicación para ver los horarios de oración de donde estás. Tu ubicación se queda en este dispositivo.</string>
     <string name="ancestors">Antepasados</string>
     <string name="announcement_notifications">Notificaciones de anuncios</string>
     <string name="answer">Respuesta</string>
+    <string name="any_of">Cualquiera</string>
     <string name="app_language">Idioma de la app</string>
     <string name="apple_intelligence_picks_the_key_passages_of_eac">Apple Intelligence elige los pasajes clave de las definiciones de cada raíz en este dispositivo.</string>
     <string name="apple_weather_attribution">Atribución de Apple Weather</string>
@@ -104,6 +106,7 @@
     <string name="camera_capture_ended_start_a_new_session_to_try">La captura de cámara terminó. Inicia una nueva sesión para volver a intentarlo.</string>
     <string name="camera_unavailable">Cámara no disponible</string>
     <string name="cancel">Cancelar</string>
+    <string name="category">Categoría</string>
     <string name="chapter_note">Nota del capítulo</string>
     <string name="checking_hadith_download">Comprobando la descarga de hadices…</string>
     <string name="checking_supplications_download">Comprobando la descarga de súplicas…</string>
@@ -148,6 +151,7 @@
     <string name="downloads">Descargas</string>
     <string name="drag_colors_to_reorder_them_the_first_colors_app">Arrastra los colores para ordenarlos. Los primeros aparecen en el selector.</string>
     <string name="edit_highlight">Editar resaltado</string>
+    <string name="elegies">Elegías</string>
     <string name="enable_location_in_muntathir">Activa la ubicación en Muntathir</string>
     <string name="enable_location_in_muntathir_to_see_prayer_times">Activa la ubicación en Muntathir para ver los horarios de oración.</string>
     <string name="enable_notifications">Activar notificaciones</string>
@@ -169,6 +173,7 @@
     <string name="figure">Personaje</string>
     <string name="figures">Personajes</string>
     <string name="figures_unavailable">Personajes no disponibles</string>
+    <string name="filters">Filtros</string>
     <string name="final_tashahhud">Tashahud final</string>
     <string name="find_in_sermon">Buscar en el sermón</string>
     <string name="find_narrations_and_chapters_in_every_book">Encuentra narraciones y capítulos en todos los libros.</string>
@@ -262,6 +267,7 @@
     <string name="machine_translations_may_be_inaccurate_refer_to">Las traducciones automáticas pueden ser inexactas; consulta el texto original.</string>
     <string name="maghrib">Maghrib</string>
     <string name="maghrib_prayer">Oración del Maghrib</string>
+    <string name="main_subjects">Personas principales</string>
     <string name="manual_month_correction">Corrección manual del mes</string>
     <string name="matches">Coincidencias</string>
     <string name="midnight">Medianoche</string>
@@ -347,7 +353,9 @@
     <string name="place_the_phone_screen_up_with_the_front_camera">Coloca el teléfono con la pantalla hacia arriba y la cámara frontal justo detrás de donde estará tu boca durante la postración, para que tu cara la cubra.</string>
     <string name="play">Reproducir</string>
     <string name="please_try_again">Vuelve a intentarlo.</string>
+    <string name="poets">Poetas</string>
     <string name="practice">Práctica</string>
+    <string name="praise">Alabanzas</string>
     <string name="prayer">Oración</string>
     <string name="prayer_times_b7eef1">Horarios de oración</string>
     <string name="prayer_times_unavailable_2f8f47">Horarios de oración no disponibles</string>
@@ -546,6 +554,7 @@
     <string name="unable_to_save_or_load_prayer_history">No se pudo guardar o cargar el historial de oraciones.</string>
     <string name="unable_to_sync_settings_open_muntathir_on_your_i">No se pudieron sincronizar los ajustes. Abre Muntathir en tu iPhone.</string>
     <string name="unable_to_update">No se pudo actualizar</string>
+    <string name="unknown_poet">Poeta desconocido</string>
     <string name="upcoming_prayer">Próxima oración</string>
     <string name="update_location">Actualizar ubicación</string>
     <string name="use_bookmark_to_save_a_passage">Usa un marcador para guardar un pasaje.</string>

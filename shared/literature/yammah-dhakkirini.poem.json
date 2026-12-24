@@ -4,8 +4,17 @@
   "authors": [
     "كاظم منظور الكربلائي"
   ],
+  "category": "ritha",
   "subjectIDs": [
     "qasim-ibn-al-hasan"
+  ],
+  "mentionedIDs": [
+    "qasim-ibn-al-hasan",
+    "husayn-ibn-ali",
+    "hasan-ibn-ali",
+    "fatima-al-zahra",
+    "prophet-muhammad",
+    "ramla"
   ],
   "people": [
     {

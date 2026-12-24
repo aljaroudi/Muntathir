@@ -4,8 +4,17 @@
   "authors": [
     "إسماعيل بن محمد الحميري"
   ],
+  "category": "ritha",
   "subjectIDs": [
-    "hasan-ibn-ali"
+    "husayn-ibn-ali"
+  ],
+  "mentionedIDs": [
+    "husayn-ibn-ali",
+    "umar-ibn-sad",
+    "shimr",
+    "ali-ibn-abi-talib",
+    "fatima-al-zahra",
+    "prophet-muhammad"
   ],
   "people": [
     {
@@ -21,8 +30,16 @@
       "name": "شمر بن ذي الجوشن"
     },
     {
-      "id": "hasan-ibn-ali",
-      "figureID": "hasan-ibn-ali"
+      "id": "ali-ibn-abi-talib",
+      "figureID": "ali-ibn-abi-talib"
+    },
+    {
+      "id": "fatima-al-zahra",
+      "figureID": "fatima-al-zahra"
+    },
+    {
+      "id": "prophet-muhammad",
+      "figureID": "prophet-muhammad"
     }
   ],
   "editions": [

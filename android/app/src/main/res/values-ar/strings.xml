@@ -93,12 +93,14 @@
     <string name="aligned_with_kaaba">باتجاه الكعبة</string>
     <string name="all">الكل</string>
     <string name="all_books">جميع الكتب</string>
+    <string name="all_of">جميع</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">اسمح بالوصول إلى الكاميرا في الإعدادات لعدّ السجدات.</string>
     <string name="allow_location_access_and_precise_location_in_se">اسمح بالوصول إلى الموقع والموقع الدقيق في الإعدادات لتحديد القبلة.</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">اسمح بالوصول إلى الموقع لعرض أوقات الصلاة في مكانك. يبقى موقعك على هذا الجهاز.</string>
     <string name="ancestors">الأسلاف</string>
     <string name="announcement_notifications">تنبيهات الإعلانات</string>
     <string name="answer">الجواب</string>
+    <string name="any_of">أيّ من</string>
     <string name="app_language">لغة التطبيق</string>
     <string name="apple_intelligence_picks_the_key_passages_of_eac">تختار Apple Intelligence أهم المقاطع من تعريفات كل جذر على هذا الجهاز.</string>
     <string name="apple_weather_attribution">مصادر بيانات طقس Apple</string>
@@ -136,6 +138,7 @@
     <string name="camera_capture_ended_start_a_new_session_to_try">توقف التصوير. ابدأ جلسة جديدة للمحاولة مجددًا.</string>
     <string name="camera_unavailable">الكاميرا غير متاحة</string>
     <string name="cancel">إلغاء</string>
+    <string name="category">التصنيف</string>
     <string name="chapter_note">هامش الفصل</string>
     <string name="checking_hadith_download">جارٍ التحقق من تنزيل الحديث…</string>
     <string name="checking_supplications_download">جارٍ التحقق من تنزيل الأدعية…</string>
@@ -180,6 +183,7 @@
     <string name="downloads">التنزيلات</string>
     <string name="drag_colors_to_reorder_them_the_first_colors_app">اسحب الألوان لتغيير ترتيبها. تظهر الألوان الأولى في أداة الاختيار.</string>
     <string name="edit_highlight">تعديل التظليل</string>
+    <string name="elegies">رثاء</string>
     <string name="enable_location_in_muntathir">فعّل الموقع في منتظر</string>
     <string name="enable_location_in_muntathir_to_see_prayer_times">فعّل الموقع في منتظر لعرض مواقيت الصلاة.</string>
     <string name="enable_notifications">تفعيل الإشعارات</string>
@@ -201,6 +205,7 @@
     <string name="figure">شخصية</string>
     <string name="figures">الشخصيات</string>
     <string name="figures_unavailable">الشخصيات غير متاحة</string>
+    <string name="filters">التصفية</string>
     <string name="final_tashahhud">التشهّد الأخير</string>
     <string name="find_in_sermon">البحث في الخطبة</string>
     <string name="find_narrations_and_chapters_in_every_book">ابحث عن الروايات والأبواب في جميع الكتب.</string>
@@ -294,6 +299,7 @@
     <string name="machine_translations_may_be_inaccurate_refer_to">قد تكون الترجمات الآلية غير دقيقة، يرجى الرجوع إلى النص الأصلي.</string>
     <string name="maghrib">المغرب</string>
     <string name="maghrib_prayer">صلاة المغرب</string>
+    <string name="main_subjects">المعنيّون بالقصيدة</string>
     <string name="manual_month_correction">تعديل يدوي للشهر</string>
     <string name="matches">النتائج المطابقة</string>
     <string name="midnight">منتصف الليل</string>
@@ -379,7 +385,9 @@
     <string name="place_the_phone_screen_up_with_the_front_camera">ضع الهاتف والشاشة للأعلى، بحيث تكون الكاميرا الأمامية خلف موضع فمك قليلًا أثناء السجود ليغطيها وجهك.</string>
     <string name="play">تشغيل</string>
     <string name="please_try_again">يرجى المحاولة مرة أخرى.</string>
+    <string name="poets">الشعراء</string>
     <string name="practice">العبادة</string>
+    <string name="praise">مدح</string>
     <string name="prayer">الصلاة</string>
     <string name="prayer_times_b7eef1">أوقات الصلاة</string>
     <string name="prayer_times_unavailable_2f8f47">أوقات الصلاة غير متاحة</string>
@@ -578,6 +586,7 @@
     <string name="unable_to_save_or_load_prayer_history">تعذر حفظ سجل الصلاة أو تحميله.</string>
     <string name="unable_to_sync_settings_open_muntathir_on_your_i">تعذرت مزامنة الإعدادات. افتح منتظِر على iPhone.</string>
     <string name="unable_to_update">تعذّر التحديث</string>
+    <string name="unknown_poet">شاعر غير معروف</string>
     <string name="upcoming_prayer">الصلاة القادمة</string>
     <string name="update_location">تحديث الموقع</string>
     <string name="use_bookmark_to_save_a_passage">استخدم الإشارة المرجعية لحفظ مقطع.</string>

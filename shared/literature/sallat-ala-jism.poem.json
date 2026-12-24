@@ -4,8 +4,14 @@
   "authors": [
     "السيد رضا الهندي"
   ],
+  "category": "ritha",
   "subjectIDs": [
     "husayn-ibn-ali"
+  ],
+  "mentionedIDs": [
+    "husayn-ibn-ali",
+    "prophet-muhammad",
+    "fatima-al-zahra"
   ],
   "people": [
     {
@@ -15,6 +21,10 @@
     {
       "id": "prophet-muhammad",
       "figureID": "prophet-muhammad"
+    },
+    {
+      "id": "fatima-al-zahra",
+      "figureID": "fatima-al-zahra"
     }
   ],
   "editions": [

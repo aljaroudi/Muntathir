@@ -115,6 +115,22 @@ test("who the poem is about names people in the poem, once each", () => {
   expect(validate(poem, true, figures)).toBe(poem);
 });
 
+test("category and mentions survive export and must resolve to unique people including subjects", () => {
+  const poem = structuredClone(fixture);
+  poem.category = "ritha";
+  const saved = JSON.stringify(validate(poem, true, figures));
+  expect(validate(JSON.parse(saved), false)).toEqual(poem);
+  poem.category = "other";
+  expect(() => validate(poem, true, figures)).toThrow("category");
+  poem.category = "madh";
+  for (const ids of [[], ["ali", "ali"], ["ali", "unknown"]]) {
+    poem.mentionedIDs = ids;
+    expect(() => validate(poem, true, figures)).toThrow(/mention/);
+  }
+  delete poem.mentionedIDs;
+  expect(() => validate(poem, true, figures)).toThrow("mentionedIDs");
+});
+
 test("every shipped poem follows poem.schema.json and resolves its references", async () => {
   const library = `${import.meta.dir}/../../../shared/literature`;
   const names = await Array.fromAsync(new Bun.Glob("*.poem.json").scan(library));

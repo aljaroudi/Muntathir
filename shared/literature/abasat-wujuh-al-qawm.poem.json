@@ -4,8 +4,18 @@
   "authors": [
     "جعفر الحلي"
   ],
+  "category": "ritha",
   "subjectIDs": [
     "abbas-ibn-ali"
+  ],
+  "mentionedIDs": [
+    "abbas-ibn-ali",
+    "husayn-ibn-ali",
+    "prophet-muhammad",
+    "ali-ibn-abi-talib",
+    "dhulqarnayn",
+    "rabia",
+    "mukaddam"
   ],
   "people": [
     {
@@ -27,6 +37,18 @@
     {
       "id": "ali-ibn-abi-talib",
       "figureID": "ali-ibn-abi-talib"
+    },
+    {
+      "id": "dhulqarnayn",
+      "name": "ذو القرنين"
+    },
+    {
+      "id": "rabia",
+      "name": "ربيعة بن مكدم"
+    },
+    {
+      "id": "mukaddam",
+      "name": "مكدم"
     }
   ],
   "editions": [

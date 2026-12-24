@@ -9,8 +9,16 @@
       "name": "باسم الكربلائي"
     }
   ],
+  "category": "ritha",
   "subjectIDs": [
     "abbas-ibn-ali"
+  ],
+  "mentionedIDs": [
+    "abbas-ibn-ali",
+    "ali-ibn-abi-talib",
+    "zaynab-bint-ali",
+    "hasan-ibn-ali",
+    "husayn-ibn-ali"
   ],
   "people": [
     {
@@ -20,6 +28,18 @@
     {
       "id": "ali-ibn-abi-talib",
       "figureID": "ali-ibn-abi-talib"
+    },
+    {
+      "id": "zaynab-bint-ali",
+      "figureID": "zaynab-bint-ali"
+    },
+    {
+      "id": "hasan-ibn-ali",
+      "figureID": "hasan-ibn-ali"
+    },
+    {
+      "id": "husayn-ibn-ali",
+      "figureID": "husayn-ibn-ali"
     }
   ],
   "editions": [

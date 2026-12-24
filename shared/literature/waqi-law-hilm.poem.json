@@ -4,8 +4,14 @@
   "authors": [
     "عادل أشكناني"
   ],
+  "category": "ritha",
   "subjectIDs": [
     "ruqayya-bint-al-husayn",
+    "husayn-ibn-ali"
+  ],
+  "mentionedIDs": [
+    "ruqayya-bint-al-husayn",
+    "zaynab-bint-ali",
     "husayn-ibn-ali"
   ],
   "people": [

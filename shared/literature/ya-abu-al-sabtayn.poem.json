@@ -4,8 +4,16 @@
   "authors": [
     "جابر الكاظمي"
   ],
+  "category": "ritha",
   "subjectIDs": [
     "abbas-ibn-ali"
+  ],
+  "mentionedIDs": [
+    "abbas-ibn-ali",
+    "ali-ibn-abi-talib",
+    "husayn-ibn-ali",
+    "zaynab-bint-ali",
+    "hasan-ibn-ali"
   ],
   "people": [
     {
@@ -23,6 +31,10 @@
     {
       "id": "zaynab-bint-ali",
       "figureID": "zaynab-bint-ali"
+    },
+    {
+      "id": "hasan-ibn-ali",
+      "figureID": "hasan-ibn-ali"
     }
   ],
   "editions": [

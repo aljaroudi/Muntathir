@@ -1,6 +1,7 @@
 package com.aljaroudi.muntathir.core.literature
 
 import com.aljaroudi.muntathir.core.text.SearchMatch
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -8,12 +9,23 @@ data class Poem(
     val id: String,
     val title: String,
     val authors: List<String>,
+    val category: Category,
+    val mentionedIDs: List<String>,
     val reciters: List<Reciter> = emptyList(),
     /** Who the poem is about: ids in [people]. */
     val subjectIDs: List<String> = emptyList(),
     val people: List<Person>,
     val editions: List<Edition>,
 ) {
+    @Serializable
+    enum class Category {
+        @SerialName("ritha")
+        Ritha,
+
+        @SerialName("madh")
+        Madh,
+    }
+
     /** The people a person note is about, in the note's order. */
     fun peopleIn(note: Note): List<Person> = note.personIDs.mapNotNull { id -> people.firstOrNull { it.id == id } }
 
@@ -86,7 +98,10 @@ data class Poem(
         val id: String,
         val name: String? = null,
         val figureID: String? = null,
-    )
+    ) {
+        // A person's ID is local to one poem, unlike a linked Figure.
+        val filterKey: String get() = figureID ?: requireNotNull(name)
+    }
 
     @Serializable
     data class Note(
@@ -119,17 +134,7 @@ data class Poem(
         fun notesFor(run: Run): List<Note> = run.noteIDs.mapNotNull(notes::get)
     }
 
-    /** People named in person notes, speaking a part of the poem or addressed in one, in reading order. */
+    /** Curated mentions include the main subjects, even without a linked note. */
     val mentions: List<Person>
-        get() {
-            val byID = people.associateBy(Person::id)
-            return editions
-                .flatMap { edition ->
-                    edition.runs.flatMap { run ->
-                        listOfNotNull(run.speakerID, run.addresseeID) +
-                            edition.notesFor(run).filter { it.kind == "person" }.flatMap { it.personIDs }
-                    }
-                }.mapNotNull { byID[it] }
-                .distinctBy(Person::id)
-        }
+        get() = mentionedIDs.mapNotNull(::person)
 }

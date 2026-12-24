@@ -108,6 +108,8 @@ fun LiteratureScreen(
     open: (Route) -> Unit,
     edition: Int = 0,
 ) {
+    val browser: LiteratureViewModel = hiltViewModel()
+    val filters by browser.filters.collectAsStateWithLifecycle()
     val assets = LocalContext.current.assets
     val collection by produceState<Result<List<Poem>>?>(null, assets) {
         value =
@@ -136,6 +138,9 @@ fun LiteratureScreen(
         poem?.title ?: stringResource(R.string.literature),
         onBack = onBack,
         actions = {
+            if (id == null && !poems.isNullOrEmpty()) {
+                LiteratureFilterButton(poems, filters) { browser.filters.value = it }
+            }
             if (poem != null && poem.editions.size > 1) PoemLanguageMenu(poem, language) { language = it }
         },
     ) { padding ->
@@ -163,7 +168,9 @@ fun LiteratureScreen(
 
                 else -> {
                     val locale = currentLocale()
-                    var query by rememberSaveable { mutableStateOf("") }
+                    val query by browser.query.collectAsStateWithLifecycle()
+                    val category by browser.category.collectAsStateWithLifecycle()
+                    val unknown = stringResource(R.string.unknown_poet)
                     val terms = remember(query) { QuranSearchText.queryTerms(query) }
                     // Found once per search; a poem shows when its title, poets or any of its lines match.
                     val titles =
@@ -173,14 +180,19 @@ fun LiteratureScreen(
                             poems.associate { it.id to it.lineMatches(terms) }.filterValues { it.isNotEmpty() }
                         }
                     val groups =
-                        remember(poems, locale, titles, lines) {
-                            val shown = poems.filter { terms.isEmpty() || it.id in titles || it.id in lines }
-                            Poem.byAuthor(shown) { byline(it, locale) }
+                        remember(poems, locale, terms, category, filters) {
+                            val shown =
+                                poems.filter {
+                                    it.category == category && filters.matches(it) &&
+                                        (terms.isEmpty() || it.id in titles || it.id in lines)
+                                }
+                            Poem.byAuthor(shown) { byline(it, locale).ifEmpty { unknown } }
                         }
                     Column {
+                        CategoryTabs(category) { browser.category.value = it }
                         SearchField(
                             query = query,
-                            onQuery = { query = it },
+                            onQuery = { browser.query.value = it },
                             onSubmit = {},
                             placeholder = stringResource(R.string.search_literature),
                         )
@@ -278,7 +290,11 @@ internal fun PoemReader(
             .padding(vertical = 20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(byline(poem.authors, currentLocale()), style = MaterialTheme.typography.titleMedium)
+        val unknownPoet = stringResource(R.string.unknown_poet)
+        Text(
+            byline(poem.authors, currentLocale()).ifEmpty { unknownPoet },
+            style = MaterialTheme.typography.titleMedium,
+        )
         edition.description?.let {
             Text(
                 it,

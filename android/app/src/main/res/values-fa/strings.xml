@@ -61,12 +61,14 @@
     <string name="aligned_with_kaaba">رو به کعبه</string>
     <string name="all">همه</string>
     <string name="all_books">همه کتاب‌ها</string>
+    <string name="all_of">همه</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">برای شمارش سجده‌ها، دسترسی به دوربین را در تنظیمات مجاز کنید.</string>
     <string name="allow_location_access_and_precise_location_in_se">برای یافتن قبله، دسترسی به موقعیت مکانی و موقعیت دقیق را در تنظیمات فعال کنید.</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">برای دیدن اوقات نماز محل خود، اجازهٔ دسترسی به مکان را بدهید. مکان شما روی همین دستگاه می‌ماند.</string>
     <string name="ancestors">نیاکان</string>
     <string name="announcement_notifications">اعلان اطلاعیه‌ها</string>
     <string name="answer">پاسخ</string>
+    <string name="any_of">هر یک</string>
     <string name="app_language">زبان برنامه</string>
     <string name="apple_intelligence_picks_the_key_passages_of_eac">Apple Intelligence بخش‌های کلیدی تعریف‌های هر ریشه را روی همین دستگاه انتخاب می‌کند.</string>
     <string name="apple_weather_attribution">اطلاعات منبع Apple Weather</string>
@@ -104,6 +106,7 @@
     <string name="camera_capture_ended_start_a_new_session_to_try">دریافت تصویر دوربین پایان یافت. برای تلاش دوباره، جلسهٔ جدیدی شروع کنید.</string>
     <string name="camera_unavailable">دوربین در دسترس نیست</string>
     <string name="cancel">لغو</string>
+    <string name="category">دسته‌بندی</string>
     <string name="chapter_note">یادداشت فصل</string>
     <string name="checking_hadith_download">در حال بررسی دانلود حدیث…</string>
     <string name="checking_supplications_download">در حال بررسی دانلود دعاها…</string>
@@ -148,6 +151,7 @@
     <string name="downloads">بارگیری‌ها</string>
     <string name="drag_colors_to_reorder_them_the_first_colors_app">برای تغییر ترتیب، رنگ‌ها را بکشید. رنگ‌های اول در انتخابگر نمایش داده می‌شوند.</string>
     <string name="edit_highlight">ویرایش برجسته‌سازی</string>
+    <string name="elegies">مرثیه</string>
     <string name="enable_location_in_muntathir">دسترسی به مکان را در منتظر فعال کنید</string>
     <string name="enable_location_in_muntathir_to_see_prayer_times">برای دیدن اوقات نماز، دسترسی به مکان را در منتظر فعال کنید.</string>
     <string name="enable_notifications">فعال‌کردن اعلان‌ها</string>
@@ -169,6 +173,7 @@
     <string name="figure">شخصیت</string>
     <string name="figures">شخصیت‌ها</string>
     <string name="figures_unavailable">شخصیت‌ها در دسترس نیستند</string>
+    <string name="filters">فیلترها</string>
     <string name="final_tashahhud">تشهد پایانی</string>
     <string name="find_in_sermon">جستجو در خطبه</string>
     <string name="find_narrations_and_chapters_in_every_book">روایت‌ها و باب‌ها را در همه کتاب‌ها پیدا کنید.</string>
@@ -262,6 +267,7 @@
     <string name="machine_translations_may_be_inaccurate_refer_to">ترجمه‌های ماشینی ممکن است نادرست باشند؛ به متن اصلی مراجعه کنید.</string>
     <string name="maghrib">مغرب</string>
     <string name="maghrib_prayer">نماز مغرب</string>
+    <string name="main_subjects">شخصیت‌های اصلی</string>
     <string name="manual_month_correction">اصلاح دستی ماه</string>
     <string name="matches">نتایج مطابق</string>
     <string name="midnight">نیمه‌شب</string>
@@ -347,7 +353,9 @@
     <string name="place_the_phone_screen_up_with_the_front_camera">گوشی را با صفحه رو به بالا قرار دهید، طوری که دوربین جلو کمی پشت محل دهان شما هنگام سجده باشد و صورتتان آن را بپوشاند.</string>
     <string name="play">پخش</string>
     <string name="please_try_again">لطفاً دوباره تلاش کنید.</string>
+    <string name="poets">شاعران</string>
     <string name="practice">عبادت</string>
+    <string name="praise">مدح</string>
     <string name="prayer">نماز</string>
     <string name="prayer_times_b7eef1">اوقات نماز</string>
     <string name="prayer_times_unavailable_2f8f47">اوقات نماز در دسترس نیست</string>
@@ -546,6 +554,7 @@
     <string name="unable_to_save_or_load_prayer_history">ذخیره یا بارگیری سابقهٔ نماز ممکن نیست.</string>
     <string name="unable_to_sync_settings_open_muntathir_on_your_i">همگام‌سازی تنظیمات ممکن نیست. منتظر را در آیفون باز کنید.</string>
     <string name="unable_to_update">به‌روزرسانی ممکن نیست</string>
+    <string name="unknown_poet">شاعر ناشناس</string>
     <string name="upcoming_prayer">نماز پیش رو</string>
     <string name="update_location">به‌روزرسانی مکان</string>
     <string name="use_bookmark_to_save_a_passage">برای ذخیره یک بخش از نشانک استفاده کنید.</string>

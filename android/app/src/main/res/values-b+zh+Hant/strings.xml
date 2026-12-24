@@ -53,12 +53,14 @@
     <string name="aligned_with_kaaba">已對準克爾白</string>
     <string name="all">全部</string>
     <string name="all_books">所有書籍</string>
+    <string name="all_of">全部</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">請在設定中允許相機存取，以計算叩頭次數。</string>
     <string name="allow_location_access_and_precise_location_in_se">請在設定中允許位置存取和精確位置，以確定朝向。</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">允許存取位置以查看你所在地的禮拜時間。你的位置僅保存在此裝置上。</string>
     <string name="ancestors">祖先</string>
     <string name="announcement_notifications">公告通知</string>
     <string name="answer">回答</string>
+    <string name="any_of">任一</string>
     <string name="app_language">App 語言</string>
     <string name="apple_intelligence_picks_the_key_passages_of_eac">Apple Intelligence會在此裝置上，挑選每個詞根釋義中的重點段落。</string>
     <string name="apple_weather_attribution">Apple Weather 來源資訊</string>
@@ -96,6 +98,7 @@
     <string name="camera_capture_ended_start_a_new_session_to_try">相機擷取已結束。請開始新的工作階段重試。</string>
     <string name="camera_unavailable">相機無法使用</string>
     <string name="cancel">取消</string>
+    <string name="category">類別</string>
     <string name="chapter_note">章節註釋</string>
     <string name="checking_hadith_download">正在檢查聖訓下載…</string>
     <string name="checking_supplications_download">正在檢查祈禱下載…</string>
@@ -140,6 +143,7 @@
     <string name="downloads">下載項目</string>
     <string name="drag_colors_to_reorder_them_the_first_colors_app">拖移顏色以調整順序。列表開頭的顏色將顯示在選色器中。</string>
     <string name="edit_highlight">編輯標記</string>
+    <string name="elegies">輓歌</string>
     <string name="enable_location_in_muntathir">在Muntathir中啟用定位</string>
     <string name="enable_location_in_muntathir_to_see_prayer_times">若要查看禮拜時間，請在Muntathir中啟用定位。</string>
     <string name="enable_notifications">啟用通知</string>
@@ -161,6 +165,7 @@
     <string name="figure">人物</string>
     <string name="figures">人物</string>
     <string name="figures_unavailable">人物資料無法使用</string>
+    <string name="filters">篩選</string>
     <string name="final_tashahhud">最後的作證詞</string>
     <string name="find_in_sermon">在講道詞中尋找</string>
     <string name="find_narrations_and_chapters_in_every_book">在所有書籍中查找傳述和章節。</string>
@@ -254,6 +259,7 @@
     <string name="machine_translations_may_be_inaccurate_refer_to">機器翻譯可能不準確，請以原文為準。</string>
     <string name="maghrib">昏禮</string>
     <string name="maghrib_prayer">昏禮拜功</string>
+    <string name="main_subjects">主要人物</string>
     <string name="manual_month_correction">手動月份修正</string>
     <string name="matches">符合結果</string>
     <string name="midnight">午夜</string>
@@ -339,7 +345,9 @@
     <string name="place_the_phone_screen_up_with_the_front_camera">將手機螢幕朝上放置，讓前置相機位於叩頭時嘴部位置稍後方，以便臉部遮住相機。</string>
     <string name="play">播放</string>
     <string name="please_try_again">請再試一次。</string>
+    <string name="poets">詩人</string>
     <string name="practice">功修</string>
+    <string name="praise">讚詩</string>
     <string name="prayer">禮拜</string>
     <string name="prayer_times_b7eef1">禮拜時間</string>
     <string name="prayer_times_unavailable_2f8f47">禮拜時間無法使用</string>
@@ -538,6 +546,7 @@
     <string name="unable_to_save_or_load_prayer_history">無法儲存或載入禮拜歷史記錄。</string>
     <string name="unable_to_sync_settings_open_muntathir_on_your_i">無法同步設定。請在 iPhone 上打開 Muntathir。</string>
     <string name="unable_to_update">無法更新</string>
+    <string name="unknown_poet">佚名</string>
     <string name="upcoming_prayer">即將到來的禮拜</string>
     <string name="update_location">更新位置</string>
     <string name="use_bookmark_to_save_a_passage">使用書籤儲存段落。</string>

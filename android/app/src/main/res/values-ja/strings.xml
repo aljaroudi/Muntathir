@@ -53,12 +53,14 @@
     <string name="aligned_with_kaaba">カアバの方向です</string>
     <string name="all">すべて</string>
     <string name="all_books">すべての書籍</string>
+    <string name="all_of">すべて</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">サジダを数えるには、設定でカメラへのアクセスを許可してください。</string>
     <string name="allow_location_access_and_precise_location_in_se">キブラを確認するには、設定で位置情報へのアクセスと「正確な位置情報」を許可してください。</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">現在地の礼拝時刻を表示するには、位置情報へのアクセスを許可してください。位置情報はこのデバイス内にとどまります。</string>
     <string name="ancestors">祖先</string>
     <string name="announcement_notifications">発表の通知</string>
     <string name="answer">回答</string>
+    <string name="any_of">いずれか</string>
     <string name="app_language">Appの言語</string>
     <string name="apple_intelligence_picks_the_key_passages_of_eac">Apple Intelligenceが、この端末上で各語根の定義から重要な箇所を選びます。</string>
     <string name="apple_weather_attribution">Apple Weatherの出典</string>
@@ -96,6 +98,7 @@
     <string name="camera_capture_ended_start_a_new_session_to_try">カメラの撮影が終了しました。新しいセッションを開始して再試行してください。</string>
     <string name="camera_unavailable">カメラを利用できません</string>
     <string name="cancel">キャンセル</string>
+    <string name="category">カテゴリ</string>
     <string name="chapter_note">章の注記</string>
     <string name="checking_hadith_download">ハディースのダウンロードを確認中…</string>
     <string name="checking_supplications_download">祈願のダウンロードを確認中…</string>
@@ -140,6 +143,7 @@
     <string name="downloads">ダウンロード</string>
     <string name="drag_colors_to_reorder_them_the_first_colors_app">色をドラッグして並べ替えます。先頭の色から選択画面に表示されます。</string>
     <string name="edit_highlight">ハイライトを編集</string>
+    <string name="elegies">哀歌</string>
     <string name="enable_location_in_muntathir">Muntathirで位置情報を有効にしてください</string>
     <string name="enable_location_in_muntathir_to_see_prayer_times">礼拝時刻を表示するには、Muntathirで位置情報を有効にしてください。</string>
     <string name="enable_notifications">通知を有効にする</string>
@@ -161,6 +165,7 @@
     <string name="figure">人物</string>
     <string name="figures">人物</string>
     <string name="figures_unavailable">人物データを利用できません</string>
+    <string name="filters">フィルタ</string>
     <string name="final_tashahhud">最後のタシャッフド</string>
     <string name="find_in_sermon">説教内を検索</string>
     <string name="find_narrations_and_chapters_in_every_book">すべての書籍から伝承と章を探せます。</string>
@@ -254,6 +259,7 @@
     <string name="machine_translations_may_be_inaccurate_refer_to">機械翻訳には誤りが含まれる場合があります。原文をご確認ください。</string>
     <string name="maghrib">マグリブ</string>
     <string name="maghrib_prayer">マグリブの礼拝</string>
+    <string name="main_subjects">主な人物</string>
     <string name="manual_month_correction">月の手動補正</string>
     <string name="matches">一致する結果</string>
     <string name="midnight">真夜中</string>
@@ -339,7 +345,9 @@
     <string name="place_the_phone_screen_up_with_the_front_camera">画面を上にして電話を置き、サジダの際に口が来る位置の少し手前に前面カメラが来るようにして、顔でカメラを覆ってください。</string>
     <string name="play">再生</string>
     <string name="please_try_again">もう一度お試しください。</string>
+    <string name="poets">詩人</string>
     <string name="practice">実践</string>
+    <string name="praise">賛歌</string>
     <string name="prayer">礼拝</string>
     <string name="prayer_times_b7eef1">礼拝時刻</string>
     <string name="prayer_times_unavailable_2f8f47">礼拝時刻を利用できません</string>
@@ -538,6 +546,7 @@
     <string name="unable_to_save_or_load_prayer_history">礼拝履歴を保存または読み込めません。</string>
     <string name="unable_to_sync_settings_open_muntathir_on_your_i">設定を同期できません。iPhoneでMuntathirを開いてください。</string>
     <string name="unable_to_update">更新できません</string>
+    <string name="unknown_poet">作者不詳</string>
     <string name="upcoming_prayer">まもなく始まる礼拝</string>
     <string name="update_location">位置情報を更新</string>
     <string name="use_bookmark_to_save_a_passage">ブックマークで本文を保存できます。</string>

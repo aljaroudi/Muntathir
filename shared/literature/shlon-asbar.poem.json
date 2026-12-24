@@ -9,8 +9,20 @@
       "name": "باسم الكربلائي"
     }
   ],
+  "category": "ritha",
   "subjectIDs": [
     "husayn-ibn-ali"
+  ],
+  "mentionedIDs": [
+    "ali-zayn-al-abidin",
+    "muhammad-al-baqir",
+    "husayn-ibn-ali",
+    "abu-hamza",
+    "yusuf",
+    "yaqub",
+    "abbas-ibn-ali",
+    "abdullah-al-radi",
+    "qasim-ibn-al-hasan"
   ],
   "people": [
     {
@@ -36,6 +48,18 @@
     {
       "id": "yaqub",
       "name": "يعقوب"
+    },
+    {
+      "id": "abbas-ibn-ali",
+      "figureID": "abbas-ibn-ali"
+    },
+    {
+      "id": "abdullah-al-radi",
+      "figureID": "abdullah-al-radi"
+    },
+    {
+      "id": "qasim-ibn-al-hasan",
+      "figureID": "qasim-ibn-al-hasan"
     }
   ],
   "editions": [

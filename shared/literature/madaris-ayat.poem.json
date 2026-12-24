@@ -4,6 +4,33 @@
   "authors": [
     "دعبل بن علي الخزاعي"
   ],
+  "category": "ritha",
+  "subjectIDs": [
+    "ali-ibn-abi-talib",
+    "husayn-ibn-ali",
+    "ali-al-ridha"
+  ],
+  "mentionedIDs": [
+    "ali-ibn-abi-talib",
+    "husayn-ibn-ali",
+    "jafar-ibn-abi-talib",
+    "hamza-ibn-abd-al-muttalib",
+    "ali-zayn-al-abidin",
+    "hasan-ibn-ali",
+    "prophet-muhammad",
+    "fatima-al-zahra",
+    "musa-al-kadhim",
+    "ali-al-ridha",
+    "muhammad-al-mahdi",
+    "hind",
+    "sumayya",
+    "ziyad",
+    "jibril",
+    "ibnabbas",
+    "fadl",
+    "abbas",
+    "muawiya"
+  ],
   "people": [
     {
       "id": "ali-ibn-abi-talib",
@@ -48,6 +75,38 @@
     {
       "id": "muhammad-al-mahdi",
       "figureID": "muhammad-al-mahdi"
+    },
+    {
+      "id": "hind",
+      "name": "هند بنت عتبة"
+    },
+    {
+      "id": "sumayya",
+      "name": "سمية أم زياد"
+    },
+    {
+      "id": "ziyad",
+      "name": "زياد بن أبيه"
+    },
+    {
+      "id": "jibril",
+      "name": "جبريل"
+    },
+    {
+      "id": "ibnabbas",
+      "name": "عبد الله بن عباس"
+    },
+    {
+      "id": "fadl",
+      "name": "الفضل بن عباس"
+    },
+    {
+      "id": "abbas",
+      "name": "العباس بن عبد المطلب"
+    },
+    {
+      "id": "muawiya",
+      "name": "معاوية بن أبي سفيان"
     }
   ],
   "editions": [

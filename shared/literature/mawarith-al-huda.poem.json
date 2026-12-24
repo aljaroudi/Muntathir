@@ -9,9 +9,22 @@
       "name": "باسم الكربلائي"
     }
   ],
+  "category": "ritha",
   "subjectIDs": [
     "fatima-al-zahra",
     "muhammad-al-mahdi"
+  ],
+  "mentionedIDs": [
+    "muhammad-al-mahdi",
+    "fatima-al-zahra",
+    "ali-ibn-abi-talib",
+    "prophet-musa",
+    "prophet-muhammad",
+    "muhsin-ibn-ali",
+    "zaynab-bint-ali",
+    "husayn-ibn-ali",
+    "jibril",
+    "shimr"
   ],
   "people": [
     {
@@ -36,7 +49,8 @@
     },
     {
       "id": "muhsin-ibn-ali",
-      "name": "محسن"
+      "name": "محسن",
+      "figureID": "muhsin-ibn-ali"
     },
     {
       "id": "zaynab-bint-ali",
@@ -45,6 +59,14 @@
     {
       "id": "husayn-ibn-ali",
       "figureID": "husayn-ibn-ali"
+    },
+    {
+      "id": "jibril",
+      "name": "جبريل"
+    },
+    {
+      "id": "shimr",
+      "name": "شمر بن ذي الجوشن"
     }
   ],
   "editions": [

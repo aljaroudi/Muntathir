@@ -4,8 +4,15 @@
   "authors": [
     "الملا عطية الجمري"
   ],
+  "category": "ritha",
   "subjectIDs": [
     "ali-al-akbar"
+  ],
+  "mentionedIDs": [
+    "ali-al-akbar",
+    "zaynab-bint-ali",
+    "layla",
+    "husayn-ibn-ali"
   ],
   "people": [
     {
@@ -19,6 +26,10 @@
     {
       "id": "layla",
       "name": "ليلى"
+    },
+    {
+      "id": "husayn-ibn-ali",
+      "figureID": "husayn-ibn-ali"
     }
   ],
   "editions": [

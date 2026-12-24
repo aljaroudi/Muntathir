@@ -1,4 +1,14 @@
-import { cheatsheet, el, input, authors, description, reciters, details, k } from "./dom.ts";
+import {
+  cheatsheet,
+  el,
+  input,
+  category,
+  authors,
+  description,
+  reciters,
+  details,
+  k,
+} from "./dom.ts";
 import { app, edition, empty, unsaved } from "./state.ts";
 import { figureEditorOpen, loadFigures as fetchFigures } from "./figure-editor.ts";
 import { matches } from "./keys.ts";
@@ -58,6 +68,11 @@ input("title").onkeydown = (e) => {
   }
 };
 
+category.onchange = () => {
+  app.poem.category = category.value === "madh" ? "madh" : "ritha";
+  save();
+};
+
 authors.oninput = () => {
   app.poem.authors = authors.value
     .split("\n")
@@ -94,7 +109,7 @@ reciters.oninput = () => {
 
 details.addEventListener("keydown", (e) => {
   const target = e.target as HTMLElement;
-  if (e.key === "Enter" && !(target instanceof HTMLTextAreaElement) && !target.closest(".combo")) {
+  if (e.key === "Enter" && !target.matches("textarea, select") && !target.closest(".combo")) {
     e.preventDefault();
     toggleDetails(false);
   }

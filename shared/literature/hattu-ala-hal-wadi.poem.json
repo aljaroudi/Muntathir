@@ -4,8 +4,13 @@
   "authors": [
     "علي بن فايز"
   ],
+  "category": "ritha",
   "subjectIDs": [
     "husayn-ibn-ali"
+  ],
+  "mentionedIDs": [
+    "husayn-ibn-ali",
+    "prophet-muhammad"
   ],
   "people": [
     {

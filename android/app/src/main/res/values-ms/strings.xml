@@ -53,12 +53,14 @@
     <string name="aligned_with_kaaba">Menghadap Kaabah</string>
     <string name="all">Semua</string>
     <string name="all_books">Semua Kitab</string>
+    <string name="all_of">Semua</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">Benarkan akses kamera dalam Tetapan untuk mengira sujud.</string>
     <string name="allow_location_access_and_precise_location_in_se">Benarkan akses lokasi dan Lokasi Tepat dalam Tetapan untuk mencari kiblat.</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">Benarkan akses lokasi untuk melihat waktu solat di tempat anda. Lokasi anda kekal pada peranti ini.</string>
     <string name="ancestors">Leluhur</string>
     <string name="announcement_notifications">Pemberitahuan pengumuman</string>
     <string name="answer">Jawapan</string>
+    <string name="any_of">Mana-mana</string>
     <string name="app_language">Bahasa aplikasi</string>
     <string name="apple_intelligence_picks_the_key_passages_of_eac">Apple Intelligence memilih petikan utama bagi definisi setiap akar kata pada peranti ini.</string>
     <string name="apple_weather_attribution">Atribusi Apple Weather</string>
@@ -96,6 +98,7 @@
     <string name="camera_capture_ended_start_a_new_session_to_try">Tangkapan kamera telah tamat. Mulakan sesi baharu untuk mencuba lagi.</string>
     <string name="camera_unavailable">Kamera tidak tersedia</string>
     <string name="cancel">Batal</string>
+    <string name="category">Kategori</string>
     <string name="chapter_note">Nota bab</string>
     <string name="checking_hadith_download">Menyemak muat turun hadis…</string>
     <string name="checking_supplications_download">Menyemak muat turun doa…</string>
@@ -140,6 +143,7 @@
     <string name="downloads">Muat turun</string>
     <string name="drag_colors_to_reorder_them_the_first_colors_app">Seret warna untuk menyusun semula. Warna teratas muncul dalam pemilih.</string>
     <string name="edit_highlight">Edit sorotan</string>
+    <string name="elegies">Elegi</string>
     <string name="enable_location_in_muntathir">Benarkan akses lokasi dalam Muntathir</string>
     <string name="enable_location_in_muntathir_to_see_prayer_times">Benarkan akses lokasi dalam Muntathir untuk melihat waktu solat.</string>
     <string name="enable_notifications">Dayakan pemberitahuan</string>
@@ -161,6 +165,7 @@
     <string name="figure">Tokoh</string>
     <string name="figures">Tokoh</string>
     <string name="figures_unavailable">Data tokoh tidak tersedia</string>
+    <string name="filters">Penapis</string>
     <string name="final_tashahhud">Tasyahud akhir</string>
     <string name="find_in_sermon">Cari dalam khutbah</string>
     <string name="find_narrations_and_chapters_in_every_book">Cari riwayat dan bab dalam semua kitab.</string>
@@ -254,6 +259,7 @@
     <string name="machine_translations_may_be_inaccurate_refer_to">Terjemahan mesin mungkin tidak tepat; sila rujuk teks asal.</string>
     <string name="maghrib">Maghrib</string>
     <string name="maghrib_prayer">Solat Maghrib</string>
+    <string name="main_subjects">Tokoh utama</string>
     <string name="manual_month_correction">Pembetulan bulan manual</string>
     <string name="matches">Padanan</string>
     <string name="midnight">Tengah malam</string>
@@ -339,7 +345,9 @@
     <string name="place_the_phone_screen_up_with_the_front_camera">Letakkan telefon dengan skrin menghadap ke atas, dengan kamera hadapan tepat di belakang kedudukan mulut semasa sujud supaya wajah menutupinya.</string>
     <string name="play">Mainkan</string>
     <string name="please_try_again">Sila cuba lagi.</string>
+    <string name="poets">Penyair</string>
     <string name="practice">Amalan</string>
+    <string name="praise">Pujian</string>
     <string name="prayer">Solat</string>
     <string name="prayer_times_b7eef1">Waktu Solat</string>
     <string name="prayer_times_unavailable_2f8f47">Waktu Solat Tidak Tersedia</string>
@@ -538,6 +546,7 @@
     <string name="unable_to_save_or_load_prayer_history">Tidak dapat menyimpan atau memuatkan sejarah solat.</string>
     <string name="unable_to_sync_settings_open_muntathir_on_your_i">Tidak dapat menyegerakkan seting. Buka Muntathir pada iPhone.</string>
     <string name="unable_to_update">Tidak dapat mengemas kini</string>
+    <string name="unknown_poet">Penyair tidak diketahui</string>
     <string name="upcoming_prayer">Solat akan datang</string>
     <string name="update_location">Kemas kini lokasi</string>
     <string name="use_bookmark_to_save_a_passage">Gunakan penanda buku untuk menyimpan petikan.</string>

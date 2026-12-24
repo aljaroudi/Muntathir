@@ -9,7 +9,11 @@
       "name": "محمد الحجيرات"
     }
   ],
+  "category": "madh",
   "subjectIDs": [
+    "prophet-muhammad"
+  ],
+  "mentionedIDs": [
     "prophet-muhammad"
   ],
   "people": [

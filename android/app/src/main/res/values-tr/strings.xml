@@ -61,12 +61,14 @@
     <string name="aligned_with_kaaba">Kâbe’ye hizalandı</string>
     <string name="all">Tümü</string>
     <string name="all_books">Tüm Kitaplar</string>
+    <string name="all_of">Tümü</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">Secdeleri saymak için Ayarlar’dan kamera erişimine izin verin.</string>
     <string name="allow_location_access_and_precise_location_in_se">Kıbleyi bulmak için Ayarlar’da konum erişimine ve Tam Konum’a izin verin.</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">Bulunduğunuz yerin namaz vakitlerini görmek için konum erişimine izin verin. Konumunuz bu cihazda kalır.</string>
     <string name="ancestors">Atalar</string>
     <string name="announcement_notifications">Duyuru bildirimleri</string>
     <string name="answer">Cevap</string>
+    <string name="any_of">Herhangi biri</string>
     <string name="app_language">Uygulama dili</string>
     <string name="apple_intelligence_picks_the_key_passages_of_eac">Apple Intelligence, bu aygıtta her kökün tanımlarındaki önemli pasajları seçer.</string>
     <string name="apple_weather_attribution">Apple Weather kaynak bilgisi</string>
@@ -104,6 +106,7 @@
     <string name="camera_capture_ended_start_a_new_session_to_try">Kamera çekimi sona erdi. Tekrar denemek için yeni bir oturum başlatın.</string>
     <string name="camera_unavailable">Kamera kullanılamıyor</string>
     <string name="cancel">İptal</string>
+    <string name="category">Kategori</string>
     <string name="chapter_note">Bölüm notu</string>
     <string name="checking_hadith_download">Hadis indirmesi kontrol ediliyor…</string>
     <string name="checking_supplications_download">Dua indirmesi kontrol ediliyor…</string>
@@ -148,6 +151,7 @@
     <string name="downloads">İndirilenler</string>
     <string name="drag_colors_to_reorder_them_the_first_colors_app">Renkleri sürükleyerek sıralayın. İlk renkler seçicide görünür.</string>
     <string name="edit_highlight">Vurguyu düzenle</string>
+    <string name="elegies">Mersiyeler</string>
     <string name="enable_location_in_muntathir">Muntathir’de konumu etkinleştirin</string>
     <string name="enable_location_in_muntathir_to_see_prayer_times">Namaz vakitlerini görmek için Muntathir’de konumu etkinleştirin.</string>
     <string name="enable_notifications">Bildirimleri etkinleştir</string>
@@ -169,6 +173,7 @@
     <string name="figure">Şahsiyet</string>
     <string name="figures">Şahsiyetler</string>
     <string name="figures_unavailable">Şahsiyetler kullanılamıyor</string>
+    <string name="filters">Filtreler</string>
     <string name="final_tashahhud">Son teşehhüt</string>
     <string name="find_in_sermon">Hutbede bul</string>
     <string name="find_narrations_and_chapters_in_every_book">Tüm kitaplarda rivayet ve bölümleri bulun.</string>
@@ -262,6 +267,7 @@
     <string name="machine_translations_may_be_inaccurate_refer_to">Makine çevirileri hatalı olabilir; orijinal metne başvurun.</string>
     <string name="maghrib">Akşam</string>
     <string name="maghrib_prayer">Akşam namazı</string>
+    <string name="main_subjects">Ana kişiler</string>
     <string name="manual_month_correction">Elle ay düzeltmesi</string>
     <string name="matches">Eşleşmeler</string>
     <string name="midnight">Gece yarısı</string>
@@ -347,7 +353,9 @@
     <string name="place_the_phone_screen_up_with_the_front_camera">Telefonu ekranı yukarı bakacak şekilde, ön kamera secde sırasında ağzınızın bulunduğu yerin hemen gerisinde kalacak ve yüzünüz kamerayı örtecek biçimde yerleştirin.</string>
     <string name="play">Oynat</string>
     <string name="please_try_again">Lütfen tekrar deneyin.</string>
+    <string name="poets">Şairler</string>
     <string name="practice">İbadet</string>
+    <string name="praise">Methiyeler</string>
     <string name="prayer">Namaz</string>
     <string name="prayer_times_b7eef1">Namaz Vakitleri</string>
     <string name="prayer_times_unavailable_2f8f47">Namaz Vakitleri Kullanılamıyor</string>
@@ -546,6 +554,7 @@
     <string name="unable_to_save_or_load_prayer_history">Namaz geçmişi kaydedilemiyor veya yüklenemiyor.</string>
     <string name="unable_to_sync_settings_open_muntathir_on_your_i">Ayarlar eşzamanlanamadı. iPhone’unuzda Muntathir’i açın.</string>
     <string name="unable_to_update">Güncellenemedi</string>
+    <string name="unknown_poet">Şair bilinmiyor</string>
     <string name="upcoming_prayer">Yaklaşan namaz</string>
     <string name="update_location">Konumu güncelle</string>
     <string name="use_bookmark_to_save_a_passage">Bir metin bölümünü kaydetmek için yer imi kullanın.</string>

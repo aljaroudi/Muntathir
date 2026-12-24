@@ -41,6 +41,8 @@ export type Poem = {
   id: string;
   title: string;
   authors: string[];
+  category: "ritha" | "madh";
+  mentionedIDs: string[];
   /** Who recited the poem, with an optional link to the recording. */
   reciters?: Reciter[];
   /** Who the poem is about: ids in the poem’s people. */
@@ -80,6 +82,8 @@ export const newPoem = (): Poem => ({
   id: uuid(),
   title: "",
   authors: [],
+  category: "ritha",
+  mentionedIDs: [],
   people: [],
   editions: [newEdition("ar")],
 });
@@ -129,6 +133,14 @@ export function validate(data: unknown, finished: boolean, figures: Set<string> 
   check(
     (poem.subjectIDs ?? []).every((id: string) => ids.has(id)),
     "Choose a person for who the poem is about.",
+  );
+  check(
+    poem.mentionedIDs.every((id: string) => ids.has(id)),
+    "Choose an existing person for each mention.",
+  );
+  check(
+    (poem.subjectIDs ?? []).every((id: string) => poem.mentionedIDs.includes(id)),
+    "Every subject must be included in mentionedIDs.",
   );
   const languages = new Set();
   for (const edition of poem.editions) {

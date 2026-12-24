@@ -4,9 +4,17 @@
   "authors": [
     "محمد بن نصار"
   ],
+  "category": "ritha",
   "subjectIDs": [
     "husayn-ibn-ali",
     "zaynab-bint-ali"
+  ],
+  "mentionedIDs": [
+    "zaynab-bint-ali",
+    "husayn-ibn-ali",
+    "sukayna-bint-al-husayn",
+    "ali-ibn-abi-talib",
+    "shimr"
   ],
   "people": [
     {
@@ -24,6 +32,10 @@
     {
       "id": "ali-ibn-abi-talib",
       "figureID": "ali-ibn-abi-talib"
+    },
+    {
+      "id": "shimr",
+      "name": "شمر بن ذي الجوشن"
     }
   ],
   "editions": [

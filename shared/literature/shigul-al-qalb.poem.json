@@ -4,8 +4,20 @@
   "authors": [
     "كاظم منظور الكربلائي"
   ],
+  "category": "madh",
   "subjectIDs": [
     "ali-ibn-abi-talib"
+  ],
+  "mentionedIDs": [
+    "ali-ibn-abi-talib",
+    "prophet-muhammad",
+    "jibril",
+    "yunus",
+    "nuh",
+    "nimrod",
+    "adam",
+    "prophet-ibrahim",
+    "hasan-ibn-ali"
   ],
   "people": [
     {
@@ -26,11 +38,24 @@
     },
     {
       "id": "nuh",
-      "name": "نوح"
+      "name": "نوح",
+      "figureID": "prophet-nuh"
     },
     {
       "id": "nimrod",
       "name": "نمرود"
+    },
+    {
+      "id": "adam",
+      "name": "آدم"
+    },
+    {
+      "id": "prophet-ibrahim",
+      "figureID": "prophet-ibrahim"
+    },
+    {
+      "id": "hasan-ibn-ali",
+      "figureID": "hasan-ibn-ali"
     }
   ],
   "editions": [

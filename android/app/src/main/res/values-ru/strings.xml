@@ -77,12 +77,14 @@
     <string name="aligned_with_kaaba">Направлено к Каабе</string>
     <string name="all">Все</string>
     <string name="all_books">Все книги</string>
+    <string name="all_of">Все</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">Разрешите доступ к камере в настройках для подсчёта земных поклонов.</string>
     <string name="allow_location_access_and_precise_location_in_se">Разрешите доступ к геопозиции и точную геопозицию в настройках, чтобы найти киблу.</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">Разрешите доступ к геопозиции, чтобы видеть время молитв там, где вы находитесь. Геопозиция остаётся на этом устройстве.</string>
     <string name="ancestors">Предки</string>
     <string name="announcement_notifications">Уведомления об объявлениях</string>
     <string name="answer">Ответ</string>
+    <string name="any_of">Любой</string>
     <string name="app_language">Язык приложения</string>
     <string name="apple_intelligence_picks_the_key_passages_of_eac">Apple Intelligence выбирает ключевые фрагменты определений каждого корня на этом устройстве.</string>
     <string name="apple_weather_attribution">Сведения об источнике Apple Weather</string>
@@ -120,6 +122,7 @@
     <string name="camera_capture_ended_start_a_new_session_to_try">Съёмка завершена. Начните новый сеанс, чтобы повторить попытку.</string>
     <string name="camera_unavailable">Камера недоступна</string>
     <string name="cancel">Отмена</string>
+    <string name="category">Категория</string>
     <string name="chapter_note">Примечание к главе</string>
     <string name="checking_hadith_download">Проверка загрузки хадисов…</string>
     <string name="checking_supplications_download">Проверка загрузки мольб…</string>
@@ -164,6 +167,7 @@
     <string name="downloads">Загрузки</string>
     <string name="drag_colors_to_reorder_them_the_first_colors_app">Перетаскивайте цвета, чтобы изменить порядок. Первые цвета появятся в палитре.</string>
     <string name="edit_highlight">Изменить выделение</string>
+    <string name="elegies">Элегии</string>
     <string name="enable_location_in_muntathir">Разрешите доступ к геопозиции в Muntathir</string>
     <string name="enable_location_in_muntathir_to_see_prayer_times">Разрешите доступ к геопозиции в Muntathir, чтобы узнать время намазов.</string>
     <string name="enable_notifications">Включить уведомления</string>
@@ -185,6 +189,7 @@
     <string name="figure">Личность</string>
     <string name="figures">Личности</string>
     <string name="figures_unavailable">Данные недоступны</string>
+    <string name="filters">Фильтры</string>
     <string name="final_tashahhud">Заключительный ташаххуд</string>
     <string name="find_in_sermon">Найти в проповеди</string>
     <string name="find_narrations_and_chapters_in_every_book">Находите предания и главы во всех книгах.</string>
@@ -278,6 +283,7 @@
     <string name="machine_translations_may_be_inaccurate_refer_to">Машинный перевод может быть неточным, сверяйтесь с оригиналом.</string>
     <string name="maghrib">Магриб</string>
     <string name="maghrib_prayer">Намаз магриб</string>
+    <string name="main_subjects">Главные лица</string>
     <string name="manual_month_correction">Ручная корректировка месяца</string>
     <string name="matches">Совпадения</string>
     <string name="midnight">Полночь</string>
@@ -363,7 +369,9 @@
     <string name="place_the_phone_screen_up_with_the_front_camera">Положите телефон экраном вверх так, чтобы передняя камера находилась чуть позади положения рта при земном поклоне и лицо закрывало её.</string>
     <string name="play">Воспроизвести</string>
     <string name="please_try_again">Повторите попытку.</string>
+    <string name="poets">Поэты</string>
     <string name="practice">Практика</string>
+    <string name="praise">Восхваления</string>
     <string name="prayer">Молитва</string>
     <string name="prayer_times_b7eef1">Время намазов</string>
     <string name="prayer_times_unavailable_2f8f47">Время намаза недоступно</string>
@@ -562,6 +570,7 @@
     <string name="unable_to_save_or_load_prayer_history">Не удалось сохранить или загрузить историю молитв.</string>
     <string name="unable_to_sync_settings_open_muntathir_on_your_i">Не удалось синхронизировать настройки. Откройте Muntathir на iPhone.</string>
     <string name="unable_to_update">Не удалось обновить</string>
+    <string name="unknown_poet">Неизвестный поэт</string>
     <string name="upcoming_prayer">Предстоящий намаз</string>
     <string name="update_location">Обновить местоположение</string>
     <string name="use_bookmark_to_save_a_passage">Используйте закладку, чтобы сохранить отрывок.</string>

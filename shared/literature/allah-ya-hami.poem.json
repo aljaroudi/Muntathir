@@ -4,9 +4,19 @@
   "authors": [
     "حيدر بن سليمان الحلي"
   ],
+  "category": "ritha",
   "subjectIDs": [
     "muhammad-al-mahdi",
     "husayn-ibn-ali"
+  ],
+  "mentionedIDs": [
+    "muhammad-al-mahdi",
+    "husayn-ibn-ali",
+    "prophet-muhammad",
+    "19008c5c-e130-43d9-819e-704d02fecb5c",
+    "hasan-ibn-ali",
+    "ali-zayn-al-abidin",
+    "zaynab-bint-ali"
   ],
   "people": [
     {
@@ -23,7 +33,8 @@
     },
     {
       "id": "19008c5c-e130-43d9-819e-704d02fecb5c",
-      "name": "عبد الله الرضيع"
+      "name": "عبد الله الرضيع",
+      "figureID": "abdullah-al-radi"
     },
     {
       "id": "hasan-ibn-ali",

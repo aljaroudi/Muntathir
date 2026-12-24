@@ -1,10 +1,15 @@
 import Foundation
 
 struct Poem: Decodable, Identifiable {
+    enum Category: String, Decodable { case ritha, madh }
+
     struct Person: Decodable, Identifiable {
         let id: String
         let name: String?
         let figureID: String?
+
+        /// Local person IDs only identify someone within one poem.
+        var filterKey: String { figureID ?? name ?? id }
     }
 
     /// Someone who recited the poem, with an optional link to the recording.
@@ -43,6 +48,8 @@ struct Poem: Decodable, Identifiable {
     }
 
     let id, title: String
+    let category: Category
+    let mentionedIDs: [String]
     let authors: [String]
     let reciters: [Reciter]?
     /// Who the poem is about: ids in `people`.
@@ -109,18 +116,8 @@ struct Poem: Decodable, Identifiable {
         }
     }
 
-    /// People named in person notes, speaking a part of the poem or addressed in one, in reading order.
     var mentions: [Person] {
-        var seen: Set<String> = []
-        return editions.flatMap { edition in
-            edition.runs.flatMap { run in
-                let named = edition.notes(for: run).filter { $0.kind == .person }.flatMap { $0.personIDs ?? [] }
-                return ([run.speakerID, run.addresseeID].compactMap(\.self) + named).compactMap { id -> Person? in
-                    guard seen.insert(id).inserted else { return nil }
-                    return people.first { $0.id == id }
-                }
-            }
-        }
+        mentionedIDs.compactMap { id in people.first { $0.id == id } }
     }
 
     @concurrent static func collection() async throws -> [Self] {
@@ -138,5 +135,29 @@ struct Poem: Decodable, Identifiable {
             guard !poem.editions.isEmpty else { throw CocoaError(.fileReadCorruptFile) }
             return poem
         }.sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
+    }
+}
+
+struct PoemFilters: Equatable {
+    struct People: Equatable {
+        var selected: Set<String> = []
+        var requireAll = false
+
+        func matches(_ people: [Poem.Person]) -> Bool {
+            guard !selected.isEmpty else { return true }
+            let keys = people.map(\.filterKey)
+            return requireAll ? selected.isSubset(of: keys) : !selected.isDisjoint(with: keys)
+        }
+    }
+
+    var mentions = People()
+    var subjects = People()
+    var authors: Set<String> = []
+
+    var count: Int { mentions.selected.count + subjects.selected.count + authors.count }
+
+    func matches(_ poem: Poem) -> Bool {
+        (authors.isEmpty || !authors.isDisjoint(with: poem.authors.isEmpty ? [""] : poem.authors))
+            && mentions.matches(poem.mentions) && subjects.matches(poem.subjects)
     }
 }

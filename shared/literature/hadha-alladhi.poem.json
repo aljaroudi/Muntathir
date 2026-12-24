@@ -4,8 +4,14 @@
   "authors": [
     "الفرزدق"
   ],
+  "category": "madh",
   "subjectIDs": [
     "ali-zayn-al-abidin"
+  ],
+  "mentionedIDs": [
+    "ali-zayn-al-abidin",
+    "prophet-muhammad",
+    "fatima-al-zahra"
   ],
   "people": [
     {

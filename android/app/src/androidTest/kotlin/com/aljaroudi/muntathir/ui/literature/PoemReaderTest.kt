@@ -3,10 +3,12 @@ package com.aljaroudi.muntathir.ui.literature
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.isPopup
@@ -19,7 +21,9 @@ import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.unit.Density
 import androidx.test.espresso.Espresso
 import androidx.test.platform.app.InstrumentationRegistry
+import com.aljaroudi.muntathir.R
 import com.aljaroudi.muntathir.core.literature.Poem
+import com.aljaroudi.muntathir.core.literature.PoemFilters
 import com.aljaroudi.muntathir.ui.reader.LocalShowArabicDiacritics
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -38,6 +42,25 @@ class PoemReaderTest {
             .open("bilingual-poem.json")
             .bufferedReader()
             .use { Json.decodeFromString<Poem>(it.readText()) }
+    }
+
+    @Test
+    fun selectsMultiplePeopleAndResetsFilters() {
+        val app = InstrumentationRegistry.getInstrumentation().targetContext
+        var filters by mutableStateOf(PoemFilters())
+        compose.setContent { FilterSheet(listOf(poem), null, filters, { filters = it }) {} }
+        compose.onNodeWithText(app.getString(R.string.people_mentioned)).performClick()
+        compose.onNodeWithText("The traveller").performClick().assertIsOn()
+        compose.onNodeWithText(app.getString(R.string.all_of)).assertDoesNotExist()
+        compose.onNodeWithText("ali-ibn-abi-talib").performClick()
+        compose.onNodeWithText(app.getString(R.string.all_of)).performClick()
+        compose.runOnIdle {
+            assertEquals(2, filters.count)
+            assertEquals(true, filters.allMentions)
+            assertEquals(false, filters.allSubjects)
+        }
+        compose.onNodeWithText(app.getString(R.string.reset)).performClick()
+        compose.runOnIdle { assertEquals(PoemFilters(), filters) }
     }
 
     @Test

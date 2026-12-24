@@ -61,12 +61,14 @@
     <string name="aligned_with_kaaba">Zur Kaaba ausgerichtet</string>
     <string name="all">Alle</string>
     <string name="all_books">Alle Bücher</string>
+    <string name="all_of">Alle</string>
     <string name="allow_camera_access_in_settings_to_count_sujood">Erlaube den Kamerazugriff in den Einstellungen, um Niederwerfungen zu zählen.</string>
     <string name="allow_location_access_and_precise_location_in_se">Erlaube den Standortzugriff und den genauen Standort in den Einstellungen, um die Qibla zu finden.</string>
     <string name="allow_location_access_to_see_prayer_times_for_wh">Erlaube den Standortzugriff, um die Gebetszeiten für deinen Ort zu sehen. Dein Standort bleibt auf diesem Gerät.</string>
     <string name="ancestors">Vorfahren</string>
     <string name="announcement_notifications">Benachrichtigungen zu Bekanntgaben</string>
     <string name="answer">Antwort</string>
+    <string name="any_of">Mindestens eine</string>
     <string name="app_language">App-Sprache</string>
     <string name="apple_intelligence_picks_the_key_passages_of_eac">Apple Intelligence wählt auf diesem Gerät die wichtigsten Textstellen aus den Definitionen jeder Wurzel aus.</string>
     <string name="apple_weather_attribution">Quellenangabe für Apple Weather</string>
@@ -104,6 +106,7 @@
     <string name="camera_capture_ended_start_a_new_session_to_try">Die Kameraaufnahme wurde beendet. Starte eine neue Sitzung, um es erneut zu versuchen.</string>
     <string name="camera_unavailable">Kamera nicht verfügbar</string>
     <string name="cancel">Abbrechen</string>
+    <string name="category">Kategorie</string>
     <string name="chapter_note">Kapitelnotiz</string>
     <string name="checking_hadith_download">Hadith-Download wird geprüft…</string>
     <string name="checking_supplications_download">Bittgebete-Download wird geprüft…</string>
@@ -148,6 +151,7 @@
     <string name="downloads">Downloads</string>
     <string name="drag_colors_to_reorder_them_the_first_colors_app">Ziehe die Farben, um sie neu anzuordnen. Die ersten Farben erscheinen in der Auswahl.</string>
     <string name="edit_highlight">Markierung bearbeiten</string>
+    <string name="elegies">Klagelieder</string>
     <string name="enable_location_in_muntathir">Standortzugriff in Muntathir aktivieren</string>
     <string name="enable_location_in_muntathir_to_see_prayer_times">Aktiviere den Standortzugriff in Muntathir, um die Gebetszeiten zu sehen.</string>
     <string name="enable_notifications">Benachrichtigungen aktivieren</string>
@@ -169,6 +173,7 @@
     <string name="figure">Persönlichkeit</string>
     <string name="figures">Persönlichkeiten</string>
     <string name="figures_unavailable">Personen nicht verfügbar</string>
+    <string name="filters">Filter</string>
     <string name="final_tashahhud">Abschließender Taschahhud</string>
     <string name="find_in_sermon">In Predigt suchen</string>
     <string name="find_narrations_and_chapters_in_every_book">Finde Überlieferungen und Kapitel in allen Büchern.</string>
@@ -262,6 +267,7 @@
     <string name="machine_translations_may_be_inaccurate_refer_to">Maschinelle Übersetzungen können Fehler enthalten; ziehe den Originaltext heran.</string>
     <string name="maghrib">Maghrib</string>
     <string name="maghrib_prayer">Maghrib-Gebet</string>
+    <string name="main_subjects">Hauptpersonen</string>
     <string name="manual_month_correction">Manuelle Monatskorrektur</string>
     <string name="matches">Treffer</string>
     <string name="midnight">Mitternacht</string>
@@ -347,7 +353,9 @@
     <string name="place_the_phone_screen_up_with_the_front_camera">Lege das Telefon mit dem Bildschirm nach oben hin. Die Frontkamera liegt bei der Niederwerfung knapp hinter der Position deines Mundes, sodass dein Gesicht sie bedeckt.</string>
     <string name="play">Abspielen</string>
     <string name="please_try_again">Bitte versuche es erneut.</string>
+    <string name="poets">Dichter</string>
     <string name="practice">Praxis</string>
+    <string name="praise">Lobgedichte</string>
     <string name="prayer">Gebet</string>
     <string name="prayer_times_b7eef1">Gebetszeiten</string>
     <string name="prayer_times_unavailable_2f8f47">Gebetszeiten nicht verfügbar</string>
@@ -546,6 +554,7 @@
     <string name="unable_to_save_or_load_prayer_history">Gebetsverlauf konnte nicht gespeichert oder geladen werden.</string>
     <string name="unable_to_sync_settings_open_muntathir_on_your_i">Einstellungen konnten nicht synchronisiert werden. Öffne Muntathir auf deinem iPhone.</string>
     <string name="unable_to_update">Aktualisierung nicht möglich</string>
+    <string name="unknown_poet">Unbekannter Dichter</string>
     <string name="upcoming_prayer">Anstehendes Gebet</string>
     <string name="update_location">Standort aktualisieren</string>
     <string name="use_bookmark_to_save_a_passage">Speichere eine Textstelle mit einem Lesezeichen.</string>

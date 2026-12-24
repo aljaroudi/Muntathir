@@ -2,6 +2,9 @@ import SwiftUI
 
 struct LiteratureView: View {
     @State private var poems: [Poem]?
+    @State private var category = Poem.Category.ritha
+    @State private var filters = PoemFilters()
+    @State private var filtering = false
     @State private var failed = false
     @State private var query = ""
     /// Matches for `query`, found once per search instead of on every render.
@@ -15,8 +18,7 @@ struct LiteratureView: View {
         var terms: [String] = []
         var titles: Set<String> = []
         var lines: [String: [Poem.LineMatch]] = [:]
-        /// The poems that show, sectioned by author, so rendering doesn't filter and group.
-        var groups: [(byline: String, poems: [Poem])] = []
+        var results: [Poem] = []
 
         /// Searches off the main actor; returns nil if cancelled part-way.
         @concurrent static func find(_ query: String, in poems: [Poem]) async -> Matches? {
@@ -33,7 +35,7 @@ struct LiteratureView: View {
                     found.lines[poem.id] = lines
                 }
             }
-            found.groups = Poem.byAuthor(poems.filter(found.shows))
+            found.results = poems.filter(found.shows)
             return found
         }
 
@@ -50,7 +52,7 @@ struct LiteratureView: View {
     var body: some View {
         Group {
             if let poems, !poems.isEmpty, !failed {
-                AdaptiveSplit(restorationKey: "literature", defaultSelection: poems.first.map { .poem($0.id) }) { selection in
+                AdaptiveSplit(restorationKey: "literature", defaultSelection: poems.first(where: { $0.category == category && filters.matches($0) }).map { .poem($0.id) }) { selection in
                     list(poems, selection: selection)
                         // On the list itself, so the split's list column has a title.
                         .navigationTitle("Literature")
@@ -79,12 +81,24 @@ struct LiteratureView: View {
         }
     }
 
-    private func list(_: [Poem], selection: Binding<FigureRoute?>) -> some View {
-        let groups = matches.groups
+    private func list(_ poems: [Poem], selection: Binding<FigureRoute?>) -> some View {
+        let groups = Poem.byAuthor(matches.results.filter { $0.category == category && filters.matches($0) })
         return AdaptiveList(selection: selection) {
+            Picker("Category", selection: $category) {
+                Text("Elegies").tag(Poem.Category.ritha)
+                Text("Praise").tag(Poem.Category.madh)
+            }
+            .pickerStyle(.segmented)
+            .listRowInsets(EdgeInsets())
+            .listRowBackground(Color.clear)
+
             // Wait for the search to catch up with the field, so typing never flashes "no results".
             if groups.isEmpty, matches.query == query {
-                ContentUnavailableView.search(text: query)
+                if query.isEmpty {
+                    ContentUnavailableView("No results", systemImage: "line.3.horizontal.decrease")
+                } else {
+                    ContentUnavailableView.search(text: query)
+                }
             }
             ForEach(groups, id: \.byline) { group in
                 Section {
@@ -92,9 +106,21 @@ struct LiteratureView: View {
                         row(poem)
                     }
                 } header: {
-                    Text(verbatim: group.byline)
+                    group.byline.isEmpty ? Text("Unknown poet") : Text(verbatim: group.byline)
                 }
             }
+        }
+        .toolbar {
+            Button {
+                filtering = true
+            } label: {
+                Label("Filters", systemImage: filters.count == 0 ? "line.3.horizontal.decrease" : "line.3.horizontal.decrease.circle.fill")
+            }
+            .badge(filters.count)
+            .accessibilityIdentifier("poem-filters")
+        }
+        .sheet(isPresented: $filtering) {
+            PoemFilterSheet(poems: poems, filters: $filters)
         }
         .searchable(text: $query, placement: .alwaysVisible, prompt: "Search literature")
     }
@@ -127,6 +153,95 @@ struct LiteratureView: View {
         if let found = await Matches.find(search, in: poems), !Task.isCancelled {
             matches = found
         }
+    }
+}
+
+private struct PoemFilterSheet: View {
+    let poems: [Poem]
+    @Binding var filters: PoemFilters
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
+    @State private var figures: FigureLibrary?
+
+    var body: some View {
+        NavigationStack {
+            List {
+                peopleSection("People mentioned", people: poems.flatMap(\.mentions), group: $filters.mentions)
+                peopleSection("Main subjects", people: poems.flatMap(\.subjects), group: $filters.subjects)
+                NavigationLink {
+                    PoemChoices(title: "Poets", names: poets, selected: $filters.authors)
+                } label: {
+                    Text("Poets").badge(filters.authors.count)
+                }
+            }
+            .navigationTitle("Filters")
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Reset") { filters = PoemFilters() }.disabled(filters.count == 0)
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
+                }
+            }
+        }
+        .task { figures = try? await FigureStore.shared.load().get() }
+    }
+
+    private var poets: [String: String] {
+        var names = Dictionary(uniqueKeysWithValues: Set(poems.flatMap(\.authors)).map { ($0, $0) })
+        if poems.contains(where: \.authors.isEmpty) {
+            names[""] = String(localized: "Unknown poet", locale: locale)
+        }
+        return names
+    }
+
+    private func peopleSection(_ title: LocalizedStringKey, people: [Poem.Person], group: Binding<PoemFilters.People>) -> some View {
+        let names = Dictionary(people.map { person in
+            let title = person.figureID.flatMap { figures?.byID[$0]?.title(locale) }
+            return (person.filterKey, title ?? person.name ?? person.id)
+        }, uniquingKeysWith: { first, _ in first })
+        return NavigationLink {
+            PoemChoices(title: title, names: names, selected: group.selected, requireAll: group.requireAll)
+        } label: {
+            Text(title).badge(group.wrappedValue.selected.count)
+        }
+    }
+}
+
+private struct PoemChoices: View {
+    let title: LocalizedStringKey
+    let names: [String: String]
+    @Binding var selected: Set<String>
+    var requireAll: Binding<Bool>?
+    @State private var query = ""
+
+    var body: some View {
+        let terms = QuranSearchText.queryTerms(query)
+        let options = names.filter { terms.isEmpty || !SearchMatch.ranges(in: $0.value, terms: terms).isEmpty }
+            .sorted { $0.value.localizedStandardCompare($1.value) == .orderedAscending }
+        VStack(spacing: 0) {
+            if let requireAll, selected.count > 1 {
+                Picker(title, selection: requireAll) {
+                    Text("Any of").tag(false)
+                    Text("All of").tag(true)
+                }
+                .pickerStyle(.segmented)
+                .padding()
+            }
+            List(selection: $selected) {
+                ForEach(options, id: \.key) { item in
+                    Text(verbatim: item.value).tag(item.key)
+                }
+            }
+            #if os(iOS)
+            .environment(\.editMode, .constant(.active))
+            #endif
+            .overlay {
+                if options.isEmpty { ContentUnavailableView.search(text: query) }
+            }
+        }
+        .navigationTitle(title)
+        .searchable(text: $query)
     }
 }
 
@@ -305,7 +420,7 @@ struct PoemReader: View {
     var body: some View {
         List {
             Section {
-                Text(verbatim: poem.byline)
+                (poem.byline.isEmpty ? Text("Unknown poet") : Text(verbatim: poem.byline))
                     .font(.subheadline).foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: verseAlignment)
                     .listRowBackground(Color.clear)
