@@ -92,6 +92,7 @@ struct EventsTests {
         let after = library.widgetEvents(at: maghrib, engine: engine, prayers: nil, limit: 3)
         #expect(after.map(\.event.id) == ["first", "second", "later"])
         #expect(after.map(\.tonight) == [true, true, false])
+        #expect(after.first?.daysAway == 0)
         #expect(after[2].daysAway > 80)
         let midnight = library.widgetEvents(at: tomorrow, engine: engine, prayers: nil, limit: 1)
         #expect(midnight.first?.daysAway == 0)

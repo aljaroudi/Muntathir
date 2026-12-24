@@ -131,7 +131,7 @@ internal fun eventRows(
     val rows = mutableListOf<EventLine>()
     // Glance columns support at most ten direct children.
     for ((date, event) in library.upcomingEvents(firstDay, engine).take(10)) {
-        val days = engine.distance(today, date)
+        val days = engine.distance(firstDay, date)
         val timing =
             when {
                 date == firstDay && times.tonight(now) -> context.getString(R.string.tonight)

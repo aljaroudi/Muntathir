@@ -32,12 +32,9 @@ class CalendarTargetsTest {
     @Test
     fun calendarInitialPositionStaysInsideSelectedYear() {
         val month = HijriMonth(1448, 12)
-        val next = ResolvedDay(month, 18, DateProvenance.Calculated)
-        val nextYear = ResolvedDay(month.advanced(1), 2, DateProvenance.Calculated)
-        assertEquals("calendar-events-1448-12-18", CalendarTargets.initialTarget(1448, month, next))
-        assertEquals("calendar-month-1448-12", CalendarTargets.initialTarget(1448, month, nextYear))
-        assertEquals("calendar-month-1448-12", CalendarTargets.initialTarget(1448, month, null))
-        assertEquals("calendar-month-1447-1", CalendarTargets.initialTarget(1447, month, next))
+        val current = ResolvedDay(month, 18, DateProvenance.Calculated)
+        assertEquals("calendar-events-1448-12-18", CalendarTargets.initialTarget(1448, current))
+        assertEquals("calendar-month-1447-1", CalendarTargets.initialTarget(1447, current))
     }
 
     @Test

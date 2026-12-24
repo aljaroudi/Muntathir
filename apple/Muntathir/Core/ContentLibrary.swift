@@ -166,12 +166,11 @@ struct WidgetEvent: Sendable {
 
 extension ContentLibrary {
     func widgetEvents(at date: Date, engine: CalendarEngine, prayers: WidgetPrayerSettings?, limit: Int) -> [WidgetEvent] {
-        let today = engine.gregorian.startOfDay(for: date)
         let current = EventDayTiming(date, engine: engine, prayers: prayers)
         var rows: [WidgetEvent] = []
         var cursor = current.day
         while rows.count < limit, let day = nextEventDate(onOrAfter: cursor, engine: engine) {
-            let distance = engine.distance(today, day)
+            let distance = engine.distance(current.day, day)
             for event in events(on: engine.resolve(day)).prefix(limit - rows.count) {
                 rows.append(WidgetEvent(event: event, daysAway: distance, tonight: day == current.day && current.tonight))
             }

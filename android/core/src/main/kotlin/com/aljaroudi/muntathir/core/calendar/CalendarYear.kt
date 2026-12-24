@@ -32,16 +32,18 @@ object CalendarYear {
         engine: CalendarEngine,
         library: EventLibrary,
         confirmations: List<MonthCorrection>,
-    ): List<CalendarMonthSection> =
-        (1..12).map { number ->
+    ): List<CalendarMonthSection> {
+        val today = engine.localDate(now)
+        return (1..12).map { number ->
             val month = HijriMonth(year, number)
             val days =
                 engine.days(month).mapNotNull { date ->
                     val day = engine.resolve(date)
                     val events = library.events(day)
-                    if (events.isEmpty() && date != engine.localDate(now)) return@mapNotNull null
+                    if (events.isEmpty() && date != today) return@mapNotNull null
                     CalendarEventDay(date, day, events)
                 }
             CalendarMonthSection(month, CalendarTargets.isExpected(month, now, engine, confirmations), days)
         }
+    }
 }

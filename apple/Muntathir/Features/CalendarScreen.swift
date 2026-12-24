@@ -10,12 +10,6 @@ struct CalendarScreen: View {
     @ScaledMetric(relativeTo: .headline) private var monthHeaderHeight: CGFloat = 44
     @State private var instant: Date
 
-    private var timing: EventDayTiming {
-        let prayers = WidgetPrayerSettings(location: model.location, method: model.preferences.prayerMethod, hiddenPrayers: [])
-        return EventDayTiming(instant, engine: model.engine, prayers: prayers)
-    }
-
-    private var now: Date { timing.day }
     @State private var selectedYear: Int?
     /// The month the jump sheet shows. Closing the sheet leaves it set, so the sheet doesn't go blank as it slides away.
     @State private var pickerMonth: HijriMonth?
@@ -36,21 +30,22 @@ struct CalendarScreen: View {
 
     var body: some View {
         let engine = model.engine
-        let event = timing
-        let now = event.day
+        let prayers = WidgetPrayerSettings(location: model.location, method: model.preferences.prayerMethod, hiddenPrayers: [])
+        let event = EventDayTiming(instant, engine: engine, prayers: prayers)
         let nextChange = [event.fajr, event.maghrib].first { $0 > instant }
             ?? engine.addingDays(1, to: engine.gregorian.startOfDay(for: instant))
-        let currentMonth = engine.resolve(now).month
+        let current = engine.resolve(event.day)
+        let currentMonth = current.month
         let year = selectedYear ?? currentMonth.year
         let months = (1 ... 12).map { HijriMonth(year: year, month: $0) }
         // The same for every month, and a day-by-day search, so it's found once rather than in each section.
-        let nextEvent = model.content.nextEventDate(onOrAfter: now, engine: engine)
+        let nextEvent = model.content.nextEventDate(onOrAfter: event.day, engine: engine)
         // The List is the screen's root scroll view so the navigation bar tracks it and it
         // receives swipes across the full width (including iPad margins).
         ScrollViewReader { proxy in
             List {
                 ForEach(months, id: \.self) { month in
-                    CalendarMonthSection(month: month, now: now, tonight: event.tonight, nextEvent: nextEvent)
+                    CalendarMonthSection(month: month, now: event.day, tonight: event.tonight, nextEvent: nextEvent)
                 }
             }
             .groupedListStyle()
@@ -73,7 +68,7 @@ struct CalendarScreen: View {
                 guard !Task.isCancelled else { return }
                 // A day picked in the jump sheet scrolls on dismiss instead.
                 if pendingDay == nil {
-                    scrollToStart(year: year, engine: engine, proxy: proxy, animated: false)
+                    scroll(to: Self.initialTarget(year: year, current: current), proxy: proxy, animated: false)
                 }
                 positionedYear = year
             }
@@ -99,7 +94,7 @@ struct CalendarScreen: View {
                 ToolbarItem(placement: .trailingBar) {
                     Button("Today", systemImage: "calendar.badge.clock") {
                         if year == currentMonth.year {
-                            scrollToStart(year: currentMonth.year, engine: engine, proxy: proxy, animated: true)
+                            scroll(to: Self.dayID(currentMonth, current.day), proxy: proxy)
                         }
                         selectedYear = nil
                     }.accessibilityIdentifier("calendar-today")
@@ -113,11 +108,15 @@ struct CalendarScreen: View {
             }
             .sheet(isPresented: $showsDatePicker, onDismiss: {
                 if let day = pendingDay {
-                    scroll(to: Self.jumpTarget(day, eventDays: model.content.events.filter { $0.month == day.month.month }.map(\.day), engine: engine), proxy: proxy)
+                    let days = model.content.events.filter { $0.month == day.month.month }.map(\.day)
+                    let target = day.month == currentMonth && day.day == current.day
+                        ? Self.dayID(currentMonth, current.day)
+                        : Self.jumpTarget(day, eventDays: days, engine: engine)
+                    scroll(to: target, proxy: proxy)
                     pendingDay = nil
                 }
             }) { [pickerMonth] in
-                datePicker(pickerMonth ?? currentMonth, engine: engine)
+                datePicker(pickerMonth ?? currentMonth, engine: engine, event: event)
             }
             #if os(iOS)
             .listSectionSpacing(12)
@@ -144,7 +143,7 @@ struct CalendarScreen: View {
         }
     }
 
-    private func datePicker(_ month: HijriMonth, engine: CalendarEngine) -> some View {
+    private func datePicker(_ month: HijriMonth, engine: CalendarEngine, event: EventDayTiming) -> some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 20) {
@@ -160,13 +159,13 @@ struct CalendarScreen: View {
                             .labelStyle(.iconOnly).frame(minWidth: 44, minHeight: 44).contentShape(.rect)
                             .disabled(month == HijriMonth(year: 1500, month: 12))
                     }
-                    if isExpected(month, engine: engine) {
+                    if Self.isExpected(month, now: event.day, engine: engine, confirmations: model.confirmations.map(\.correction)) {
                         Text("Future dates are estimates until the month’s moonsighting is confirmed or the month begins.")
                             .font(.footnote).foregroundStyle(.secondary)
                     }
                     let days = engine.days(in: month)
                     if typeSize.isAccessibilitySize {
-                        LazyVStack { ForEach(days, id: \.self) { date in dayButton(date, engine: engine) } }
+                        LazyVStack { ForEach(days, id: \.self) { date in dayButton(date, engine: engine, event: event) } }
                     } else {
                         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 3), count: 7), spacing: 8) {
                             ForEach(0 ..< 7, id: \.self) { index in
@@ -175,7 +174,7 @@ struct CalendarScreen: View {
                             let blanks = (engine.gregorian.component(.weekday, from: days[0]) - firstWeekday + 7) % 7
                             // Offset past the weekday header IDs (0–6) so every grid child has a unique ID.
                             ForEach(7 ..< 7 + blanks, id: \.self) { _ in Color.clear.frame(height: 48).accessibilityHidden(true) }
-                            ForEach(days, id: \.self) { date in dayButton(date, engine: engine) }
+                            ForEach(days, id: \.self) { date in dayButton(date, engine: engine, event: event) }
                         }
                     }
                 }.padding()
@@ -187,9 +186,9 @@ struct CalendarScreen: View {
         .presentationDragIndicator(.visible)
     }
 
-    private func dayButton(_ date: Date, engine: CalendarEngine) -> some View {
+    private func dayButton(_ date: Date, engine: CalendarEngine, event: EventDayTiming) -> some View {
         let day = engine.resolve(date)
-        let isToday = engine.gregorian.isDate(date, inSameDayAs: now)
+        let isToday = date == event.day
         return Button {
             pendingDay = day
             selectedYear = day.month.year
@@ -203,7 +202,7 @@ struct CalendarScreen: View {
                 .foregroundStyle(isToday ? Color.white : Color.primary)
                 .background(isToday ? Color.accentColor : .clear, in: .rect(cornerRadius: 10))
         }.buttonStyle(.plain).accessibilityLabel("\(day.day) \(monthTitle(day.month, engine: engine))")
-            .accessibilityValue(isToday ? (timing.tonight ? String(localized: "Tonight") : String(localized: "Today")) : "")
+            .accessibilityValue(isToday ? (event.tonight ? String(localized: "Tonight") : String(localized: "Today")) : "")
             .accessibilityAddTraits(isToday ? .isSelected : [])
             .accessibilityIdentifier("calendar-day-\(day.month.year)-\(day.month.month)-\(day.day)")
     }
@@ -227,20 +226,8 @@ struct CalendarScreen: View {
         return !confirmations.contains { $0.month == month && $0.provenance == .confirmed && $0.start.date(in: engine.timeZone) == engine.start(of: month) }
     }
 
-    private func isExpected(_ month: HijriMonth, engine: CalendarEngine) -> Bool {
-        Self.isExpected(month, now: now, engine: engine, confirmations: model.confirmations.map(\.correction))
-    }
-
-    static func initialTarget(year: Int, currentMonth: HijriMonth, nextDay: ResolvedDay?) -> String {
-        guard year == currentMonth.year else { return monthID(HijriMonth(year: year, month: 1)) }
-        guard let nextDay, nextDay.month.year == year else { return monthID(currentMonth) }
-        return dayID(nextDay.month, nextDay.day)
-    }
-
-    private func scrollToStart(year: Int, engine: CalendarEngine, proxy: ScrollViewProxy, animated: Bool) {
-        // Today always has a row (its events, or a "No events" placeholder), followed by the next event.
-        let today = engine.resolve(engine.gregorian.startOfDay(for: now))
-        scroll(to: Self.initialTarget(year: year, currentMonth: today.month, nextDay: today), proxy: proxy, animated: animated)
+    static func initialTarget(year: Int, current: ResolvedDay) -> String {
+        year == current.month.year ? dayID(current.month, current.day) : monthID(HijriMonth(year: year, month: 1))
     }
 
     private func scroll(to id: String, proxy: ScrollViewProxy, animated: Bool = true) {

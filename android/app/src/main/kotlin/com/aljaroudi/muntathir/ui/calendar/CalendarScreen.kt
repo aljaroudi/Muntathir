@@ -52,6 +52,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.aljaroudi.muntathir.R
 import com.aljaroudi.muntathir.core.app.AppModel
+import com.aljaroudi.muntathir.core.app.AppState
 import com.aljaroudi.muntathir.core.calendar.CalendarEngine
 import com.aljaroudi.muntathir.core.calendar.CalendarEventDay
 import com.aljaroudi.muntathir.core.calendar.CalendarMonthSection
@@ -112,29 +113,17 @@ class CalendarViewModel
         clock: Clock,
         figures: FigureStore,
     ) : ViewModel() {
+        private val toUi = { app: AppState, now: Instant, loaded: FigureLibrary? ->
+            CalendarUi(now, app.engine, app.confirmations.map { it.correction }, library, loaded, app.prayerSettings)
+        }
+
         val state: StateFlow<CalendarUi> =
             combine(model.state, clock.minutes(), figures.state) { app, now, load ->
-                CalendarUi(
-                    now,
-                    app.engine,
-                    app.confirmations.map { it.correction },
-                    library,
-                    load.library,
-                    app.prayerSettings,
-                )
+                toUi(app, now, load.library)
             }.stateIn(
                 viewModelScope,
                 SharingStarted.WhileSubscribed(5_000),
-                model.state.value.let { app ->
-                    CalendarUi(
-                        clock.instant(),
-                        app.engine,
-                        app.confirmations.map { it.correction },
-                        library,
-                        figures.state.value.library,
-                        app.prayerSettings,
-                    )
-                },
+                toUi(model.state.value, clock.instant(), figures.state.value.library),
             )
     }
 
@@ -159,13 +148,14 @@ fun CalendarContent(
 ) {
     val locale = currentLocale()
     val current = state.currentMonth
-    var year by rememberSaveable(current.year) { mutableIntStateOf(current.year) }
+    var selectedYear by rememberSaveable { mutableStateOf<Int?>(null) }
+    val year = selectedYear ?: current.year
     var pickerMonth by rememberSaveable { mutableStateOf<Int?>(null) } // HijriMonth.index
     var selectedDate by rememberSaveable { mutableStateOf<LocalDate?>(null) }
     var pendingTarget by rememberSaveable { mutableStateOf<String?>(null) }
     var todayRequests by remember { mutableIntStateOf(0) }
     val sections =
-        remember(year, state.engine, state.today, state.confirmations) {
+        remember(year, state.engine, state.today, state.library, state.confirmations) {
             CalendarYear.sections(
                 year,
                 state.engine.startOfDay(state.today),
@@ -174,7 +164,8 @@ fun CalendarContent(
                 state.confirmations,
             )
         }
-    val nextEvent = remember(state.engine, state.today) { state.library.nextEventDate(state.today, state.engine) }
+    val nextEvent =
+        remember(state.engine, state.today, state.library) { state.library.nextEventDate(state.today, state.engine) }
     val keys = remember(sections) { itemKeys(sections) }
 
     ScreenScaffold(
@@ -183,7 +174,7 @@ fun CalendarContent(
         onBack,
         actions = {
             IconButton(onClick = {
-                year = current.year
+                selectedYear = null
                 selectedDate = null
                 todayRequests++
             }, Modifier.testTag("calendar-today")) { Icon(Icons.Outlined.Today, stringResource(R.string.today)) }
@@ -214,13 +205,13 @@ fun CalendarContent(
                     year,
                     sections.map { it.month },
                     locale,
-                    onYear = { year = it },
+                    onYear = { selectedYear = it },
                     onMonth = { scrollTo(CalendarTargets.monthID(it)) },
                 )
                 // Include the current day even when it has no events.
                 LaunchedEffect(todayRequests) {
                     if (pendingTarget == null && year == current.year) {
-                        val target = CalendarTargets.initialTarget(year, current, state.engine.resolve(state.today))
+                        val target = CalendarTargets.initialTarget(year, state.engine.resolve(state.today))
                         keys.indexOf(target).takeIf { it >= 0 }?.let { list.scrollToItem(it) }
                     }
                 }
@@ -245,12 +236,17 @@ fun CalendarContent(
             onDay = { day ->
                 pickerMonth = null
                 selectedDate = state.engine.start(day.month).plusDays(day.day - 1L)
-                year = day.month.year
+                selectedYear = day.month.year
                 val eventDays =
                     state.library.events
                         .filter { it.month == day.month.month }
                         .map { it.day }
-                pendingTarget = CalendarTargets.jumpTarget(day, eventDays, state.engine)
+                pendingTarget =
+                    if (selectedDate == state.today) {
+                        CalendarTargets.dayID(day.month, day.day)
+                    } else {
+                        CalendarTargets.jumpTarget(day, eventDays, state.engine)
+                    }
             },
         )
     }
