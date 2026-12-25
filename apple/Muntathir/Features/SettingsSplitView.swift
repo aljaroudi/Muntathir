@@ -62,8 +62,12 @@ struct SettingsSplitView: View {
 
     var body: some View {
         NavigationSplitView(columnVisibility: .constant(.all)) {
-            List(SettingsPage.available, selection: selection) { item in
-                SettingsPageLabel(page: item, isSelected: item == page)
+            List(selection: selection) {
+                ForEach(SettingsPage.available) { item in
+                    SettingsPageLabel(page: item, isSelected: item == page)
+                        .tag(item)
+                }
+                SettingsExternalLinks()
             }
             .navigationTitle("Settings")
             .toolbar(removing: .sidebarToggle)

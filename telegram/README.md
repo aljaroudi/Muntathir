@@ -36,7 +36,7 @@ Don't run `src/main.ts` with the production token: a second poller stops the liv
 
 ## Hosting
 
-Everything live is in `~/Library/Application Support/Muntathir/telegram/`: `.env`, `logs/`, `state/` (language choices; deleting it resets them), `releases/<sha>-<data>`, and `current`. Switching branches or deleting the checkout doesn't affect it.
+Everything live is in `~/Library/Application Support/Muntathir/telegram/`: `.env`, `logs/`, `state/` (language choices and support requests), `releases/<sha>-<data>`, and `current`. Switching branches or deleting the checkout doesn't affect it.
 
 `.env` (mode 600):
 
@@ -62,3 +62,8 @@ The tunnel is shared with search:
 
 - `backend/cloudflare_setup.py` replaces the tunnel's whole ingress list. After rerunning it, add the Telegram hostname again.
 - It runs under `com.muntathir.search`, so a backend deploy briefly interrupts the Mini App. The bot keeps answering.
+
+
+## Telegram support
+
+Set `TELEGRAM_SUPPORT_OWNER_ID` in the bot’s environment to the support owner’s numeric Telegram user ID, then restart the service. The owner must start a private chat with the bot so it can send notifications. Users enter through `/support` or the `?start=support` link and reply to the prompt. The bot stores the question in `state/support.db` and forwards it to the owner. Reply directly to that notification to answer the sender.

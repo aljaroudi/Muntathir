@@ -48256,6 +48256,26 @@
         }
       }
     },
+    "Telegram Support" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الدعم عبر تيليجرام"
+          }
+        }
+      }
+    },
+    "Website" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الموقع الإلكتروني"
+          }
+        }
+      }
+    },
     "What’s New" : {
       "localizations" : {
         "ar" : {
