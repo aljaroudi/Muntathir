@@ -48,7 +48,7 @@ struct CalendarScreen: View {
                     CalendarMonthSection(month: month, now: event.day, tonight: event.tonight, nextEvent: nextEvent)
                 }
             }
-            .groupedListStyle()
+            .listStyle(.insetGrouped)
             .onDisappear { scrollRetry?.cancel() }
             .onScrollPhaseChange { _, phase in
                 if phase == .tracking || phase == .interacting {
@@ -74,7 +74,7 @@ struct CalendarScreen: View {
             }
             .navigationTitle("Calendar")
             .navigationSubtitle(Text("\(year.formatted(.number.grouping(.never).locale(locale))) AH"))
-            .inlineNavigationTitle()
+            .navigationBarTitleDisplayMode(.inline)
             .toolbarTitleMenu {
                 ControlGroup {
                     Button("Previous year", systemImage: "chevron.backward") { selectedYear = year - 1 }
@@ -91,7 +91,7 @@ struct CalendarScreen: View {
                 }
             }
             .toolbar {
-                ToolbarItem(placement: .trailingBar) {
+                ToolbarItem(placement: .topBarTrailing) {
                     Button("Today", systemImage: "calendar.badge.clock") {
                         if year == currentMonth.year {
                             scroll(to: Self.dayID(currentMonth, current.day), proxy: proxy)
@@ -99,7 +99,7 @@ struct CalendarScreen: View {
                         selectedYear = nil
                     }.accessibilityIdentifier("calendar-today")
                 }
-                ToolbarItem(placement: .trailingBar) {
+                ToolbarItem(placement: .topBarTrailing) {
                     Button("Jump to date", systemImage: "calendar") {
                         pickerMonth = year == currentMonth.year ? currentMonth : months[0]
                         showsDatePicker = true
@@ -177,7 +177,7 @@ struct CalendarScreen: View {
                     }
                 }.padding()
             }
-            .navigationTitle("Jump to date").inlineNavigationTitle()
+            .navigationTitle("Jump to date").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { showsDatePicker = false } } }
         }
         .presentationDetents([.large])

@@ -122,7 +122,7 @@ struct HadithIntroductionView: View {
         .environment(\.focusedHighlight, highlight)
         .readingBackground()
         .navigationTitle("Introduction")
-        .inlineNavigationTitle()
+        .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("hadith-introduction-reader")
         .toolbar {
             Menu {

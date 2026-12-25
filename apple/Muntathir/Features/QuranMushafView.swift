@@ -81,9 +81,9 @@ struct QuranMushafView: View {
         }
         .readingBackground()
         .navigationTitle(title)
-        .inlineNavigationTitle()
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .trailingBar) {
+            ToolbarItem(placement: .topBarTrailing) {
                 Menu {
                     QuranReadingModePicker()
                     QuranTranslationPicker()

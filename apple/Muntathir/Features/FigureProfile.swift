@@ -237,7 +237,7 @@ struct FigureProfile: View {
         .accessibilityIdentifier("figure-profile-\(id)")
         .readingListColumn()
         .modifier(FigureHeader(id: id))
-        .inlineNavigationTitle()
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     @ViewBuilder

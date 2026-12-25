@@ -508,7 +508,7 @@ Dir.mktmpdir do |root|
 end
 
 MuntathirRelease.define_singleton_method(:with_release_lock) { |&block| block.call }
-check.define_singleton_method(:archive_and_upload) { |release| calls << [:archive_and_upload, release[:platform]]; build }
+check.define_singleton_method(:archive_and_upload) { |release| calls << [:archive_and_upload, release.fetch(:version)]; build }
 
 synced_packs = 0
 check.calls.clear
@@ -562,7 +562,7 @@ synced_packs = 0
 synced_creatives = 0
 draft_version.release_type = "MANUAL"
 check.release(force: "true", skip_tests: "true")
-assert(check.calls.select { |name, _| name == :archive_and_upload } == [[:archive_and_upload, context[:platform]]], "Release must upload one new iOS build by default")
+assert(check.calls.select { |name, _| name == :archive_and_upload } == [[:archive_and_upload, context.fetch(:version)]], "Release must upload one new iOS build by default")
 assert(check.calls.include?([:release_context, { app_store: false, force: "true" }]), "Release must run the TestFlight freshness checks")
 testflight = check.calls.select { |name, _| name == :upload_to_testflight }
 assert(testflight.length == 1 && testflight.first.last[:groups] == ["Public"] && testflight.first.last[:submit_beta_review] &&

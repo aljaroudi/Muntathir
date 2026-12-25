@@ -90,7 +90,7 @@ struct SavedList<Destination: View>: View {
                 }
             }
         }
-        .groupedListStyle()
+        .listStyle(.insetGrouped)
         .navigationTitle("Saved")
         .searchable(text: $query, placement: .alwaysVisible, prompt: (bookmarksOnly || showingBookmarks) ? "Search bookmarks" : "Search highlights")
         .searchHistory($query, area: .saved)

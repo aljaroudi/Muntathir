@@ -17,16 +17,6 @@ enum Clipboard {
     }
 }
 
-extension ToolbarItemPlacement {
-    static var trailingBar: ToolbarItemPlacement {
-        .topBarTrailing
-    }
-
-    static var leadingBar: ToolbarItemPlacement {
-        .topBarLeading
-    }
-}
-
 extension ToolbarContent {
     /// Keeps a screen's primary action in the bar longest as it runs short of room, such as in iPhone Duo's vertical bar.
     @ToolbarContentBuilder func primaryVisibility() -> some ToolbarContent {
@@ -130,14 +120,6 @@ extension View {
         } else {
             self
         }
-    }
-
-    func inlineNavigationTitle() -> some View {
-        navigationBarTitleDisplayMode(.inline)
-    }
-
-    func groupedListStyle() -> some View {
-        listStyle(.insetGrouped)
     }
 }
 

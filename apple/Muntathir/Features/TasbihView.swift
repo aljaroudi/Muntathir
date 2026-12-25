@@ -34,7 +34,7 @@ struct TasbihView: View {
         .clearOfFold()
         .background(Color.groupedBackground)
         .navigationTitle("Tasbih")
-        .inlineNavigationTitle()
+        .navigationBarTitleDisplayMode(.inline)
         .sensoryFeedback(trigger: session) { old, new in
             guard new.total > old.total else { return nil }
             return old.phrase == new.phrase ? .impact(weight: .light) : .success

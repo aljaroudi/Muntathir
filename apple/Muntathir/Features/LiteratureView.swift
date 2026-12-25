@@ -441,7 +441,7 @@ struct PoemReader: View {
         .navigationTitle(poem.title)
         .task { figures = try? await FigureStore.shared.load().get() }
         .toolbar {
-            ToolbarItemGroup(placement: .trailingBar) {
+            ToolbarItemGroup(placement: .topBarTrailing) {
                 if poem.editions.count > 1 {
                     Picker("Translation", selection: $language) {
                         ForEach(poem.editions.indices, id: \.self) { index in

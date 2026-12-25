@@ -76,9 +76,9 @@ struct QuranChapterView: View {
         .readingBackground()
         .trackReading(.quranReading, enabled: !loading && !failed && !verses.isEmpty && !isSearching && !textSizePresented)
         .navigationTitle(surah.title(locale: locale))
-        .inlineNavigationTitle()
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .trailingBar) {
+            ToolbarItem(placement: .topBarTrailing) {
                 Menu {
                     QuranReadingModePicker()
                     QuranTranslationPicker()

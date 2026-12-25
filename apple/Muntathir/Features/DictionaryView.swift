@@ -277,7 +277,7 @@ struct DictionaryEntryView: View {
         .navigationTitle(root)
         .readingListColumn()
         .toolbar {
-            ToolbarItem(placement: .trailingBar) {
+            ToolbarItem(placement: .topBarTrailing) {
                 Button {
                     let next = saved ? bookmarks.filter { $0 != root } : [root] + bookmarks
                     bookmarksData = (try? JSONEncoder().encode(next)) ?? bookmarksData

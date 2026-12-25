@@ -317,7 +317,7 @@ struct AdaptiveSplit<ListContent: View>: View {
                     ContentUnavailableView(placeholder.title, systemImage: placeholder.systemImage)
                         // A title keeps the detail's bar from standing empty.
                         .navigationTitle(placeholder.title)
-                        .inlineNavigationTitle()
+                        .navigationBarTitleDisplayMode(.inline)
                 } else {
                     ProgressView()
                 }

@@ -352,9 +352,9 @@ private struct SermonReader: View {
             } catch { failed = true }
         }
         .navigationTitle(sermon.title)
-        .inlineNavigationTitle()
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItemGroup(placement: .trailingBar) {
+            ToolbarItemGroup(placement: .topBarTrailing) {
                 Menu {
                     Picker(selection: $selection) {
                         Text(verbatim: "العربية").tag(String?.none)

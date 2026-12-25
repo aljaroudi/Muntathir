@@ -21,10 +21,10 @@ struct OnboardingView: View {
             }
             .background(Color.groupedBackground)
             .navigationTitle("Set up Muntathir")
-            .inlineNavigationTitle()
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if step > 0 {
-                    ToolbarItem(placement: .leadingBar) {
+                    ToolbarItem(placement: .topBarLeading) {
                         Button("Back", systemImage: "chevron.backward") { model.moveOnboarding(by: -1) }
                             .disabled(requestingNotifications)
                             .accessibilityIdentifier("onboarding-back")

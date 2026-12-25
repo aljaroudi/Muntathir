@@ -28,7 +28,7 @@ platform :ios do
     MuntathirRelease.validate_draft!(draft, version, platform: asc) if options.fetch(:app_store)
     config = MuntathirRelease.review_config
     encryption = MuntathirRelease.compliance!(config)
-    context = { app: app, version: version, draft: draft, config: config, encryption: encryption, platform: :ios }
+    context = { app: app, version: version, draft: draft, config: config, encryption: encryption }
     if options.fetch(:app_store)
       if app.get_in_progress_review_submission(platform: asc) || app.get_ready_review_submission(platform: asc, includes: "items")&.items&.any?
         UI.user_error!("Resolve the existing App Review submission in App Store Connect before uploading a new build.")

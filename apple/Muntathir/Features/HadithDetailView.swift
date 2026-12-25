@@ -177,7 +177,7 @@ struct HadithDetailView: View {
         }
         .navigationTitle(detail?.narration.displayNumber.map { isSupplication ? String(localized: "Supplication \($0)") : String(localized: "Narration \($0)") }
             ?? String(localized: isSupplication ? "Supplications" : "Hadith"))
-        .inlineNavigationTitle()
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if let detail {
                 if !isSupplication, verticalBar {
@@ -187,7 +187,7 @@ struct HadithDetailView: View {
                     }
                 }
                 if #available(iOS 27, *) {
-                    ToolbarItemGroup(placement: .trailingBar) {
+                    ToolbarItemGroup(placement: .topBarTrailing) {
                         bookmarkButton(detail)
                     }
                     .visibilityPriority(.high)
@@ -279,7 +279,7 @@ struct HadithDetailView: View {
 
     /// Where there's no system overflow menu, the actions need a menu of their own.
     private func actionsMenuToolbar(_ detail: HadithDetail) -> some ToolbarContent {
-        ToolbarItemGroup(placement: .trailingBar) {
+        ToolbarItemGroup(placement: .topBarTrailing) {
             bookmarkButton(detail)
             Menu {
                 actions(detail)

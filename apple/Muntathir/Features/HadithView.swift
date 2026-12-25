@@ -268,7 +268,7 @@ struct HadithView: View {
         }
         .readingBackground()
         .navigationTitle(navigationTitle)
-        .inlineNavigationTitle()
+        .navigationBarTitleDisplayMode(.inline)
         // Beside a split, the middle column searches, like Mail's message list; the library only picks.
         .modifier(HadithSearchField(enabled: !isLibrarySidebar, text: $searchText, presented: $searchPresented,
                                     scopes: request.collectionID == nil, group: groupScope))
@@ -299,7 +299,7 @@ struct HadithView: View {
         .toolbar {
             // The narration beside the list has the same picker in its own menu, and the library leaves it to the column it affects.
             if splitState?.detailHasReadingOptions != true, !isLibrarySidebar {
-                ToolbarItem(placement: .trailingBar) {
+                ToolbarItem(placement: .topBarTrailing) {
                     Menu { TranslationPicker() } label: {
                         Label("Reading options", systemImage: "textformat")
                     }

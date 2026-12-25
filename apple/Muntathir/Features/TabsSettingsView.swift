@@ -47,6 +47,6 @@ struct TabsSettingsView: View {
         }
         .environment(\.editMode, .constant(.active))
         .navigationTitle("Tabs")
-        .inlineNavigationTitle()
+        .navigationBarTitleDisplayMode(.inline)
     }
 }

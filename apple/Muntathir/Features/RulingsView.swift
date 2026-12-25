@@ -472,7 +472,7 @@ private struct RulingsDetailView: View {
             translationTarget = await MachineTranslation.supportedTarget(from: Locale.Language(identifier: language.id))
         }
         .toolbar {
-            ToolbarItemGroup(placement: .trailingBar) {
+            ToolbarItemGroup(placement: .topBarTrailing) {
                 Menu {
                     ReadingSizeMenu(isPresented: $textSizePresented)
                     ArabicDiacriticsToggle()
