@@ -1,5 +1,4 @@
 ---
-import { Font } from 'astro:assets'
 import '@/styles/global.css'
 import '@/styles/companion.css'
 import { paths, site, isPreview, appStore, type Locale } from '@/site'
@@ -79,8 +78,6 @@ const schema = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <Font cssVariable="--font-arabic" preload />
-    <Font cssVariable="--font-quran" preload />
     <title>{title}</title>
     <meta name="description" content={description} />
     {isPreview && <meta name="robots" content="noindex, nofollow" />}
@@ -123,9 +120,20 @@ const schema = {
           </div>
         </section>
       )}
-      <div class="wrap">
+      <div class:list={['wrap', { 'home-content': !tool }]}>
         {tool && (
           <div class="tool-intro">
+            <svg
+              class="mx-auto mb-3 h-7 w-32 text-gold"
+              viewBox="0 0 128 28"
+              fill="none"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M1 14h44m38 0h44" opacity=".45" />
+              <path d="M55 5h18v18H55ZM64 1 51 14 64 27 77 14 64 1" />
+              <circle cx="64" cy="14" r="3" fill="currentColor" />
+            </svg>
             {occasion && (
               <a href={home + 'calendar/'}>{ar ? 'التقويم الهجري' : 'Hijri calendar'}</a>
             )}

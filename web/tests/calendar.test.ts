@@ -281,6 +281,9 @@ test('calendar and occasions entry points expose the printable year and curated 
       const html = await Bun.file(`dist${prefix}/${route}/index.html`).text()
       expect(html.match(/<section id="month-/g)).toHaveLength(12)
       expect(html).toContain('data-print')
+      expect(html.match(/data-day="/g)?.length).toBeGreaterThan(0)
+      for (const event of events) expect(html).toContain('id="observance-' + event.id + '"')
+      if (!prefix) expect(html).toContain('٢ محرم')
       expect(html).toContain('type="search"')
       expect(html).toContain(`href="${prefix}/occasions/husayn-death/"`)
     }

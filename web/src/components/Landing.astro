@@ -1,6 +1,5 @@
 ---
 import Mast from "./Mast.astro";
-import { Font } from "astro:assets";
 import "@/styles/global.css";
 import { translations } from "@/i18n";
 import { appStore, site, paths, isPreview, type Locale } from "@/site";
@@ -32,8 +31,6 @@ const schema = {
 <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
   <head>
     <meta charset="UTF-8" />
-    <Font cssVariable="--font-arabic" preload />
-    <Font cssVariable="--font-quran" preload />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f7f5ee" />
     <title>{t.title}</title>

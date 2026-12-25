@@ -27,7 +27,8 @@ const symbols = {
   imsak: 'M18 3v6m-3-3h6M11 3a9 9 0 1 0 10 10A8 8 0 0 1 11 3Z',
   fajr: 'M2 17h20M5 21h14M6 17a6 6 0 1 1 12 0M12 7V2m-3 3 3-3 3 3',
   sunrise: 'M2 17h20M6 17a6 6 0 1 1 12 0M12 7V4M5 10 3 8m16 2 2-2',
-  dhuhr: 'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
+  dhuhr:
+    'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
   asr: 'M17 12a5 5 0 1 0-10 0M12 1v3M1 12h3m16 0h3M4 4l2 2M18 6l2-2M4 16h16M8 20h8',
   sunset: 'M2 17h20M6 17a6 6 0 1 1 12 0M12 2v5m-3-3 3 3 3-3M5 10 3 8m16 2 2-2',
   maghrib: 'M2 17h20M6 21h12M9 3a7 7 0 0 0 9 9A9 9 0 0 1 9 3Z',
@@ -120,8 +121,8 @@ const slots = Object.entries(names).filter(
   </dialog>
   <div data-result hidden>
     <div data-next hidden>
-      <p data-label></p>
-      <div data-countdown dir="ltr" role="timer"></div>
+      <p data-label id="next-prayer" aria-live="polite"></p>
+      <div data-countdown dir="ltr" role="timer" aria-labelledby="next-prayer"></div>
     </div>
     {!today && (
       <div class="controls">
@@ -161,11 +162,14 @@ const slots = Object.entries(names).filter(
             </svg>
             {name}
           </dt>
-          <dd dir="ltr"></dd>
+          <dd>
+            <span></span>
+            <small></small>
+          </dd>
         </div>
       ))}
     </dl>
-    {!today && <p data-zone dir="ltr"></p>}
+    {!today && <p data-zone></p>}
   </div>
 </section>
 <script>
@@ -181,7 +185,7 @@ const slots = Object.entries(names).filter(
     type Preferences,
   } from '@/lib/prayer'
   import { search_key } from '@shared/generated/core/index.js'
-  import type { Locale } from '@/site'
+  import { formatLocale, type Locale } from '@/site'
 
   const root = document.querySelector<HTMLElement>('.prayers')!
   const { mode, city, path } = root.dataset
@@ -202,7 +206,8 @@ const slots = Object.entries(names).filter(
   let selectedDate = ''
   let next: Moment | null = null
   let lastMinute = -1
-  const two = new Intl.NumberFormat(locale, { minimumIntegerDigits: 2, useGrouping: false })
+  const timeLocale = formatLocale(locale)
+  const two = new Intl.NumberFormat(timeLocale, { minimumIntegerDigits: 2, useGrouping: false })
 
   function update() {
     const selected = cities.find((c) => c.slug === prefs.city)
@@ -243,12 +248,15 @@ const slots = Object.entries(names).filter(
     get('[data-place]').textContent = prefs.gps ? (ar ? 'موقعي' : 'My location') : selected![locale]
     method.value = prefs.method
     if (date && date.value !== day) date.value = day
-    if (date) get('[data-zone]').textContent = timeZone
-    const clock = new Intl.DateTimeFormat(locale, {
+    if (date) {
+      get('[data-zone]').textContent = new Intl.DateTimeFormat(timeLocale, {
+        calendar:'gregory',timeZone:'UTC',dateStyle:'full',
+      }).format(new Date(day+'T00:00:00Z')) + ' · ' + timeZone
+    }
+    const clock = new Intl.DateTimeFormat(timeLocale, {
       timeZone,
-      hour: '2-digit',
-      minute: '2-digit',
-      hourCycle: 'h23',
+      calendar: 'gregory',
+      timeStyle: 'short',
     })
     get('[data-unavailable]').hidden = times.length > 0
     get('dl').hidden = !times.length
@@ -257,18 +265,31 @@ const slots = Object.entries(names).filter(
     for (const row of root.querySelectorAll<HTMLElement>('[data-slot]')) {
       const moment = times.find((t) => t.name === row.dataset.slot)
       row.hidden = !moment
-      row.toggleAttribute(
-        'data-active',
-        !!moment && moment.at === next?.at && moment.name === next?.name,
-      )
-      if (moment) row.querySelector('dd')!.textContent = clock.format(moment.at)
-      if (next && next.name === row.dataset.slot) {
-        const name = row.querySelector('dt')!.textContent!.trim()
-        const tomorrow = localDate(timeZone, next.at) !== today
-        get('[data-label]').textContent = ar
-          ? 'باقٍ على ' + name + (tomorrow ? ' غدًا' : '')
-          : (tomorrow ? 'Tomorrow’s ' : '') + name + ' in'
+      // Match the app's prayer cards by name, including tomorrow's Fajr after Isha.
+      const active = next?.name === row.dataset.slot ? next : null
+      row.toggleAttribute('data-active', !!active)
+      if (moment) {
+        const parts = clock.formatToParts(moment.at)
+        const period = parts.find((part) => part.type === 'dayPeriod')?.value
+        const time = parts
+          .filter((part) => part.type !== 'dayPeriod')
+          .map((part) => part.value)
+          .join('')
+          .trim()
+        row.querySelector('dd span')!.textContent = time
+        row.querySelector('dd small')!.textContent = period ? ' ' + period : ''
       }
+      const term = row.querySelector('dt')!
+      if (active) {
+        const name = term.textContent!.trim()
+        const tomorrow = localDate(timeZone, active.at) !== today
+        const label = ar
+          ? 'باقٍ على ' + name + (tomorrow ? ' غدًا (' + clock.format(active.at) + ')' : '')
+          : (tomorrow ? 'Tomorrow’s ' + name + ' (' + clock.format(active.at) + ')' : name) + ' in'
+        const heading = get('[data-label]')
+        if (heading.textContent !== label) heading.textContent = label
+        term.setAttribute('aria-describedby', 'next-prayer')
+      } else term.removeAttribute('aria-describedby')
     }
     countdown(now)
   }
@@ -366,16 +387,17 @@ const slots = Object.entries(names).filter(
 </script>
 <style>
   .prayers {
-    --line: color-mix(in srgb, currentColor 23%, transparent);
+    --line: #173e3324;
+    --accent: #075a48;
     text-align: center;
     margin: 2rem auto;
     max-width: 58rem;
     border: 1px solid #d8dfda;
-    background: #fffef9;
-    box-shadow: 0 10px 36px #1635440a;
+    background: #fffefa;
+    box-shadow: 0 10px 36px #103f300a;
     border-radius: 1.6rem;
     padding: 1.25rem;
-    color: #173944;
+    color: var(--color-emerald);
   }
   @media (scripting: enabled) {
     .prayers:has([data-controls][hidden]) {
@@ -413,8 +435,8 @@ const slots = Object.entries(names).filter(
     cursor: pointer;
     font: inherit;
     border: 1px solid var(--line);
-    font-size: 0.91rem;
-    padding: 0.55rem 1rem;
+    font-size: 1rem;
+    padding: 0.45rem 1rem;
     border-radius: 2rem;
     min-height: 44px;
   }
@@ -424,15 +446,27 @@ const slots = Object.entries(names).filter(
     align-items: center;
     justify-content: center;
   }
+  .controls > * {
+    background-color: #f1f4ef;
+    font-size: 0.94rem;
+    font-weight: 500;
+  }
+  .controls > select {
+    padding-inline-end: 0.35rem;
+    cursor: pointer;
+  }
   button:hover,
   select:hover {
-    border-color: currentColor;
+    border-color: var(--accent);
+  }
+  button:active {
+    background-color: #e1eee6;
   }
   [data-controls] {
     margin-bottom: 0.8rem;
   }
   [data-open] {
-    color: #12665e;
+    color: var(--accent);
     font-weight: 600;
   }
   [data-next] {
@@ -444,7 +478,10 @@ const slots = Object.entries(names).filter(
     margin: 0 auto 0.8rem;
   }
   [data-countdown] {
-    font: 400 clamp(1.6rem, 4vw, 2.25rem)/1.25 system-ui, sans-serif;
+    font-size: clamp(1.45rem, 4vw, 2rem);
+    line-height: 1.25;
+    font-weight: 550;
+    color: var(--accent);
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.03em;
   }
@@ -456,7 +493,7 @@ const slots = Object.entries(names).filter(
   dl {
     display: grid;
     grid-template-columns: repeat(9, 1fr);
-    border-top: 1px solid #1739441a;
+    border-top: 1px solid var(--line);
     padding-top: 0.8rem;
     margin: 1rem auto 0;
   }
@@ -472,19 +509,79 @@ const slots = Object.entries(names).filter(
   }
   dt svg {
     margin: 0 auto 0.3rem;
-    color: #497b7f;
+    color: #53756b;
   }
   dd {
     font-size: 1.15rem;
-    font-weight: 600;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  dd small {
+    font-size: 0.74em;
+    color: inherit;
+  }
+  @media (max-width: 38rem) {
+    [data-mode='today'] dd small:not(:empty) {
+      display: block;
+      line-height: 1.25;
+    }
   }
   [data-active] {
-    background: #154952;
-    color: white;
+    position: relative;
+    background: #def0e6;
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1px #1464472e;
+  }
+  [data-active]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 34%;
+    width: 32%;
+    height: 3px;
+    border-radius: 1rem;
+    background: #ad7823;
+  }
+  [data-active] dt,
+  [data-active] dd {
+    font-weight: 700;
   }
   [data-active] svg {
-    color: #ffe0a6;
+    color: inherit;
+    stroke-width: 2;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slot],
+    button,
+    select {
+      transition:
+        background-color 200ms,
+        color 200ms,
+        border-color 200ms,
+        box-shadow 200ms,
+        transform 150ms;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+    [data-active] svg {
+      animation: settle 360ms ease-out;
+    }
+    dialog[open] {
+      animation: settle 200ms ease-out;
+    }
+    @keyframes settle {
+      from {
+        opacity: 0;
+        transform: translateY(0.35rem);
+      }
+    }
+  }
+  @media (forced-colors: active) {
+    [data-active] {
+      outline: 2px solid Highlight;
+    }
   }
   [data-zone] {
     color: #55706e;

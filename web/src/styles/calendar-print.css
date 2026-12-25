@@ -1,0 +1,116 @@
+/* Print the same event nodes shown on screen, including rows hidden by search. */
+@page {
+  size: A4 portrait;
+  margin: 7mm;
+}
+@media print {
+  body {
+    background: white;
+    print-color-adjust: exact;
+  }
+  body > :not(main),
+  [data-calendar] > :not([data-months]),
+  [data-months] h2 > span,
+  [data-months] li[id] > :not(ul) {
+    display: none !important;
+  }
+  [data-calendar] {
+    padding: 0;
+    max-width: none;
+  }
+  [data-months] {
+    display: grid;
+    height: 281mm;
+    gap: 2mm;
+    grid-template: repeat(4, minmax(0, 1fr))/repeat(3, minmax(0, 1fr));
+    color: #203f35;
+  }
+  [data-months] section {
+    padding: 0;
+    border: 1px solid #a1b4a6;
+    border-radius: 2mm;
+  }
+  [data-months] h2 {
+    margin: 0;
+    justify-content: start;
+    font-weight: 650;
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+    background: #e8eee6;
+    border-radius: 2mm 2mm 0 0;
+    border-bottom: 0.7pt solid #b89958;
+    height: 6.6mm;
+    font-size: 10pt;
+    padding: 0 2mm;
+  }
+  [data-months] h2::after {
+    content: '';
+    width: 5mm;
+    height: 5mm;
+    background: url('/calendar/rosette.svg') center/contain no-repeat;
+    color: #b89958;
+    margin-inline-start: auto;
+  }
+  [data-months] h2 i {
+    display: grid;
+    place-items: center;
+    width: 5mm;
+    height: 5mm;
+    border-radius: 50%;
+    background: #20493c;
+    color: #fff1c9;
+    font:
+      bold 7.5pt Georgia,
+      serif;
+  }
+  [data-months] section > ul {
+    border: none;
+    overflow: visible;
+    padding: 1mm 1.5mm;
+    display: flex;
+    flex-direction: column;
+    height: calc(100% - 7mm);
+    font:
+      clamp(6pt, calc(11.7pt - 0.33pt * var(--events)), 8.6pt)/1.12 Arial,
+      sans-serif;
+  }
+  [data-months] section > ul:lang(ar) {
+    font-family: var(--font-arabic), sans-serif;
+  }
+  [data-months] li[id] {
+    padding: 0;
+    background: transparent;
+    border: none;
+    display: grid;
+    grid-template-columns: 1.45em 1fr;
+    gap: 1.1mm;
+    flex: 1 0 auto;
+    min-height: max-content;
+    max-height: 7mm;
+    align-content: center;
+  }
+  [data-months] li[id] + li[id] {
+    box-shadow: inset 0 0.15mm #203f3524;
+  }
+  [data-months] li[id] ul,
+  [data-months] li li {
+    margin: 0;
+    font: inherit;
+  }
+  [data-months] li[id]::before {
+    content: attr(data-day);
+    font-weight: 650;
+    align-self: start;
+    text-align: center;
+    border-radius: 0.6mm;
+    color: #705931;
+    background: #f5f3ec;
+  }
+  .birth {
+    color: #00743b;
+  }
+  .death {
+    color: #ba141b;
+  }
+}

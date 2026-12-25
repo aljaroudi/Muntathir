@@ -1,5 +1,5 @@
 import { calendarMonths, type CalendarEvent } from './calendar'
-import { paths, type Locale } from './site'
+import { formatLocale, paths, type Locale } from './site'
 import { occasionSlugs } from './lib/occasions'
 
 export const calendarCopy = {
@@ -64,8 +64,8 @@ export function renderCalendar(
   now = new Date()
 ) {
   const copy = calendarCopy[locale],
-    numbers = new Intl.NumberFormat(locale, { useGrouping: false })
-  const dates = new Intl.DateTimeFormat(locale, {
+    numbers = new Intl.NumberFormat(formatLocale(locale), { useGrouping: false })
+  const dates = new Intl.DateTimeFormat(formatLocale(locale), {
     calendar: 'gregory',
     weekday: 'short',
     year: 'numeric',
@@ -73,20 +73,20 @@ export function renderCalendar(
     day: 'numeric',
     timeZone: 'UTC',
   })
-  const relative = new Intl.RelativeTimeFormat(locale, { numeric: 'always' })
+  const relative = new Intl.RelativeTimeFormat(formatLocale(locale), { numeric: 'always' })
   return calendarMonths(events, start, confirmed, year, now)
     .map(month => {
       const name = escape(monthName(month.start, locale))
       const expected = month.expected
         ? `<span class="text-sm font-normal text-muted">${copy.expected}</span>`
         : ''
-      return `<section id="month-${month.month}" class="scroll-mt-28 py-6" aria-labelledby="month-title-${month.month}"><h2 id="month-title-${month.month}" class="mb-4 flex items-center justify-between gap-4 text-xl font-medium"><a href="#month-${month.month}" class="underline-offset-4 hover:underline">${name}</a>${expected}</h2>${
+      return `<section id="month-${month.month}" class="scroll-mt-28 py-6" style="--events:${month.days.reduce((sum, day) => sum + day.events.length, 0)}" aria-labelledby="month-title-${month.month}"><h2 id="month-title-${month.month}" class="mb-4 flex items-center justify-between gap-4 text-xl font-medium"><i class="hidden" aria-hidden="true">${String(month.month).padStart(2, '0')}</i><a href="#month-${month.month}" class="underline-offset-4 hover:underline">${name}</a>${expected}</h2>${
         month.days.length
           ? `<ul class="divide-y divide-emerald/10 overflow-hidden rounded-2xl border border-emerald/15">${month.days
               .map(day => {
                 const date = new Date(day.date * 86400000).toISOString().slice(0, 10)
                 const countdown = day.today ? copy.today : relative.format(day.distance, 'day')
-                return `<li id="event-${month.month}-${day.day}" ${day.next ? 'data-next-event' : ''} ${day.today ? 'aria-current="date"' : ''} class="scroll-mt-28 p-5 ${day.next ? 'bg-emerald/5' : ''}"><div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 text-sm text-muted"><span>${numbers.format(day.day)} ${name}</span><time datetime="${date}">${month.expected ? copy.expected + ': ' : ''}${escape(dates.format(new Date(day.date * 86400000)))}</time></div>${day.next ? `<p class="mt-3 text-sm font-semibold text-moss">${month.expected && !day.today ? copy.expected + ': ' : ''}${escape(countdown)}</p>` : ''}<ul class="mt-3 space-y-3 text-base leading-loose">${day.events.map(event => `<li><h3 id="observance-${event.id}" class="scroll-mt-28 font-normal"><a href="${occasionSlugs.includes(event.id) ? paths[locale] + `occasions/${event.id}/` : `#observance-${event.id}`}" class="underline-offset-4 hover:underline">${escape(event.title)}</a></h3></li>`).join('')}</ul></li>`
+                return `<li id="event-${month.month}-${day.day}" ${day.next ? 'data-next-event' : ''} ${day.today ? 'aria-current="date"' : ''} data-day="${day.day}" class="scroll-mt-28 p-5 ${day.next ? 'bg-emerald/5' : ''}"><div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 text-sm text-muted"><span>${numbers.format(day.day)} ${name}</span><time datetime="${date}">${month.expected ? copy.expected + ': ' : ''}${escape(dates.format(new Date(day.date * 86400000)))}</time></div>${day.next ? `<p class="mt-3 text-sm font-semibold text-moss">${month.expected && !day.today ? copy.expected + ': ' : ''}${escape(countdown)}</p>` : ''}<ul class="mt-3 space-y-3 text-base leading-loose">${day.events.map(event => `<li><h3 id="observance-${event.id}" class="scroll-mt-28 font-normal ${event.id.includes('-birth') ? 'birth' : event.id.includes('-death') ? 'death' : ''}"><a href="${occasionSlugs.includes(event.id) ? paths[locale] + `occasions/${event.id}/` : `#observance-${event.id}`}" class="underline-offset-4 hover:underline">${escape(event.title)}</a></h3></li>`).join('')}</ul></li>`
               })
               .join('')}</ul>`
           : `<p class="rounded-2xl border border-emerald/15 p-5 text-muted">${copy.empty}</p>`

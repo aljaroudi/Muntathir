@@ -1,4 +1,5 @@
 ---
+import { formatLocale } from '@/site'
 import events from '@shared/generated/events.json'
 import { validateEvents } from '@/calendar'
 import { calendarPath, calendarCopy, monthName } from '@/calendar-view'
@@ -17,9 +18,9 @@ const path = ar ? '/occasions/' : '/en/occasions/'
 const rows = validateEvents(events, locale).filter((event) => !slug || event.id === slug)
 const all = ar ? 'كل المناسبات' : 'All occasions'
 const months = Array.from({ length: 12 }, (_, i) => monthName(start(firstMonth + i), locale))
-const numbers = new Intl.NumberFormat(locale, { useGrouping: false })
+const numbers = new Intl.NumberFormat(formatLocale(locale), { useGrouping: false })
 const today = Math.floor(Date.now() / dayMs)
-const dates = new Intl.DateTimeFormat(locale, {
+const dates = new Intl.DateTimeFormat(formatLocale(locale), {
   calendar: 'gregory',
   dateStyle: 'long',
   timeZone: 'UTC',
@@ -36,7 +37,7 @@ const items = upcoming(rows, today, 3)
     </header>
   )}
   {slug && <h2 class="display">{ar ? 'المواعيد القادمة' : 'Upcoming dates'}</h2>}
-  <ul>
+  <ul class="overflow-hidden rounded-3xl border border-emerald/10 bg-white divide-y divide-emerald/10">
     {items.map((event) => {
       const { id, month, day, title, date, year } = event
       const name = months[month - 1]
@@ -44,19 +45,30 @@ const items = upcoming(rows, today, 3)
       const hijri = numbers.format(day) + ' ' + name
       return (
         <li>
-          <a href={link ? path + id + '/' : calendarPath(locale, year) + '#observance-' + id}>
-            <span>
+          <a
+            class="group flex items-center gap-3 px-4 py-4 sm:px-6 hover:bg-emerald/5"
+            href={link ? path + id + '/' : calendarPath(locale, year) + '#observance-' + id}
+          >
+            <span class="flex-1">
               <strong>
                 {slug ? hijri + ' ' + numbers.format(year) + ' ' + calendarCopy[locale].ah : title}
               </strong>
               {compact && <small>{hijri}</small>}
             </span>
             <time datetime={iso(date)}>
-              {isEstimate(year * 12 + month - 1, today)
-                ? calendarCopy[locale].expected + ' '
-                : ''}
+              {isEstimate(year * 12 + month - 1, today) ? calendarCopy[locale].expected + ' ' : ''}
               {dates.format(date * dayMs)}
             </time>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 12 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              class="h-4 w-3 text-emerald/40 rtl:rotate-180 motion-safe:transition-transform ltr:group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
+            >
+              <path d="m2 2 8 8-8 8" />
+            </svg>
           </a>
         </li>
       )
@@ -70,10 +82,7 @@ const items = upcoming(rows, today, 3)
   <script
     type="application/json"
     data-rows
-    set:html={JSON.stringify({ rows, months, slugs: occasionSlugs, path }).replace(
-      /</g,
-      '\\u003c',
-    )}
+    set:html={JSON.stringify({ rows, months, slugs: occasionSlugs, path }).replace(/</g, '\\u003c')}
   />
 </section>
 <style>
@@ -87,18 +96,18 @@ const items = upcoming(rows, today, 3)
     gap: 0.5rem;
     flex-wrap: wrap;
   }
-  h2 {
-    font-size: clamp(1.65rem, 3vw, 2.3rem);
-    font-weight: 500;
+  h2.display {
+    font-size: clamp(1.35rem, 3vw, 1.7rem);
+    font-weight: 600;
     letter-spacing: normal;
   }
   [data-compact] {
-    padding-top: 2.5rem;
+    padding-top: 1.2rem;
   }
   header a,
   .subscribe {
     color: #12675e;
-    text-decoration: underline;
+    font-weight: 550;
     text-underline-offset: 0.3rem;
     padding-block: 0.75rem;
     display: inline-block;
@@ -113,24 +122,28 @@ const items = upcoming(rows, today, 3)
     background: #a482460d;
   }
   ul {
-    margin-block: 1rem;
-    border-top: 1px solid #17394b29;
+    margin-block: 0.85rem;
   }
-  li {
-    border-bottom: 1px solid #17394b29;
+  time {
+    max-width: 38%;
+    text-align: end;
+    text-wrap: balance;
   }
-  li a {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.3rem 1rem;
-    flex-wrap: wrap;
-    padding: 1.15rem 0;
-    transition: color 0.2s;
+  @media (max-width: 480px) {
+    li a {
+      gap: 0.55rem;
+      padding: 0.95rem 0.8rem;
+    }
+    li a strong {
+      font-size: 0.96rem;
+    }
+    li time {
+      font-size: 0.8rem;
+    }
   }
   strong {
     font-size: 1.05rem;
-    font-weight: 500;
+    font-weight: 600;
   }
   small,
   time {
@@ -145,6 +158,7 @@ const items = upcoming(rows, today, 3)
   }
 </style>
 <script>
+  import { formatLocale } from '@/site'
   import { calendarPath, calendarCopy } from '@/calendar-view'
   import type { CalendarEvent } from '@/calendar'
   import type { Locale } from '@/site'
@@ -162,8 +176,8 @@ const items = upcoming(rows, today, 3)
     }: { rows: CalendarEvent[]; months: string[]; slugs: string[]; path: string } = JSON.parse(
       section.querySelector('[data-rows]')!.textContent!,
     )
-    const numbers = new Intl.NumberFormat(locale, { useGrouping: false })
-    const dates = new Intl.DateTimeFormat(locale, {
+    const numbers = new Intl.NumberFormat(formatLocale(locale), { useGrouping: false })
+    const dates = new Intl.DateTimeFormat(formatLocale(locale), {
       calendar: 'gregory',
       dateStyle: 'long',
       timeZone: 'UTC',

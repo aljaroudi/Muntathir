@@ -32,10 +32,10 @@ const links = [
       </a>
     ))}
   </nav>
-  <a lang="ar" hreflang="ar" hidden={ar} href={'/' + route}>
+  <a href={'/' + route} lang="ar" hreflang="ar" hidden={ar}>
     العربية
   </a>
-  <a lang="en" hreflang="en" hidden={!ar} href={'/en/' + route}>
+  <a href={'/en/' + route} lang="en" hreflang="en" hidden={!ar}>
     English
   </a>
   {route !== 'app/' && (

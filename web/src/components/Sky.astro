@@ -25,12 +25,13 @@
   <div class="orb"></div>
 </div>
 <script>
+  import { formatLocale } from '@/site'
   import { preferredDay } from '@/lib/preferredDay'
   import { toHijri, start, dayMs } from '@/lib/dates'
   import { monthName } from '@/calendar-view'
   const locale = document.documentElement.lang === 'ar' ? 'ar' : 'en'
-  const num = new Intl.NumberFormat(locale, { useGrouping: false })
-  const civil = new Intl.DateTimeFormat(locale, {
+  const num = new Intl.NumberFormat(formatLocale(locale), { useGrouping: false })
+  const civil = new Intl.DateTimeFormat(formatLocale(locale), {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
@@ -135,5 +136,10 @@
     box-shadow: inset 8px -4px #fff1ca;
     filter: drop-shadow(0 0 14px #fff3bf88);
     transform: translate(-50%, -50%) rotate(-15deg);
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .stars {animation: shimmer 7s ease-in-out infinite alternate}
+    @keyframes shimmer {from{opacity:.58} to{opacity:1}}
+    .orb {transition:left .75s ease,top .75s ease,transform .5s ease}
   }
 </style>

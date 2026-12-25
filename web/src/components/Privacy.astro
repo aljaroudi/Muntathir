@@ -1,6 +1,5 @@
 ---
 import Mast from "./Mast.astro";
-import { Font } from "astro:assets";
 import "@/styles/global.css";
 import { site, type Locale } from "@/site";
 interface Props { locale: Locale }
@@ -39,7 +38,6 @@ const telegram = arabic ? [
     <meta name="viewport" content="width=device-width" />
     <title>{title} · {arabic ? "منتظِر" : "Muntathir"}</title>
     <link rel="canonical" href={new URL(arabic ? "/privacy/" : "/en/privacy/", site)} />
-    <Font cssVariable="--font-arabic" preload />
   </head>
   <body class="bg-ivory text-emerald antialiased">
     <Mast locale={locale} route="privacy/" />
