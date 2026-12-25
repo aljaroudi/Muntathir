@@ -1,3 +1,4 @@
+import { volumePaths } from '@/lib/rulings'
 import { libraryPaths } from '@/lib/library'
 import { toolPaths } from '@/lib/routes'
 import { site, paths } from '@/site'
@@ -19,6 +20,9 @@ export function GET() {
     localized(paths.ar, paths.en) +
     [...toolPaths, ...libraryPaths, 'app']
       .map(path => localized('/' + path + '/', '/en/' + path + '/'))
+      .join('') +
+    volumePaths
+      .map(path => `<url><loc>${absolute('/rulings/' + path + '/')}</loc></url>`)
       .join('') +
     calendarYears
       .map(year => localized(calendarPath('ar', year), calendarPath('en', year)))

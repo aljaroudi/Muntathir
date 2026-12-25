@@ -65,8 +65,12 @@ const description = `${title}. ${t.description}`;
         {ar ? "طباعة التقويم" : "Print calendar"}
       </button>
       <nav aria-label={t.controls} class="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 bg-ivory border-y border-emerald/15 py-4">
-        <label class="flex flex-wrap items-center gap-3 text-sm">{t.year}
-          <select data-year-select disabled class="min-h-11 max-w-full rounded-lg border border-emerald/20 bg-ivory px-3 font-semibold">
+        <div class="year-picker">
+          <button type="button" data-step="-1" aria-label={ar?"السنة السابقة":"Previous year"}>‹</button>
+          <label><span class="sr-only">{t.year}</span>
+          <span data-year-label>{yearLabel}</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <select data-year-select disabled >
             {calendarYears.map(value => {
               const numbers = new Intl.NumberFormat(formatLocale(locale), { useGrouping: false });
               const gregorian = new Intl.DateTimeFormat(formatLocale(locale), { calendar: "gregory", year: "numeric", timeZone: "UTC" });
@@ -75,7 +79,9 @@ const description = `${title}. ${t.description}`;
               return <option value={value} selected={value === year}>{numbers.format(value)} {t.ah} · {"\u2066"}{first}–{last}{"\u2069"}</option>;
             })}
           </select>
-        </label>
+          </label>
+          <button type="button" data-step="1" aria-label={ar?"السنة التالية":"Next year"}>›</button>
+        </div>
         <p data-year aria-live="polite" aria-atomic="true" class="sr-only">{new Intl.NumberFormat(formatLocale(locale), { useGrouping: false }).format(year)} {t.ah}</p>
         <button type="button" data-today disabled class="calendar-button">{t.today}</button>
         <input type="search" hidden class="screen-only" aria-label={ar ? "ابحث باسم المناسبة أو الشهر" : "Search by occasion or month"} placeholder={ar ? "ابحث عن مناسبة أو شهر" : "Search occasions or months"} />
@@ -141,6 +147,13 @@ const description = `${title}. ${t.description}`;
       border-radius:.75rem;
       padding-inline:1rem;
     }
+    .year-picker {display:flex;align-items:center;background:white;border:1px solid #103c4426;border-radius:1rem;box-shadow:0 2px 5px #103c4408}
+    .year-picker label {display:flex;position:relative;gap:.55rem;align-items:center;justify-content:center;flex:1;min-width:6rem;height:44px;font-weight:650}
+    .year-picker select {position:absolute;inset:0;width:100%;opacity:0}
+    .year-picker label:focus-within {outline:2px solid var(--color-gold);border-radius:.5rem}
+    .year-picker button {width:44px;height:44px;font:1.6rem/1 system-ui;color:var(--color-moss);border-radius:1rem}
+    .year-picker button:disabled {opacity:.3}
+    .year-picker button:enabled:hover {background:#e4f1ed}
     .calendar-button {font-weight:550;background:#fff}
     [data-print]:not([hidden]) {background:#075a48;color:white}
     .month-index {
@@ -157,8 +170,8 @@ const description = `${title}. ${t.description}`;
       .month-index { font-size: .8rem; }
       main > a, [data-print] { font-size: .84rem; }
       [data-print]:not([hidden]) { margin-inline-start: .5rem; padding-inline:.5rem; }
-      label { flex: 1; }
-      label select { flex: 1; min-width: 0; padding-inline: .25rem; }
+      .year-picker { flex: 1; }
+
       main:has(input:not(:placeholder-shown)) .month-index { display:none; }
     }
     @media (min-width: 68rem) {
@@ -246,9 +259,15 @@ const description = `${title}. ${t.description}`;
       root!.querySelector("[data-title]")!.textContent = calendarCopy[locale].title + " — " + root!.querySelector("[data-year]")!.textContent;
       observeMonths();
       yearSelect.value = String(year);
+      root!.querySelector("[data-year-label]")!.textContent=root!.querySelector("[data-year]")!.textContent;
       filter();
       yearSelect.disabled = false;
       today.disabled = false;
+    }
+    for(const button of root.querySelectorAll<HTMLButtonElement>("[data-step]")){
+      const target=year+Number(button.dataset.step)
+      button.disabled=!Array.from(yearSelect.options).some(option=>Number(option.value)===target)
+      button.addEventListener("click",()=>window.location.assign(calendarPath(locale,target)))
     }
     yearSelect.addEventListener("change", () => {
       window.location.assign(calendarPath(locale, Number(yearSelect.value)));

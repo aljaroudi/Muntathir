@@ -1,7 +1,8 @@
 ---
 import '@/styles/global.css'
+import { authorities } from '@/lib/rulings'
 import Mast from './Mast.astro'
-import { sermons, topics, passages } from '@/lib/library'
+import { sermons, topics, passages, translationsFor } from '@/lib/library'
 import { paths, site, isPreview, formatLocale, type Locale } from '@/site'
 import { translations } from '@/i18n'
 interface Props {
@@ -29,14 +30,23 @@ const items = book
 const index = items.findIndex((i) => i.id === slug)
 const title = items[index]?.title ?? name
 const sermon = book ? sermons[index] : undefined
+const editions = sermon
+  ? Map.groupBy(translationsFor(sermon.id), (row) => row.id)
+  : new Map<string, ReturnType<typeof translationsFor>>()
+const languages = new Intl.DisplayNames([locale], { type: 'language' })
 const topic = topics.find(([id]) => id === slug)?.[1][locale]
-const description = book
-  ? ar
-    ? 'خطبة الزهراء عليها السلام وخطب أمير المؤمنين عليه السلام من نهج البلاغة'
-    : 'The Sermon of Fadak and Imam Ali’s sermons from Nahj al-Balagha, with English translations.'
-  : ar
-    ? 'استفتاءات مختارة من موقع السيد علي السيستاني'
-    : 'Selected questions and answers from the office of Sayyid Ali al-Sistani.'
+const description =
+  !book && !topic
+    ? ar
+      ? 'تصفّح الأحكام والاستفتاءات حسب المرجع واللغة.'
+      : 'Browse rulings by religious authority and source language.'
+    : book
+      ? ar
+        ? 'خطبة الزهراء عليها السلام وخطب أمير المؤمنين عليه السلام من نهج البلاغة'
+        : 'The Sermon of Fadak and Imam Ali’s sermons from Nahj al-Balagha, with English translations.'
+      : ar
+        ? 'استفتاءات مختارة من موقع السيد علي السيستاني'
+        : 'Selected questions and answers from the office of Sayyid Ali al-Sistani.'
 const groups = book
   ? Array.from({ length: 10 }, (_, i) => items.slice(i * 25 + 1, i * 25 + 26))
   : []
@@ -71,12 +81,56 @@ const groups = book
             <p lang="ar" dir="rtl">
               {sermon.source}
             </p>
-            {!ar && <p>Translation · {sermon.credit}</p>}
+            <label class="edition" hidden>
+              {ar ? 'الترجمة' : 'Translation'}
+              <select data-edition>
+                <option value="">{ar ? 'العربية فقط' : 'Arabic only'}</option>
+                {Array.from(editions, ([id, rows]) => {
+                  const e = rows[0]!
+                  return (
+                    <option value={id} selected={!ar && id === sermon.edition}>
+                      {languages.of(e.language)} ·{' '}
+                      {e.credit ||
+                        (e.kind === 'literal'
+                          ? ar
+                            ? 'حرفية'
+                            : 'Literal'
+                          : ar
+                            ? 'مبسطة'
+                            : 'Simplified')}
+                    </option>
+                  )
+                })}
+              </select>
+            </label>
+            {!ar && <noscript>Translation · {sermon.credit}</noscript>}
           </>
         ) : (
           <p>{description}</p>
         )}
       </header>
+      {!book && !slug && (
+        <>
+          {Array.from(authorities.values(), (list) => (
+            <details>
+              <summary>{ar ? list[0]!.name_ar : list[0]!.name_en}</summary>
+              {list.map((v) => (
+                <a class="row" href={'/rulings/' + v.key + '/'}>
+                  <bdi lang={v.lang}>{v.name}</bdi>
+                  <small>
+                    {number.format(v.pages.length)} {ar ? 'صفحة' : 'pages'}
+                  </small>
+                </a>
+              ))}
+            </details>
+          ))}
+          <h2>
+            {ar
+              ? 'مختارات من استفتاءات السيد السيستاني'
+              : 'Selected topics from Sayyid al-Sistani'}
+          </h2>
+        </>
+      )}
       {!slug &&
         (book ? (
           <>
@@ -125,7 +179,21 @@ const groups = book
               <p lang="ar" dir="rtl">
                 {part.ar}
               </p>
-              {!ar && <p>{part.en || 'Arabic only'}</p>}
+              {Array.from(editions, ([id, rows]) => {
+                const row = rows.find((r) => r.segment === part.id)
+                return (
+                  row && (
+                    <p
+                      data-translation={id}
+                      lang={row.language}
+                      dir="auto"
+                      hidden={ar || id !== sermon.edition}
+                    >
+                      {row.text}
+                    </p>
+                  )
+                )
+              })}
             </section>
           ))}
         </article>
@@ -155,7 +223,36 @@ const groups = book
     </main>
   </body>
 </html>
+<script>
+  const select = document.querySelector<HTMLSelectElement>('[data-edition]')
+  if (select) {
+    const update = () => {
+      for (const p of document.querySelectorAll<HTMLElement>(
+        '[data-translation]',
+      ))
+        p.hidden = p.dataset.translation !== select.value
+    }
+    select.parentElement!.hidden = false
+    select.addEventListener('change', update)
+    update()
+  }
+</script>
 <style>
+  .edition:not([hidden]) {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    font-weight: 600;
+  }
+  .edition select {
+    background: white;
+    padding: 0.75rem;
+    border: 1px solid #103c4426;
+    border-radius: 0.8rem;
+    min-width: 0;
+    width: 100%;
+  }
+
   main {
     max-width: 45rem;
     margin: auto;

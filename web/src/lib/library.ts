@@ -8,9 +8,8 @@ export const sermons = db
   .all() as { id: string; title: string; source: string; credit: string; edition: string }[]
 export function passages(sermon: (typeof sermons)[number]) {
   return db
-    .prepare(`SELECT s.text AS ar,t.text AS en FROM segment s LEFT JOIN translation t
- ON t.segment=s.id AND t.sermon=s.sermon AND t.edition=? WHERE s.sermon=? ORDER BY s.position`)
-    .all(sermon.edition, sermon.id) as { ar: string; en: string | null }[]
+    .prepare('SELECT id,text AS ar FROM segment WHERE sermon=? ORDER BY position')
+    .all(sermon.id) as { id: string; ar: string }[]
 }
 export const topics = Object.entries(rulings)
 export const libraryPaths = [
@@ -19,3 +18,18 @@ export const libraryPaths = [
   ...sermons.map(s => 'sermons/' + s.id),
   ...topics.map(([id]) => 'rulings/' + id),
 ]
+
+export function translationsFor(id: string) {
+  return db
+    .prepare(`SELECT e.id,e.language,e.kind,e.credit,t.segment,t.text
+ FROM edition e JOIN translation t ON e.sermon=t.sermon AND e.id=t.edition
+ WHERE e.sermon=? ORDER BY e.position`)
+    .all(id) as {
+    id: string
+    language: string
+    kind: string
+    credit: string | null
+    segment: string
+    text: string
+  }[]
+}
