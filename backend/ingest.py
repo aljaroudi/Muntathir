@@ -4,14 +4,15 @@ import argparse
 from decimal import Decimal
 import hashlib
 import fcntl
+from itertools import islice
 import json
 import math
 import os
 from pathlib import Path
 import re
 import sqlite3
+import subprocess
 import time
-import unicodedata
 import urllib.error
 import urllib.request
 import uuid
@@ -31,9 +32,17 @@ def digest(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
 
-def normalize(text):
-    text = "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.category(c).startswith("M"))
-    return re.sub("[\u0640\u06d6-\u06ed]", "", text).translate(str.maketrans("أإآٱى", "ااااي")).lower()
+def search_keys(texts):
+    """Normalize bounded batches through the same Rust code as the serving API."""
+    texts = iter(texts)
+    while batch := list(islice(texts, 4096)):
+        output = subprocess.check_output(
+            ["bun", ROOT / "backend/api/search_keys.ts"], input=json.dumps(batch, ensure_ascii=False).encode()
+        )
+        keys = json.loads(output)
+        if len(keys) != len(batch):
+            raise ValueError("Incomplete search key batch")
+        yield from keys
 
 
 def clean(text):
@@ -214,8 +223,11 @@ def prepare(args):
                 if len(embedding_input.encode()) > 8000:
                     raise ValueError(f"Passage {item['id']} exceeds the conservative token budget; split it before embedding")
                 passages.append({"id": identity(text_id, ordinal), "text_id": text_id, "ordinal": ordinal,
-                                 "start_offset": start, "end_offset": end, "text": value, "search_text": normalize(clean(value)),
+                                 "start_offset": start, "end_offset": end, "text": value, "search_text": clean(value),
                                  "input": embedding_input, "input_hash": digest(PROFILE + ":" + embedding_input)})
+    keys = search_keys(p["search_text"] for p in passages)
+    for passage, key in zip(passages, keys, strict=True):
+        passage["search_text"] = key
     # UTF-8 byte length is a conservative token estimate, not a tokenizer assertion.
     token_upper_bound = sum(len(p["input"].encode()) for p in passages)
     manifest = {"revision": revision, "profile": PROFILE, "sources": list(sources.values()), "items": items,

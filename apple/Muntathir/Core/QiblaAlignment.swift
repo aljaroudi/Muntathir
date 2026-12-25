@@ -17,10 +17,8 @@ struct QiblaAlignment: Equatable {
     let error: Double
 
     init?(bearing: Double, heading: Double) {
-        guard bearing.isFinite, heading.isFinite,
-              (0 ..< 360).contains(bearing), (0 ..< 360).contains(heading)
-        else { return nil }
-        error = (bearing - heading + 540).truncatingRemainder(dividingBy: 360) - 180
+        guard let delta = headingError(bearing: bearing, heading: heading) else { return nil }
+        error = delta
     }
 
     func isAligned(previously: Bool) -> Bool {

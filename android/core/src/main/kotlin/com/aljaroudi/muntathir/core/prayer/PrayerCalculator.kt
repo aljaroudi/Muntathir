@@ -1,18 +1,13 @@
 package com.aljaroudi.muntathir.core.prayer
 
-import com.aljaroudi.muntathir.core.calendar.UmmAlQura
 import com.aljaroudi.muntathir.core.location.SavedLocation
-import com.aljaroudi.muntathir.core.prayer.adhan.CalculationMethod
-import com.aljaroudi.muntathir.core.prayer.adhan.Coordinates
-import com.aljaroudi.muntathir.core.prayer.adhan.HighLatitudeRule
-import com.aljaroudi.muntathir.core.prayer.adhan.Madhab
-import com.aljaroudi.muntathir.core.prayer.adhan.PrayerTimes
-import com.aljaroudi.muntathir.core.prayer.adhan.Qibla
-import com.aljaroudi.muntathir.core.roundedAwayFromZero
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import uniffi.muntathir_core.CalculationMethod
+import uniffi.muntathir_core.prayerTimes
 import java.time.Instant
 import java.time.LocalDate
+import uniffi.muntathir_core.qibla as coreBearing
 
 /** Titles are app resources. */
 @Serializable
@@ -93,65 +88,37 @@ object PrayerCalculator {
     ): List<PrayerMoment> {
         // Display metadata must not suppress astronomical calculations for a valid coordinate.
         if (!location.hasValidCoordinates) return emptyList()
-        val coordinates = Coordinates(location.latitude, location.longitude)
-        val preset = if (method == PrayerMethod.Tehran) CalculationMethod.Tehran else CalculationMethod.Other
-        var parameters =
+        val calculation =
             when (method) {
-                PrayerMethod.Tehran -> {
-                    preset.params
-                }
-
-                PrayerMethod.UmmAlQura -> {
-                    CalculationMethod.UmmAlQura.params
-                }
-
-                // PrayTimes Jafari/Qum convention: https://praytimes.org/docs/methods
-                PrayerMethod.Jafari -> {
-                    CalculationMethod.Other.params.copy(
-                        fajrAngle = 16.0,
-                        maghribAngle = 4.0,
-                        ishaAngle = 14.0,
-                    )
-                }
-            }.copy(madhab = Madhab.Shafi, highLatitudeRule = HighLatitudeRule.recommended(coordinates))
-        // Use the independent calculated calendar for the preset's Ramadan interval.
-        if (method == PrayerMethod.UmmAlQura && UmmAlQura.month(date).month == 9) {
-            parameters = parameters.copy(ishaInterval = parameters.ishaInterval + 30)
-        }
-        val times = PrayerTimes.calculate(coordinates, date, parameters) ?: return emptyList()
-        // A neutral preset avoids method-specific Maghrib offsets when obtaining sunset.
-        val solarParameters =
-            CalculationMethod.Other.params.copy(
-                fajrAngle = parameters.fajrAngle,
-                ishaAngle = 18.0,
-                highLatitudeRule = parameters.highLatitudeRule,
+                PrayerMethod.Jafari -> CalculationMethod.JAFARI
+                PrayerMethod.Tehran -> CalculationMethod.TEHRAN
+                PrayerMethod.UmmAlQura -> CalculationMethod.UMM_AL_QURA
+            }
+        val s =
+            prayerTimes(
+                Math.toIntExact(date.toEpochDay()),
+                location.latitude,
+                location.longitude,
+                calculation,
+                imsakMinutes,
             )
-        val solar = PrayerTimes.calculate(coordinates, date, solarParameters) ?: return emptyList()
-        if (method == PrayerMethod.Tehran || method == PrayerMethod.Jafari) {
-            // Adhan silently falls back to sunset when the Maghrib angle is unreachable; treat that as failure.
-            val sunset =
-                PrayerTimes.calculate(coordinates, date, parameters.copy(maghribAngle = null)) ?: return emptyList()
-            if (times.maghrib <= sunset.maghrib) return emptyList()
+                ?: return emptyList()
+
+        fun moment(
+            name: PrayerName,
+            seconds: Double,
+        ) = PrayerMoment(name, Instant.ofEpochSecond(seconds.toLong()))
+        return buildList {
+            add(moment(PrayerName.Imsak, s.imsak))
+            add(moment(PrayerName.Fajr, s.fajr))
+            add(moment(PrayerName.Sunrise, s.sunrise))
+            add(moment(PrayerName.Dhuhr, s.dhuhr))
+            add(moment(PrayerName.Asr, s.asr))
+            add(moment(PrayerName.Sunset, s.sunset))
+            add(moment(PrayerName.Maghrib, s.maghrib))
+            add(moment(PrayerName.Isha, s.isha))
+            s.midnight?.let { add(moment(PrayerName.Midnight, it)) }
         }
-        val imsak = imsakMinutes.coerceIn(0, 120).toLong()
-        val result =
-            mutableListOf(
-                PrayerMoment(PrayerName.Imsak, times.fajr.minusSeconds(imsak * 60)),
-                PrayerMoment(PrayerName.Fajr, times.fajr),
-                PrayerMoment(PrayerName.Sunrise, times.sunrise),
-                PrayerMoment(PrayerName.Dhuhr, times.dhuhr),
-                PrayerMoment(PrayerName.Asr, times.asr),
-                PrayerMoment(PrayerName.Sunset, solar.maghrib),
-                PrayerMoment(PrayerName.Maghrib, times.maghrib),
-                PrayerMoment(PrayerName.Isha, times.isha),
-            )
-        PrayerTimes.calculate(coordinates, date.plusDays(1), parameters)?.let { next ->
-            val sunset = solar.maghrib.epochSecond.toDouble()
-            val midpoint = sunset + (next.fajr.epochSecond - sunset) / 2
-            val minute = (midpoint / 60).roundedAwayFromZero().toLong()
-            result += PrayerMoment(PrayerName.Midnight, Instant.ofEpochSecond(minute * 60))
-        }
-        return result
     }
 
     /** Times for the civil day containing [instant] at the location. */
@@ -163,5 +130,5 @@ object PrayerCalculator {
     ) = times(instant.atZone(location.zone).toLocalDate(), location, method, imsakMinutes)
 
     /** Great-circle bearing to the Kaaba, in degrees from true north. */
-    fun qibla(location: SavedLocation): Double = Qibla.direction(Coordinates(location.latitude, location.longitude))
+    fun qibla(location: SavedLocation): Double = coreBearing(location.latitude, location.longitude) ?: Double.NaN
 }

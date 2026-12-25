@@ -96,23 +96,18 @@ enum PrayerProgress {
         let zone = location?.timeZone ?? fallbackTimeZone
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = zone
+        let window = prayerWindow(prayer: prayer.rawValue)
         var day = date
         var moments: [PrayerMoment] = []
         if let location, location.isValid {
             moments = calculate(day, location, method)
-            if [.maghrib, .isha].contains(prayer), let fajr = moments.first(where: { $0.name == .fajr })?.date, date < fajr {
+            if window.evening, let fajr = moments.first(where: { $0.name == .fajr })?.date, date < fajr {
                 day = calendar.date(byAdding: .day, value: -1, to: day)!
                 moments = calculate(day, location, method)
             }
         }
-        let end: PrayerName = prayer == .fajr ? .sunrise : ([.dhuhr, .asr].contains(prayer) ? .sunset : .midnight)
-        let start: PrayerName = switch prayer {
-        case .asr: .dhuhr
-        case .isha: .maghrib
-        default: prayer
-        }
-        let athan = moments.first { $0.name == start }?.date
-        let deadline = moments.first { $0.name == end }?.date
+        let athan = moments.first { $0.name.rawValue == window.start }?.date
+        let deadline = moments.first { $0.name.rawValue == window.end }?.date
         let timing: PrayerTiming = if prayer.isPrayer, let athan, let deadline, deadline > athan {
             date >= athan && date < deadline ? .onTime : .outsideTime
         } else {

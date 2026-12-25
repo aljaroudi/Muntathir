@@ -81,30 +81,19 @@ object PrayerProgress {
         },
     ): PrayerCompletion {
         val zone = location?.takeIf { it.hasValidZone }?.zone ?: fallbackZone
+        val window = uniffi.muntathir_core.prayerWindow(prayer.id)
         var day = instant.atZone(zone).toLocalDate()
         var moments = emptyList<PrayerMoment>()
         if (location != null && location.isValid) {
             moments = calculate(day, location, method)
             val fajr = moments.firstOrNull { it.name == PrayerName.Fajr }?.time
-            if ((prayer == PrayerName.Maghrib || prayer == PrayerName.Isha) && fajr != null && instant < fajr) {
+            if (window.evening && fajr != null && instant < fajr) {
                 day = day.minusDays(1)
                 moments = calculate(day, location, method)
             }
         }
-        val end =
-            when (prayer) {
-                PrayerName.Fajr -> PrayerName.Sunrise
-                PrayerName.Dhuhr, PrayerName.Asr -> PrayerName.Sunset
-                else -> PrayerName.Midnight
-            }
-        val start =
-            when (prayer) {
-                PrayerName.Asr -> PrayerName.Dhuhr
-                PrayerName.Isha -> PrayerName.Maghrib
-                else -> prayer
-            }
-        val athan = moments.firstOrNull { it.name == start }?.time
-        val deadline = moments.firstOrNull { it.name == end }?.time
+        val athan = moments.firstOrNull { it.name.id == window.start }?.time
+        val deadline = moments.firstOrNull { it.name.id == window.end }?.time
         val timing =
             if (prayer.isPrayer && athan != null && deadline != null && deadline > athan) {
                 if (instant >= athan && instant < deadline) PrayerTiming.OnTime else PrayerTiming.OutsideTime

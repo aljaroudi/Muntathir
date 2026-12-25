@@ -1,11 +1,12 @@
 package com.aljaroudi.muntathir.core.calendar
 
 import com.aljaroudi.muntathir.core.calendar.CalendarException.Kind
+import uniffi.muntathir_core.CorrectionStatus
+import uniffi.muntathir_core.validateCorrections
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
-import kotlin.math.abs
 
 /**
  * Hijri calendar on the Umm al-Qura baseline with confirmed and manual month starts.
@@ -17,7 +18,8 @@ class CalendarEngine(
     confirmed: List<MonthCorrection> = emptyList(),
 ) {
     val corrections: Map<HijriMonth, MonthCorrection>
-    private val anchors: List<HijriMonth>
+    private val indices: List<Int>
+    private val starts: List<Int>
 
     init {
         val rows = mutableMapOf<HijriMonth, MonthCorrection>()
@@ -36,19 +38,23 @@ class CalendarEngine(
             }
         }
         corrections = rows
-        anchors = rows.keys.sorted()
-        for ((left, right) in anchors.zipWithNext()) {
-            val days = distance(anchorStart(left), anchorStart(right))
-            val months = right.index - left.index
-            if (days !in 29 * months..30 * months) throw CalendarException(Kind.ConflictingMonths)
-        }
-        // Limit corrections to nearby baseline starts, preventing mislabeled years or unbounded searches.
-        for (month in anchors) {
-            if (abs(distance(baselineStart(month), anchorStart(month))) > 7) throw CalendarException(Kind.InvalidDate)
+        val anchors = rows.keys.sorted()
+        indices = anchors.map { it.index }
+        starts =
+            anchors.map {
+                rows
+                    .getValue(it)
+                    .start
+                    .toLocalDate()!!
+                    .toEpochDay()
+                    .toInt()
+            }
+        when (validateCorrections(indices, starts)) {
+            CorrectionStatus.VALID -> Unit
+            CorrectionStatus.INVALID_DATE -> throw CalendarException(Kind.InvalidDate)
+            CorrectionStatus.CONFLICTING_MONTHS -> throw CalendarException(Kind.ConflictingMonths)
         }
     }
-
-    private fun anchorStart(month: HijriMonth): LocalDate = corrections.getValue(month).start.toLocalDate()!!
 
     fun distance(
         from: LocalDate,
@@ -64,38 +70,9 @@ class CalendarEngine(
     fun baselineLength(month: HijriMonth): Int = UmmAlQura.length(month)
 
     fun start(month: HijriMonth): LocalDate {
-        corrections[month]?.let { return it.start.toLocalDate()!! }
-        val previous = anchors.lastOrNull { it < month } ?: return startBeforeFirstAnchor(month)
-        var cursor = previous
-        var date = anchorStart(previous)
-        val next = anchors.firstOrNull { it > previous }
-        while (cursor < month) {
-            var length = baselineLength(cursor)
-            if (next != null && cursor < next) {
-                val remaining = next.index - cursor.index - 1
-                val days = distance(date, anchorStart(next))
-                length = minOf(maxOf(length, days - 30 * remaining), days - 29 * remaining)
-            } else {
-                val gap = distance(date, baselineStart(cursor.advanced(1)))
-                if (gap in 29..30) length = gap
-            }
-            date = date.plusDays(length.toLong())
-            cursor = cursor.advanced(1)
-        }
-        return date
-    }
-
-    /** Walks back from the first later anchor, preferring baseline starts that keep 29–30 day months. */
-    private fun startBeforeFirstAnchor(month: HijriMonth): LocalDate {
-        val next = anchors.firstOrNull { it > month } ?: return baselineStart(month)
-        var cursor = next
-        var end = anchorStart(next)
-        while (cursor > month) {
-            cursor = cursor.advanced(-1)
-            val candidate = baselineStart(cursor)
-            end = if (distance(candidate, end) in 29..30) candidate else end.minusDays(baselineLength(cursor).toLong())
-        }
-        return end
+        if (indices.isEmpty()) return baselineStart(month)
+        val day = uniffi.muntathir_core.correctedStart(month.index, indices, starts) ?: return baselineStart(month)
+        return LocalDate.ofEpochDay(day.toLong())
     }
 
     fun resolve(date: LocalDate): ResolvedDay {

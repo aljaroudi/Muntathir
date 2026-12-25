@@ -9,7 +9,7 @@ apple-format:
     swiftformat apple --swift-version 6
 
 # Build the Apple app and embedded extensions for Simulator
-apple-build:
+apple-build: core-apple
     xcodebuild -project apple/Muntathir.xcodeproj -scheme Muntathir -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 
 # Validate and package already-built DBs as Apple Background Asset Packs (rebuild data first with `just data-build --assets-only`)
@@ -27,7 +27,7 @@ apple-localizations:
     python3 apple/scripts/check_localizations.py
 
 [doc("Run Apple unit tests after localizations; set TEST_DESTINATION to override simulator")]
-apple-test: apple-localizations
+apple-test: apple-localizations core-apple
     #!/usr/bin/env sh
     set -eu
     destination="${TEST_DESTINATION:-}"
@@ -225,3 +225,16 @@ changelog:
 # Open the local poem and footnote editor
 literature-editor:
     cd tools/literature-editor && bun install --frozen-lockfile && bun start
+
+# Test the Rust domain library and generated Swift, Kotlin and WASM bindings on macOS.
+core-check:
+    JAVA_HOME="${JAVA_HOME:-/Applications/Android Studio.app/Contents/jbr/Contents/Home}" bash shared/rust/check.sh
+
+# Build mobile artifacts after checking the host bindings.
+core-package: core-check
+    bash shared/rust/apple.sh
+    bash shared/rust/android.sh
+
+core-apple:
+    bash shared/rust/generate.sh
+    bash shared/rust/apple.sh

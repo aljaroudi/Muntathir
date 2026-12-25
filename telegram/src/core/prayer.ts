@@ -1,15 +1,6 @@
-import {
-  CalculationMethod,
-  Coordinates,
-  HighLatitudeRule,
-  Madhab,
-  PolarCircleResolution,
-  PrayerTimes,
-  type CalculationParameters,
-} from 'adhan'
-import { baseline, civil, hijri, type Day } from './day.ts'
+import { prayer_times } from '../../../shared/generated/core/index.js'
+import type { Day } from './day.ts'
 
-// Mirrors PrayerCalculator.swift / PrayerCalculator.kt; test/prayer-vectors.csv pins parity.
 export const METHODS = ['tehran', 'jafari', 'ummAlQura'] as const
 export type Method = (typeof METHODS)[number]
 export const DEFAULT_METHOD: Method = 'tehran'
@@ -30,9 +21,6 @@ export const PRAYERS: readonly TimeName[] = ['fajr', 'dhuhr', 'asr', 'maghrib', 
 export type Moment = { name: TimeName; at: number }
 export type Place = { latitude: number; longitude: number }
 
-const IMSAK_MINUTES = 10
-const MINUTE = 60_000
-
 export function validPlace({ latitude, longitude }: Place): boolean {
   return (
     Number.isFinite(latitude) &&
@@ -42,76 +30,11 @@ export function validPlace({ latitude, longitude }: Place): boolean {
   )
 }
 
-function parameters(method: Method, place: Coordinates, value: Day): CalculationParameters {
-  const result =
-    method === 'tehran'
-      ? CalculationMethod.Tehran()
-      : method === 'jafari'
-        ? CalculationMethod.Other()
-        : CalculationMethod.UmmAlQura()
-  if (method === 'jafari') {
-    result.fajrAngle = 16
-    result.maghribAngle = 4
-    result.ishaAngle = 14
-  }
-  result.madhab = Madhab.Shafi
-  // adhan-js always defaults to middle of the night; the apps use the recommended rule.
-  result.highLatitudeRule = HighLatitudeRule.recommended(place)
-  result.polarCircleResolution = PolarCircleResolution.Unresolved
-  // The preset's Ramadan interval follows the calculated calendar, not sighting corrections.
-  if (method === 'ummAlQura' && hijri(baseline, value)?.month === 9) result.ishaInterval += 30
-  return result
-}
-
-/** adhan-js reads local getters, so a day is passed as local noon. */
-function localNoon(value: Day): Date {
-  const { year, month, date } = civil(value)
-  return new Date(year, month - 1, date, 12)
-}
-
-function calculate(place: Coordinates, value: Day, params: CalculationParameters) {
-  const times = new PrayerTimes(place, localNoon(value), params)
-  const all = [times.fajr, times.sunrise, times.dhuhr, times.asr, times.sunset, times.maghrib, times.isha]
-  return all.every(time => Number.isFinite(time.getTime())) ? times : null
-}
-
-/** Adhan Swift also fails when the following day has no sunrise or sunset. */
-function hasSun(place: Coordinates, value: Day, params: CalculationParameters) {
-  const times = new PrayerTimes(place, localNoon(value), params)
-  return Number.isFinite(times.sunrise.getTime()) && Number.isFinite(times.sunset.getTime())
-}
-
-// adhan-js keeps fractional seconds when a night-portion rule applies.
-const minute = (time: Date) => Math.floor(time.getTime() / MINUTE) * MINUTE
-
-/** Empty when the times can't be calculated at this latitude and date. */
+/** Rust returns seconds in TIMES order, omitting midnight when tomorrow is unavailable. */
 export function prayerTimes(place: Place, value: Day, method: Method): Moment[] {
-  if (!validPlace(place)) return []
-  const coordinates = new Coordinates(place.latitude, place.longitude)
-  const params = parameters(method, coordinates, value)
-  const times = calculate(coordinates, value, params)
-  if (!times || !hasSun(coordinates, value + 1, params)) return []
-  // adhan silently falls back to sunset when the Maghrib angle is unreachable.
-  if (method !== 'ummAlQura' && minute(times.maghrib) <= minute(times.sunset)) return []
-  const fajr = minute(times.fajr)
-  const sunset = minute(times.sunset)
-  const result: Moment[] = [
-    { name: 'imsak', at: fajr - IMSAK_MINUTES * MINUTE },
-    { name: 'fajr', at: fajr },
-    { name: 'sunrise', at: minute(times.sunrise) },
-    { name: 'dhuhr', at: minute(times.dhuhr) },
-    { name: 'asr', at: minute(times.asr) },
-    { name: 'sunset', at: sunset },
-    { name: 'maghrib', at: minute(times.maghrib) },
-    { name: 'isha', at: minute(times.isha) },
-  ]
-  // As in the apps, tomorrow's Fajr keeps today's parameters.
-  const next = calculate(coordinates, value + 1, params)
-  if (next && hasSun(coordinates, value + 2, params)) {
-    const middle = sunset + (minute(next.fajr) - sunset) / 2
-    result.push({ name: 'midnight', at: Math.round(middle / MINUTE) * MINUTE })
-  }
-  return result
+  if (!validPlace(place) || !Number.isSafeInteger(value) || Math.abs(value) > 1_000_000) return []
+  const seconds = prayer_times(value, place.latitude, place.longitude, method, 10)
+  return Array.from(seconds, (at, index) => ({ name: TIMES[index]!, at: at * 1000 }))
 }
 
 export function nextPrayer(place: Place, today: Day, method: Method, now: number): Moment | null {

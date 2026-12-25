@@ -12,17 +12,7 @@ object QuranSearchText {
      */
     fun normalize(text: String): String {
         if (text.all { it.code < 128 }) return text
-        val result = StringBuilder(text.length)
-        text.codePoints().forEach { scalar ->
-            when (scalar) {
-                in 0x0610..0x061A, 0x0640, in 0x064B..0x065F, 0x0670, in 0x06D6..0x06ED -> Unit
-                0x0622, 0x0623, 0x0625, 0x0671 -> result.append('ا')
-                0x0649 -> result.append('ي')
-                0x0629 -> result.append('ه')
-                else -> result.appendCodePoint(scalar)
-            }
-        }
-        return result.toString()
+        return uniffi.muntathir_core.quranKey(text)
     }
 
     /** A whole number written with any decimal digits (e.g. Arabic-Indic), or `null`. */

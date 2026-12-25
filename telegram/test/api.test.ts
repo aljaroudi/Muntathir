@@ -176,7 +176,8 @@ describe.if(installed)('api', () => {
     expect(await page.text()).toBe('hi')
     const csp = page.headers.get('content-security-policy')!
     expect(csp).toContain('frame-ancestors https://web.telegram.org')
-    expect(csp).not.toContain('unsafe')
+    expect(csp).toContain("script-src 'self' 'wasm-unsafe-eval' https://telegram.org;")
+    expect(csp.replace("'wasm-unsafe-eval'", '')).not.toContain('unsafe')
     expect(page.headers.get('x-frame-options')).toBeNull()
     for (const path of ['/.env', '/%2e%2e/%2e%2e/.env', '/main.js', '/rulings.db'])
       expect((await call(path, {}, null)).status).toBe(404)

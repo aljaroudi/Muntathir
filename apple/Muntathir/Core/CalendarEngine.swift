@@ -97,6 +97,8 @@ struct CalendarEngine: Sendable {
     /// more than using it, and resolving a year of dates uses them thousands of times.
     let gregorian: Calendar
     let baseline: Calendar
+    private var anchorMonths: [Int32] = []
+    private var anchorDays: [Int32] = []
 
     init(timeZone: TimeZone, manual: [MonthCorrection] = [], confirmed: [MonthCorrection] = []) throws {
         self.timeZone = timeZone
@@ -114,15 +116,14 @@ struct CalendarEngine: Sendable {
                 corrections[row.month] = row
             }
         }
-        let anchors = corrections.keys.sorted()
-        for (left, right) in zip(anchors, anchors.dropFirst()) {
-            let days = distance(corrections[left]!.start.date(using: gregorian)!, corrections[right]!.start.date(using: gregorian)!)
-            let months = right.index - left.index
-            guard (29 * months ... 30 * months).contains(days) else { throw CalendarError.conflictingMonths }
+        for month in corrections.keys.sorted() {
+            anchorMonths.append(Int32(month.index))
+            anchorDays.append(Int32(corrections[month]!.start.date(in: .gmt)!.timeIntervalSince1970 / 86400))
         }
-        // Limit corrections to nearby baseline starts, preventing mislabeled years or unbounded searches.
-        for row in corrections.values {
-            guard abs(distance(baselineStart(row.month), row.start.date(using: gregorian)!)) <= 7 else { throw CalendarError.invalidDate }
+        switch validateCorrections(indices: anchorMonths, days: anchorDays) {
+        case .valid: break
+        case .invalidDate: throw CalendarError.invalidDate
+        case .conflictingMonths: throw CalendarError.conflictingMonths
         }
     }
 
@@ -147,47 +148,26 @@ struct CalendarEngine: Sendable {
     }
 
     func baselineStart(_ month: HijriMonth) -> Date {
-        baseline.date(from: DateComponents(year: month.year, month: month.month, day: 1))!
+        if let day = correctedStart(month: Int32(month.index), indices: [], days: []) {
+            return localDate(day)
+        }
+        return baseline.date(from: DateComponents(year: month.year, month: month.month, day: 1))!
     }
 
     func baselineLength(_ month: HijriMonth) -> Int {
         distance(baselineStart(month), baselineStart(month.advanced(1)))
     }
 
+    private func localDate(_ day: Int32) -> Date {
+        let civil = CivilDate(Date(timeIntervalSince1970: Double(day) * 86400), in: .gmt)
+        return civil.date(using: gregorian)!
+    }
+
     func start(of month: HijriMonth) -> Date {
-        if let exact = corrections[month] {
-            return exact.start.date(using: gregorian)!
+        guard let day = correctedStart(month: Int32(month.index), indices: anchorMonths, days: anchorDays) else {
+            return baselineStart(month)
         }
-        guard let previous = corrections.keys.filter({ $0 < month }).max() else {
-            guard let next = corrections.keys.filter({ $0 > month }).min() else { return baselineStart(month) }
-            var cursor = next
-            var end = corrections[next]!.start.date(using: gregorian)!
-            while cursor > month {
-                cursor = cursor.advanced(-1)
-                let candidate = baselineStart(cursor)
-                end = (29 ... 30).contains(distance(candidate, end)) ? candidate : addingDays(-baselineLength(cursor), to: end)
-            }
-            return end
-        }
-        var cursor = previous
-        var date = corrections[previous]!.start.date(using: gregorian)!
-        let next = corrections.keys.filter { $0 > previous }.min()
-        while cursor < month {
-            var length = baselineLength(cursor)
-            if let next, cursor < next {
-                let remaining = next.index - cursor.index - 1
-                let days = distance(date, corrections[next]!.start.date(using: gregorian)!)
-                length = min(max(length, days - 30 * remaining), days - 29 * remaining)
-            } else {
-                let candidate = baselineStart(cursor.advanced(1))
-                if (29 ... 30).contains(distance(date, candidate)) {
-                    length = distance(date, candidate)
-                }
-            }
-            date = addingDays(length, to: date)
-            cursor = cursor.advanced(1)
-        }
-        return date
+        return localDate(day)
     }
 
     func resolve(_ date: Date) -> ResolvedDay {

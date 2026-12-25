@@ -95,6 +95,7 @@ platform :ios do
     output = File.join(MuntathirRelease::ROOT, "build")
     archive = File.join(output, "Muntathir#{target.fetch(:archive_suffix)}-#{version}-#{Time.now.utc.strftime('%Y%m%dT%H%M%S')}.xcarchive")
     export = File.join(output, "ReleaseExportOptions.plist")
+    sh("just", "--justfile", File.expand_path("../justfile", MuntathirRelease::ROOT), "core-apple")
     # Xcode's native archiver supports the Xcode 27 JSON project format.
     sh("xcodebuild", "-quiet", "-project", File.join(MuntathirRelease::ROOT, "Muntathir.xcodeproj"), "-scheme", "Muntathir",
        "-configuration", "Release", "-destination", target.fetch(:destination), "-archivePath", archive,

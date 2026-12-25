@@ -1,3 +1,4 @@
+export { search_key as normalize } from '../../shared/generated/core/index.js'
 export const PROFILE = 'gemini-embedding-2:1536:search-v1'
 export const MODEL = 'gemini-embedding-2'
 export type SearchRequest = {
@@ -63,15 +64,6 @@ export function parseRequest(value: unknown): SearchRequest {
     languages: arrays('languages'),
     limit: limit as number,
   }
-}
-
-export function normalize(text: string): string {
-  return text
-    .normalize('NFKD')
-    .replace(/\p{M}|[\u0640\u06d6-\u06ed]/gu, '')
-    .replace(/[أإآٱ]/gu, 'ا')
-    .replace(/ى/gu, 'ي')
-    .toLowerCase()
 }
 
 // Keep lineage markers between Arabic words. Allow vocalization after each Arabic letter.

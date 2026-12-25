@@ -25,8 +25,9 @@ class DailyAyah(
     companion object {
         const val COUNT = 360
 
-        /** Day 30 shares the slot of the next month's day 1, as on iOS. */
-        fun index(day: ResolvedDay): Int = (day.month.month - 1) * 30 + day.day - 1
+        /** Each month has 30 slots, including a separate day 30. */
+        fun index(day: ResolvedDay): Int =
+            if (day.month.month in 1..12 && day.day in 1..30) (day.month.month - 1) * 30 + day.day - 1 else -1
 
         /** The Hijri day whose verse shows at [instant]: tomorrow's once today's (Jafari) sunset has passed. */
         fun verseDay(

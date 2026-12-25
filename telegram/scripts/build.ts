@@ -6,7 +6,9 @@ const root = resolve(import.meta.dir, '..')
 async function licenses(): Promise<string> {
   const { dependencies } = await Bun.file(join(root, 'package.json')).json()
   // Every installed package, since bundling pulls in transitive ones too.
-  const parts: string[] = []
+  const parts: string[] = [
+    await Bun.file(join(root, '../shared/rust/NOTICES.txt')).text(),
+  ]
   const manifests: string[] = []
   for (const pattern of ['*/package.json', '@*/*/package.json'])
     for await (const path of new Bun.Glob(pattern).scan({ cwd: join(root, 'node_modules') })) manifests.push(path)

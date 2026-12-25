@@ -133,6 +133,7 @@ struct ContentLibrary: Sendable {
     }
 
     func verse(on day: ResolvedDay) -> Ayah? {
+        guard (1 ... 12).contains(day.month.month), (1 ... 30).contains(day.day) else { return nil }
         let index = (day.month.month - 1) * 30 + day.day - 1
         return verses.indices.contains(index) ? verses[index] : nil
     }

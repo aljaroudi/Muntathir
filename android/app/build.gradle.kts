@@ -39,6 +39,7 @@ room {
 }
 
 android {
+    sourceSets.getByName("main").jniLibs.srcDir("../../shared/rust/target/jniLibs")
     sourceSets.getByName("main").assets.srcDir("../../shared/release-notes")
     sourceSets.getByName("main").assets.srcDir("../../shared/literature")
     sourceSets.getByName("main").assets.srcDir("../../shared/figures/artwork")
@@ -95,7 +96,11 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             ndk.debugSymbolLevel = "FULL"
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            proguardFiles(
+                rootProject.file("rust.pro"),
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
 
@@ -168,7 +173,11 @@ val alertSounds =
 // Third-party notices shown in Settings → Sources & licenses.
 val licenseAssets =
     tasks.register<SharedContent>("licenseAssets") {
-        files.from(appleResources.resolve("Adhan-LICENSE.txt"), appleResources.resolve("AdhanSounds-CREDITS.txt"))
+        files.from(
+            rootProject.file("../shared/rust/NOTICES.txt"),
+            appleResources.resolve("Adhan-LICENSE.txt"),
+            appleResources.resolve("AdhanSounds-CREDITS.txt"),
+        )
         subdirectory = "licenses"
         lowercase = false
         outputDir = layout.buildDirectory.dir("generated/shared/licenses")
@@ -205,6 +214,7 @@ androidComponents.onVariants { variant ->
 }
 
 dependencies {
+    implementation("net.java.dev.jna:jna:5.17.0@aar")
     implementation(project(":core"))
     baselineProfile(project(":baselineprofile"))
     // Installs the Baseline Profile on sideloads and before Play's cloud profiles arrive.

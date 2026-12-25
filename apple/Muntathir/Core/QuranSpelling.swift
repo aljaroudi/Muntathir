@@ -41,75 +41,8 @@ struct QuranVocabulary: Sendable {
 /// never invents a match. Port of shared/search/quran_spelling.py; shared/fixtures/quran-spelling.json
 /// holds the cases both must agree on.
 enum QuranSpelling {
-    /// What one alef may stand for in Uthmani spelling: itself, nothing (superscript alef), و or وا
-    /// (الصلوٰة, الربوٰا), ءا (ءامنوا). Fewest edits first.
-    private static let alefs = ["ا", "", "و", "وا", "ءا"]
-    private static let maxAlefs = 3
-    private static let maxDeletions = 6
-    private static let minLetters = 2
-    private static let seats: [Character: [Character]] = ["و": ["ؤ"], "ي": ["ئ"], "ئ": ["ء"], "ؤ": ["ء"]]
-
-    /// Spellings the index may hold for a typed key, with the edits each takes; includes the key itself.
     static func candidates(_ key: String) -> [String: Int] {
-        var found = [key: 0]
-        func add(_ spelling: String, _ edits: Int) {
-            found[spelling] = min(edits, found[spelling] ?? edits)
-        }
-        guard key.unicodeScalars.contains(where: { (0x600 ... 0x6FF).contains($0.value) }) else { return found }
-        let letters = Array(key)
-        // A leading alef is a madda (آمنوا = ءامنوا) unless it is the article's.
-        let article = key.hasPrefix("ال")
-        let positions = letters.indices.filter { letters[$0] == "ا" && ($0 > 0 || !article) }
-        let medial = positions.count - (letters.first == "ا" && !article ? 1 : 0)
-        let options = medial <= maxAlefs ? alefs : medial <= maxDeletions ? Array(alefs.prefix(2)) : Array(alefs.prefix(1))
-        var choice = [Int](repeating: 0, count: positions.count)
-        while true {
-            var spelling = "", edits = 0, last = 0, valid = true
-            for (position, pick) in zip(positions, choice) {
-                // Only a madda can open a word; the others need a letter before them.
-                if position == 0, !["ا", "ءا"].contains(options[pick]) {
-                    valid = false
-                }
-                spelling += String(letters[last ..< position]) + options[pick]
-                if pick != 0 {
-                    edits += 1
-                }
-                last = position + 1
-            }
-            spelling += String(letters[last...])
-            if valid {
-                add(spelling, edits)
-            }
-            var slot = positions.count - 1
-            while slot >= 0 {
-                choice[slot] += 1
-                if choice[slot] < options.count {
-                    break
-                }
-                choice[slot] = 0
-                slot -= 1
-            }
-            if slot < 0 {
-                break
-            }
-        }
-        // A doubled ya is one ya plus the small ya the fold deletes (النبيين).
-        for (spelling, edits) in found where spelling.contains("يي") {
-            add(spelling.replacingOccurrences(of: "يي", with: "ي"), edits + 1)
-        }
-        // Typed without the hamza seat that Uthmani spelling keeps (المومنين, الملايكة), or with a seat
-        // where the mushaf writes the hamza alone (إسرائيل = اسرءيل).
-        for (spelling, edits) in found {
-            let characters = Array(spelling)
-            for (index, character) in characters.enumerated() {
-                for seat in seats[character] ?? [] {
-                    var changed = characters
-                    changed[index] = seat
-                    add(String(changed), edits + 1)
-                }
-            }
-        }
-        return found.filter { $0.key.count >= minLetters || $0.key == key }
+        quranCandidates(key: key).mapValues { Int($0) }
     }
 
     /// The key if the index holds it, else the spelling it holds with the fewest edits, then the most

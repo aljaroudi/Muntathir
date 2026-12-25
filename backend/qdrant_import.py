@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import urllib.request
 import uuid
-from ingest import PROFILE, digest, atomic_json, validate_vector, normalize
+from ingest import PROFILE, digest, atomic_json, validate_vector, search_keys
 
 SERVING_PROFILE = 'gemini-embedding-2:1536:search-v1'
 POINT_BATCH_BYTES = 32 * 1024 * 1024
@@ -47,13 +47,15 @@ def load_manifest(work):
 def search_eligibility(manifest):
     arabic = {t['item_id']: t['full_text'] for t in manifest['texts'] if t['language'] == 'ar'}
     result = {}
+    quran = [item['id'] for item in manifest['items'] if item['kind'] == 'quran']
+    if any(key not in arabic for key in quran):
+        raise ValueError('Missing canonical Arabic Quran text')
+    keys = search_keys(arabic[key] for key in quran)
+    for key, text in zip(quran, keys, strict=True):
+        result[key] = sum(c.isalpha() and '\u0600' <= c <= '\u06ff' for c in text) >= 7
     for item in manifest['items']:
         if item['kind'] != 'quran':
             result[item['id']] = True
-            continue
-        if item['id'] not in arabic:
-            raise ValueError('Missing canonical Arabic Quran text')
-        result[item['id']] = sum(c.isalpha() and '\u0600' <= c <= '\u06ff' for c in normalize(arabic[item['id']])) >= 7
     return result
 
 

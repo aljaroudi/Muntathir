@@ -55,18 +55,7 @@ enum QuranSearchText {
     /// Must match the normalization the bundled search indexes were built with.
     static func normalize(_ text: String) -> String {
         guard !text.utf8.allSatisfy({ $0 < 128 }) else { return text }
-        var result = String.UnicodeScalarView()
-        for scalar in text.unicodeScalars {
-            switch scalar.value {
-            case 0x0610 ... 0x061A, 0x0640, 0x064B ... 0x065F, 0x0670, 0x06D6 ... 0x06ED:
-                continue
-            case 0x0622, 0x0623, 0x0625, 0x0671: result.append("ا")
-            case 0x0649: result.append("ي")
-            case 0x0629: result.append("ه")
-            default: result.append(scalar)
-            }
-        }
-        return String(result)
+        return quranKey(text: text)
     }
 
     /// Case- and diacritic-insensitive key; one shared locale avoids allocating one per call.

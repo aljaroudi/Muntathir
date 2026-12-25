@@ -9,7 +9,7 @@ import type { Search } from './search.ts'
 const SECURITY_HEADERS = {
   'Content-Security-Policy': [
     "default-src 'none'",
-    "script-src 'self' https://telegram.org",
+    "script-src 'self' 'wasm-unsafe-eval' https://telegram.org",
     "style-src 'self'",
     "img-src 'self' data:",
     "font-src 'self'",

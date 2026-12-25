@@ -1,29 +1,13 @@
 import Foundation
 
 struct TasbihSession: Equatable {
-    private(set) var total = 0
+    private(set) var total = 0 { didSet { state = beadState(total: Int32(total)) } }
 
-    var phrase: String {
-        if total < 34 {
-            return "الله أكبر"
-        }
-        if total < 67 {
-            return "الحمد لله"
-        }
-        return "سبحان الله"
-    }
-
-    var target: Int {
-        total < 34 ? 34 : 33
-    }
-
-    var count: Int {
-        total < 34 ? total : total < 67 ? total - 34 : total - 67
-    }
-
-    var complete: Bool {
-        total == 100
-    }
+    private var state = beadState(total: 0)
+    var phrase: String { state.phrase }
+    var target: Int { Int(state.target) }
+    var count: Int { Int(state.count) }
+    var complete: Bool { state.complete }
 
     mutating func advance() {
         guard !complete else { return }

@@ -1,0 +1,21 @@
+import assert from "node:assert/strict"
+import { prayer_times, baseline_month, baseline_start } from "../../generated/core/index.js"
+import table from "../../ummalqura.json"
+
+let day = Date.parse(table.start) / 86400000
+let month = table.first.year * 12 + table.first.month - 1
+for (const length of table.lengths) {
+  assert.equal(baseline_start(month), day)
+  for (let i = 0; i < (length === "9" ? 29 : 30); i++) assert.equal(baseline_month(day++), month)
+  month++
+}
+assert.equal(baseline_month(day), undefined)
+
+const rows = await Bun.file(new URL("../../../telegram/test/prayer-vectors.csv", import.meta.url)).text()
+const schedules = rows.trim().split("\n")
+assert.ok(schedules.length > 1200)
+for (const row of schedules) {
+  const [, lat, lon, method, date, expected] = row.split(",")
+  const actual = prayer_times(Date.parse(date) / 86400000, +lat, +lon, method[0].toLowerCase() + method.slice(1), 10)
+  assert.equal(actual.join(" "), expected, row + " => " + actual.join(" "))
+}

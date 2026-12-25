@@ -35,6 +35,7 @@ export function religiousDay(place: Place | null, today: Day, now: number): Day 
 
 /** Index into quran-daily-ids.json. Day 30 has its own slot. */
 export function verseIndex(date: HijriDate): number {
+  if (date.month < 1 || date.month > 12 || date.date < 1 || date.date > 30) return -1
   return (date.month - 1) * 30 + date.date - 1
 }
 
