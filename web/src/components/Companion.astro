@@ -9,6 +9,7 @@ import { cities } from '@/lib/cities'
 import { tools, type Tool } from '@/lib/routes'
 import { occasionTitle, occasionDescription } from '@/lib/occasions'
 import Prayer from './Prayer.astro'
+import PrayerYear from './PrayerYear.astro'
 import Converter from './Converter.astro'
 import Occasions from './Occasions.astro'
 import Sky from './Sky.astro'
@@ -154,6 +155,7 @@ const schema = {
           </nav>
         )}
         {!tool && <Occasions locale={locale} compact />}
+        {(!tool || tool === 'prayer-times') && <PrayerYear locale={locale} />}
         {tool === 'prayer-times' && (
           <>
             <p class="schedule-note">
