@@ -33,7 +33,8 @@ const symbols = {
   sunset: 'M2 17h20M6 17a6 6 0 1 1 12 0M12 2v5m-3-3 3 3 3-3M5 10 3 8m16 2 2-2',
   maghrib: 'M2 17h20M6 21h12M9 3a7 7 0 0 0 9 9A9 9 0 0 1 9 3Z',
   isha: 'M11 3a9 9 0 1 0 10 10A8 8 0 0 1 11 3Z',
-  midnight: 'M12 1q0 11 10 11-10 0-10 11 0-11-10-11 10 0 10-11ZM19 1v5m-2.5-2.5h5',
+  midnight:
+    'M12 1q0 11 10 11-10 0-10 11 0-11-10-11 10 0 10-11ZM19 1v5m-2.5-2.5h5',
 }
 const slots = Object.entries(names).filter(
   ([key]) => !today || !['imsak', 'sunset', 'midnight'].includes(key),
@@ -95,7 +96,9 @@ const slots = Object.entries(names).filter(
       type="search"
       autocomplete="off"
       aria-label={ar ? 'ابحث عن مدينة' : 'Search cities'}
-      placeholder={ar ? 'ابحث بالعربية أو الإنجليزية' : 'Search in English or Arabic'}
+      placeholder={
+        ar ? 'ابحث بالعربية أو الإنجليزية' : 'Search in English or Arabic'
+      }
     />
     <ul>
       {cities
@@ -111,13 +114,20 @@ const slots = Object.entries(names).filter(
         ))}
     </ul>
     <p data-empty hidden>
-      {ar ? 'لم نجد المدينة. جرّب استخدام موقعك.' : 'No city found. Try using your location.'}
+      {ar
+        ? 'لم نجد المدينة. جرّب استخدام موقعك.'
+        : 'No city found. Try using your location.'}
     </p>
   </dialog>
   <div data-result hidden>
     <div data-next hidden>
       <p data-label id="next-prayer" aria-live="polite"></p>
-      <div data-countdown dir="ltr" role="timer" aria-labelledby="next-prayer"></div>
+      <div
+        data-countdown
+        dir="ltr"
+        role="timer"
+        aria-labelledby="next-prayer"
+      ></div>
     </div>
     {!today && (
       <div class="controls">
@@ -200,7 +210,10 @@ const slots = Object.entries(names).filter(
   let next: Moment | null = null
   let lastMinute = -1
   const timeLocale = formatLocale(locale)
-  const two = new Intl.NumberFormat(timeLocale, { minimumIntegerDigits: 2, useGrouping: false })
+  const two = new Intl.NumberFormat(timeLocale, {
+    minimumIntegerDigits: 2,
+    useGrouping: false,
+  })
 
   function update() {
     const selected = cities.find((c) => c.slug === prefs.city)
@@ -238,12 +251,21 @@ const slots = Object.entries(names).filter(
     }
     get('[data-controls]').hidden = false
     get('[data-result]').hidden = false
-    get('[data-place]').textContent = prefs.gps ? (ar ? 'موقعي' : 'My location') : selected![locale]
+    get('[data-place]').textContent = prefs.gps
+      ? ar
+        ? 'موقعي'
+        : 'My location'
+      : selected![locale]
     if (date && date.value !== day) date.value = day
     if (date) {
-      get('[data-zone]').textContent = new Intl.DateTimeFormat(timeLocale, {
-        calendar:'gregory',timeZone:'UTC',dateStyle:'full',
-      }).format(new Date(day+'T00:00:00Z')) + ' · ' + timeZone
+      get('[data-zone]').textContent =
+        new Intl.DateTimeFormat(timeLocale, {
+          calendar: 'gregory',
+          timeZone: 'UTC',
+          dateStyle: 'full',
+        }).format(new Date(day + 'T00:00:00Z')) +
+        ' · ' +
+        timeZone
     }
     const clock = new Intl.DateTimeFormat(timeLocale, {
       timeZone,
@@ -276,8 +298,12 @@ const slots = Object.entries(names).filter(
         const name = term.textContent!.trim()
         const tomorrow = localDate(timeZone, active.at) !== today
         const label = ar
-          ? 'باقٍ على ' + name + (tomorrow ? ' غدًا (' + clock.format(active.at) + ')' : '')
-          : (tomorrow ? 'Tomorrow’s ' + name + ' (' + clock.format(active.at) + ')' : name) + ' in'
+          ? 'باقٍ على ' +
+            name +
+            (tomorrow ? ' غدًا (' + clock.format(active.at) + ')' : '')
+          : (tomorrow
+              ? 'Tomorrow’s ' + name + ' (' + clock.format(active.at) + ')'
+              : name) + ' in'
         const heading = get('[data-label]')
         if (heading.textContent !== label) heading.textContent = label
         term.setAttribute('aria-describedby', 'next-prayer')
@@ -288,16 +314,19 @@ const slots = Object.entries(names).filter(
   function countdown(now: number) {
     if (!next) return
     const s = Math.max(0, Math.ceil((next.at - now) / 1000))
-    get('[data-countdown]').textContent = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60]
+    get('[data-countdown]').textContent = [
+      Math.floor(s / 3600),
+      Math.floor(s / 60) % 60,
+      s % 60,
+    ]
       .map((n) => two.format(n))
       .join(':')
   }
   let pending = 0
-  function select(location: Pick<Preferences, 'city' | 'gps'>) {
+  function select(location: Preferences) {
     get('[data-error]').textContent = ''
     pending++
-    prefs.city = location.city
-    prefs.gps = location.gps
+    prefs = location
     savePreferences(prefs)
     selectedDate = ''
     if (city && city !== location.city) {
@@ -368,7 +397,8 @@ const slots = Object.entries(names).filter(
   setInterval(() => {
     if (document.hidden) return
     const now = Date.now()
-    if (Math.floor(now / 60000) !== lastMinute || (next && now >= next.at)) update()
+    if (Math.floor(now / 60000) !== lastMinute || (next && now >= next.at))
+      update()
     else countdown(now)
   }, 1000)
 </script>

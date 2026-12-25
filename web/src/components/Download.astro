@@ -2,27 +2,74 @@
 import { appStore, playStore, type Locale } from '@/site'
 import { translations } from '@/i18n'
 import badge from '@/assets/app-store-badge.svg?url'
-interface Props { locale: Locale }
+interface Props {
+  locale: Locale
+}
 const { locale } = Astro.props
 ---
+
 <div class="stores">
   <a href={appStore}>
-    <img src={badge} width="144" height="48" alt={translations[locale].hero.cta} />
+    <img
+      src={badge}
+      width="144"
+      height="48"
+      alt={translations[locale].hero.cta}
+    />
   </a>
-  <a class="play" href={playStore} dir="ltr" aria-label={locale === 'ar' ? 'حمّل منتظِر من Google Play' : 'Get Muntathir on Google Play'}>
+  <a
+    class="play"
+    href={playStore}
+    dir="ltr"
+    aria-label={
+      locale === 'ar'
+        ? 'حمّل منتظِر من Google Play'
+        : 'Get Muntathir on Google Play'
+    }
+  >
     <svg width="23" height="26" viewBox="0 0 24 26" aria-hidden="true">
-      <path fill="#41c4f3" d="M1 1L13 13 1 25Z"/>
-      <path fill="#43d383" d="M1 1L17 9 13 13Z"/>
-      <path fill="#ffca28" d="M13 13L17 9 24 13 17 17Z"/>
-      <path fill="#ff5252" d="M1 25L13 13 17 17Z"/>
+      <path fill="#41c4f3" d="M1 1L13 13 1 25Z" />
+      <path fill="#43d383" d="M1 1L17 9 13 13Z" />
+      <path fill="#ffca28" d="M13 13L17 9 24 13 17 17Z" />
+      <path fill="#ff5252" d="M1 25L13 13 17 17Z" />
     </svg>
-    <span><small>GET IT ON</small>Google Play</span>
+    <span>
+      <small>GET IT ON</small>Google Play
+    </span>
   </a>
 </div>
 <style>
-  .stores {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;flex-shrink:0;max-width:100%}
-  .stores img {border-radius:0}
-  .play {display:flex;align-items:center;justify-content:center;gap:.5rem;width:144px;height:48px;border:1px solid #aaa;border-radius:8px;background:#000;color:white;font:500 18px/1.1 system-ui;letter-spacing:-.6px}
-  small {display:block;font-size:9px;letter-spacing:.35px}
-  .stores a:hover {opacity:.85}
+  .stores {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    max-width: 100%;
+  }
+  .stores img {
+    border-radius: 0;
+  }
+  .play {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 144px;
+    height: 48px;
+    border: 1px solid #aaa;
+    border-radius: 8px;
+    background: #000;
+    color: white;
+    font: 500 18px/1.1 system-ui;
+    letter-spacing: -0.6px;
+  }
+  small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 0.35px;
+  }
+  .stores a:hover {
+    opacity: 0.85;
+  }
 </style>

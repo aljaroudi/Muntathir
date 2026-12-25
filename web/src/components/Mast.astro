@@ -12,7 +12,11 @@ const home = paths[locale]
 const ar = locale === 'ar'
 const links = [
   ['prayer-times', tools['prayer-times'][locale], ar ? 'الصلاة' : 'Prayer'],
-  ['calendar', ar ? 'التقويم الهجري' : 'Hijri calendar', ar ? 'التقويم' : 'Calendar'],
+  [
+    'calendar',
+    ar ? 'التقويم الهجري' : 'Hijri calendar',
+    ar ? 'التقويم' : 'Calendar',
+  ],
   ['sermons', ar ? 'الخطب' : 'Sermons'],
   ['rulings', ar ? 'الاستفتاءات' : 'Rulings'],
   ['converter', tools.converter[locale], ar ? 'التحويل' : 'Convert'],
@@ -30,7 +34,14 @@ const links = [
         aria-current={route.startsWith(path + '/') ? 'location' : undefined}
         href={home + path + '/'}
       >
-        {short ? <><span class="wide-label">{label}</span><span class="short-label">{short}</span></> : label}
+        {short ? (
+          <>
+            <span class="wide-label">{label}</span>
+            <span class="short-label">{short}</span>
+          </>
+        ) : (
+          label
+        )}
       </a>
     ))}
   </nav>

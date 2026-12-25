@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { prayer_times, baseline_month, baseline_start, qibla } from "../../generated/core/index.js"
+import { prayer_times, baseline_month, baseline_start } from "../../generated/core/index.js"
 import table from "../../ummalqura.json"
 
 let day = Date.parse(table.start) / 86400000
@@ -10,8 +10,6 @@ for (const length of table.lengths) {
   month++
 }
 assert.equal(baseline_month(day), undefined)
-assert.ok(Math.abs(qibla(40.7128, -74.0059)! - 58.48) < 0.01)
-assert.equal(qibla(NaN, 0), undefined)
 
 const rows = await Bun.file(new URL("../../../telegram/test/prayer-vectors.csv", import.meta.url)).text()
 const schedules = rows.trim().split("\n")

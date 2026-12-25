@@ -42,7 +42,9 @@ const description = !book
     ? 'خطبة الزهراء عليها السلام وخطب أمير المؤمنين عليه السلام من نهج البلاغة'
     : 'The Sermon of Fadak and Imam Ali’s sermons from Nahj al-Balagha, with English translations.'
 const groups = book
-  ? Array.from({ length: 10 }, (_, i) => items.slice(i * 25 + 1, i * 25 + 26))
+  ? Array.from({ length: Math.ceil((items.length - 1) / 25) }, (_, i) =>
+      items.slice(i * 25 + 1, i * 25 + 26),
+    )
   : []
 ---
 
@@ -103,23 +105,20 @@ const groups = book
           <p>{description}</p>
         )}
       </header>
-      {!book && !slug && (
-        <>
-          {Array.from(authorities.values(), (list) => (
-            <details>
-              <summary>{ar ? list[0]!.name_ar : list[0]!.name_en}</summary>
-              {list.map((v) => (
-                <a class="row" href={'/rulings/' + v.key + '/'}>
-                  <bdi lang={v.lang}>{v.name}</bdi>
-                  <small>
-                    {number.format(v.pages.length)} {ar ? 'صفحة' : 'pages'}
-                  </small>
-                </a>
-              ))}
-            </details>
-          ))}
-        </>
-      )}
+      {!book &&
+        Array.from(authorities.values(), (list) => (
+          <details>
+            <summary>{ar ? list[0]!.name_ar : list[0]!.name_en}</summary>
+            {list.map((v) => (
+              <a class="row" href={'/rulings/' + v.key + '/'}>
+                <bdi lang={v.lang}>{v.name}</bdi>
+                <small>
+                  {number.format(v.pages.length)} {ar ? 'صفحة' : 'pages'}
+                </small>
+              </a>
+            ))}
+          </details>
+        ))}
       {!slug && book && (
         <>
           <a class="feature" href={base + 'fadak/'}>

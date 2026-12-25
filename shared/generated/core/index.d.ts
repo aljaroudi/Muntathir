@@ -16,11 +16,6 @@ export function corrected_start(month: number, indices: Int32Array | number[], d
 export function prayer_times(day: number, lat: number, lon: number, method: string, imsak: number): Float64Array;
 
 /**
- * Initial great-circle bearing clockwise from true north, matching the Adhan Kaaba coordinates.
- */
-export function qibla(latitude: number, longitude: number): number | undefined;
-
-/**
  * Search keys for both Qdrant ingestion and API queries. Display text is untouched.
  */
 export function search_key(text: string): string;
@@ -35,7 +30,6 @@ export interface InitOutput {
     readonly baseline_start: (a: number) => number;
     readonly corrected_start: (a: number, b: number, c: number, d: number, e: number) => number;
     readonly prayer_times: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number];
-    readonly qibla: (a: number, b: number) => [number, number];
     readonly search_key: (a: number, b: number) => [number, number];
     readonly validate_corrections: (a: number, b: number, c: number, d: number) => number;
     readonly __wbindgen_externrefs: WebAssembly.Table;

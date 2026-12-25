@@ -15,17 +15,17 @@ bun run validate              # format check, lint, Astro/TypeScript check, buil
 bun run preview               # serve production output
 ```
 
-`bun test` checks built output, so run `bun run build` first. The first build needs network access: Astro downloads and self-hosts the Google fonts (Noto Sans Arabic, Amiri for the Quran verse).
+`bun test` checks built output, so run `bun run build` first. The first build needs network access: Astro downloads and self-hosts the Google fonts (Noto Sans Arabic).
 
 Git hooks (from the repository root): `git config core.hooksPath .githooks`. Pre-commit runs Swift and Vite+ format checks and web lint; pre-push runs Apple tests, web type checks, build and output tests. Hooks never stage files and need Bun on PATH (including for GUI Git clients) plus installed web dependencies.
 
 ## Layout
 
 - `src/i18n.ts`: typed Arabic and English copy.
-- `src/site.ts`: canonical origin, localized paths, App Store link.
+- `src/site.ts`: canonical origin, localized paths, App Store and Google Play links.
 - `src/components/Companion.astro`: Today and the tool pages. Astro owns routing and metadata. Small TypeScript modules share preferences without a client router.
 - `src/components/Landing.astro`: localized app showcase at `/app/` and `/en/app/`.
-- `src/lib/cities.ts`: bilingual city list with approximate coordinates and IANA zones. Opening a city route saves that city. GPS uses the device time zone and tab session storage. Makkah is the default city.
+- `src/lib/cities.ts`: bilingual city list with approximate coordinates and IANA zones. Opening a city route saves that city. All web prayer times use Jafari Tehran with ten-minute imsak. GPS uses the device time zone and tab session storage. Makkah is the default city.
 - `/llms.txt` describes the static `/cities.json` data, ICS feeds and corrections. Prayer times are computed on demand, never written into the build. City and event searches run locally.
 - Run `bash shared/rust/package-web.sh` from the repository root when changing the Rust exports. Commit the generated module and declarations together.
 - `src/styles/global.css`: Tailwind theme tokens and fonts; layout uses Tailwind utilities.
