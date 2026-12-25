@@ -52,10 +52,10 @@ val rustBindings by tasks.registering(Exec::class) {
         file("../shared/ummalqura.json"),
     )
     outputs.dir(rustRoot.resolve("target/generated"))
+    outputs.file(rustRoot.resolve("target/debug/libmuntathir_core.a"))
     outputs.file(rustRoot.resolve("target/debug/" + System.mapLibraryName("muntathir_core")))
 }
 val rustAndroid by tasks.registering(Exec::class) {
-    dependsOn(rustBindings)
     workingDir(rustRoot)
     commandLine("bash", "android.sh")
     inputs.files(rustBindings, rustRoot.resolve("android.sh"))
@@ -69,7 +69,7 @@ subprojects {
         tasks.matching { it.name == "preBuild" }.configureEach { dependsOn(rustAndroid) }
     }
     tasks.withType<Test>().configureEach {
-        dependsOn(rustBindings)
+        inputs.files(rustBindings)
         systemProperty("jna.library.path", rustRoot.resolve("target/debug").absolutePath)
     }
 }

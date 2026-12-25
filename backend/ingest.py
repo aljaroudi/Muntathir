@@ -4,14 +4,15 @@ import argparse
 from decimal import Decimal
 import hashlib
 import fcntl
+from itertools import islice
 import json
 import math
 import os
 from pathlib import Path
 import re
 import sqlite3
-import time
 import subprocess
+import time
 import urllib.error
 import urllib.request
 import uuid
@@ -33,8 +34,8 @@ def digest(text):
 
 def search_keys(texts):
     """Normalize bounded batches through the same Rust code as the serving API."""
-    for offset in range(0, len(texts), 4096):
-        batch = texts[offset:offset + 4096]
+    texts = iter(texts)
+    while batch := list(islice(texts, 4096)):
         output = subprocess.check_output(
             ["bun", ROOT / "backend/api/search_keys.ts"], input=json.dumps(batch, ensure_ascii=False).encode()
         )
@@ -224,7 +225,8 @@ def prepare(args):
                 passages.append({"id": identity(text_id, ordinal), "text_id": text_id, "ordinal": ordinal,
                                  "start_offset": start, "end_offset": end, "text": value, "search_text": clean(value),
                                  "input": embedding_input, "input_hash": digest(PROFILE + ":" + embedding_input)})
-    for passage, key in zip(passages, search_keys([p["search_text"] for p in passages]), strict=True):
+    keys = search_keys(p["search_text"] for p in passages)
+    for passage, key in zip(passages, keys, strict=True):
         passage["search_text"] = key
     # UTF-8 byte length is a conservative token estimate, not a tokenizer assertion.
     token_upper_bound = sum(len(p["input"].encode()) for p in passages)

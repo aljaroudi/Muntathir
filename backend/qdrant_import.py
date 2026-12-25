@@ -50,7 +50,7 @@ def search_eligibility(manifest):
     quran = [item['id'] for item in manifest['items'] if item['kind'] == 'quran']
     if any(key not in arabic for key in quran):
         raise ValueError('Missing canonical Arabic Quran text')
-    keys = search_keys([arabic[key] for key in quran])
+    keys = search_keys(arabic[key] for key in quran)
     for key, text in zip(quran, keys, strict=True):
         result[key] = sum(c.isalpha() and '\u0600' <= c <= '\u06ff' for c in text) >= 7
     for item in manifest['items']:
