@@ -1,0 +1,146 @@
+---
+import '@/styles/global.css'
+import Mast from '@/components/Mast.astro'
+import { volumes, volumePaths } from '@/lib/rulings'
+import { site, isPreview, formatLocale } from '@/site'
+export function getStaticPaths() {
+  return volumePaths.map((volume) => ({ params: { volume } }))
+}
+const [key, part] = Astro.params.volume!.split('/')
+const v = volumes.find((v) => v.key === key)!
+const i = Number(part) - 1
+const page = v.pages[i]
+const ar = v.direction === 'rtl'
+const locale = ar ? 'ar' : 'en'
+const base = '/rulings/' + key + '/'
+const number = new Intl.NumberFormat(formatLocale(locale))
+const name = ar ? v.name_ar : v.name_en
+const title =
+  name +
+  ' · ' +
+  v.name +
+  (page ? ' · ' + number.format(i + 1) + ' · ' + page[0]!.title : '')
+---
+
+<!doctype html>
+<html lang={locale} dir={v.direction}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="canonical" href={new URL(Astro.url.pathname, site)} />
+    {isPreview && <meta name="robots" content="noindex,nofollow" />}
+    <link rel="icon" href="/favicon.svg" />
+  </head>
+  <body class="companion">
+    <Mast {locale} route="rulings/" />
+    <main class="mx-auto max-w-3xl px-5 py-10">
+      <a href={ar ? '/rulings/' : '/en/rulings/'}>
+        {ar ? 'الأحكام الشرعية' : 'Rulings'}
+      </a>
+      <h1 class="my-5 text-3xl font-semibold">
+        {name} · <bdi>{v.name}</bdi>
+      </h1>
+      {page ? (
+        <>
+          <a href={base}>
+            {ar ? 'فهرس الموضوعات' : 'Topic index'} · {number.format(i + 1)} /{' '}
+            {number.format(v.pages.length)}
+          </a>
+          <div lang={v.lang}>
+            {page.map((s) => (
+              <section id={'topic-' + s.id}>
+                <h2 class="mt-10 mb-4 text-xl font-bold">{s.title}</h2>
+                {s.entries.map(([id, prompt, body, url, notes]) => (
+                  <details id={'entry-' + s.id + '-' + id}>
+                    <summary>{prompt}</summary>
+                    <p>{body}</p>
+                    {notes.map((note) => (
+                      <p class="text-sm">{note}</p>
+                    ))}
+                    <a lang={locale} href={url}>
+                      {ar ? 'المصدر الأصلي' : 'Original source'} ↗
+                    </a>
+                  </details>
+                ))}
+                {s.notes.map((note) => (
+                  <p class="text-sm">{note}</p>
+                ))}
+              </section>
+            ))}
+          </div>
+          <nav class="mt-8 flex justify-between">
+            {i > 0 && <a href={base + i + '/'}>{ar ? 'السابق' : 'Previous'}</a>}
+            <a href={base}>{ar ? 'الفهرس' : 'Index'}</a>
+            {i + 1 < v.pages.length && (
+              <a href={base + (i + 2) + '/'}>{ar ? 'التالي' : 'Next'}</a>
+            )}
+          </nav>
+        </>
+      ) : (
+        v.pages.map((sections, n) => (
+          <details>
+            <summary>
+              {number.format(n + 1)} ·{' '}
+              <bdi lang={v.lang}>{sections[0]!.title}</bdi>
+              {sections.length > 1 && (
+                <>
+                  {' '}
+                  — <bdi lang={v.lang}>{sections.at(-1)!.title}</bdi>
+                </>
+              )}
+            </summary>
+            {sections.map((s) => (
+              <a
+                class="block py-3"
+                lang={v.lang}
+                href={base + (n + 1) + '/#topic-' + s.id}
+              >
+                {s.title}
+              </a>
+            ))}
+          </details>
+        ))
+      )}
+    </main>
+  </body>
+</html>
+<style>
+  a {
+    color: var(--color-moss);
+    font-weight: 600;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  details {
+    background: white;
+    padding: 1rem 1.25rem;
+    margin: 0.5rem 0;
+    border-radius: 1rem;
+    overflow-wrap: anywhere;
+  }
+  summary {
+    font-weight: 600;
+    list-style: none;
+  }
+  summary:before {
+    content: '+';
+    color: var(--color-gold);
+    margin-inline-end: 0.65rem;
+  }
+  details[open] summary:before {
+    content: '−';
+  }
+  details[open] {
+    background: #e4f1ed;
+  }
+  p {
+    white-space: pre-line;
+    line-height: 2;
+    margin: 1rem 0;
+  }
+  section:target h2 {
+    color: var(--color-moss);
+  }
+</style>

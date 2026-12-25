@@ -1,0 +1,319 @@
+---
+import '@/styles/global.css'
+import { authorities } from '@/lib/rulings'
+import Mast from './Mast.astro'
+import { sermons, passages, translationsFor } from '@/lib/library'
+import { paths, site, isPreview, formatLocale, type Locale } from '@/site'
+import { translations } from '@/i18n'
+interface Props {
+  locale: Locale
+  tool: 'sermons' | 'rulings'
+  slug?: string
+}
+const { locale, tool, slug } = Astro.props
+const ar = locale === 'ar'
+const route = tool + '/' + (slug ? slug + '/' : '')
+const base = paths[locale] + tool + '/'
+const book = tool === 'sermons'
+const name = book ? (ar ? 'الخطب' : 'Sermons') : ar ? 'الاستفتاءات' : 'Rulings'
+const number = new Intl.NumberFormat(formatLocale(locale))
+const items = book
+  ? sermons.map((s) => ({
+      id: s.id,
+      title: ar
+        ? s.title
+        : s.id === 'fadak'
+          ? 'The Sermon of Fadak'
+          : 'Nahj al-Balagha · Sermon ' + Number(s.id.slice(5)),
+    }))
+  : []
+const index = items.findIndex((i) => i.id === slug)
+const title = items[index]?.title ?? name
+const sermon = book ? sermons[index] : undefined
+const editions = sermon
+  ? Map.groupBy(translationsFor(sermon.id), (row) => row.id)
+  : new Map<string, ReturnType<typeof translationsFor>>()
+const languages = new Intl.DisplayNames([locale], { type: 'language' })
+const description = !book
+  ? ar
+    ? 'تصفّح الأحكام والاستفتاءات حسب المرجع واللغة.'
+    : 'Browse rulings by religious authority and source language.'
+  : ar
+    ? 'خطبة الزهراء عليها السلام وخطب أمير المؤمنين عليه السلام من نهج البلاغة'
+    : 'The Sermon of Fadak and Imam Ali’s sermons from Nahj al-Balagha, with English translations.'
+const groups = book
+  ? Array.from({ length: Math.ceil((items.length - 1) / 25) }, (_, i) =>
+      items.slice(i * 25 + 1, i * 25 + 26),
+    )
+  : []
+---
+
+<!doctype html>
+<html lang={locale} dir={ar ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · {translations[locale].name}</title>
+    <meta name="description" content={title + ' — ' + description} />
+    {isPreview && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={new URL(paths[locale] + route, site)} />
+    {(['ar', 'en'] as const).map((lang) => (
+      <link
+        rel="alternate"
+        hreflang={lang}
+        href={new URL(paths[lang] + route, site)}
+      />
+    ))}
+    <link rel="icon" href="/favicon.svg" />
+  </head>
+  <body class="companion">
+    <Mast {locale} {route} />
+    <main>
+      <header>
+        {slug && <a href={base}>{name}</a>}
+        <h1>{title}</h1>
+        {sermon ? (
+          <>
+            <p lang="ar" dir="rtl">
+              {sermon.source}
+            </p>
+            <label class="edition" hidden>
+              {ar ? 'الترجمة' : 'Translation'}
+              <select data-edition>
+                <option value="">{ar ? 'العربية فقط' : 'Arabic only'}</option>
+                {Array.from(editions, ([id, rows]) => {
+                  const e = rows[0]!
+                  return (
+                    <option value={id} selected={!ar && id === sermon.edition}>
+                      {languages.of(e.language)} ·{' '}
+                      {e.credit ||
+                        (e.kind === 'literal'
+                          ? ar
+                            ? 'حرفية'
+                            : 'Literal'
+                          : ar
+                            ? 'مبسطة'
+                            : 'Simplified')}
+                    </option>
+                  )
+                })}
+              </select>
+            </label>
+            {!ar && <noscript>Translation · {sermon.credit}</noscript>}
+          </>
+        ) : (
+          <p>{description}</p>
+        )}
+      </header>
+      {!book &&
+        Array.from(authorities.values(), (list) => (
+          <details>
+            <summary>{ar ? list[0]!.name_ar : list[0]!.name_en}</summary>
+            {list.map((v) => (
+              <a class="row" href={'/rulings/' + v.key + '/'}>
+                <bdi lang={v.lang}>{v.name}</bdi>
+                <small>
+                  {number.format(v.pages.length)} {ar ? 'صفحة' : 'pages'}
+                </small>
+              </a>
+            ))}
+          </details>
+        ))}
+      {!slug && book && (
+        <>
+          <a class="feature" href={base + 'fadak/'}>
+            {items[0]!.title}
+          </a>
+          <h2>{ar ? 'نهج البلاغة' : 'Nahj al-Balagha'}</h2>
+          {groups.map((group, i) => (
+            <details open={i === 0}>
+              <summary>
+                {ar ? 'الخطب' : 'Sermons'}{' '}
+                <bdi>
+                  {number.format(i * 25 + 1)} –{' '}
+                  {number.format(i * 25 + group.length)}
+                </bdi>
+              </summary>
+              {group.map((item) => (
+                <a class="row" href={base + item.id + '/'}>
+                  {item.title}
+                </a>
+              ))}
+            </details>
+          ))}
+        </>
+      )}
+      {sermon && (
+        <article>
+          {passages(sermon).map((part, i) => (
+            <section id={'p-' + (i + 1)}>
+              <p lang="ar" dir="rtl">
+                {part.ar}
+              </p>
+              {Array.from(editions, ([id, rows]) => {
+                const row = rows.find((r) => r.segment === part.id)
+                return (
+                  row && (
+                    <p
+                      data-translation={id}
+                      lang={row.language}
+                      dir="auto"
+                      hidden={ar || id !== sermon.edition}
+                    >
+                      {row.text}
+                    </p>
+                  )
+                )
+              })}
+            </section>
+          ))}
+        </article>
+      )}
+      {slug && (
+        <nav>
+          {[index - 1, index + 1].map(
+            (i) =>
+              items[i] && (
+                <a href={base + items[i].id + '/'}>
+                  {i < index
+                    ? ar
+                      ? 'السابق'
+                      : 'Previous'
+                    : ar
+                      ? 'التالي'
+                      : 'Next'}{' '}
+                  · {items[i].title}
+                </a>
+              ),
+          )}
+        </nav>
+      )}
+      <a class="top" href="#top">
+        {ar ? 'العودة إلى الأعلى' : 'Back to top'} ↑
+      </a>
+    </main>
+  </body>
+</html>
+<script>
+  const select = document.querySelector<HTMLSelectElement>('[data-edition]')
+  if (select) {
+    const update = () => {
+      for (const p of document.querySelectorAll<HTMLElement>(
+        '[data-translation]',
+      ))
+        p.hidden = p.dataset.translation !== select.value
+    }
+    select.parentElement!.hidden = false
+    select.addEventListener('change', update)
+    update()
+  }
+</script>
+<style>
+  .edition:not([hidden]) {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    font-weight: 600;
+  }
+  .edition select {
+    background: white;
+    padding: 0.75rem;
+    border: 1px solid #103c4426;
+    border-radius: 0.8rem;
+    min-width: 0;
+    width: 100%;
+  }
+
+  main {
+    max-width: 45rem;
+    margin: auto;
+    padding: clamp(2rem, 6vw, 5rem) 1.2rem;
+  }
+  header {
+    border-block-end: 2px solid #bf9653;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.4rem;
+  }
+  header p,
+  small {
+    color: var(--color-muted);
+  }
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.65rem);
+    font-weight: 650;
+    line-height: 1.45;
+    margin-block: 0.5rem;
+  }
+  h2 {
+    font-size: 1.4rem;
+    margin: 2rem 0 1rem;
+  }
+  a {
+    color: var(--color-moss);
+    font-weight: 600;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  .feature,
+  .row,
+  details {
+    display: block;
+    padding: 1rem 1.25rem;
+    background: white;
+    border-radius: 1rem;
+    margin-block: 0.45rem;
+  }
+  .feature {
+    background: linear-gradient(120deg, #103c44, #086653);
+    color: #fff5d7;
+    font-size: 1.4rem;
+    padding: 1.8rem;
+  }
+  .row,
+  nav,
+  summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  summary {
+    font-weight: 600;
+    align-items: baseline;
+  }
+  summary::after {
+    content: '+';
+    color: var(--color-gold);
+  }
+  details[open] summary::after {
+    content: '−';
+  }
+  details[open],
+  .row:hover {
+    background: #e4f1ed;
+  }
+  details p,
+  article p {
+    white-space: pre-line;
+    margin-block: 1rem;
+    line-height: 2;
+    font-size: 1.12rem;
+  }
+  article p:lang(ar) {
+    font-size: 1.45rem;
+    line-height: 2.2;
+  }
+  section,
+  nav {
+    border-bottom: 1px solid #bf965366;
+    padding-block: 1rem;
+  }
+  nav a {
+    max-width: 48%;
+  }
+  .top {
+    display: inline-block;
+    margin-top: 2rem;
+  }
+</style>

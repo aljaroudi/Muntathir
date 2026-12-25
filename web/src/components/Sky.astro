@@ -1,0 +1,145 @@
+<div class="sky" aria-hidden="true" data-phase="night">
+  <svg class="stars" width="100%" height="100%">
+    <defs>
+      <pattern id="dust" width="413" height="271" patternUnits="userSpaceOnUse">
+        {Array.from({ length: 36 }, (_, i) => (
+          <circle
+            cx={(i * i * 19 + 71) % 413}
+            cy={(i * 97 + 37) % 271}
+            r={i % 5 === 0 ? 1.1 : 0.6}
+            opacity={0.25 + (i % 6) / 9}
+            fill="#fff6db"
+          />
+        ))}
+        <path d="M104 75l1 5 5 1-5 1-1 5-1-5-5-1 5-1Z" fill="#ffdfa0" />
+      </pattern>
+    </defs>
+    <rect width="100%" height="80%" fill="url(#dust)" />
+  </svg>
+</div>
+<div class="arc" dir="ltr" aria-hidden="true">
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" width="100%" height="100%">
+    <path d="M0 100Q50 -100 100 100" fill="none" stroke="#fff9" stroke-width="1.5"
+      stroke-dasharray="1 6" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+  </svg>
+  <div class="orb"></div>
+</div>
+<script>
+  import { formatLocale } from '@/site'
+  import { preferredDay } from '@/lib/preferredDay'
+  import { toHijri, start, dayMs } from '@/lib/dates'
+  import { monthName } from '@/calendar-view'
+  const locale = document.documentElement.lang === 'ar' ? 'ar' : 'en'
+  const num = new Intl.NumberFormat(formatLocale(locale), { useGrouping: false })
+  const civil = new Intl.DateTimeFormat(formatLocale(locale), {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+    calendar: 'gregory',
+  })
+  let prior = ''
+  function paint(hour: number, zone: string, sunrise: number, sunset: number, mirrored: boolean) {
+    const day = preferredDay(zone)
+    const sky = document.querySelector<HTMLElement>('.sky')!
+    const arc = document.querySelector<HTMLElement>('.arc')!
+    const available = sunset > sunrise
+    arc.hidden = !available
+    const phase =
+      !available || hour < sunrise - 1 || hour >= sunset + 1
+        ? 'night'
+        : hour < sunrise + 1
+          ? 'dawn'
+          : hour < sunset - 1
+            ? 'day'
+            : 'dusk'
+    if (available) {
+      const night = hour < sunrise || hour >= sunset
+      // Both symbols show elapsed time along the arc, not astronomical positions.
+      const progress = night
+        ? ((hour - sunset + 24) % 24) / (24 - sunset + sunrise)
+        : (hour - sunrise) / (sunset - sunrise)
+      arc.toggleAttribute('data-night', night)
+      arc.style.setProperty('--x', 100 * (mirrored ? 1 - progress : progress) + '%')
+      arc.style.setProperty('--y', 100 * (2 * progress - 1) ** 2 + '%')
+    }
+    if (prior === day + phase) return
+    prior = day + phase
+    sky.dataset.phase = phase
+    document.querySelector('#civil')!.textContent = civil.format(day * dayMs)
+    const h = toHijri(day)
+    if (h)
+      document.querySelector('#hijri')!.textContent = [
+        num.format(h.day),
+        monthName(start(h.month), locale),
+        num.format(Math.floor(h.month / 12)),
+        locale === 'ar' ? 'هـ' : 'AH',
+      ].join(' ')
+  }
+  window.addEventListener('skytime', (event) => {
+    const { hour, timezone, sunrise, sunset, mirrored } = (event as CustomEvent).detail
+    paint(hour, timezone, sunrise, sunset, mirrored)
+  })
+</script>
+<style>
+  .sky {
+    position: absolute;
+    inset: 0 0 5rem;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+    --top: #09182e;
+    --mid: #1b4269;
+    --edge: #b697b0;
+    background: radial-gradient(ellipse 75% 40% at 50% 100%, #ffdfac66, transparent),
+      linear-gradient(180deg, var(--top), var(--mid) 60%, var(--edge));
+  }
+  .sky[data-phase='dawn'] {
+    --top: #282547;
+    --mid: #715079;
+    --edge: #ffbc74;
+  }
+  .sky[data-phase='day'] {
+    --top: #0d385b;
+    --mid: #18628c;
+    --edge: #9cd9e8;
+  }
+  .sky[data-phase='dusk'] {
+    --top: #202342;
+    --mid: #684369;
+    --edge: #ffa55f;
+  }
+  [data-phase='day'] .stars {
+    display: none;
+  }
+  .arc {
+    position: relative;
+    margin: 2.5rem auto 1.6rem;
+    width: 86%;
+    height: clamp(4rem, 8vw, 7rem);
+    pointer-events: none;
+  }
+  .orb {
+    position: absolute;
+    width: clamp(1.7rem, 3vw, 2.4rem);
+    aspect-ratio: 1;
+    top: var(--y, 0%);
+    left: var(--x, 50%);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #fffbe1;
+    box-shadow: 0 0 14px 5px #ffe4a3bd, 0 0 60px 27px #ffcb6f66;
+  }
+  [data-night] .orb {
+    background: transparent;
+    box-shadow: inset 8px -4px #fff1ca;
+    filter: drop-shadow(0 0 14px #fff3bf88);
+    transform: translate(-50%, -50%) rotate(-15deg);
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .stars {animation: shimmer 7s ease-in-out infinite alternate}
+    @keyframes shimmer {from{opacity:.58} to{opacity:1}}
+    .orb {transition:left .75s ease,top .75s ease,transform .5s ease}
+  }
+</style>

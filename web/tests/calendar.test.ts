@@ -274,3 +274,18 @@ test('next-event highlighting rolls into the next year only when no events remai
   const first = calendarMonths(sample, start, [], 1449, date)[0]!.days[0]!
   expect(first).toMatchObject({ next: true, today: false, distance: 1 })
 })
+
+test('calendar and occasions entry points expose the printable year and curated dates', async () => {
+  for (const prefix of ['', '/en']) {
+    for (const route of ['calendar', 'occasions']) {
+      const html = await Bun.file(`dist${prefix}/${route}/index.html`).text()
+      expect(html.match(/<section id="month-/g)).toHaveLength(12)
+      expect(html).toContain('data-print')
+      expect(html.match(/data-day="/g)?.length).toBeGreaterThan(0)
+      for (const event of events) expect(html).toContain('id="observance-' + event.id + '"')
+      if (!prefix) expect(html).toContain('٢ محرم')
+      expect(html).toContain('type="search"')
+      expect(html).toContain(`href="${prefix}/occasions/husayn-death/"`)
+    }
+  }
+})

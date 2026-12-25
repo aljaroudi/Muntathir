@@ -10,23 +10,74 @@
 
 /* Language-level typography and shared accessibility defaults. */
 @layer base {
-  body {
-    font-family: var(--font-arabic), sans-serif;
-  }
-  .quran {
-    font-family: var(--font-quran), serif;
-  }
-  a:focus-visible,
-  summary:focus-visible,
-  button:focus-visible,
-  select:focus-visible {
-    outline: 3px solid var(--color-gold);
-    outline-offset: 5px;
-  }
   ::selection {
     background: #d4dfc7;
   }
   summary::-webkit-details-marker {
     display: none;
+  }
+}
+
+@media screen {
+  :root {
+    --color-ivory: #faf8f2;
+    --color-emerald: #103c44;
+    --color-moss: #086653;
+    --color-muted: #526569;
+    --color-gold: #926320;
+  }
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  :is(h1, h2, h3) {
+    text-wrap: balance;
+  }
+  :is(h1, h2):lang(en) {
+    letter-spacing: -0.035em;
+  }
+  :is(h1, h2):lang(ar) {
+    letter-spacing: normal;
+  }
+  summary,
+  :is(button, select):enabled {
+    cursor: pointer;
+  }
+  :is(input, button, select, a, summary):focus-visible {
+    outline: 3px solid #b58a3f;
+    outline-offset: 3px;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(root) {
+    animation-duration: 180ms;
+  }
+  :is(a, button, select, summary, input) {
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      box-shadow 0.2s,
+      scale 0.16s;
+  }
+  :is(button, .app-link, summary):active {
+    scale: 0.97;
+  }
+  :is(button, .app-link):hover {
+    box-shadow: 0 3px 10px #103f301a;
+  }
+  dialog[open] {
+    animation: reveal 0.24s ease-out;
+  }
+  details[open] > :not(summary) {
+    animation: reveal 0.2s ease-out;
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
   }
 }

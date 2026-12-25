@@ -1,0 +1,27 @@
+---
+import Library from '@/components/Library.astro'
+import { libraryPaths } from '@/lib/library'
+import EventCalendar from '@/components/EventCalendar.astro'
+import Companion from '@/components/Companion.astro'
+import { toolPaths, type Tool } from '@/lib/routes'
+import { paths, type Locale } from '@/site'
+export function getStaticPaths() {
+  return (['ar', 'en'] as Locale[]).flatMap((locale) =>
+    [...toolPaths, 'occasions', ...libraryPaths].map((route) => {
+      const [tool, slug] = route.split('/')
+      return {
+        params: { path: paths[locale].slice(1) + route },
+        props: { locale, tool: tool as Tool | 'sermons' | 'rulings', slug },
+      }
+    }),
+  )
+}
+---
+
+{Astro.props.tool === 'sermons' || Astro.props.tool === 'rulings' ? (
+  <Library {...Astro.props} tool={Astro.props.tool} />
+) : Astro.props.tool === 'occasions' && !Astro.props.slug ? (
+  <EventCalendar locale={Astro.props.locale} />
+) : (
+  <Companion {...Astro.props} tool={Astro.props.tool} />
+)}

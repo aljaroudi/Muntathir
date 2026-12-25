@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { calendarYears, calendarPath } from '@/calendar-view'
 import { translations } from '@/i18n'
-import { appStore, site, paths, isPreview, type Locale } from '@/site'
+import { appStore, playStore, site, paths, isPreview, type Locale } from '@/site'
 
 function shape(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(shape)
@@ -19,7 +19,7 @@ test('both languages have complete, nonempty translation trees', () => {
 
 for (const locale of ['ar', 'en'] satisfies Locale[]) {
   describe(locale, () => {
-    const page = () => Bun.file(`dist${paths[locale]}index.html`).text()
+    const page = () => Bun.file(`dist${paths[locale]}app/index.html`).text()
     test('renders localized content and accessible document structure without JavaScript', async () => {
       const html = await page()
       expect(html).toContain(`lang="${locale}"`)
@@ -34,16 +34,17 @@ for (const locale of ['ar', 'en'] satisfies Locale[]) {
     })
     test('provides canonical, reciprocal language links and factual structured data', async () => {
       const html = await page()
-      expect(html).toContain(`rel="canonical" href="${new URL(paths[locale], site).href}"`)
+      expect(html).toContain(`rel="canonical" href="${new URL(paths[locale] + 'app/', site).href}"`)
       for (const [language, path] of Object.entries(paths)) {
-        expect(html).toContain(`hreflang="${language}" href="${new URL(path, site).href}"`)
+        expect(html).toContain(`hreflang="${language}" href="${new URL(path + 'app/', site).href}"`)
       }
-      expect(html).toContain(`hreflang="x-default" href="${site.href}"`)
+      expect(html).toContain(`hreflang="x-default" href="${site.href}app/"`)
       const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1]
       expect(json).toBeDefined()
       const schema = JSON.parse(json!)
       expect(schema['@type']).toBe('SoftwareApplication')
-      expect(schema.installUrl).toBe(appStore)
+      expect(schema.installUrl).toEqual([appStore, playStore])
+      expect(html).toContain(`href="${playStore}"`)
       expect(schema.offers).toBeUndefined()
       expect(schema.aggregateRating).toBeUndefined()
       expect(html).toContain(`href="${appStore}"`)
@@ -167,7 +168,7 @@ for (const locale of ['ar', 'en'] as const) {
     expect(await Bun.file('dist/sitemap.xml').text()).toContain(
       `<loc>${new URL(calendarPath(locale, year), site).href}</loc>`
     )
-    const landing = await Bun.file(`dist${paths[locale]}index.html`).text()
+    const landing = await Bun.file(`dist${paths[locale]}app/index.html`).text()
     expect(landing).toContain(`href="${path}"`)
     expect(landing).toContain('.webp')
     expect(landing).toContain('srcset=')
@@ -203,7 +204,7 @@ for (const locale of ['ar', 'en'] as const) {
   test(`${locale} phone tour ships WebP screenshots and a deferred WebM preview`, async () => {
     const manifest = await Bun.file('public/marketing/manifest.json').json()
     const media = manifest[locale]
-    const html = await Bun.file(`dist${paths[locale]}index.html`).text()
+    const html = await Bun.file(`dist${paths[locale]}app/index.html`).text()
     expect(media.images).toHaveLength(10)
     expect(new Set(media.images.map((image: { id: string }) => image.id)).size).toBe(10)
     for (const image of media.images) {
@@ -230,3 +231,34 @@ for (const locale of ['ar', 'en'] as const) {
     expect(html.match(/data-active="true"/g)).toHaveLength(1)
   })
 }
+
+test('city and tool pages are linked and machine-readable without a prayer API', async () => {
+  const { toolPaths } = await import('@/lib/routes')
+  const sitemap = await Bun.file('dist/sitemap.xml').text()
+  const guide = await Bun.file('dist/llms.txt').text()
+  expect(sitemap).not.toContain('/qibla/')
+  expect(guide).toContain(site.href + 'cities.json')
+  const data = await Bun.file('dist/cities.json').json()
+  expect(data.defaultMethod).toBe('tehran')
+  expect(data.methods).toEqual(['tehran'])
+  for (const city of data.cities) expect(toolPaths).toContain('prayer-times/' + city.slug)
+  for (const locale of ['ar', 'en'] as const) {
+    const atlas = await Bun.file('dist' + paths[locale] + 'prayer-times/index.html').text()
+    for (const city of data.cities) {
+      expect(atlas).toContain('href="' + paths[locale] + 'prayer-times/' + city.slug + '/"')
+    }
+    for (const route of ['', ...toolPaths]) {
+      const path = paths[locale] + (route ? route + '/' : '')
+      const html = await Bun.file('dist' + path + 'index.html').text()
+      const url = new URL(path, site).href
+      expect(html).toContain('rel="canonical" href="' + url + '"')
+      expect(html.match(/<h1\b/g)).toHaveLength(1)
+      expect(html).toContain('lang="' + locale + '"')
+      expect(html.includes('name="robots" content="noindex, nofollow"')).toBe(isPreview)
+      expect(sitemap).toContain('<loc>' + url + '</loc>')
+      expect(
+        JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]).url
+      ).toBe(url)
+    }
+  }
+})

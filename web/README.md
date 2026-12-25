@@ -1,6 +1,6 @@
 # Muntathir website
 
-Static Arabic (`/`) and English (`/en/`) site built with Astro, Tailwind CSS, Bun and Vite+. Pages render fully without JavaScript; the language switch is plain links (no redirects or cookies).
+Static Arabic (`/`) and English (`/en/`) site built with Astro, Tailwind CSS, Bun and Vite+. Static HTML covers navigation, calendar years, occasions and city facts. Live dates, prayer schedules, filtering and conversion use JavaScript and the shared Rust WebAssembly module. Language links preserve the current route.
 
 ## Development
 
@@ -15,15 +15,19 @@ bun run validate              # format check, lint, Astro/TypeScript check, buil
 bun run preview               # serve production output
 ```
 
-`bun test` checks built output, so run `bun run build` first. The first build needs network access: Astro downloads and self-hosts the Google fonts (Noto Sans Arabic, Amiri for the Quran verse).
+`bun test` checks built output, so run `bun run build` first. The first build needs network access: Astro downloads and self-hosts the Google fonts (Noto Sans Arabic).
 
 Git hooks (from the repository root): `git config core.hooksPath .githooks`. Pre-commit runs Swift and Vite+ format checks and web lint; pre-push runs Apple tests, web type checks, build and output tests. Hooks never stage files and need Bun on PATH (including for GUI Git clients) plus installed web dependencies.
 
 ## Layout
 
 - `src/i18n.ts`: typed Arabic and English copy.
-- `src/site.ts`: canonical origin, localized paths, App Store link.
-- `src/components/Landing.astro`: shared layout and metadata.
+- `src/site.ts`: canonical origin, localized paths, App Store and Google Play links.
+- `src/components/Companion.astro`: Today and the tool pages. Astro owns routing and metadata. Small TypeScript modules share preferences without a client router.
+- `src/components/Landing.astro`: localized app showcase at `/app/` and `/en/app/`.
+- `src/lib/cities.ts`: bilingual city list with approximate coordinates and IANA zones. Opening a city route saves that city. All web prayer times use Jafari Tehran with ten-minute imsak. GPS uses the device time zone and tab session storage. Makkah is the default city.
+- `/llms.txt` describes the static `/cities.json` data, ICS feeds and corrections. Prayer times are computed on demand, never written into the build. City and event searches run locally.
+- Run `bash shared/rust/package-web.sh` from the repository root when changing the Rust exports. Commit the generated module and declarations together.
 - `src/styles/global.css`: Tailwind theme tokens and fonts; layout uses Tailwind utilities.
 - `public/social/`: localized 1200×630 social images.
 - `public/marketing/`: phone-tour manifest, WebP screenshots and WebM video, exported by `just lane ios web_media` (run `just lane ios marketing` first to recapture). The exporter validates both locales before replacing files; web builds need no simulator.
@@ -52,3 +56,11 @@ bun run build && bun test
 - **Calendar pages:** `/calendar/` and `/en/calendar/` show the current Hijri year without JavaScript; year pages `/calendar/1350/`–`/calendar/1500/` (and `/en/calendar/{year}/`) are pre-rendered with canonical URLs and sitemap entries. Today follows the visitor's civil date (no sunset rollover); unconfirmed future months are labeled estimates.
 
 Feeds and pages never fetch live data: publish reviewed announcements to the corrections file, then rebuild and deploy.
+
+### Static library
+
+Astro reads the tracked shared sermons database during the build. Refresh the full library with `python3 scripts/export-rulings.py` from web/
+after rebuilding the native rulings database. Commit `content/rulings.json.gz`. The compressed snapshot is a build input only.
+The exporter checks coverage of every entry and preserves multiple placements,
+source URLs and footnotes. Each authority/language pair gets one static index
+and paginated HTML with approximately 90 KB of source entries per page.

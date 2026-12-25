@@ -1,0 +1,218 @@
+---
+import { formatLocale } from '@/site'
+import events from '@shared/generated/events.json'
+import { validateEvents } from '@/calendar'
+import { calendarPath, calendarCopy, monthName } from '@/calendar-view'
+import { occasionSlugs } from '@/lib/occasions'
+import { firstMonth, start, upcoming, dayMs, iso, isEstimate } from '@/lib/dates'
+import { site, type Locale } from '@/site'
+
+interface Props {
+  locale: Locale
+  slug?: string
+  compact?: boolean
+}
+const { locale, slug, compact = false } = Astro.props
+const ar = locale === 'ar'
+const path = ar ? '/occasions/' : '/en/occasions/'
+const rows = validateEvents(events, locale).filter((event) => !slug || event.id === slug)
+const all = ar ? 'كل المناسبات' : 'All occasions'
+const months = Array.from({ length: 12 }, (_, i) => monthName(start(firstMonth + i), locale))
+const numbers = new Intl.NumberFormat(formatLocale(locale), { useGrouping: false })
+const today = Math.floor(Date.now() / dayMs)
+const dates = new Intl.DateTimeFormat(formatLocale(locale), {
+  calendar: 'gregory',
+  dateStyle: 'long',
+  timeZone: 'UTC',
+})
+
+const items = upcoming(rows, today, 3)
+---
+
+<section class="occasions" lang={locale} data-compact={compact || undefined}>
+  {compact && (
+    <header>
+      <h2 class="display">{ar ? 'مناسبات قادمة' : 'Coming up'}</h2>
+      <a href={calendarPath(locale)}>{all}</a>
+    </header>
+  )}
+  {slug && <h2 class="display">{ar ? 'المواعيد القادمة' : 'Upcoming dates'}</h2>}
+  <ul class="overflow-hidden rounded-3xl border border-emerald/10 bg-white divide-y divide-emerald/10">
+    {items.map((event) => {
+      const { id, month, day, title, date, year } = event
+      const name = months[month - 1]
+      const link = !slug && occasionSlugs.includes(id)
+      const hijri = numbers.format(day) + ' ' + name
+      return (
+        <li>
+          <a
+            class="group flex items-center gap-3 px-4 py-4 sm:px-6 hover:bg-emerald/5"
+            href={link ? path + id + '/' : calendarPath(locale, year) + '#observance-' + id}
+          >
+            <span class="flex-1">
+              <strong>
+                {slug ? hijri + ' ' + numbers.format(year) + ' ' + calendarCopy[locale].ah : title}
+              </strong>
+              {compact && <small>{hijri}</small>}
+            </span>
+            <time datetime={iso(date)}>
+              {isEstimate(year * 12 + month - 1, today) ? calendarCopy[locale].expected + ' ' : ''}
+              {dates.format(date * dayMs)}
+            </time>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 12 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              class="h-4 w-3 text-emerald/40 rtl:rotate-180 motion-safe:transition-transform ltr:group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
+            >
+              <path d="m2 2 8 8-8 8" />
+            </svg>
+          </a>
+        </li>
+      )
+    })}
+  </ul>
+  {compact && (
+    <a class="subscribe" href={`webcal://${site.host}/calendar/${locale}.ics`}>
+      {calendarCopy[locale].subscribe}
+    </a>
+  )}
+  <script
+    type="application/json"
+    data-rows
+    set:html={JSON.stringify({ rows, months, slugs: occasionSlugs, path }).replace(/</g, '\\u003c')}
+  />
+</section>
+<style>
+  .occasions {
+    line-height: 1.65;
+  }
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  h2.display {
+    font-size: clamp(1.35rem, 3vw, 1.7rem);
+    font-weight: 600;
+    letter-spacing: normal;
+  }
+  [data-compact] {
+    padding-top: 1.2rem;
+  }
+  header a,
+  .subscribe {
+    color: #12675e;
+    font-weight: 550;
+    text-underline-offset: 0.3rem;
+    padding-block: 0.75rem;
+    display: inline-block;
+  }
+  :not([data-compact]).occasions {
+    max-width: 48rem;
+    margin: 2rem auto;
+  }
+  :not([data-compact]).occasions li:first-child a {
+    border-inline-start: 3px solid #a48246;
+    padding-inline-start: 1rem;
+    background: #a482460d;
+  }
+  ul {
+    margin-block: 0.85rem;
+  }
+  time {
+    max-width: 38%;
+    text-align: end;
+    text-wrap: balance;
+  }
+  @media (max-width: 480px) {
+    li a {
+      gap: 0.55rem;
+      padding: 0.95rem 0.8rem;
+    }
+    li a strong {
+      font-size: 0.96rem;
+    }
+    li time {
+      font-size: 0.8rem;
+    }
+  }
+  strong {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  small,
+  time {
+    display: block;
+    font-size: 0.9rem;
+    color: #16655c;
+  }
+  li a:hover strong {
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+    color: #16655c;
+  }
+</style>
+<script>
+  import { formatLocale } from '@/site'
+  import { calendarPath, calendarCopy } from '@/calendar-view'
+  import type { CalendarEvent } from '@/calendar'
+  import type { Locale } from '@/site'
+  import { upcoming, iso, isEstimate, dayMs } from '@/lib/dates'
+  import { preferredDay } from '@/lib/preferredDay'
+  for (const section of document.querySelectorAll<HTMLElement>('.occasions')) {
+    const list = section.querySelectorAll('li')
+    const locale = section.lang as Locale
+    const compact = section.hasAttribute('data-compact')
+    const {
+      rows,
+      months,
+      slugs,
+      path,
+    }: { rows: CalendarEvent[]; months: string[]; slugs: string[]; path: string } = JSON.parse(
+      section.querySelector('[data-rows]')!.textContent!,
+    )
+    const numbers = new Intl.NumberFormat(formatLocale(locale), { useGrouping: false })
+    const dates = new Intl.DateTimeFormat(formatLocale(locale), {
+      calendar: 'gregory',
+      dateStyle: 'long',
+      timeZone: 'UTC',
+    })
+    let previous: number
+    function refresh(today: number) {
+      if (today === previous) return
+      previous = today
+      const next = upcoming(rows, today, 3)
+      list.forEach((li, index) => {
+        const event = next[index]
+        li.hidden = !event
+        if (!event) return
+        const { year, id, month, day, title, date } = event
+        const hijri = numbers.format(day) + ' ' + months[month - 1]
+        li.querySelector('a')!.href =
+          compact && slugs.includes(id)
+            ? path + id + '/'
+            : calendarPath(locale, year) + '#observance-' + id
+        li.querySelector('strong')!.textContent = compact
+          ? title
+          : hijri + ' ' + numbers.format(year) + ' ' + calendarCopy[locale].ah
+        if (compact) li.querySelector('small')!.textContent = hijri
+        const time = li.querySelector('time')!
+        time.dateTime = iso(date)
+        time.textContent =
+          (isEstimate(year * 12 + month - 1, today) ? calendarCopy[locale].expected + ' ' : '') +
+          dates.format(date * dayMs)
+      })
+    }
+    refresh(preferredDay())
+    window.addEventListener('skytime', (event) =>
+      refresh(preferredDay((event as CustomEvent).detail.timezone)),
+    )
+    window.addEventListener('pageshow', () => refresh(preferredDay()))
+    setInterval(() => refresh(preferredDay()), 60_000)
+  }
+</script>

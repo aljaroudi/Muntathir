@@ -1,11 +1,14 @@
 ---
 import { Font } from "astro:assets";
 import "@/styles/global.css";
+import "@/styles/calendar-print.css";
+import Mast from "./Mast.astro";
+import { search_key } from "@shared/generated/core/index.js";
 import events from "@shared/generated/events.json";
 import feed from "@public/calendar/corrections-v1.json";
 import { calendarStarts, currentMonthIndex, validateEvents } from "@/calendar";
-import { calendarCopy, calendarYears, calendarPath, renderCalendar } from "@/calendar-view";
-import { site, isPreview, type Locale } from "@/site";
+import { calendarCopy, calendarYears, calendarPath, monthName, renderCalendar } from "@/calendar-view";
+import { formatLocale, site, isPreview, type Locale } from "@/site";
 interface Props { locale: Locale; year?: number }
 const { locale, year: requestedYear } = Astro.props;
 const t = calendarCopy[locale];
@@ -15,7 +18,13 @@ const year = requestedYear ?? Math.max(1350, Math.min(1500, Math.floor(currentMo
 const confirmed = feed.announcements.filter(row => row.sourceID === "naked-eye-middle-east" && row.method === "nakedEye").map(row => row.month.year * 12 + row.month.month - 1);
 const localized = validateEvents(events, locale);
 const path = calendarPath(locale, year);
-const yearLabel = `${new Intl.NumberFormat(locale, { useGrouping: false }).format(year)} ${t.ah}`;
+const ar = locale === "ar";
+const monthNames = Array.from({length: 12}, (_, i) => monthName(start(year * 12 + i), locale));
+const aliases: Record<string, string> = { "husayn-death": "عاشوراء Ashura", arbaeen: "الأربعين" };
+const keys = Object.fromEntries(events.map(({id, title, month}) => [id,
+  search_key([title.en, title.ar, id, aliases[id], monthNames[month - 1]].join(" "))
+]));
+const yearLabel = `${new Intl.NumberFormat(formatLocale(locale), { useGrouping: false }).format(year)} ${t.ah}`;
 const title = `${t.title} — ${yearLabel}`;
 const description = `${title}. ${t.description}`;
 ---
@@ -46,39 +55,48 @@ const description = `${title}. ${t.description}`;
   </head>
   <body class="bg-ivory text-emerald antialiased">
     <a class="fixed inset-s-3 top-3 z-50 -translate-y-24 rounded-lg bg-emerald px-5 py-3 text-white focus:translate-y-0" href="#main">{locale === "ar" ? "انتقل إلى المحتوى" : "Skip to content"}</a>
-    <header class="mx-auto flex max-w-3xl items-center justify-between gap-4 border-b border-emerald/15 px-5 py-6">
-      <a href={locale === "ar" ? "/" : "/en/"} class="flex items-center gap-3 text-xl font-semibold"><img src="/favicon.svg" width="38" height="38" alt="" />{t.home}</a>
-      <nav aria-label={locale === "ar" ? "اختر اللغة" : "Choose language"} class="flex gap-3 text-sm">
-        <a href={calendarPath("ar", requestedYear)} lang="ar" hreflang="ar" aria-current={locale === "ar" ? "page" : undefined} class="min-h-11 content-center aria-[current=page]:underline">العربية</a>
-        <a href={calendarPath("en", requestedYear)} lang="en" hreflang="en" aria-current={locale === "en" ? "page" : undefined} class="min-h-11 content-center aria-[current=page]:underline">English</a>
-      </nav>
-    </header>
+    <div class="screen-only"><Mast locale={locale} route={requestedYear ? `calendar/${requestedYear}/` : "calendar/"} /></div>
     <main id="main" class="mx-auto max-w-3xl px-5 py-10" data-calendar data-locale={locale} data-year-value={year} data-fixed-year={requestedYear}>
-      <h1 class="text-3xl font-medium leading-relaxed">{title}</h1>
+      <h1 class="text-3xl font-medium leading-relaxed" data-title>{title}</h1>
       <p class="mt-4 text-sm leading-loose text-muted">{t.note}</p>
       <a href={`webcal://${site.host}/calendar/${locale}.ics`} class="my-4 inline-flex min-h-11 items-center underline underline-offset-4">{t.subscribe}</a>
+      <button type="button" hidden data-print class="screen-only calendar-button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg>
+        {ar ? "طباعة التقويم" : "Print calendar"}
+      </button>
       <nav aria-label={t.controls} class="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 bg-ivory border-y border-emerald/15 py-4">
-        <label class="flex flex-wrap items-center gap-3 text-sm">{t.year}
-          <select data-year-select disabled class="min-h-11 max-w-full rounded-lg border border-emerald/20 bg-ivory px-3 font-semibold">
+        <div class="year-picker">
+          <button type="button" data-step="-1" aria-label={ar?"السنة السابقة":"Previous year"}>‹</button>
+          <label><span class="sr-only">{t.year}</span>
+          <span data-year-label>{yearLabel}</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <select data-year-select disabled >
             {calendarYears.map(value => {
-              const numbers = new Intl.NumberFormat(locale, { useGrouping: false });
-              const gregorian = new Intl.DateTimeFormat(locale, { calendar: "gregory", year: "numeric", timeZone: "UTC" });
+              const numbers = new Intl.NumberFormat(formatLocale(locale), { useGrouping: false });
+              const gregorian = new Intl.DateTimeFormat(formatLocale(locale), { calendar: "gregory", year: "numeric", timeZone: "UTC" });
               const first = gregorian.format(new Date(start(value * 12) * 86400000));
               const last = gregorian.format(new Date((start((value + 1) * 12) - 1) * 86400000));
               return <option value={value} selected={value === year}>{numbers.format(value)} {t.ah} · {"\u2066"}{first}–{last}{"\u2069"}</option>;
             })}
           </select>
-        </label>
-        <p data-year aria-live="polite" aria-atomic="true" class="sr-only">{new Intl.NumberFormat(locale, { useGrouping: false }).format(year)} {t.ah}</p>
+          </label>
+          <button type="button" data-step="1" aria-label={ar?"السنة التالية":"Next year"}>›</button>
+        </div>
+        <p data-year aria-live="polite" aria-atomic="true" class="sr-only">{new Intl.NumberFormat(formatLocale(locale), { useGrouping: false }).format(year)} {t.ah}</p>
         <button type="button" data-today disabled class="calendar-button">{t.today}</button>
+        <input type="search" hidden class="screen-only" aria-label={ar ? "ابحث باسم المناسبة أو الشهر" : "Search by occasion or month"} placeholder={ar ? "ابحث عن مناسبة أو شهر" : "Search occasions or months"} />
       </nav>
+      <nav class="month-index screen-only" aria-label={ar ? "الأشهر الهجرية" : "Hijri months"}>
+        {monthNames.map((name,i) => <a href={`#month-${i+1}`}>{name}</a>)}
+      </nav>
+      <p role="status" hidden class="screen-only py-6">{ar ? "لا توجد نتائج" : "No matching occasions"}</p>
       <noscript><p class="my-4 text-sm text-muted">{t.noScript}</p></noscript>
       <div data-months set:html={renderCalendar(localized, start, confirmed, year, locale, now)} />
-      <script type="application/json" data-calendar-input set:html={JSON.stringify({ events: localized, feed, confirmed }).replace(/</g, "\\u003c")} />
+      <script type="application/json" data-calendar-input set:html={JSON.stringify({ events: localized, feed, confirmed, keys }).replace(/</g, "\\u003c")} />
       <details class="my-8 border-t border-emerald/15 pt-5">
         <summary class="cursor-pointer py-3 font-medium">{t.browseYears}</summary>
         <nav aria-label={t.browseYears} class="mt-3 flex flex-wrap gap-x-5 gap-y-2">
-          {calendarYears.map(value => <a href={calendarPath(locale, value)} aria-current={value === year ? "page" : undefined} class="inline-flex min-h-11 items-center underline underline-offset-4">{new Intl.NumberFormat(locale, { useGrouping: false }).format(value)} {t.ah}</a>)}
+          {calendarYears.map(value => <a href={calendarPath(locale, value)} aria-current={value === year ? "page" : undefined} class="inline-flex min-h-11 items-center underline underline-offset-4">{new Intl.NumberFormat(formatLocale(locale), { useGrouping: false }).format(value)} {t.ah}</a>)}
         </nav>
       </details>
       <a href="#main" class="mt-8 inline-flex min-h-11 items-center underline">{locale === "ar" ? "العودة إلى الأعلى" : "Back to top"}</a>
@@ -88,18 +106,101 @@ const description = `${title}. ${t.description}`;
 <style>
   .calendar-button { min-height: 44px; padding: 0.5rem 0.75rem; border: 1px solid #203f3530; border-radius: 0.75rem; cursor: pointer; }
   .calendar-button:disabled { opacity: 0.4; cursor: default; }
+  @media screen {
+    [data-months] :global([data-filtered]) { display: none; }
+    h1, [data-months] :global(h2) {
+      font-weight:650;
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      line-height: 1.25;
+    }
+    h1:lang(ar), [data-months] :global(h2:lang(ar)) {
+      letter-spacing:normal;
+      line-height: 1.65;
+    }
+    [data-months] :global(h2) { font-size: 1.4rem; }
+    [data-months] :global(section > ul) { background: white; box-shadow:0 5px 18px #103c4408; }
+    [data-months] :global(li[id]:nth-child(even):not([data-next-event])) {background:#f1f7f5}
+    [data-months] :global(h2 a) {display:flex;align-items:center;gap:.65rem}
+    [data-months] :global(h2 a::before) {content:'';width:1.4rem;height:1.4rem;background:url('/calendar/rosette.svg') center/contain no-repeat}
+    [data-months] :global(li[id] > div > span) {font-weight:650;color:var(--color-moss)}
+    [data-months] :global(.birth) {color:#07634c}
+    [data-months] :global(.death) {color:#902d40}
+    .month-index a[aria-current] {background:#103c44;color:#fff6df}
+    main > nav.sticky {background:#faf8f2ee;backdrop-filter:blur(14px)}
+
+    [data-months] :global([data-next-event]) { background: #fff2d5; border-inline-start:4px solid #b48029; }
+    [data-months] :global(h3 a[href*="/occasions/"]) { text-decoration: underline; text-underline-offset: 4px; }
+    [data-print]:not([hidden]) {
+      display:inline-flex;
+      align-items:center;
+      gap:.5rem;
+      margin-inline-start:1rem;
+      vertical-align:middle;
+    }
+    .calendar-button:hover, .month-index a:hover { background:#e2ede6; }
+    input {
+      flex:1 1 14rem;
+      min-width:0;
+      height:2.75rem;
+      border:1px solid #203f3530;
+      background:white;
+      border-radius:.75rem;
+      padding-inline:1rem;
+    }
+    .year-picker {display:flex;align-items:center;background:white;border:1px solid #103c4426;border-radius:1rem;box-shadow:0 2px 5px #103c4408}
+    .year-picker label {display:flex;position:relative;gap:.55rem;align-items:center;justify-content:center;flex:1;min-width:6rem;height:44px;font-weight:650}
+    .year-picker select {position:absolute;inset:0;width:100%;opacity:0}
+    .year-picker label:focus-within {outline:2px solid var(--color-gold);border-radius:.5rem}
+    .year-picker button {width:44px;height:44px;font:1.6rem/1 system-ui;color:var(--color-moss);border-radius:1rem}
+    .year-picker button:disabled {opacity:.3}
+    .year-picker button:enabled:hover {background:#e4f1ed}
+    .calendar-button {font-weight:550;background:#fff}
+    [data-print]:not([hidden]) {background:#075a48;color:white}
+    .month-index {
+      display:flex;overflow:auto;white-space:nowrap;scroll-snap-type:x proximity;scrollbar-width:thin;
+      grid-template-columns: repeat(3, 1fr);
+      font-size:.875rem;
+      margin-block:1rem;
+      gap:.25rem;
+    }
+    .month-index a { padding:.65rem .9rem; background:#fff;scroll-snap-align:start;text-align:center; border-radius:.5rem; }
+    [data-months] :global([id]) { scroll-margin-top: 10rem; }
+    @media (max-width: 40rem) {
+      h1 { text-wrap: balance; }
+      .month-index { font-size: .8rem; }
+      main > a, [data-print] { font-size: .84rem; }
+      [data-print]:not([hidden]) { margin-inline-start: .5rem; padding-inline:.5rem; }
+      .year-picker { flex: 1; }
+
+      main:has(input:not(:placeholder-shown)) .month-index { display:none; }
+    }
+    @media (min-width: 68rem) {
+      main { position:relative; padding-inline-start:15rem; max-width:68rem; }
+      .month-index {
+        display:grid;overflow:visible;position:sticky;
+        top:1rem;
+        width:12rem;
+        margin-inline-start:-14rem;
+        height:0;
+        grid-template-columns:1fr;
+      }
+      .month-index a { text-align:start; padding-inline:1rem; border-bottom:1px solid #203f351a; }
+    }
+  }
 </style>
 <script>
+  import { formatLocale } from '@/site'
   import { calendarStarts, currentMonthIndex, type CalendarEvent } from "@/calendar";
   import { calendarCopy, calendarPath, renderCalendar } from "@/calendar-view";
   import type { Locale } from "@/site";
+  import { search_key } from "@shared/generated/core/index.js";
+  import { preferredDay } from "@/lib/preferredDay";
   const root = document.querySelector<HTMLElement>("[data-calendar]");
   if (root) {
     const locale = root.dataset.locale as Locale;
-    const input: { events: CalendarEvent[]; feed: unknown; confirmed: number[] } = JSON.parse(root.querySelector("[data-calendar-input]")!.textContent!);
+    const input: { events: CalendarEvent[]; feed: unknown; confirmed: number[]; keys: Record<string, string> } = JSON.parse(root.querySelector("[data-calendar-input]")!.textContent!);
     const start = calendarStarts(input.feed);
-    // Civil-day labels follow the visitor's local date, without a sunset rollover.
-    function civilNow() { const now = new Date(); return new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())); }
+    function civilNow() { return new Date(preferredDay() * 86400000); }
     function currentYear() {
       return Math.max(1350, Math.min(1500, Math.floor(currentMonthIndex(start, civilNow()) / 12)));
     }
@@ -108,26 +209,79 @@ const description = `${title}. ${t.description}`;
     const months = root.querySelector<HTMLElement>("[data-months]")!;
     const yearSelect = root.querySelector<HTMLSelectElement>("[data-year-select]")!;
     const today = root.querySelector<HTMLButtonElement>("[data-today]")!;
-    function scrollTo(id?: string) {
-      const target = id ? document.getElementById(id) : months.querySelector("[data-next-event]") ?? document.getElementById(`month-${currentMonthIndex(start, civilNow()) % 12 + 1}`);
+    const print = root.querySelector<HTMLButtonElement>("[data-print]")!;
+    print.hidden = false;
+    print.addEventListener("click", () => window.print());
+    const search = root.querySelector<HTMLInputElement>("input")!;
+    const empty = root.querySelector<HTMLElement>("[role=status]")!;
+    search.hidden = false;
+    function filter() {
+      // The screen filter leaves the full year available to the original print layout.
+      const query = search_key(search.value.trim());
+      for (const section of months.querySelectorAll("section")) {
+        for (const day of section.querySelectorAll("li[id]")) {
+          for (const title of day.querySelectorAll("h3")) {
+            const key = input.keys[title.id.slice("observance-".length)]!;
+            title.parentElement!.toggleAttribute("data-filtered", !key.includes(query));
+          }
+          day.toggleAttribute("data-filtered", !day.querySelector("li:not([data-filtered])"));
+        }
+        section.toggleAttribute("data-filtered", !!query && !section.querySelector("li[id]:not([data-filtered])"));
+      }
+      empty.hidden = !!months.querySelector("section:not([data-filtered])");
+    }
+    search.addEventListener("input", filter);
+    root.querySelector(".month-index")!.addEventListener("click", () => {
+      search.value = "";
+      filter();
+    });
+    function scrollTo() {
+      const target = months.querySelector("[data-next-event]") ?? document.getElementById(`month-${currentMonthIndex(start, civilNow()) % 12 + 1}`);
       target?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
+    }
+    const links = root.querySelectorAll<HTMLAnchorElement>(".month-index a");
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        for (const link of links) {
+          if (link.hash === "#" + entry.target.id) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        }
+      }
+    }, {rootMargin:"-170px 0px -45% 0px"});
+    function observeMonths() {
+      observer.disconnect();
+      months.querySelectorAll("section").forEach(section => observer.observe(section));
     }
     function render() {
       months.innerHTML = renderCalendar(input.events, start, input.confirmed, year, locale, civilNow());
-      root!.querySelector("[data-year]")!.textContent = `${new Intl.NumberFormat(locale, { useGrouping: false }).format(year)} ${calendarCopy[locale].ah}`;
+      root!.querySelector("[data-year]")!.textContent = `${new Intl.NumberFormat(formatLocale(locale), { useGrouping: false }).format(year)} ${calendarCopy[locale].ah}`;
+      root!.querySelector("[data-title]")!.textContent = calendarCopy[locale].title + " — " + root!.querySelector("[data-year]")!.textContent;
+      observeMonths();
       yearSelect.value = String(year);
+      root!.querySelector("[data-year-label]")!.textContent=root!.querySelector("[data-year]")!.textContent;
+      filter();
       yearSelect.disabled = false;
       today.disabled = false;
+    }
+    for(const button of root.querySelectorAll<HTMLButtonElement>("[data-step]")){
+      const target=year+Number(button.dataset.step)
+      button.disabled=!Array.from(yearSelect.options).some(option=>Number(option.value)===target)
+      button.addEventListener("click",()=>window.location.assign(calendarPath(locale,target)))
     }
     yearSelect.addEventListener("change", () => {
       window.location.assign(calendarPath(locale, Number(yearSelect.value)));
     });
     today.addEventListener("click", () => {
-      if (year !== currentYear()) window.location.assign(calendarPath(locale, currentYear()));
+      search.value = "";
+      if (year !== currentYear()) window.location.assign(calendarPath(locale, currentYear()) + "#today");
       else { render(); scrollTo(); }
     });
     render();
-    requestAnimationFrame(() => { if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView(); else if (year === currentYear()) scrollTo(); });
+    requestAnimationFrame(() => {
+      if (location.hash === "#today") scrollTo();
+      else if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    });
     let day = civilNow().getTime();
     const refresh = () => {
       const updated = civilNow().getTime();

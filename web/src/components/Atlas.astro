@@ -1,0 +1,281 @@
+---
+import { cities, type City } from '@/lib/cities'
+import { formatLocale, paths, type Locale } from '@/site'
+
+interface Props {
+  locale: Locale
+  city?: City
+}
+const { locale, city } = Astro.props
+const ar = locale === 'ar'
+const href = (c: City) => paths[locale] + 'prayer-times/' + c.slug + '/'
+// Group neighbouring pins at world scale so even the smallest map has 44px targets.
+const regions = [
+  {
+    title: ar ? 'الشرق الأوسط' : 'Middle East',
+    zones:
+      'Riyadh Bahrain Kuwait Qatar Dubai Muscat Baghdad Tehran Beirut Damascus Jerusalem Amman Cairo Istanbul',
+    x: '61%',
+    y: 41,
+  },
+  {
+    title: ar ? 'جنوب وجنوب شرق آسيا' : 'South & Southeast Asia',
+    zones: 'Karachi Kolkata Dhaka Jakarta Kuala_Lumpur Singapore',
+    x: '76%',
+    y: 49,
+  },
+  {
+    title: ar ? 'أوروبا' : 'Europe',
+    zones: 'London Paris Berlin',
+    x: 'min(51%, 61% - 44px)',
+    y: 24,
+  },
+  {
+    title: ar ? 'أمريكا الشمالية' : 'North America',
+    zones: 'Toronto New_York Chicago Detroit Los_Angeles',
+    x: '25%',
+    y: 31,
+  },
+  {
+    title: ar ? 'أستراليا' : 'Australia',
+    zones: 'Sydney',
+    x: '91%',
+    y: 78,
+  },
+].map(({ title, zones, x, y }) => ({
+  title,
+  x,
+  y,
+  places: cities
+    .filter((c) => zones.split(' ').includes(c.zone.split('/')[1]))
+    .sort((a, b) => a[locale].localeCompare(b[locale], locale)),
+}))
+if (new Set(regions.flatMap((r) => r.places)).size !== cities.length) {
+  throw new Error('Every city must belong to an atlas region')
+}
+---
+
+<section class="world mx-auto max-w-[58rem]" aria-labelledby="atlas-heading">
+  <h2 class="display" id="atlas-heading">
+    {ar ? 'مواقيت المدن' : 'Prayer times by city'}
+  </h2>
+  <div class="atlas-layout">
+    <figure>
+      <svg viewBox="-180 -90 360 156" aria-hidden="true">
+        <defs>
+          <pattern id="land" patternUnits="userSpaceOnUse" width="2.25" height="2.25">
+            <circle cx="1" cy="1" r=".78" fill="#93bcae" />
+          </pattern>
+          <pattern id="meridians" patternUnits="userSpaceOnUse" width="30" height="30">
+            <path
+              d="M0 30V0H30"
+              fill="none"
+              stroke="#347b6a"
+              stroke-opacity=".09"
+              stroke-width=".4"
+            />
+          </pattern>
+        </defs>
+        <rect x="-180" y="-90" width="360" height="156" fill="url(#meridians)" />
+        <!-- Simplified coastlines in longitude and latitude. -->
+        <g fill="url(#land)" transform="scale(1,-1)">
+          <path d="M-168 66 -158 71 -135 69 -112 67 -92 70 -85 65 -95 59 -81 52 -77 62 -58 52 -63 47 -54 47 -74 40 -81 32 -80 25 -87 30 -96 28 -97 20 -89 22 -84 11 -77 9 -79 6 -91 14 -105 19 -117 32 -125 45 -123 49 -140 60 -155 57 -165 54 -157 60 -166 61Z M-121 72 -101 77 -96 72Z M-94 75 -76 82 -62 82 -81 70 -64 67 -61 62 -80 66Z M-72 78 -56 82 -21 81 -14 74 -22 70 -23 65 -44 59 -54 66 -56 74Z M-85 23 -73 20 -70 18 -79 20Z" />
+          <path d="M-80 9 -72 12 -61 10 -50 1 -35 -6 -40 -20 -54 -33 -62 -41 -69 -53 -64 -56 -75 -52 -73 -34 -70 -19 -81 -5Z" />
+          <path d="M-17 15 -12 26 -6 36 10 37 12 33 20 31 26 32 33 31 43 12 51 12 42 -3 39 -16 34 -23 32 -30 19 -35 12 -17 13 -5 9 4 -2 5 -15 10Z M43 -25 45 -16 51 -12 47 -24Z" />
+          <path d="M-10 36 -9 44 -2 44 -5 49 10 55 18 55 24 60 15 57 12 55 5 59 15 68 29 71 43 68 40 64 59 69 72 73 89 78 114 73 128 71 139 73 159 69 174 70 180 65 168 60 157 50 161 61 145 59 137 54 142 47 130 42 130 35 125 39 120 37 123 30 117 23 109 21 108 17 109 11 104 9 100 15 102 5 104 1 99 6 97 17 92 22 89 22 80 15 77 7 71 20 67 24 57 26 49 30 53 24 57 26 60 22 51 16 44 12 35 29 36 36 26 36 28 40 38 41 40 45 32 46 28 42 22 37 19 42 13 45 18 39 15 39 9 44 3 43 0 38Z" />
+          <path d="M-24 65 -16 67 -14 64 -20 63Z M-8 58 -2 59 -1 55 2 51 -6 50 -3 53Z M-11 51 -9 55 -6 54 -7 51Z M130 31 139 37 142 45 146 43 141 35 132 32Z M79 10 82 7 81 5Z M119 18 123 19 126 6 122 8Z M95 6 106 -6 115 -8 106 -8 99 -2Z M108 1 118 7 117 -3 111 -4Z M120 1 126 1 121 -6Z M130 -2 140 -3 152 -10 139 -8Z" />
+          <path d="M113 -22 122 -17 131 -11 139 -16 143 -10 153 -27 151 -35 145 -39 133 -32 115 -35Z M144 -41 149 -41 147 -44Z M166 -46 175 -39 173 -43Z M173 -35 179 -38 175 -41Z" />
+        </g>
+      </svg>
+      {regions.map(({ title, places, x, y }, i) => (
+        <button
+          type="button"
+          hidden
+          class="pin"
+          aria-controls={'region-' + i}
+          aria-expanded={!!city && places.includes(city)}
+          aria-label={title + ' · ' + places.length.toLocaleString(formatLocale(locale))}
+          style={{ left: x, top: y + '%' }}
+        >
+          <span>{places.length.toLocaleString(formatLocale(locale))}</span>
+        </button>
+      ))}
+    </figure>
+    <div class="directory">
+      {regions.map(({ title, places }, i) => (
+        <details id={'region-' + i} name="region" open={!!city && places.includes(city)}>
+          <summary>
+            {title}
+            <small>{places.length.toLocaleString(formatLocale(locale))}</small>
+          </summary>
+          <div class="links">
+            {places.map((c) => (
+              <a href={href(c)} aria-current={city === c ? 'page' : undefined}>
+                {c[locale]}
+              </a>
+            ))}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  for (const pin of document.querySelectorAll<HTMLButtonElement>('.world .pin')) {
+    const group = document.getElementById(pin.getAttribute('aria-controls')!) as HTMLDetailsElement
+    pin.hidden = false
+    pin.addEventListener('click', () => {
+      group.open = true
+      group.querySelector('summary')!.focus({ preventScroll: true })
+      group.querySelector('a')!.scrollIntoView({ block: 'nearest' })
+    })
+    group.addEventListener('toggle', () => pin.setAttribute('aria-expanded', String(group.open)))
+  }
+</script>
+<style>
+  .world {
+    margin-block: 2.5rem;
+    color: #16473c;
+  }
+  h2.display {
+    font-size: clamp(1.3rem, 3vw, 1.65rem);
+    margin-bottom: 1rem;
+  }
+  .atlas-layout {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 880px) {
+    .atlas-layout {
+      grid-template-columns: 1.45fr 1fr;
+      gap: 2rem;
+    }
+  }
+  figure {
+    position: relative;
+    align-self: start;
+    border-radius: 1.4rem;
+    background: radial-gradient(ellipse, #f6fbf7, #e3eee9);
+    overflow: hidden;
+  }
+  @media (min-width: 880px) and (min-height: 450px) {
+    figure {
+      position: sticky;
+      top: 2rem;
+    }
+  }
+  svg {
+    width: 100%;
+    display: block;
+  }
+  .pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    border-radius: 50%;
+  }
+  .pin span {
+    display: grid;
+    place-items: center;
+    width: clamp(1.75rem, 4vw, 2rem);
+    aspect-ratio: 1;
+    margin: auto;
+    border-radius: 50%;
+    background: #135d4d;
+    color: white;
+    box-shadow:
+      0 0 0 2px #fffdf6,
+      0 3px 9px #0a43302e;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+  .pin[aria-expanded='true'] span {
+    background: #ffdf96;
+    color: #183e31;
+    box-shadow:
+      0 0 0 2px #8d692c,
+      0 0 0 6px #f1cb7440;
+  }
+  .pin:is(:hover, :focus-visible) span {
+    transform: scale(1.12);
+  }
+  .pin:active span {
+    transform: scale(0.94);
+  }
+  details + details {
+    border-top: 1px solid #16473c20;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    font-weight: 550;
+    min-height: 48px;
+  }
+  summary::after {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-inline-end: 1.5px solid;
+    border-bottom: 1.5px solid;
+    margin-inline: auto 0.4rem;
+    transform: rotate(-45deg);
+    color: #54796b;
+  }
+  summary:dir(rtl)::after {
+    transform: rotate(45deg);
+  }
+  details[open] summary::after {
+    transform: rotate(45deg);
+  }
+  details[open] summary:dir(rtl)::after {
+    transform: rotate(-45deg);
+  }
+  small {
+    color: #46695d;
+    font-weight: 450;
+    font-variant-numeric: tabular-nums;
+  }
+  .links {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 7rem), 1fr));
+    gap: 0 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.93rem;
+    color: #116250;
+  }
+  a[aria-current] {
+    font-weight: 700;
+  }
+  a[aria-current]::before {
+    content: '✦';
+    color: #927340;
+    margin-inline-end: 0.4rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pin span,
+    summary::after {
+      transition:
+        transform 0.18s ease,
+        color 0.18s ease,
+        background-color 0.18s ease;
+    }
+    details[open] .links {
+      animation: reveal 0.18s ease-out;
+    }
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+    }
+  }
+</style>

@@ -4,7 +4,7 @@ const en = {
   name: 'Muntathir',
   title: 'Muntathir: Prayer, Quran, Hadith, and Hijri calendar',
   description:
-    'Prayer times, Quran and Hadith, supplications, tasbih, rakaat tools, personal highlights, and the Hijri calendar. In 15 languages for iPhone, iPad, and Apple Watch.',
+    'Prayer times, Quran and Hadith, supplications, tasbih, rakaat tools, personal highlights, and the Hijri calendar. In 15 languages for Android, iPhone, iPad, and Apple Watch.',
   skip: 'Skip to content',
   nav: { language: 'Choose language' },
   hero: {
@@ -47,7 +47,7 @@ const en = {
       },
       {
         title: 'At home on your devices',
-        text: 'Use Muntathir on iPhone and iPad, check prayer times on Apple Watch, and keep dates and prayers nearby with Home Screen widgets.',
+        text: 'Use Muntathir on Android, iPhone and iPad, check prayer times on Apple Watch, and keep dates and prayers nearby with Home Screen widgets.',
       },
     ],
   },
@@ -58,7 +58,7 @@ const en = {
     description: 'Not all dates are verified',
   },
   companions:
-    'Available in 15 languages, including Arabic and English. Made for iPhone and iPad, with an Apple Watch companion and Home Screen widgets.',
+    'Available in 15 languages, including Arabic and English. Made for Android, iPhone and iPad, with an Apple Watch companion and Home Screen widgets.',
   faq: {
     title: 'A few useful details',
     items: [
@@ -93,7 +93,7 @@ const ar: typeof en = {
   name: 'منتظِر',
   title: 'منتظِر — الصلاة والقرآن والحديث والتقويم الهجري',
   description:
-    'مواقيت الصلاة والقرآن والحديث والأدعية والتسبيح وأدوات الركعات والتظليلات والتقويم الهجري. بـ١٥ لغة لأجهزة iPhone وiPad وApple Watch.',
+    'مواقيت الصلاة والقرآن والحديث والأدعية والتسبيح وأدوات الركعات والتظليلات والتقويم الهجري. بـ١٥ لغة لأجهزة Android وiPhone وiPad وApple Watch.',
   skip: 'انتقل إلى المحتوى',
   nav: { language: 'اختر اللغة' },
   hero: {
@@ -136,7 +136,7 @@ const ar: typeof en = {
       },
       {
         title: 'معك على أجهزتك',
-        text: 'استخدم منتظِر على iPhone وiPad، وتابع الصلاة على Apple Watch، وأبقِ التواريخ والمواقيت قريبة بأدوات الشاشة الرئيسية.',
+        text: 'استخدم منتظِر على Android وiPhone وiPad، وتابع الصلاة على Apple Watch، وأبقِ التواريخ والمواقيت قريبة بأدوات الشاشة الرئيسية.',
       },
     ],
   },
@@ -147,7 +147,7 @@ const ar: typeof en = {
     description: 'ليست كل التواريخ مؤكدة',
   },
   companions:
-    'متوفر بـ١٥ لغة، منها العربية والإنجليزية. لأجهزة \u2066iPhone\u2069 و\u2066iPad\u2069، مع تطبيق مرافق لساعة \u2066Apple Watch\u2069 وأدوات للشاشة الرئيسية.',
+    'متوفر بـ١٥ لغة، منها العربية والإنجليزية. لأجهزة Android و\u2066iPhone\u2069 و\u2066iPad\u2069، مع تطبيق مرافق لساعة \u2066Apple Watch\u2069 وأدوات للشاشة الرئيسية.',
   faq: {
     title: 'تفاصيل مفيدة',
     items: [

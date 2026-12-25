@@ -1,0 +1,194 @@
+---
+import '@/styles/global.css'
+import Download from './Download.astro'
+import { paths, site, isPreview, type Locale } from '@/site'
+import { translations } from '@/i18n'
+import Atlas from './Atlas.astro'
+import Mast from './Mast.astro'
+import { cities } from '@/lib/cities'
+import { tools, type Tool } from '@/lib/routes'
+import { occasionTitle, occasionDescription } from '@/lib/occasions'
+import Prayer from './Prayer.astro'
+import Converter from './Converter.astro'
+import Occasions from './Occasions.astro'
+import Sky from './Sky.astro'
+interface Props {
+  locale: Locale
+  tool?: Tool
+  slug?: string
+}
+const { locale, tool, slug } = Astro.props
+const ar = locale === 'ar'
+const t = translations[locale]
+const home = paths[locale]
+const route = tool ? tool + '/' + (slug ? slug + '/' : '') : ''
+const canonical = new URL(home + route, site).href
+const city = tool === 'prayer-times' ? cities.find((c) => c.slug === slug) : undefined
+const occasion = tool === 'occasions' ? slug : undefined
+const heading = city
+  ? (ar ? 'مواقيت الصلاة في ' : 'Prayer times in ') + city[locale]
+  : occasion
+    ? occasionTitle(occasion, locale)
+    : tool
+      ? tools[tool][locale]
+      : ar
+        ? 'اليوم'
+        : 'Today'
+const title =
+  (tool
+    ? heading
+    : ar
+      ? 'مواقيت الصلاة اليوم والتقويم الهجري'
+      : 'Today’s prayer times and Hijri calendar') +
+  ' · ' +
+  t.name
+const description = city
+  ? ar
+    ? `مواقيت الصلاة في ${city.ar} حسب التوقيت المحلي. تصفّح مواقيت الأيام القادمة.`
+    : `Check Fajr through Isha in ${city.en} using local time. Explore upcoming dates.`
+  : occasion
+    ? occasionDescription(occasion, locale)
+    : tool
+      ? tools[tool].description[locale]
+      : ar
+        ? 'تابع الصلاة القادمة والتاريخ الهجري والمناسبات الإسلامية.'
+        : 'See the next prayer, today’s Hijri date and upcoming Islamic occasions. Convert between Hijri and Gregorian dates.'
+const social = new URL('/social/' + locale + '.png', site).href
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': tool ? 'WebPage' : 'WebSite',
+  name: title,
+  url: canonical,
+  inLanguage: locale,
+  description,
+  ...(city
+    ? {
+        about: {
+          '@type': 'City',
+          name: city[locale],
+          geo: { '@type': 'GeoCoordinates', latitude: city.latitude, longitude: city.longitude },
+        },
+      }
+    : {}),
+}
+---
+
+<!doctype html>
+<html lang={locale} dir={ar ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {isPreview && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    {(['ar', 'en', 'x-default'] as const).map((lang) => (
+      <link
+        rel="alternate"
+        hreflang={lang}
+        href={new URL(paths[lang === 'en' ? 'en' : 'ar'] + route, site).href}
+      />
+    ))}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ar ? 'ar_SA' : 'en_US'} />
+    <meta property="og:image" content={social} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+  </head>
+  <body class="companion">
+    <a href="#main" class="skip">
+      {t.skip}
+    </a>
+    <Mast locale={locale} route={route} />
+    <main id="main">
+      {!tool && (
+        <section class="horizon">
+          <div class="daily">
+            <h1 class="date-heading">
+              <span>{heading}</span>
+              <span id="civil"></span>
+            </h1>
+            <a id="hijri" class="display" href={home + 'calendar/'}>
+              {ar ? 'التقويم الهجري' : 'Hijri calendar'}
+            </a>
+            <Sky />
+            <Prayer locale={locale} mode="today" />
+          </div>
+        </section>
+      )}
+      <div class:list={['wrap', { 'home-content': !tool }]}>
+        {tool && (
+          <div class="tool-intro">
+            <svg
+              class="mx-auto mb-3 h-7 w-32 text-gold"
+              viewBox="0 0 128 28"
+              fill="none"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M1 14h44m38 0h44" opacity=".45" />
+              <path d="M55 5h18v18H55ZM64 1 51 14 64 27 77 14 64 1" />
+              <circle cx="64" cy="14" r="3" fill="currentColor" />
+            </svg>
+            {occasion && (
+              <a href={home + 'calendar/'}>{ar ? 'التقويم الهجري' : 'Hijri calendar'}</a>
+            )}
+            <h1 class="display">{heading}</h1>
+            {occasion && <p>{description}</p>}
+          </div>
+        )}
+        {tool === 'prayer-times' && <Prayer locale={locale} mode="prayer" city={slug} />}
+        {tool === 'converter' && <Converter locale={locale} />}
+        {tool === 'occasions' && <Occasions locale={locale} slug={slug} />}
+        {!tool && (
+          <nav class="quick">
+            <a href={home + 'prayer-times/'}>{ar ? 'الصلاة' : 'Prayer'}</a>
+            <a href={home + 'calendar/'}>{ar ? 'التقويم' : 'Calendar'}</a>
+            <a href={home + 'converter/'}>{ar ? 'التحويل' : 'Convert'}</a>
+            <a href={home + 'sermons/'}>{ar ? 'الخطب' : 'Sermons'}</a>
+            <a href={home + 'rulings/'}>{ar ? 'الاستفتاءات' : 'Rulings'}</a>
+          </nav>
+        )}
+        {!tool && <Occasions locale={locale} compact />}
+        {tool === 'prayer-times' && (
+          <>
+            <p class="schedule-note">
+              {ar
+                ? 'تُحسب المواقيت على جهازك وقد تختلف عن توقيت المسجد المحلي.'
+                : 'Times are calculated on this device and may differ from your local mosque’s schedule.'}
+            </p>
+            <Atlas locale={locale} city={city} />
+          </>
+        )}
+        {!tool && (
+          <aside class="promo">
+            <img alt="" width="60" height="60" loading="lazy" src="/favicon.svg" />
+            <div>
+              <a class="display" href={home + 'app/'}>
+                {ar ? 'منتظِر على أجهزتك' : 'Take Muntathir with you'}
+              </a>
+              <p>
+                {ar
+                  ? 'تنبيهات الصلاة والقرآن والأدعية على Android وiPhone وiPad وApple Watch.'
+                  : 'Prayer alerts, Quran and supplications on Android, iPhone, iPad and Apple Watch.'}
+              </p>
+            </div>
+            <Download locale={locale} />
+          </aside>
+        )}
+      </div>
+    </main>
+    <footer class="wrap foot">
+      <a href={home}>{t.name}</a>
+      <a href={home + 'calendar/'}>{ar ? 'التقويم' : 'Calendar'}</a>
+      <a href={home + 'converter/'}>{tools.converter[locale]}</a>
+      <a href={home + 'privacy/'}>{ar ? 'الخصوصية' : 'Privacy'}</a>
+      <a href="/support/">{ar ? 'الدعم' : 'Support'}</a>
+      <a href={home + 'app/'}>{ar ? 'عن التطبيق' : 'About the app'}</a>
+    </footer>
+  </body>
+</html>

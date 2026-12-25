@@ -14,14 +14,6 @@ export default defineConfig({
       subsets: ['arabic', 'latin'],
       styles: ['normal'],
     },
-    {
-      provider: fontProviders.google(),
-      name: 'Amiri',
-      cssVariable: '--font-quran',
-      weights: [400],
-      subsets: ['arabic'],
-      styles: ['normal'],
-    },
   ],
   redirects: {
     '/support/':
