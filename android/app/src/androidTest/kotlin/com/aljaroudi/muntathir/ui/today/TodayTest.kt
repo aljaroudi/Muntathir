@@ -1,5 +1,6 @@
 package com.aljaroudi.muntathir.ui.today
 
+import android.text.format.DateFormat
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -33,6 +34,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
+import java.util.Date
+import java.util.TimeZone
 
 @HiltAndroidTest
 @UninstallModules(StorageModule::class, LocationModule::class)
@@ -75,6 +78,10 @@ class TodayTest {
                 .config[SemanticsProperties.ProgressBarRangeInfo]
                 .range.endInclusive
         plot.assertIsDisplayed().performTouchInput { click(centerLeft) }
+        val clock = DateFormat.getTimeFormat(compose.activity).apply { timeZone = TimeZone.getTimeZone("UTC") }
+        for (hour in listOf(6, 12, 18)) {
+            compose.onNodeWithText(clock.format(Date(hour * 3_600_000L))).assertIsDisplayed()
+        }
         val first = reading()
         plot.performTouchInput { swipeRight() }
         compose.waitUntil(5000) { reading() != first }

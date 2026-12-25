@@ -1,12 +1,11 @@
 ---
-import { formatLocale, type Locale } from '@/site'
+import { type Locale } from '@/site'
 interface Props {
   locale: Locale
 }
 const { locale } = Astro.props
 const ar = locale === 'ar'
 const title = ar ? 'مواقيت الصلاة' : 'Prayer times'
-const number = new Intl.NumberFormat(formatLocale(locale), { minimumIntegerDigits: 2 })
 ---
 
 <section id="prayer-year" hidden>
@@ -36,13 +35,7 @@ const number = new Intl.NumberFormat(formatLocale(locale), { minimumIntegerDigit
     <strong data-primary></strong>
     <span data-secondary></span>
     <div class="chart" dir="ltr">
-      <div class="hours" aria-hidden="true">
-        {[0, 6, 12, 18, 24].map((hour) => (
-          <span>
-            {number.format(hour)}:{number.format(0)}
-          </span>
-        ))}
-      </div>
+      <div class="hours" aria-hidden="true"></div>
       <div class="plot">
         <canvas width="1440" height="640" aria-hidden="true"></canvas>
         <input type="range" aria-label={ar ? 'تاريخ الصلاة' : 'Prayer date'} />
@@ -174,6 +167,7 @@ const number = new Intl.NumberFormat(formatLocale(locale), { minimumIntegerDigit
     height: clamp(13rem, 42vh, 20rem);
   }
   .hours {
+    white-space: nowrap;
     display: flex;
     flex-direction: column;
     justify-content: space-between;

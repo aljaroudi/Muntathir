@@ -1,6 +1,7 @@
 package com.aljaroudi.muntathir.ui.today
 
 import android.graphics.Bitmap
+import android.text.format.DateFormat
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -45,6 +46,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onVisibilityChanged
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -54,6 +57,7 @@ import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toIntSize
@@ -66,6 +70,8 @@ import com.aljaroudi.muntathir.ui.components.icon
 import com.aljaroudi.muntathir.ui.components.title
 import java.time.LocalDate
 import java.time.ZoneId
+import java.util.Date
+import java.util.TimeZone
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -156,9 +162,27 @@ private fun YearDetail(
     }
     Text(if (selection.hijri) lunar else civil, style = MaterialTheme.typography.titleMedium)
     Text(if (selection.hijri) civil else lunar, style = MaterialTheme.typography.bodyMedium)
+    val context = LocalContext.current
+    val use24Hour = DateFormat.is24HourFormat(context)
+    val clock =
+        remember(context, locale, use24Hour, request.place.zone) {
+            DateFormat.getTimeFormat(context).apply { timeZone = TimeZone.getTimeZone(request.place.zone) }
+        }
+    val hours =
+        remember(context, locale, use24Hour) {
+            // Use UTC so daylight-saving transitions never move a wall-clock tick.
+            val axis = DateFormat.getTimeFormat(context).apply { timeZone = TimeZone.getTimeZone("UTC") }
+            (0..24 step 6).map { axis.format(Date(it * 3_600_000L)) }
+        }
+    val hourStyle = MaterialTheme.typography.labelSmall
+    val measurer = rememberTextMeasurer()
+    val axisWidth =
+        with(LocalDensity.current) {
+            hours.maxOf { measurer.measure(it, hourStyle).size.width }.toDp() + 6.dp
+        }
     val readings =
         curves.keys.associateWith { prayer ->
-            year.times[index][prayer]?.let { Formats.time(it, request.place.zone, locale) } ?: "—"
+            year.times[index][prayer]?.let { clock.format(Date.from(it)) } ?: "—"
         }
     val spoken = curves.keys.map { "${stringResource(it.title)} ${readings[it]}" }.joinToString()
     val title = stringResource(R.string.prayer_times)
@@ -167,9 +191,9 @@ private fun YearDetail(
     fun choose(i: Int) = select(selection.copy(date = year.start.plusDays(i.coerceIn(0, last).toLong())))
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Row(Modifier.height(290.dp)) {
-            Column(Modifier.width(46.dp).height(290.dp), verticalArrangement = Arrangement.SpaceBetween) {
-                for (hour in 0..24 step 6) {
-                    Text("${Formats.number(hour, locale)}:00", style = MaterialTheme.typography.labelSmall)
+            Column(Modifier.width(axisWidth).height(290.dp), verticalArrangement = Arrangement.SpaceBetween) {
+                for (hour in hours) {
+                    Text(hour, style = hourStyle)
                 }
             }
             Plot(
@@ -198,7 +222,7 @@ private fun YearDetail(
                 true,
             )
         }
-        Row(Modifier.padding(start = 46.dp)) {
+        Row(Modifier.padding(start = axisWidth)) {
             for (month in 0..9 step 3) {
                 val label =
                     if (selection.hijri) {

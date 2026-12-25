@@ -98,6 +98,16 @@ export function setupPrayerYear(locale: Locale) {
   const slider = dialog.querySelector('input')!
   const buttons = dialog.querySelectorAll<HTMLButtonElement>('.toggle button')
   const lang = formatLocale(locale)
+  // These are wall-clock labels, independent of the selected day's UTC offset.
+  const axis = new Intl.DateTimeFormat(lang, { timeZone: 'UTC', timeStyle: 'short' })
+  const hours = dialog.querySelector('.hours')!
+  hours.replaceChildren(
+    ...[0, 6, 12, 18, 24].map(hour => {
+      const tick = document.createElement('span')
+      tick.textContent = axis.format(Date.UTC(2000, 0, 1, hour))
+      return tick
+    })
+  )
   const number = new Intl.NumberFormat(lang, { useGrouping: false })
   const civil = new Intl.DateTimeFormat(lang, {
     calendar: 'gregory',

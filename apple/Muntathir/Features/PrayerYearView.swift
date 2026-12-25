@@ -162,12 +162,15 @@ private struct PrayerYearDetail: View {
         let readings = PrayerName.allCases.filter(\.isRequired).map { prayer in
             (prayer, year.times[index][prayer]?.formatted(style.hour().minute()) ?? "—")
         }
+        // Fixed wall-clock ticks must stay six hours apart on daylight-saving days.
+        let clock = Date.FormatStyle(locale: locale, timeZone: .gmt).hour().minute()
+        let hours = (0 ... 4).map { Date(timeIntervalSince1970: Double($0 * 21600)).formatted(clock) }
         let spoken = readings.map { "\($0.0.title) \($0.1)" }.joined(separator: ", ")
         HStack(spacing: 6) {
             VStack {
                 ForEach(0 ... 4, id: \.self) { tick in
                     if tick > 0 { Spacer() }
-                    Text(verbatim: "\((tick * 6).formatted(number)):00")
+                    Text(verbatim: hours[tick])
                 }
             }.font(.caption2.monospacedDigit())
             PrayerPlot(year: year, compact: false)
@@ -206,7 +209,9 @@ private struct PrayerYearDetail: View {
             if year.dates.indices.contains(next) { selection = year.dates[next] }
         }
         HStack(spacing: 6) {
-            Text(verbatim: "\(24.formatted(number)):00").font(.caption2.monospacedDigit()).hidden()
+            ZStack {
+                ForEach(hours.indices, id: \.self) { Text(verbatim: hours[$0]) }
+            }.font(.caption2.monospacedDigit()).hidden()
             HStack(spacing: 0) {
                 ForEach([0, 3, 6, 9], id: \.self) { month in
                     let date = year.dates[year.months[month]]
