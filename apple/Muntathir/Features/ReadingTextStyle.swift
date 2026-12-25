@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct ReadingTextStyle: ViewModifier {
+    nonisolated static let scheherazadeScale: CGFloat = 0.8
+
     var arabic = false
     var hadith = false
     var heading: Int?
@@ -11,7 +13,8 @@ struct ReadingTextStyle: ViewModifier {
 
     func body(content: Content) -> some View {
         let scale = adjustable ? Double(min(160, max(80, percent))) / 100 : 1
-        let size = (arabic ? arabicSize : bodySize) * scale * (heading.map { $0 <= 2 ? 1.3 : 1.1 } ?? 1)
+        let fontScale = arabic && hadith ? Self.scheherazadeScale : 1
+        let size = (arabic ? arabicSize : bodySize) * scale * fontScale * (heading.map { $0 <= 2 ? 1.3 : 1.1 } ?? 1)
         let font = arabic
             ? PlatformFont(name: hadith ? "ScheherazadeNew-Regular" : "KFGQPCHAFSUthmanicScript-Regula", size: size) ?? PlatformFont.systemFont(ofSize: size)
             : PlatformFont.systemFont(ofSize: size, weight: heading == nil ? .regular : .semibold)

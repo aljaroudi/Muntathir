@@ -36,7 +36,8 @@ enum HighlightTextContent {
         return rendered
     }
 
-    static func attributed(text: String, markdown: AttributedString?, arabic: Bool, hadith: Bool = false, heading: Int? = nil, size: CGFloat, alignment: NSTextAlignment, direction: NSWritingDirection = .natural) -> NSMutableAttributedString {
+    static func attributed(text: String, markdown: AttributedString?, arabic: Bool, hadith: Bool = false, heading: Int? = nil, size unscaledSize: CGFloat, alignment: NSTextAlignment, direction: NSWritingDirection = .natural) -> NSMutableAttributedString {
+        let size = unscaledSize * (arabic && hadith ? ReadingTextStyle.scheherazadeScale : 1)
         var font = arabic ? PlatformFont(name: hadith ? "ScheherazadeNew-Regular" : "KFGQPCHAFSUthmanicScript-Regula", size: size) ?? .systemFont(ofSize: size) : .systemFont(ofSize: size)
         if let heading {
             // Matches the markdown heading scale below for plain-text headings.

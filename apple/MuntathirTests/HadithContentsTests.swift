@@ -56,11 +56,15 @@ struct HadithContentsTests {
         #expect(restored.screen == nil)
     }
 
-    @Test @MainActor func scheherazadeIsBundledAndUsedForHadith() {
+    @Test @MainActor func scheherazadeIsBundledAndUsedForHadith() throws {
         #expect(UIFont(name: "ScheherazadeNew-Regular", size: 28) != nil)
         let hadith = HighlightTextContent.attributed(text: "نص", markdown: nil, arabic: true, hadith: true, size: 28, alignment: .natural)
         let quran = HighlightTextContent.attributed(text: "نص", markdown: nil, arabic: true, size: 28, alignment: .natural)
-        #expect((hadith.attribute(.font, at: 0, effectiveRange: nil) as? UIFont)?.fontName == "ScheherazadeNew-Regular")
-        #expect((quran.attribute(.font, at: 0, effectiveRange: nil) as? UIFont)?.fontName == "KFGQPCHAFSUthmanicScript-Regula")
+        let hadithFont = try #require(hadith.attribute(.font, at: 0, effectiveRange: nil) as? UIFont)
+        let quranFont = try #require(quran.attribute(.font, at: 0, effectiveRange: nil) as? UIFont)
+        #expect(hadithFont.fontName == "ScheherazadeNew-Regular")
+        #expect(quranFont.fontName == "KFGQPCHAFSUthmanicScript-Regula")
+        #expect(abs(hadithFont.pointSize - 22.4) < 0.01)
+        #expect(quranFont.pointSize == 28)
     }
 }
