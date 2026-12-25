@@ -4,6 +4,7 @@ import { createHandler, type Asset } from './server/api.ts'
 import { createBot } from './server/bot.ts'
 import { CalendarSource } from './server/calendar.ts'
 import { Content } from './server/content.ts'
+import { Support } from './server/support.ts'
 import { Languages } from './server/languages.ts'
 import { log } from './server/log.ts'
 import { Search } from './server/search.ts'
@@ -74,7 +75,13 @@ async function main() {
     ? join(dirname(dirname(dirname(env.TELEGRAM_RELEASE))), 'state')
     : resolve(import.meta.dir, '../.state')
   const languages = new Languages(state)
-  const bot = createBot({ token, publicURL, privacy: PRIVACY, content, calendar, search, languages })
+  const supportOwner = env.TELEGRAM_SUPPORT_OWNER_ID
+  const ownerID = Number(supportOwner)
+  if (supportOwner && (!Number.isSafeInteger(ownerID) || ownerID <= 0)) {
+    throw new Error('TELEGRAM_SUPPORT_OWNER_ID must be a positive Telegram user ID')
+  }
+  const support = supportOwner ? new Support(state, ownerID) : undefined
+  const bot = createBot({ token, publicURL, privacy: PRIVACY, content, calendar, search, languages, support })
 
   const handler = createHandler({
     token,

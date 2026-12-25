@@ -1,5 +1,2 @@
-Après l’installation, activez le mode avion avant d’ouvrir l’app. Dans « Apprendre à prier », vérifiez que les postures et les récitations des cinq prières sont disponibles sans téléchargement.
-En mode avion, ouvrez le profil du prophète Muhammad et vérifiez que le texte et l’image apparaissent sans téléchargement.
-Ouvrez Littérature et vérifiez que les poèmes sont regroupés par auteur.
-Ouvrez un poème et consultez sa description, ses récitants et les vers dits avec la voix d’une autre personne.
-Lisez un poème en arabe avec différentes tailles de texte, vérifiez la justification des lignes et touchez les mots soulignés.
+Dans Littérature, recherchez un poème et essayez les filtres par catégorie et par thème.
+Ouvrez le calendrier et vérifiez que les événements du même jour sont regroupés.

@@ -1,5 +1,2 @@
-After installing, turn on airplane mode before opening the app. Open Learn to Pray and check that all five prayers show the postures and play the recitations without a download.
-In airplane mode, open Figures and check that the Prophet Muhammad profile and its image appear without a download.
-Open Literature and check that poems are grouped by author.
-Open a poem and look for its description, reciters, and the lines spoken in another person’s voice.
-Read an Arabic poem at different text sizes, check that lines are evenly justified, and tap underlined words.
+In Literature, search for a poem and try the category and subject filters.
+Open Calendar and check that events on the same day appear together.

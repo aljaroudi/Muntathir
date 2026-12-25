@@ -117,6 +117,19 @@ describe.if(installed)('bot', () => {
     return calls
   }
   const texts = () => calls.map(call => call.payload.text ?? '').join('\n')
+  test('replies to old support prompts stay out of search when support is disabled', async () => {
+    const before = searched.length
+    await message({
+      text: 'Private question',
+      reply_to_message: {
+        from: { id: 123456 },
+        text: 'Reply to this message with your support question. We save your question and Telegram ID so we can answer here.',
+      },
+    })
+    expect(texts()).toContain('Telegram support is currently unavailable.')
+    expect(searched).toHaveLength(before)
+  })
+
   const buttons = () =>
     calls.flatMap(call => call.payload.reply_markup?.inline_keyboard?.flat() ?? []) as any[]
   function expectDeliverable() {

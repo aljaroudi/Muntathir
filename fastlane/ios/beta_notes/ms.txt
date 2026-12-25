@@ -1,5 +1,2 @@
-Selepas memasang aplikasi, aktifkan mod kapal terbang sebelum membukanya. Dalam Belajar Solat, pastikan gambar pergerakan dan audio bacaan bagi kelima-lima solat tersedia tanpa muat turun tambahan.
-Dalam mod kapal terbang, buka profil Nabi Muhammad dan pastikan teks dan imej dipaparkan tanpa muat turun.
-Buka Sastera dan pastikan puisi dikumpulkan mengikut pengarang.
-Buka sebuah puisi dan semak huraian, pembaca serta rangkap yang diucapkan dengan suara watak lain.
-Baca puisi Arab dengan saiz teks berbeza, pastikan barisnya sekata, dan ketik perkataan bergaris bawah.
+Dalam Sastera, cari puisi dan cuba penapis kategori dan topik.
+Buka Kalendar dan pastikan acara pada hari yang sama dipaparkan bersama.

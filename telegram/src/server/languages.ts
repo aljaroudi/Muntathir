@@ -6,7 +6,7 @@ import type { Locale } from '../core/i18n.ts'
 type State = { secret: string; choices: Record<string, Locale> }
 
 /**
- * The bot's only stored user data: a chosen chat language, keyed by a keyed hash of the account ID.
+ * A chosen chat language, keyed by a keyed hash of the account ID.
  * Bots can't use Telegram's per-user storage (only Mini Apps can), so it lives here. Choosing
  * "Telegram's language" deletes the entry.
  */

@@ -11,7 +11,7 @@ const en = {
   intro:
     'Prayer times, the Hijri calendar, the daily ayah, and a library of Quran, Hadith, supplications and rulings.',
   helpText:
-    'Share your location for prayer times, or send any words to search the Quran and Hadith.\n\n/prayers Prayer times\n/today Date, event and ayah\n/verse Daily ayah\n/search Search\n/rulings Search rulings\n/language Language\n/privacy Privacy\n\nYour location is used for the reply and never stored by Muntathir.',
+    'Share your location for prayer times, or send any words to search the Quran and Hadith.\n\n/prayers Prayer times\n/today Date, event and ayah\n/verse Daily ayah\n/search Search\n/rulings Search rulings\n/language Language\n/privacy Privacy\n/support Support\n\nYour location is used for the reply and never stored by Muntathir.',
   open: 'Open Muntathir',
   shareLocation: 'Share location',
   askLocation:
@@ -93,7 +93,7 @@ const ar: Record<keyof typeof en, string> = {
   intro:
     'أوقات الصلاة والتقويم الهجري وآية اليوم، ومكتبة للقرآن والحديث والأدعية والأحكام.',
   helpText:
-    'شارك موقعك لمعرفة أوقات الصلاة، أو أرسل أي كلمات للبحث في القرآن والحديث.\n\n/prayers أوقات الصلاة\n/today التاريخ والمناسبة والآية\n/verse آية اليوم\n/search البحث\n/rulings البحث في الأحكام\n/language اللغة\n/privacy الخصوصية\n\nيُستخدم موقعك للرد فقط، ولا يحفظه منتظِر.',
+    'شارك موقعك لمعرفة أوقات الصلاة، أو أرسل أي كلمات للبحث في القرآن والحديث.\n\n/prayers أوقات الصلاة\n/today التاريخ والمناسبة والآية\n/verse آية اليوم\n/search البحث\n/rulings البحث في الأحكام\n/language اللغة\n/privacy الخصوصية\n/support الدعم\n\nيُستخدم موقعك للرد فقط، ولا يحفظه منتظِر.',
   open: 'افتح منتظِر',
   shareLocation: 'مشاركة الموقع',
   askLocation:

@@ -175,6 +175,7 @@ private struct PrayerPlayer: View {
     @State private var player = AVPlayer()
     @State private var playbackID: UUID?
     @State private var playing = false
+    @State private var seekID = UUID()
     @State private var scrubbing = false
     @State private var position = 0.0
     @State private var missingVoice = false
@@ -187,8 +188,8 @@ private struct PrayerPlayer: View {
         lesson
             .safeAreaInset(edge: .bottom, spacing: 0) { controls }
             .onAppear { player.replaceCurrentItem(with: AVPlayerItem(asset: timeline.audio)) }
-            .task(id: playing && !scrubbing) {
-                if playing, !scrubbing { await play() }
+            .task(id: playing && !scrubbing ? seekID : nil) { [seekID] in
+                if playing, !scrubbing { await play(seekID: seekID) }
             }
         #if os(iOS)
             // A call, an alarm or another app's audio stops the voice. Pause the lesson with it, to go on from there.
@@ -216,45 +217,80 @@ private struct PrayerPlayer: View {
             .alert("Arabic voice unavailable", isPresented: $missingVoice) {}
     }
 
+    private func controlLabel(_ title: LocalizedStringKey, systemImage: String) -> some View {
+        Label(title, systemImage: systemImage)
+            .labelStyle(.iconOnly)
+            .font(.title2)
+            .frame(width: 44, height: 44)
+            .contentShape(Rectangle())
+    }
+
     private var controls: some View {
         HStack(spacing: 12) {
+            #if os(iOS)
+                Button { skip(-10) } label: {
+                    controlLabel("Back 10 seconds", systemImage: "gobackward.10")
+                }
+                .accessibilityIdentifier("prayer-back")
+                .disabled(position <= 0)
+            #endif
             Button {
                 if finished { position = 0 }
                 playing.toggle()
             } label: {
-                Label(playing ? "Pause" as LocalizedStringKey : "Play",
-                      systemImage: playing ? "pause.fill" : finished ? "arrow.counterclockwise" : "play.fill")
-                    .labelStyle(.iconOnly)
-                    .font(.title2)
-                    .frame(width: 44, height: 44)
-                    .contentShape(Rectangle())
+                controlLabel(playing ? "Pause" : "Play",
+                             systemImage: playing ? "pause.fill" : finished ? "arrow.counterclockwise" : "play.fill")
             }
             .buttonStyle(.plain)
             .keyboardShortcut(.space, modifiers: [])
             .accessibilityIdentifier("prayer-playback")
 
-            Slider(value: $position, in: 0 ... timeline.duration) {
-                Text("Prayer posture")
-            } onEditingChanged: { editing in
-                scrubbing = editing
-                if finished, !editing { playing = false }
-            }
-            .labelsHidden()
-            .accessibilityIdentifier("prayer-position")
-            .accessibilityValue(timeline.segments[index].step.labelText)
+            #if os(iOS)
+                .accessibilityValue(timeline.segments[index].step.labelText)
+            #endif
+            #if os(iOS)
 
-            Text(Duration.seconds((position - timeline.duration).rounded(.down)).formatted(.time(pattern: .minuteSecond)))
-                .monospacedDigit()
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
+                Button { skip(10) } label: {
+                    controlLabel("Forward 10 seconds", systemImage: "goforward.10")
+                }
+                .accessibilityIdentifier("prayer-forward")
+                .disabled(finished)
+            #else
+                Slider(value: $position, in: 0 ... timeline.duration) {
+                    Text("Prayer posture")
+                } onEditingChanged: { editing in
+                    scrubbing = editing
+                    if finished, !editing { playing = false }
+                }
+                .labelsHidden()
+                .accessibilityIdentifier("prayer-position")
+                .accessibilityValue(timeline.segments[index].step.labelText)
+
+                Text(Duration.seconds((position - timeline.duration).rounded(.down)).formatted(.time(pattern: .minuteSecond)))
+                    .monospacedDigit()
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            #endif
         }
+        #if os(iOS)
+        .environment(\.layoutDirection, .leftToRight)
+        .buttonStyle(.plain)
+        #endif
         .padding(.horizontal)
         .padding(.vertical, 8)
         .readingColumn()
         .background(.bar)
     }
 
-    private func play() async {
+    #if os(iOS)
+        private func skip(_ seconds: Double) {
+            position = min(max(position + seconds, 0), timeline.duration)
+            if finished { playing = false }
+            seekID = UUID()
+        }
+    #endif
+
+    private func play(seekID: UUID) async {
         let id = UUID()
         playbackID = id
         defer {
@@ -277,7 +313,7 @@ private struct PrayerPlayer: View {
             player.play()
             while playing, !scrubbing {
                 try await Task.sleep(for: .seconds(1.0 / 24))
-                guard playing, !scrubbing else { return }
+                guard playing, !scrubbing, self.seekID == seekID else { return }
                 if player.currentItem?.status == .failed { throw HadithDatabaseError.incompatible }
                 position = min(timeline.duration, player.currentTime().seconds)
                 if finished || player.timeControlStatus == .paused {

@@ -22,6 +22,7 @@ struct SettingsView: View {
                     }
                 }
             }
+            SettingsExternalLinks()
         }
         .navigationTitle("Settings")
     }
@@ -371,6 +372,17 @@ struct PrayerNotificationSettings: View {
         Task {
             do { try await model.notifications.preview(sound: sound) }
             catch { model.error = error.localizedDescription }
+        }
+    }
+}
+
+struct SettingsExternalLinks: View {
+    var body: some View {
+        Link(destination: URL(string: "https://xn--pgbou4cf.com/")!) {
+            Label("Website", systemImage: "globe")
+        }
+        Link(destination: URL(string: "https://t.me/DeenWikiBot?start=support")!) {
+            Label("Telegram Support", systemImage: "paperplane")
         }
     }
 }
