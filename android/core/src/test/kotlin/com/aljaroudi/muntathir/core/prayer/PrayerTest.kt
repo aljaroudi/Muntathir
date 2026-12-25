@@ -3,11 +3,6 @@ package com.aljaroudi.muntathir.core.prayer
 import com.aljaroudi.muntathir.core.Fixtures
 import com.aljaroudi.muntathir.core.app.Preferences
 import com.aljaroudi.muntathir.core.location.SavedLocation
-import com.aljaroudi.muntathir.core.prayer.adhan.CalculationMethod
-import com.aljaroudi.muntathir.core.prayer.adhan.Coordinates
-import com.aljaroudi.muntathir.core.prayer.adhan.HighLatitudeRule
-import com.aljaroudi.muntathir.core.prayer.adhan.Madhab
-import com.aljaroudi.muntathir.core.prayer.adhan.PrayerTimes
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.time.Duration
@@ -25,8 +20,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-// Ports `PrayerTests`, `PrayerBoundaryTests` and `MeccaPrayerTests` (MuntathirTests.swift), plus the
-// Adhan reference fixtures run directly against the Adhan port (iOS only checks Tehran).
 class PrayerTest {
     @Serializable
     private class Fixture(
@@ -39,9 +32,6 @@ class PrayerTest {
             val latitude: Double,
             val longitude: Double,
             val timezone: String,
-            val method: String,
-            val madhab: String,
-            val highLatitudeRule: String,
         )
     }
 
@@ -99,29 +89,12 @@ class PrayerTest {
     }
 
     @Test
-    fun adhanPortMatchesAllReferenceFixtures() {
-        for (name in listOf("Tehran-Tehran", "Singapore-Singapore", "London-MoonsightingCommittee")) {
-            val fixture = fixture(name)
-            val p = fixture.params
-            val zone = ZoneId.of(p.timezone)
-            val coordinates = Coordinates(p.latitude, p.longitude)
-            val parameters =
-                CalculationMethod.valueOf(p.method).params.copy(
-                    madhab = Madhab.valueOf(p.madhab),
-                    highLatitudeRule = HighLatitudeRule.valueOf(p.highLatitudeRule),
-                )
-            for (row in fixture.times) {
-                val times = PrayerTimes.calculate(coordinates, LocalDate.parse(row.getValue("date")), parameters)!!
-                val actual = listOf(times.fajr, times.sunrise, times.dhuhr, times.asr, times.maghrib, times.isha)
-                reference.zip(actual).forEach { (prayer, time) ->
-                    assertWithin(
-                        expected(row, prayer, zone),
-                        time,
-                        fixture.variance ?: 1,
-                        "$name ${row["date"]} $prayer",
-                    )
-                }
-            }
+    fun matchesSharedPrayerSchedules() {
+        Fixtures.repository("telegram/test/prayer-vectors.csv").forEachLine { row ->
+            val fields = row.split(',')
+            val location = SavedLocation(fields[1].toDouble(), fields[2].toDouble(), "UTC")
+            val times = PrayerCalculator.times(LocalDate.parse(fields[4]), location, PrayerMethod.valueOf(fields[3]))
+            assertEquals(fields[5], times.joinToString(" ") { it.time.epochSecond.toString() }, row)
         }
     }
 

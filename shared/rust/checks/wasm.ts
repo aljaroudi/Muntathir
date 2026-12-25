@@ -1,13 +1,11 @@
 import assert from "node:assert/strict"
-import { prayer_times, initSync, baseline_month, baseline_start, qibla, verse_index, heading_error, reading_minutes } from "../target/web/muntathir_core.js"
+import { prayer_times, baseline_month, baseline_start, qibla, verse_index, heading_error } from "../../generated/core/index.js"
 import table from "../../ummalqura.json"
 
-initSync({ module: await Bun.file(new URL("../target/web/muntathir_core_bg.wasm", import.meta.url)).arrayBuffer() })
 assert.ok(Math.abs(qibla(40.7128, -74.0059)! - 58.48) < 0.01)
 assert.equal(qibla(NaN, 0), undefined)
 assert.equal(heading_error(1, 359), 2)
 assert.equal(verse_index(12, 30), 359)
-assert.equal(reading_minutes(201), 2)
 let day = Date.parse(table.start) / 86400000
 let month = table.first.year * 12 + table.first.month - 1
 for (const length of table.lengths) {

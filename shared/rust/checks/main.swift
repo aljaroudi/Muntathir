@@ -4,7 +4,6 @@ precondition(headingError(bearing: 1, heading: 359) == 2)
 precondition(baselineMonth(epochDay: -14137) == 16199)
 precondition(baselineStart(monthIndex: 16199) == -14137)
 precondition(verseIndex(month: 12, day: 30) == 359)
-precondition(readingMinutes(words: 201) == 2)
 
 let rows = try String(contentsOfFile: "../../telegram/test/prayer-vectors.csv", encoding: .utf8)
 let calendar = Calendar(identifier: .gregorian)

@@ -134,7 +134,7 @@ class IngestionTests(unittest.TestCase):
     def test_identity_and_profile_hash(self):
         self.assertEqual(ingest.identity("hadith", "book", "chapter", 1), ingest.identity("hadith", "book", "chapter", 1))
         self.assertNotEqual(ingest.identity("text", "old"), ingest.identity("text", "new"))
-        self.assertEqual(ingest.normalize("إِنَّـمَا"), "انما")
+        self.assertEqual(list(ingest.search_keys(["إِنَّـمَا"] * 4097)), ["انما"] * 4097)
         self.assertNotEqual(ingest.digest("old:text"), ingest.digest("new:text"))
 
     def test_vector_rejects_nan_zero_and_wrong_dimensions(self):

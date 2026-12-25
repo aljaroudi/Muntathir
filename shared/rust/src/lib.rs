@@ -67,12 +67,6 @@ pub fn heading_error(bearing: f64, heading: f64) -> Option<f64> {
 
 #[cfg_attr(target_arch = "wasm32", wasm_bindgen::prelude::wasm_bindgen)]
 #[cfg_attr(not(target_arch = "wasm32"), uniffi::export)]
-pub fn reading_minutes(words: u32) -> u32 {
-    words.div_ceil(200)
-}
-
-#[cfg_attr(target_arch = "wasm32", wasm_bindgen::prelude::wasm_bindgen)]
-#[cfg_attr(not(target_arch = "wasm32"), uniffi::export)]
 pub fn verse_index(month: u32, day: u32) -> Option<u32> {
     if !(1..=12).contains(&month) || !(1..=30).contains(&day) {
         return None;
@@ -106,7 +100,6 @@ mod tests {
     }
     #[test]
     fn boundaries() {
-        assert_eq!([0, 1, 200, 201].map(reading_minutes), [0, 1, 1, 2]);
         assert_eq!(verse_index(12, 30), Some(359));
         assert_eq!(verse_index(0, 1), None);
     }

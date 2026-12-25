@@ -30,4 +30,6 @@ required-features = ["bindings"]
 
 [dependencies]
 unicode-normalization = "0.1"
+
+[dev-dependencies]
 serde_json = "1"

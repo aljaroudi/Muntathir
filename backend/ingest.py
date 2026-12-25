@@ -33,29 +33,15 @@ def digest(text):
 
 def search_keys(texts):
     """Normalize bounded batches through the same Rust code as the serving API."""
-    binary = ROOT / "shared/rust/target/release/search_keys"
-    if not binary.is_file():
-        raise RuntimeError("Build the search helper with just core-search before ingesting data")
-    with subprocess.Popen([binary], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                          encoding="utf-8") as worker:
-        try:
-            for offset in range(0, len(texts), 512):
-                batch = texts[offset:offset + 512]
-                worker.stdin.write(json.dumps(batch, ensure_ascii=False) + "\n")
-                worker.stdin.flush()
-                result = json.loads(worker.stdout.readline())
-                if len(result) != len(batch):
-                    raise ValueError("Incomplete search key batch")
-                yield from result
-        finally:
-            worker.stdin.close()
-        if worker.wait():
-            raise RuntimeError("Rust search helper failed")
-
-
-def normalize(text):
-    key, = search_keys([text])
-    return key
+    for offset in range(0, len(texts), 4096):
+        batch = texts[offset:offset + 4096]
+        output = subprocess.check_output(
+            ["bun", ROOT / "backend/api/search_keys.ts"], input=json.dumps(batch, ensure_ascii=False).encode()
+        )
+        keys = json.loads(output)
+        if len(keys) != len(batch):
+            raise ValueError("Incomplete search key batch")
+        yield from keys
 
 
 def clean(text):

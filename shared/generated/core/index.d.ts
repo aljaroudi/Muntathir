@@ -23,8 +23,6 @@ export function prayer_times(day: number, latitude: number, longitude: number, m
  */
 export function qibla(latitude: number, longitude: number): number | undefined;
 
-export function reading_minutes(words: number): number;
-
 /**
  * Search keys for both Qdrant ingestion and API queries. Display text is untouched.
  */
@@ -42,7 +40,6 @@ export interface InitOutput {
     readonly heading_error: (a: number, b: number) => [number, number];
     readonly prayer_times: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number];
     readonly qibla: (a: number, b: number) => [number, number];
-    readonly reading_minutes: (a: number) => number;
     readonly search_key: (a: number, b: number) => [number, number];
     readonly verse_index: (a: number, b: number) => number;
     readonly __wbindgen_externrefs: WebAssembly.Table;

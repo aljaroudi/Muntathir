@@ -182,7 +182,7 @@ telegram-configure *args:
 
 [arg("args", help="flags for build/build.py: --dry-run | --assets-only | --max-budget USD")]
 [doc("Rebuild reader databases, package assets, and refresh search")]
-data-build *args: core-search
+data-build *args:
     python3 build/build.py {{ args }}
 
 [doc("Format Apple Swift and web sources (apple-format + web-format)")]
@@ -234,9 +234,6 @@ core-check:
 core-package: core-check
     bash shared/rust/apple.sh
     bash shared/rust/android.sh
-
-core-search:
-    cd shared/rust && PATH="$PATH:$HOME/.cargo/bin:/opt/homebrew/opt/rustup/bin" cargo build --locked --release --bin search_keys
 
 core-apple:
     bash shared/rust/generate.sh

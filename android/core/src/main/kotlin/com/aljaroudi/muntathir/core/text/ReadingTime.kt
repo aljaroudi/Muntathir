@@ -23,7 +23,7 @@ object ReadingTime {
         return uniffi.muntathir_core.readingWords(stripInlineMarkdown(source))
     }
 
-    fun minutes(words: Int): Int = if (words > 0) uniffi.muntathir_core.readingMinutes(words.toUInt()).toInt() else 0
+    fun minutes(words: Int): Int = if (words > 0) 1 + (words - 1) / 200 else 0
 
     /** One unit: minutes below an hour, otherwise whole hours rounded up. */
     fun duration(words: Int): Duration? {

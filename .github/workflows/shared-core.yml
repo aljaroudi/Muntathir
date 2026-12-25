@@ -15,7 +15,6 @@ jobs:
       - name: Build Rust and check ingestion
         run: |
           cargo test --locked --manifest-path shared/rust/Cargo.toml
-          cargo build --release --locked --manifest-path shared/rust/Cargo.toml --bin search_keys
           cd backend
           python3 -m unittest test_ingest test_qdrant_import
       - name: Check API, website and Telegram

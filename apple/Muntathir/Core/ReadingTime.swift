@@ -9,7 +9,7 @@ enum ReadingTime {
     }
 
     static func minutes(words: Int) -> Int {
-        Int(readingMinutes(words: UInt32(clamping: words)))
+        words > 0 ? 1 + (words - 1) / 200 : 0
     }
 
     static func duration(words: Int) -> Measurement<UnitDuration>? {
