@@ -59,12 +59,8 @@ Feeds and pages never fetch live data: publish reviewed announcements to the cor
 
 ### Static library
 
-Astro reads the tracked shared sermons database during the build. Refresh both the full library
-and the six featured topics with `python3 scripts/export-rulings.py` from web/
-after rebuilding the native rulings database. Commit `content/rulings.json.gz`
-and `src/lib/rulings.json`. The compressed snapshot is a build input only.
+Astro reads the tracked shared sermons database during the build. Refresh the full library with `python3 scripts/export-rulings.py` from web/
+after rebuilding the native rulings database. Commit `content/rulings.json.gz`. The compressed snapshot is a build input only.
 The exporter checks coverage of every entry and preserves multiple placements,
 source URLs and footnotes. Each authority/language pair gets one static index
 and paginated HTML with approximately 90 KB of source entries per page.
-The featured Arabic and English questions come from their respective source
-sections and may differ.

@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { paths } from '@/site'
-import rulings from '@/lib/rulings.json'
+import { volumes, authorities } from '@/lib/rulings'
 
 for (const locale of ['ar', 'en'] as const) {
   test(locale + ' library is readable without scripts or a search service', async () => {
@@ -10,16 +10,14 @@ for (const locale of ['ar', 'en'] as const) {
     const first = await Bun.file(root + 'sermons/nahj-001/index.html').text()
     expect(first).toContain('id="p-1"')
     if (locale === 'en') expect(first).toContain('Sayyid Ali Reza')
-    for (const [id, topic] of Object.entries(rulings)) {
-      const page = await Bun.file(root + 'rulings/' + id + '/index.html').text()
-      expect(page).not.toContain('<input')
-      for (const entry of topic[locale].entries) expect(page).toContain('href="' + entry.url + '"')
-    }
+    const page = await Bun.file(root + 'rulings/index.html').text()
+    expect(page).not.toContain('<input')
+    expect(page).not.toContain('rulings/ablution/')
+    for (const volume of volumes) expect(page).toContain('href="/rulings/' + volume.key + '/"')
   })
 }
 
 test('all published volumes and source entries are in static HTML', async () => {
-  const { volumes, authorities } = await import('@/lib/rulings')
   expect(authorities.size).toBe(9)
   const ids = new Set<string>()
   for (const volume of volumes) {

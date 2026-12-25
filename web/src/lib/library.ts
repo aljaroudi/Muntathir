@@ -1,5 +1,4 @@
 import { DatabaseSync } from 'node:sqlite'
-import rulings from './rulings.json'
 
 const db = new DatabaseSync('../shared/sermons/sermons.db', { readOnly: true })
 export const sermons = db
@@ -11,13 +10,7 @@ export function passages(sermon: (typeof sermons)[number]) {
     .prepare('SELECT id,text AS ar FROM segment WHERE sermon=? ORDER BY position')
     .all(sermon.id) as { id: string; ar: string }[]
 }
-export const topics = Object.entries(rulings)
-export const libraryPaths = [
-  'sermons',
-  'rulings',
-  ...sermons.map(s => 'sermons/' + s.id),
-  ...topics.map(([id]) => 'rulings/' + id),
-]
+export const libraryPaths = ['sermons', 'rulings', ...sermons.map(s => 'sermons/' + s.id)]
 
 export function translationsFor(id: string) {
   return db

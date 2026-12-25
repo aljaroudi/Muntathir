@@ -2,7 +2,7 @@
 import '@/styles/global.css'
 import { authorities } from '@/lib/rulings'
 import Mast from './Mast.astro'
-import { sermons, topics, passages, translationsFor } from '@/lib/library'
+import { sermons, passages, translationsFor } from '@/lib/library'
 import { paths, site, isPreview, formatLocale, type Locale } from '@/site'
 import { translations } from '@/i18n'
 interface Props {
@@ -26,7 +26,7 @@ const items = book
           ? 'The Sermon of Fadak'
           : 'Nahj al-Balagha · Sermon ' + Number(s.id.slice(5)),
     }))
-  : topics.map(([id, t]) => ({ id, title: t[locale].title }))
+  : []
 const index = items.findIndex((i) => i.id === slug)
 const title = items[index]?.title ?? name
 const sermon = book ? sermons[index] : undefined
@@ -34,19 +34,13 @@ const editions = sermon
   ? Map.groupBy(translationsFor(sermon.id), (row) => row.id)
   : new Map<string, ReturnType<typeof translationsFor>>()
 const languages = new Intl.DisplayNames([locale], { type: 'language' })
-const topic = topics.find(([id]) => id === slug)?.[1][locale]
-const description =
-  !book && !topic
-    ? ar
-      ? 'تصفّح الأحكام والاستفتاءات حسب المرجع واللغة.'
-      : 'Browse rulings by religious authority and source language.'
-    : book
-      ? ar
-        ? 'خطبة الزهراء عليها السلام وخطب أمير المؤمنين عليه السلام من نهج البلاغة'
-        : 'The Sermon of Fadak and Imam Ali’s sermons from Nahj al-Balagha, with English translations.'
-      : ar
-        ? 'استفتاءات مختارة من موقع السيد علي السيستاني'
-        : 'Selected questions and answers from the office of Sayyid Ali al-Sistani.'
+const description = !book
+  ? ar
+    ? 'تصفّح الأحكام والاستفتاءات حسب المرجع واللغة.'
+    : 'Browse rulings by religious authority and source language.'
+  : ar
+    ? 'خطبة الزهراء عليها السلام وخطب أمير المؤمنين عليه السلام من نهج البلاغة'
+    : 'The Sermon of Fadak and Imam Ali’s sermons from Nahj al-Balagha, with English translations.'
 const groups = book
   ? Array.from({ length: 10 }, (_, i) => items.slice(i * 25 + 1, i * 25 + 26))
   : []
@@ -124,54 +118,32 @@ const groups = book
               ))}
             </details>
           ))}
-          <h2>
-            {ar
-              ? 'مختارات من استفتاءات السيد السيستاني'
-              : 'Selected topics from Sayyid al-Sistani'}
-          </h2>
         </>
       )}
-      {!slug &&
-        (book ? (
-          <>
-            <a class="feature" href={base + 'fadak/'}>
-              {items[0]!.title}
-            </a>
-            <h2>{ar ? 'نهج البلاغة' : 'Nahj al-Balagha'}</h2>
-            {groups.map((group, i) => (
-              <details open={i === 0}>
-                <summary>
-                  {ar ? 'الخطب' : 'Sermons'}{' '}
-                  <bdi>
-                    {number.format(i * 25 + 1)} –{' '}
-                    {number.format(i * 25 + group.length)}
-                  </bdi>
-                </summary>
-                {group.map((item) => (
-                  <a class="row" href={base + item.id + '/'}>
-                    {item.title}
-                  </a>
-                ))}
-              </details>
-            ))}
-          </>
-        ) : (
-          items.map((item, i) => (
-            <a class="row" href={base + item.id + '/'}>
-              {item.title}
-              <small>
-                {number.format(topics[i]![1][locale].entries.length)}
-              </small>
-            </a>
-          ))
-        ))}
-      {topic?.entries.map((entry, i) => (
-        <details id={'qa-' + (i + 1)}>
-          <summary>{entry.question}</summary>
-          <p>{entry.answer}</p>
-          <a href={entry.url}>{ar ? 'المصدر الأصلي' : 'Original source'} ↗</a>
-        </details>
-      ))}
+      {!slug && book && (
+        <>
+          <a class="feature" href={base + 'fadak/'}>
+            {items[0]!.title}
+          </a>
+          <h2>{ar ? 'نهج البلاغة' : 'Nahj al-Balagha'}</h2>
+          {groups.map((group, i) => (
+            <details open={i === 0}>
+              <summary>
+                {ar ? 'الخطب' : 'Sermons'}{' '}
+                <bdi>
+                  {number.format(i * 25 + 1)} –{' '}
+                  {number.format(i * 25 + group.length)}
+                </bdi>
+              </summary>
+              {group.map((item) => (
+                <a class="row" href={base + item.id + '/'}>
+                  {item.title}
+                </a>
+              ))}
+            </details>
+          ))}
+        </>
+      )}
       {sermon && (
         <article>
           {passages(sermon).map((part, i) => (
