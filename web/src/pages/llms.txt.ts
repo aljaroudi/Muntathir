@@ -8,6 +8,7 @@ export function GET() {
 - [Arabic](${site.href})
 - [English](${site.href}en/)
 - [Localized tools, city pages and observances](${site.href}sitemap.xml)
+- [Sermons](${site.href}en/sermons/) and [selected rulings](${site.href}en/rulings/) are static pages. Remove /en for Arabic.
 - [Cities and methods v1](${site.href}cities.json) contains cities with slug, ar and en names, latitude and longitude in degrees, and zone (IANA). methods lists calculation identifiers. imsakMinutes is the default interval before Fajr. City paths are /prayer-times/{slug}/ and /en/prayer-times/{slug}/.
 - [English calendar](${site.href}calendar/en.ics) and [Arabic calendar](${site.href}calendar/ar.ics) contain all-day events.
 - [Month announcements](${site.href}calendar/corrections-v1.json) list confirmed starts by source and method. Dates outside confirmed months are estimates.

@@ -11,9 +11,11 @@ const { locale, route } = Astro.props
 const home = paths[locale]
 const ar = locale === 'ar'
 const links = [
-  ['prayer-times', tools['prayer-times'][locale]],
-  ['calendar', ar ? 'التقويم الهجري' : 'Hijri calendar'],
-  ['converter', tools.converter[locale]],
+  ['prayer-times', tools['prayer-times'][locale], ar ? 'الصلاة' : 'Prayer'],
+  ['calendar', ar ? 'التقويم الهجري' : 'Hijri calendar', ar ? 'التقويم' : 'Calendar'],
+  ['sermons', ar ? 'الخطب' : 'Sermons'],
+  ['rulings', ar ? 'الاستفتاءات' : 'Rulings'],
+  ['converter', tools.converter[locale], ar ? 'التحويل' : 'Convert'],
 ]
 ---
 
@@ -23,12 +25,12 @@ const links = [
     {translations[locale].name}
   </a>
   <nav>
-    {links.map(([path, label]) => (
+    {links.map(([path, label, short]) => (
       <a
         aria-current={route.startsWith(path + '/') ? 'location' : undefined}
         href={home + path + '/'}
       >
-        {label}
+        {short ? <><span class="wide-label">{label}</span><span class="short-label">{short}</span></> : label}
       </a>
     ))}
   </nav>

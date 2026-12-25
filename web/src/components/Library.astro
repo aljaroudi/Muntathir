@@ -1,0 +1,251 @@
+---
+import '@/styles/global.css'
+import Mast from './Mast.astro'
+import { sermons, topics, passages } from '@/lib/library'
+import { paths, site, isPreview, formatLocale, type Locale } from '@/site'
+import { translations } from '@/i18n'
+interface Props {
+  locale: Locale
+  tool: 'sermons' | 'rulings'
+  slug?: string
+}
+const { locale, tool, slug } = Astro.props
+const ar = locale === 'ar'
+const route = tool + '/' + (slug ? slug + '/' : '')
+const base = paths[locale] + tool + '/'
+const book = tool === 'sermons'
+const name = book ? (ar ? 'الخطب' : 'Sermons') : ar ? 'الاستفتاءات' : 'Rulings'
+const number = new Intl.NumberFormat(formatLocale(locale))
+const items = book
+  ? sermons.map((s) => ({
+      id: s.id,
+      title: ar
+        ? s.title
+        : s.id === 'fadak'
+          ? 'The Sermon of Fadak'
+          : 'Nahj al-Balagha · Sermon ' + Number(s.id.slice(5)),
+    }))
+  : topics.map(([id, t]) => ({ id, title: t[locale].title }))
+const index = items.findIndex((i) => i.id === slug)
+const title = items[index]?.title ?? name
+const sermon = book ? sermons[index] : undefined
+const topic = topics.find(([id]) => id === slug)?.[1][locale]
+const description = book
+  ? ar
+    ? 'خطبة الزهراء عليها السلام وخطب أمير المؤمنين عليه السلام من نهج البلاغة'
+    : 'The Sermon of Fadak and Imam Ali’s sermons from Nahj al-Balagha, with English translations.'
+  : ar
+    ? 'استفتاءات مختارة من موقع السيد علي السيستاني'
+    : 'Selected questions and answers from the office of Sayyid Ali al-Sistani.'
+const groups = book
+  ? Array.from({ length: 10 }, (_, i) => items.slice(i * 25 + 1, i * 25 + 26))
+  : []
+---
+
+<!doctype html>
+<html lang={locale} dir={ar ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · {translations[locale].name}</title>
+    <meta name="description" content={title + ' — ' + description} />
+    {isPreview && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={new URL(paths[locale] + route, site)} />
+    {(['ar', 'en'] as const).map((lang) => (
+      <link
+        rel="alternate"
+        hreflang={lang}
+        href={new URL(paths[lang] + route, site)}
+      />
+    ))}
+    <link rel="icon" href="/favicon.svg" />
+  </head>
+  <body class="companion">
+    <Mast {locale} {route} />
+    <main>
+      <header>
+        {slug && <a href={base}>{name}</a>}
+        <h1>{title}</h1>
+        {sermon ? (
+          <>
+            <p lang="ar" dir="rtl">
+              {sermon.source}
+            </p>
+            {!ar && <p>Translation · {sermon.credit}</p>}
+          </>
+        ) : (
+          <p>{description}</p>
+        )}
+      </header>
+      {!slug &&
+        (book ? (
+          <>
+            <a class="feature" href={base + 'fadak/'}>
+              {items[0]!.title}
+            </a>
+            <h2>{ar ? 'نهج البلاغة' : 'Nahj al-Balagha'}</h2>
+            {groups.map((group, i) => (
+              <details open={i === 0}>
+                <summary>
+                  {ar ? 'الخطب' : 'Sermons'}{' '}
+                  <bdi>
+                    {number.format(i * 25 + 1)} –{' '}
+                    {number.format(i * 25 + group.length)}
+                  </bdi>
+                </summary>
+                {group.map((item) => (
+                  <a class="row" href={base + item.id + '/'}>
+                    {item.title}
+                  </a>
+                ))}
+              </details>
+            ))}
+          </>
+        ) : (
+          items.map((item, i) => (
+            <a class="row" href={base + item.id + '/'}>
+              {item.title}
+              <small>
+                {number.format(topics[i]![1][locale].entries.length)}
+              </small>
+            </a>
+          ))
+        ))}
+      {topic?.entries.map((entry, i) => (
+        <details id={'qa-' + (i + 1)}>
+          <summary>{entry.question}</summary>
+          <p>{entry.answer}</p>
+          <a href={entry.url}>{ar ? 'المصدر الأصلي' : 'Original source'} ↗</a>
+        </details>
+      ))}
+      {sermon && (
+        <article>
+          {passages(sermon).map((part, i) => (
+            <section id={'p-' + (i + 1)}>
+              <p lang="ar" dir="rtl">
+                {part.ar}
+              </p>
+              {!ar && <p>{part.en || 'Arabic only'}</p>}
+            </section>
+          ))}
+        </article>
+      )}
+      {slug && (
+        <nav>
+          {[index - 1, index + 1].map(
+            (i) =>
+              items[i] && (
+                <a href={base + items[i].id + '/'}>
+                  {i < index
+                    ? ar
+                      ? 'السابق'
+                      : 'Previous'
+                    : ar
+                      ? 'التالي'
+                      : 'Next'}{' '}
+                  · {items[i].title}
+                </a>
+              ),
+          )}
+        </nav>
+      )}
+      <a class="top" href="#top">
+        {ar ? 'العودة إلى الأعلى' : 'Back to top'} ↑
+      </a>
+    </main>
+  </body>
+</html>
+<style>
+  main {
+    max-width: 45rem;
+    margin: auto;
+    padding: clamp(2rem, 6vw, 5rem) 1.2rem;
+  }
+  header {
+    border-block-end: 2px solid #bf9653;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.4rem;
+  }
+  header p,
+  small {
+    color: var(--color-muted);
+  }
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.65rem);
+    font-weight: 650;
+    line-height: 1.45;
+    margin-block: 0.5rem;
+  }
+  h2 {
+    font-size: 1.4rem;
+    margin: 2rem 0 1rem;
+  }
+  a {
+    color: var(--color-moss);
+    font-weight: 600;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  .feature,
+  .row,
+  details {
+    display: block;
+    padding: 1rem 1.25rem;
+    background: white;
+    border-radius: 1rem;
+    margin-block: 0.45rem;
+  }
+  .feature {
+    background: linear-gradient(120deg, #103c44, #086653);
+    color: #fff5d7;
+    font-size: 1.4rem;
+    padding: 1.8rem;
+  }
+  .row,
+  nav,
+  summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  summary {
+    font-weight: 600;
+    align-items: baseline;
+  }
+  summary::after {
+    content: '+';
+    color: var(--color-gold);
+  }
+  details[open] summary::after {
+    content: '−';
+  }
+  details[open],
+  .row:hover {
+    background: #e4f1ed;
+  }
+  details p,
+  article p {
+    white-space: pre-line;
+    margin-block: 1rem;
+    line-height: 2;
+    font-size: 1.12rem;
+  }
+  article p:lang(ar) {
+    font-size: 1.45rem;
+    line-height: 2.2;
+  }
+  section,
+  nav {
+    border-bottom: 1px solid #bf965366;
+    padding-block: 1rem;
+  }
+  nav a {
+    max-width: 48%;
+  }
+  .top {
+    display: inline-block;
+    margin-top: 2rem;
+  }
+</style>

@@ -1,0 +1,724 @@
+{
+  "ablution": {
+    "ar": {
+      "title": "الوضوء",
+      "entries": [
+        {
+          "question": "ما هو المقصود بمباشرة المكلّف بنفسه في الوضوء ؟",
+          "answer": "هو ان يباشر المكلف بنفسه أفعال الوضوء اذا امكنه ذلك، ومع الاضطرار إلى الاستعانة بغيره يجوز له ان يستعين به ، بأن يشاركه فيما لا يقدر على الاستقلال به ، سواء أكان بعض افعال الوضوء أم كلها ولكنه هو: يتولى النية بنفسه.",
+          "url": "https://www.sistani.org/arabic/qa/22254/"
+        },
+        {
+          "question": "ما حكم مَن تيقن الحدث وشك في الطهارة ؟",
+          "answer": "عليه أن يتطهر، وكذا لو ظن الطهارة ظناً غير معتبر شرعاً، وإذا تيقن الطهارة وشك في الحدث بنى على الطهارة وإن ظن الحدث ظناً غير معتبر شرعاً، وتستثنى من ذلك صورة واحد ستأتي في المسألة ( ١٥٧ ) من كتاب المنهاج .",
+          "url": "https://www.sistani.org/arabic/qa/20871/"
+        },
+        {
+          "question": "إذا كانت أعضاء وضوئه أو بعضها نجساً فتوضأ وشك بعده في أنه طهَّره ثم توضأ أم لا فما هو حكمه؟",
+          "answer": "بنى على بقاء النجاسة إذا لم يكن الغَسل الوضوئي كافياً في تطهيره، فيجب غَسله لما يأتي من الأعمال، وأما الوضوء فيبنى على صحته، وكذلك لو كان الماء الذي توضأ منه متنجساً ثم شك بعد الوضوء في أنه طهره قبله أم لا، فإنه يحكم بصحة وضوئه، وبقاء الماء متنجساً، فيجب عليه تطهير ما لاقاه من ثوبه وبدنه.",
+          "url": "https://www.sistani.org/arabic/qa/20872/"
+        },
+        {
+          "question": "ما حكم من كان يغسل يديه في الوضوء من الاعلى الى الاسفل ومن الاسفل الى الاعلى جاهلا بالحكم.",
+          "answer": "لا يجب القضاء ان كان جاهلا قاصراً.",
+          "url": "https://www.sistani.org/arabic/qa/26232/"
+        },
+        {
+          "question": "ما حكم من شك بعد الوضوء في وجود حاجب على اعضاء الوضوء ؟",
+          "answer": "إذا شك بعد الوضوء في وجود الحاجب بنى على صحة الوضوء.",
+          "url": "https://www.sistani.org/arabic/qa/20873/"
+        },
+        {
+          "question": "هل يحق لِمَن شك في الطهارة بعد الصلاة أن يبني على الصحّة ؟",
+          "answer": "إذا شك في الطهارة بعد الصلاة أو غيرها مما يعتبر فيه الطهارة بنى على صحة العمل وتطهَّر لما يأتي، حتى في ما إذا تقدم منشأ الشك على العمل، بحيث لو التفت إليه قبل العمل لشك، كما إذا أحدث ثم غفل ثم صلَّى ثم شك بعد الصلاة في التوضؤ حال الغفلة.",
+          "url": "https://www.sistani.org/arabic/qa/20874/"
+        },
+        {
+          "question": "ما حكم من تيقن بعد الفراغ من الوضوء انه ترك جزءاً منه ؟",
+          "answer": "إذا تيقن بذلك ولكنه لا يدري أنه الجزء الواجب أو المستحب يحكم بصحة وضوئه.",
+          "url": "https://www.sistani.org/arabic/qa/20875/"
+        }
+      ]
+    },
+    "en": {
+      "title": "Wudhu",
+      "entries": [
+        {
+          "question": "Is cream a barrier to water reaching the skin, and if so should it be removed prior to wudhu and ghusl?",
+          "answer": "If the effect left on the skin after it is applied is nothing, and absorbed into the skin, but just slight moisture, and so it does not constitute a barrier to water reaching the skin.",
+          "url": "https://www.sistani.org/english/qa/14941/"
+        },
+        {
+          "question": "Some women let their nails grow longer than necessary for beauty. Sometimes a nail breaks up, requiring a cover that must be placed over the broken nail. Knowing that such a cover prevents water from reaching the nail in Wudhu and Ghusl, is it permissible to use it? How should Wudhu and Ghusl be performed with that cover?",
+          "answer": "Wudhu and Ghusl with such a cover over the nail is not valid; therefore, it is necessary to remove it for Wudhu and Ghusl.\nAnd the purpose mentioned above for the cover is not justifiable.",
+          "url": "https://www.sistani.org/english/qa/14931/"
+        },
+        {
+          "question": "Is the ink that had dried [on our hands, for example] a barrier to perform Wudhu or Ghusl?",
+          "answer": "If it does not form a mass that would prevent water from reaching the skin, which is usually the case, the Wudhu and Ghusl is valid.",
+          "url": "https://www.sistani.org/english/qa/14938/"
+        },
+        {
+          "question": "A person used to make mistakes in the way he performed his wudhu (minor ablution) or ghusl (major ablution). After many years, he comes to realize his mistakes. When he inquires as how to solve his problem, he is told: \"Repeat all your prayers and perform the pilgrimage again.\" Since saying all the prayers and doing the pilgrimage again is difficult, is there a solution which would salvage his prayers and pilgrimage performed with wudhu and ghusl that he thought was correct? Is there such a solution as a concession to this person so that he does not become disheartened and rebellions against religious obligations in a society which encourages such kind of rebellion?",
+          "answer": "If he was ignorant out of innocence, and therefore made mistakes without causing harm (e.g., did not follow the proper sequence in washing the head and the other parts of the body in ghusl; or did the wiping of the head or feet [mash] with a new water), then his wudhu and ghusl will be considered correct; and, consequently, his past prayers and pilgrimage will also be considered correct.\nBut if he was ignorant out of negligence in learning the Islamic laws or did mistakes which do invalidate the act in general (e.g., leaving out some parts of the body which must be washed in wudhu or ghusl), there is no way to validate his past prayers and pilgrimage.\nHowever, if there is the fear that he would totally rebel when asked to make up all the past prayers and pilgrimage, then it is not appropriate to ask him to do so, and hopefully Allah will improve his situation in future.",
+          "url": "https://www.sistani.org/english/qa/14934/"
+        }
+      ]
+    }
+  },
+  "friday": {
+    "ar": {
+      "title": "صلاة الجمعة",
+      "entries": [
+        {
+          "question": "هل يجوز الصلاة خلف الامام المبطون والمسلوس في صلاة الجمعة والجماعة؟",
+          "answer": "يجوز.",
+          "url": "https://www.sistani.org/arabic/qa/1745/"
+        },
+        {
+          "question": "هل تصح خطبة الجمعة بغير العربية؟",
+          "answer": "الاحوط اتيان الحمد والصلاة من الخطبة بالعربية، واما غيرهما من اجزائها كالثناء علي الله والوصية بالتقوي فيجوز أتيانها بغير العربية، بل الاحوط فيما اذا كان اكثر الحضور غير عارفين باللغة العربية ان تكون العربية بتقوي الله باللغة التي يفهمونها.",
+          "url": "https://www.sistani.org/arabic/qa/4981/"
+        },
+        {
+          "question": "هل يجب حضور صلاة الجمعة؟",
+          "answer": "إذا اقيمت الجمعة في بلد واجدة للشرائط فإن كان من اقامها الامام عليه السلام أو من يمثله وجب الحضور فيها تعييناً ، وان كان غيره لم يجب الحضور ، بل يجوز الاتيان بصلاة الظهر ولو في اول وقتها.",
+          "url": "https://www.sistani.org/arabic/qa/5727/"
+        },
+        {
+          "question": "هل يجب علي المراة حضور صلاة الجمعة؟",
+          "answer": "لا يجب الحضور على المرأة ولا على المسافر ـ وإن كانت وظيفته الاتمام ـ ولا على المريض ، ولا على الأعمى ، ولا على الشيخ الكبير ، ولا على من كان بينه وبين الجمعة اكثر من فرسخين (١١ كم تقريباً) ولا على من كان الحضور عليه حرجياً لمطر ، أو برد شديد ، أو نحوهما ، فهؤلاء جميعاً لا يجب عليهم الحضور في صلاة الجمعة حتى في فرض وجوبها تعييناً الذي تقدم بيانه في المسألة السابقة.",
+          "url": "https://www.sistani.org/arabic/qa/5728/"
+        },
+        {
+          "question": "متي وقت صلاة الجمعة؟",
+          "answer": "وقت صلاة الجمعة أول الزوال عرفاً من يوم الجمعة ، ولو لم يصلها في هذا الوقت لزمه الاتيان بصلاة الظهر.",
+          "url": "https://www.sistani.org/arabic/qa/5734/"
+        },
+        {
+          "question": "اذا غفلت في الصلاة وقرأت سورة التوحيد ثم اردت العدول منها الى سورة الجمعة وغيرها فهل يجوز ؟",
+          "answer": "لا يجوز العدول إلا إذا قصد المصلي في يوم الجمعة قراءة سورة الجمعة في الركعة الاولى وقراءة سورة المنافقون في الركعة الثانية لكنه ذهل عما نواه فقرأ سورة التوحيد فانه يجوز له ان يعدل حينئذ الى ما نواه والاحوط لزوماً عدم العدول عن سورتي التوحيد والكافرون في يوم الجمعة فيما اذا شرع فيهما عمداً .",
+          "url": "https://www.sistani.org/arabic/qa/7420/"
+        },
+        {
+          "question": "متي يبدأ وقت صلاة الجمعة ومتي ينتهي بحيث تتعين صلاة الظهر بعده؟",
+          "answer": "وقت صلاة الجمعة أول الزوال عرفاً من يوم الجمعة فلو أخّرها عنه لم تصح منه فيأتي بصلاة الظهر نعم لابأس بتأخيرها عن أول الزوال بمقدار بضع دقائق.",
+          "url": "https://www.sistani.org/arabic/qa/8180/"
+        },
+        {
+          "question": "متى يحين وقت صلاة الجمعة؟",
+          "answer": "وقت صلاة الجمعة أول الزوال عرفاً من يوم الجمعة، ولو لم يصلها في هذا الوقت لزمه الاتيان بصلاة الظهر.",
+          "url": "https://www.sistani.org/arabic/qa/5735/"
+        },
+        {
+          "question": "هل صلاة الجمعة تغني عن صلاة الظهر؟",
+          "answer": "سماحة السيد (حفظه الله) يري ان الجمعة اذا اقيمت بشروطها تغني عن الظهر .",
+          "url": "https://www.sistani.org/arabic/qa/8181/"
+        },
+        {
+          "question": "ما حكم صلاة الجمعة التي تقام حاليا في بعض الدول؟",
+          "answer": "إذا اقيمت بشرائطها إماماً وجماعة فالمكلف مخيّر بين أدائها وأداء الظهر.",
+          "url": "https://www.sistani.org/arabic/qa/8182/"
+        },
+        {
+          "question": "ما هي السور التي يستحب قرائتها في صلاة الجمعة؟",
+          "answer": "يستحب قراءة سورة الجمعة في الركعة الاولى والمنافقين في الثانية في الظهر والعصر من يوم الجمعة وكذا في صبح الجمعة أو يقرأ التوحيد في ثانيته.",
+          "url": "https://www.sistani.org/arabic/qa/8183/"
+        },
+        {
+          "question": "هل يشترط في إمامة الجمعة أستجازة الفقيه الجامع للشرائط ؟",
+          "answer": "لا يشترط ذلك.",
+          "url": "https://www.sistani.org/arabic/qa/8184/"
+        },
+        {
+          "question": "هل من الواجب حضور خطبة الجمعة لتمام الصلاة ( صلاة الجمعة ) ؟",
+          "answer": "لا يجب .",
+          "url": "https://www.sistani.org/arabic/qa/8185/"
+        },
+        {
+          "question": "على رأي السيد الخوئي رحمه الله انه اذا اقيمت صلاة الجمعة يجب الحضور على الإحوط هل هذه فتوى ام احتياط وجوبي يجوز فيها الرجوع الى الأعلم فالأعلم ؟",
+          "answer": "احتياط وجوبي .",
+          "url": "https://www.sistani.org/arabic/qa/9101/"
+        },
+        {
+          "question": "إذا كان الاقتداء بهم في صلاة الجمعة فهل يجب الإتيان بصلاة الظهر بعدها ؟",
+          "answer": "نعم يجب ذلك .",
+          "url": "https://www.sistani.org/arabic/qa/9496/"
+        },
+        {
+          "question": "بناء علي قاعدة عدم مزاحمة الامام الراتب هل يجوز لطالب علم اقامة الجمعة في وجود ائمة جماعة راتبين في نفس المنطقة محيطين به اقدم منه واكبر منه سنا واعلي رتبة دراسية؟",
+          "answer": "اذا لم تكن اقامته للجمعة في موضع جماعتهم فليس من المزاحمة ولا مانع منه.",
+          "url": "https://www.sistani.org/arabic/qa/9910/"
+        },
+        {
+          "question": "ما هو حكم الجهر في القراءة في اول ركعتين من صلاة الظهر يوم الجمعة ان ادت في البيت بصورة منفردة؟",
+          "answer": "يستحب الجهر في الركعتين الاوليتين من صلاة الظهر يوم الجمعة .",
+          "url": "https://www.sistani.org/arabic/qa/10093/"
+        },
+        {
+          "question": "توجد بلدتان مستقلتان عن بعضهما تمام الاستقلال ليس بينهما أي ترابط أو اتصال مختلفتان في الاسم منفصلتان في التقسيمات الادارية والأمنية والجغرافية إذ لكل واحدة من البلدتين بلدية خاصة ومخاتير وشرطة وأجهزة أمنية وادارية لا علاقة بينهم ولا ارتباط.\nوفي كل واحدة من البلدتين مسجد تقام صلاة الجمعة في أحدهما فهل يصح إقامة الجمعة في المسجد الآخر، علما أن المسافة الهوائية المباشرة او بالاصطلاح (خط النار) بين المسجدين لا يتعدى أربعة كيلو مترات ومئتي متر بالتحديد الدقيق؟",
+          "answer": "اذا كان أقرب الطرق السالكة بين المسجدين لا يبلغ (٥.٥) كم تقريبا لم تصح اقامة الجمعة فيها في يوم واحد، ولا أثر لكون أحد المسجدين في بلدة والآخر في بلدة أخرى مستقلة عنها تماما والله العالم.",
+          "url": "https://www.sistani.org/arabic/qa/11135/"
+        },
+        {
+          "question": "هل يشترط عدد خاص في اقامة صلاة الجمعة ؟",
+          "answer": "يشترط في جماعة الجمعة عدد خاص وهو خمسة نفر أحدهم الامام ، فلا تصح الجمعة ما لم يكن المجتمعون خمسة نفر من المسلمين أحدهم الإمام.",
+          "url": "https://www.sistani.org/arabic/qa/20702/"
+        }
+      ]
+    },
+    "en": {
+      "title": "Friday Prayer (Jumu'ah)",
+      "entries": [
+        {
+          "question": "There are two mosques in one city and Friday prayer is held in both of them? Given that they are very close to each other, is the prayer valid?",
+          "answer": "If the distance between the two mosques is one Farsakh (5.5km approximately) or more, the prayers are in order.",
+          "url": "https://www.sistani.org/english/qa/15369/"
+        },
+        {
+          "question": "Is Friday Prayer behind a Sunni prayer leader sufficient for Dhuhr?",
+          "answer": "No, it is not sufficient.",
+          "url": "https://www.sistani.org/english/qa/25504/"
+        },
+        {
+          "question": "Is one entitled to object to the holding of Friday prayer by claiming that the marjas of the Muslims in Najaf and Qum do not establish it, while knowing that in the city in which the mukallaf resides, most of the residents perform Friday prayer on the basis of their fiqh?",
+          "answer": "One is not entitled to do that. As for non-holding of Friday (prayer) by the marjas, who are of the opinion that it (Friday prayer) is superior to Dhuhr (prayer) and the former replacing it (Dhuhr), may be due to personal excuses or the like. This does not prevent others from establishing it (Friday prayer).",
+          "url": "https://www.sistani.org/english/qa/15370/"
+        },
+        {
+          "question": "Does performing Friday (jumu'ah) prayer compensate for midday (Dhuhr) prayer or not? Is Friday prayer superior to the midday prayer?",
+          "answer": "Performing Friday prayer in such a way that all appropriate conditions are fulfilled, according to the shari'ah, is superior to performing Dhuhr (prayer). If the Mukallaf (dutybound Muslim) performs it (Friday prayer) as such, then it (Friday prayer) replaces it (Dhuhr).",
+          "url": "https://www.sistani.org/english/qa/15371/"
+        },
+        {
+          "question": "Is Friday prayer obligatory?",
+          "answer": "It is wajib-e takhyeri, meaning it is obligatory but optional at the same time; that is, if a person performs Friday prayer, he does not have to say Dhuhr (noon) prayer.",
+          "url": "https://www.sistani.org/english/qa/15372/"
+        },
+        {
+          "question": "Is it correct to say that the Friday prayer is of two Rak`ats, just like Fajr prayer, however, after Surat-al-Hamd for each Rak`ah we read Surat al-Jum'ah (in the first Rak`ah) and Surat al-Munafiqun (in the second Rak`ah). Is this correct?",
+          "answer": "There are 2 Rak’ats in Friday prayer. Reciting the two Suras that you have mentioned is not necessary in Friday prayer. You can recite Surahs other than them.",
+          "url": "https://www.sistani.org/english/qa/15373/"
+        },
+        {
+          "question": "Which is better and more recommended on Friday, Jumu'ah prayer or Dhuhr prayer?",
+          "answer": "Friday prayer with all its necessary conditions is preferred and more virtuous.",
+          "url": "https://www.sistani.org/english/qa/15374/"
+        }
+      ]
+    }
+  },
+  "congregation": {
+    "ar": {
+      "title": "صلاة الجماعة",
+      "entries": [
+        {
+          "question": "في بعض الدول الإسلامية تخصص الحكومة راتباً شهرياً لأئمة الجماعة في المساجد وقسم منهم من رجال الدين الشيعة، فما هو نظركم الشريف بهذا الخصوص؟",
+          "answer": "ننصح المؤمنين (أعزّهم الله تعالى) أن لا يصلوا خلف من يتقاضى راتباً حكومياً، وليس هذا للقدح فيه والطعن في عدالته، ولكن لتبقى هذه المواقع ومواقف أصحابها بمنأى تام عن أي تدخل حكومي محتمل ولو في مستقبل الأيام.",
+          "url": "https://www.sistani.org/arabic/qa/26952/"
+        },
+        {
+          "question": "تشترط الجهات المعنية في بلدنا في السماح باقامة صلوات الجماعة في المساجد ونحوها أن يكون الفاصل بين كل نفرين في الصف الواحد بمقدار مترين وأن يترك صف واحد خالياً بين صف وصف. فهل تنعقد الجماعة بالوصف المذكور في فتوى سيدنا المرجع (دام ظلّه)؟",
+          "answer": "الفاصل بمقدار (١٢٠) سم ممّا لا بأس به بين موقف كل مأموم وموقف من معه في الصف وكذلك بين مسجد المتأخر وموقف المتقدم وأما الفصل بمقدار مترين مثلاً فيشكل معه صحة الائتمام.",
+          "url": "https://www.sistani.org/arabic/qa/26447/"
+        },
+        {
+          "question": "هل صلاة النساء جماعة مع الرجال افضل او الصلاة في بيتها افضل حسب النص الوارد عنهم (عليهم السلام) المراة مسجدها بيتها؟",
+          "answer": "المستفاد من النصوص ان الافضل للمراة ان تصلي في المكان الذي يكون اكثر ستراً وتكون فيه ابعد عن نظر الرجال الاجانب وهذا يختلف باختلاف الموارد.",
+          "url": "https://www.sistani.org/arabic/qa/5136/"
+        }
+      ]
+    },
+    "en": {
+      "title": "Congregational Prayers",
+      "entries": [
+        {
+          "question": "Some times, I see a group of believers say prayer collectively. As far as I know that kind of prayer is called 'congregational prayer'. Let me know what the procedure of congregational prayer is.",
+          "answer": "If there are two or more people, they can conduct a congregational prayer. The important requirement here is that the person who is going to lead the prayer (Imam) must fulfill certain conditions, for example, being just (Adil) and reciting the prayers correctly.",
+          "url": "https://www.sistani.org/english/qa/15487/"
+        },
+        {
+          "question": "What are the necessary qualifications of a prayer leader?",
+          "answer": "The Imam of the congregational prayers should be adult, sane, ithna Ashari Shia, adil (just), of legitimate birth and with correct recitation. Furthermore, if the follower is a male, the Imam also should be a male.",
+          "url": "https://www.sistani.org/english/qa/14997/"
+        },
+        {
+          "question": "Can one say one’s congregational prayer behind a Sunni Imam with the intention of Jama'at (congregation)? And should one recite al-hamd on his own?",
+          "answer": "it is permissible to offer prayer in their congregational prayers, in areas where Taqiyah (dissimulation) is required. However, it is obligatory upon you to recite al-Hamd and the second chapter yourself – be the recitation in low voice though.",
+          "url": "https://www.sistani.org/english/qa/14998/"
+        },
+        {
+          "question": "Please inform me what the procedure of congregational prayer is?",
+          "answer": "If there are two or more people, they can conduct a congregational prayer. The important requirement here is that the person who is going to lead the prayer (Imam) must fulfill certain conditions. Those taking part in congregational prayers shall receive added Thawab (reward from God) for performing this recommended act, especially when the Imam is a learned man and there are more people praying in congregation.",
+          "url": "https://www.sistani.org/english/qa/14999/"
+        },
+        {
+          "question": "Is it permissible for me to pray behind a Sunni Imam for Friday and for regular congregational prayers, and is it required to prostrate on Turbah inside a mosque, for example, in the mosque of the holy city of Medina?",
+          "answer": "Taking part in Friday and congregational prayers of the Ahl-e Sunnat is permissible in areas where Taqiyah (dissimulation) is required. If you are not going to face a problem, you should, as far as possible, prostrate on something upon which Sajda (prostration) is permissible. Prostration on carpets in the case of Taqiyah or out of necessity is permissible and there would be no objection in it. Also, it is obligatory upon you to recite first chapter al-Hamd and the second chapter yourself – with the recitation in a low voice though.\nIn any case, Friday prayers performed with them is not sufficient for Dhuhr prayers. Therefore, it is necessary to perform Dhuhr prayers separately.",
+          "url": "https://www.sistani.org/english/qa/15488/"
+        },
+        {
+          "question": "Which is better, prayering in congregation or praying individually?",
+          "answer": "Praying in congregation (Jama'at) with its conditions is preferable to praying individually. Its preference is stronger in the dawn, sunset and night prayers. A noble hadith says: \"A salat [in congregation] behind a learned scholar is like [praying] a thousand cycles; and behind a Qurayshi is like [praying] a hundred cycles.\" As the number of the worshippers increases, the preference [and the reward] also increases.",
+          "url": "https://www.sistani.org/english/qa/15001/"
+        },
+        {
+          "question": "Which is better, praying in congregation or praying individually?",
+          "answer": "Praying in congregation (jama'at) the daily prayer is preferable than praying individually. Its preference is further in the dawn (Fajr), sunset (Maghreb) and night (Isha) prayers.",
+          "url": "https://www.sistani.org/english/qa/15489/"
+        },
+        {
+          "question": "Which is better for a woman, performing prayers in a congregation or performing prayers individually?",
+          "answer": "It is recommended for women to attend congregational prayers as evidenced by an authentic tradition from the Commander of the Faithful, Ali (AS) that women used to attend congregational prayers but they were ordered to linger their sajda (prostration) because some men were wearing tight garments but there is another authentic tradition which says that a woman's prayer at home is more virtuous than her prayer in a mosque. However, the conclusion that can be drawn from both traditions is that a woman's prayer at a place where she is not seen by non-mahram men (strangers) is more virtuous. If she can perform her prayers in a mosque without being seen by strangers, the prayer in a mosque would be more virtuous in that case.",
+          "url": "https://www.sistani.org/english/qa/25307/"
+        }
+      ]
+    }
+  },
+  "moon": {
+    "ar": {
+      "title": "رؤية الهلال",
+      "entries": [
+        {
+          "question": "يفتي معظم الفقهاء بأنّه: (لا عبرة برؤية الهلال بالعين المسلّحة سواء بالنسبة إلى الرائي وغيره)، ويسأل البعض عن وجه هذه الفتوى مع أنّ الرؤية المذكورة في النصوص ـ صُمْ للرؤية وأفطِر للرؤية ـ تعمّ بإطلاقها الرؤية بالعين المجرّدة والعين المسلّحة، ومجرّد عدم كون الرؤية بالعين المسلّحة متيسّرة في عصر المعصومين (عليهم السلام) لا يمنع من شمول الإطلاق لها، فأيّ وجهٍ لعدم الاعتماد على الأجهزة الحديثة في رؤية الهلال مع أنّه تتمّ الاستعانة بها في تشخيص سائر الموضوعات الشرعية؟",
+          "answer": "هذا بحث تخصّصي وليس متاحاً في بعض جوانبه إلّا لأهل الاختصاص، ولكن نذكر ما ربما يسع استيعابه لغيرهم أيضاً.\nفنقول: إنّ القرآن الكريم قد دلّ على أنّ أهلّة الشهور إنّما جعلت مواقيت يعتمد عليها الناس في أمور دينهم ودنياهم، قال تعالى: (يَسْأَلُونَكَ عَنِ الْأَهِلَّةِ قُلْ هِيَ مَوَاقِيتُ لِلنَّاسِ وَالْحَجِّ) وما يصلح أن يكون ميقاتاً لعامّة الناس هو الهلال الذي يظهر على الأفق المحلّي بنحو قابل للرؤية بالعين المجرّدة، وأمّا ما لا يرى إلّا بالأدوات المقرّبة فهو لا يصلح أن يكون ميقاتاً للناس عامّةً.\nوبعبارة أخرى: حكم الهلال في الليلة الأولى والليالي اللاحقة من الشهر حكم عقارب الساعة، فكما أنّ عقاربها تحكي بحركتها الدوريّة عن أوقات الليل والنهار كذلك القمر بأوضاعه المختلفة ـ حيث يزداد جزؤه المضيء ليلة بعد أخرى ثمّ يبدأ بالتناقص حتّى يدخل في المحاق ـ تحكي عن عدد الليالي في الشهر القمري، ومعنى جعل الأهلّة مواقيت للناس هو أنّ ظهورها بمراحلها المختلفة بمثابة عدّاد سماوي مشهود لعامّة الناس يمكنهم الرجوع إليه لمعرفة أيّام الشهر القمري لتنظيم شؤون دينهم ودنياهم، وهذا يقتضي أن تكون العبرة في رؤيته بما يتيسّر التأكّد منه لعامّة الناس لا لخصوص من يمتلك جهازاً صناعيّاً يكشف عن وجود الهلال في الأفق في الوقت الذي لا يتيسّر التحقّق من ذلك لغيره، فإنّ هذا لا ينسجم مع كون الأهلّة مواقيت للناس عامّة.\nومن هنا يُعلم أنّ عدم الأخذ بالرؤية بالتلسكوب ونحوه في إثبات الهلال ليس من جهة الإحجام عن الاستعانة بالأجهزة الحديثة في تشخيص موضوع الحكم الشرعي، بل من جهة أنّ ما جُعل موضوعاً له إنّما هو من قبيل ما يعتبر أن يكون قابلاً للتحقّق من وجوده لعامّة الناس ممّن يملك عيناً سليمة حتّى أهل الأرياف وسكنة البراري والجبال ممّن لا طريق لهم للتحقّق من ظهور الهلال في الأفق إلّا أعينهم.\nونظير المقام ـ من وجهٍ ـ أنّ من موجبات الجنابة هو خروج السائل المنوي من الرجل، وعندما تجرى له عملية استئصال غدّة البروستات يؤدّي ذلك عند المقاربة ـ كما يقول أهل الاختصاص ـ إلى رجوع المني إلى المثانة وخروجه مستهلكاً في البول، فإذا أخذت عيّنة من بوله واكتشف في المختبر بالمجهر اشتمالها على بعض الحيوانات المنويّة لم يحكم على صاحبها بوجوب الغُسل، لأنّ ما يوجبه هو خروج المني وهو ما لم يحصل، وأمّا إحراز وجود حيوانات منويّة فيما يخرج من البول بالأجهزة الحديثة فهو ممّا لا أثر له، لعدم تحقّق موضوع وجوب الغُسل بذلك.\nونظيره أيضاً ما إذا خرج من وطنه وابتعد عنه بحيث لا يراه من يسكن فيه إلّا بالمنظار ونحوه، أو لا يسمع هو صوت الأذان المرفوع فيه إلّا ببعض الآلات المعدّة لالتقاط الأصوات من الأمكنة البعيدة، فإنّه لا يتأخّر وصوله إلى حدّ الترخّص بهذا المقدار بل يصل إليه إذا لم يكن يراه أهل بلده بالعين المجرّدة ــ وعلى رأيٍ إذا لم يكن يسمع الأذان المرفوع فيه بأذُنه المتعارفة ــ لأنّ ما هو موضوع الحكم بوجوب التقصير في الصلاة والترخيص في الإفطار في شهر رمضان هو الابتعاد عن الوطن بهذا المقدار وليس عدم الرؤية أو عدم السماع بعنوانهما.\nوهكذا أيضاً ما إذا نظّف السمكة ممّا فيها من الدم ــ وهو ما يحرم أكله وإن كان طاهراً ــ ولكن لاحظ بالمجهر بقاء جزيئات صغيرة جدّاً من الدم فيها بحيث لا ترى بالعين المجرّدة، فإنّه لا يضرّ ذلك بجواز أكلها، لأنّ موضوع حرمة الأكل هو ما يعدّ دماً بالنظر العرفي، وتلك الجزيئات لا تعدّ كذلك.\nفهذه الموارد تختلف عن موارد أخرى يمكن أن يكون للأجهزة الحديثة دور في تحقّق موضوع الحكم الشرعي أو إحراز تحقّقه، ومن أمثلته:\n١ـ ما إذا شكّ في وقوع شيء من النجاسة في كأس من الماء، فنظر بعينه المجرّدة فلم يجد شيئاً ثمّ نظر بالمجهر فوجد فيه ذرّة من النجاسة لا تُرى بالعين المجرّدة، فإنّه يحكم فيه بتنجّس الماء، لأنّ موضوع الحكم بالتنجّس هو الملاقاة مع النجاسة ولو بمقدار ذرّة منها وقد أمكن إحرازها ولو بالمجهر.\n٢ـ ما إذا نظر إلى ما يحرم النظر إليه ــ كبدن غير المحارم من النساء ــ بالمنظار أو نحوه، فإنّه يحكم بكونه آثماً، لأنّ موضوع الحرمة هو النظر وقد تحقّق ولو بالآلة.\n٣ـ ما إذا تجسّس على الغير بآلات التنصّت الحديثة، فإنّه يكون مرتكباً للحرام، لصدق التجسّس الذي هو موضوع الحكم بالحرمة ولا خصوصية للتنصّت بلا واسطة.\n٤ـ ما إذا مات زوج الحامل وأريد تقسيم تركته على سائر الورثة بعد عزل مقدار نصيب الحمل، فإن استعين بالسونار ــ مثلاً ــ للتعرّف على حاله من أنّه واحد أو متعدّد ذكر أو أنثى أخذ بمقتضاه، لأنّ موضوع الحكم بوجوب عزل مقدار نصيب الحمل من تركة المتوفّى قبل تقسيمها هو ما يحتمل أن يكون عليه من الوحدة والتعدّد والذكورة والأنوثة، فإن تيسّر تشخيص ذلك بالأجهزة الحديثة لزم العمل بذلك.\n٥ـ ما إذا شُكّ في مولود أنّه ابن فلان أو لا، فأجري عليه فحص الحمض النووي (DNA) فكشف عن التطابق بينهما في الجينات الوراثية، فإنّه يؤخذ بمقتضاه، لأنّ موضوع الحكم ببنوّة المولود لرجلٍ هو تكوّنه من حيمنه، وهو ما أمكن إحرازه بالفحص المذكور حسب الفرض، فتترتب عليه أحكامها.\nوالحاصل: إنّ التفريق بين الموارد بإمكان الاستعانة في بعضها بالأجهزة الحديثة للرؤية أو الاستماع أو نحوها وعدم العبرة بها في البعض الآخر إنّما هو من حيث اختلاف الموارد فيما هو موضوع الحكم الشرعي، وليس للفقيه إلّا التقيّد بذلك حسب ما يستفيده من الأدلّة.\nوفي مورد الهلال استفاد معظم الفقهاء من جعل الأهلّة مواقيت للناس ــ كما نصّت عليه الآية المباركة ــ أنّها مقياس زمني يتاح لعامّة الناس الرجوع إليه وتنظيم أمورهم المعيشية والدينية بذلك، لا أنّه مقياس لا يتسنّى إلّا للبعض منهم خاصّةً بحيث لا يستفيد منه الآخرون إلّا بالرجوع إلى ذلك البعض الذي يملك الآلة المقرّبة لرؤية الهلال.\nوبذلك يُعرف أنّه لو كان العلماء قد توصّلوا إلى صنع التلسكوبات في عصر المعصومين لما كانوا (عليهم السلام) يأخذون برؤية الهلال بها، ليس استنكافاً عن الاستعانة بالأجهزة الحديثة، بل لأنّ الهلال الذي لا يكون ظاهراً لعامّة الناس لم يجعل ميقاتاً لهم.\nوبهذه القرينة يتعيّن أن تكون الرؤية المذكورة في نصوص الصيام والإفطار طريقاً إلى ظهور الهلال في الأفق المحلّي بحيث يكون قابلاً للرؤية بالعين المجرّدة لعامّة الناس، ولا إطلاق لها لتشمل الرؤية بالأدوات المقرّبة.\nمضافاً إلى أنّه لو بني على كون المناط في دخول الشهر بظهور الهلال في الأفق بنحو قابل للرؤية ولو بأقوى التلسكوبات والأدوات المقرّبة لاقتضى ذلك أنّ صيام النبي (صلّى الله عليه وآله) والأئمة (عليهم السلام) وفطرهم وحجّهم وسائر أعمالهم التي لها أيّام خاصّة من الشهور لم تكن تقع في كثير من الحالات في أيّامها الحقيقية، لوضوح أنّهم (عليهم السلام) كانوا يعتمدون على الرؤية المتعارفة في تعيين بدايات الأشهر الهلالية، مع أنّهم ــ وكذلك كثير من أهل النباهة في عصرهم ــ كانوا على علمٍ بأنّه قلّما يُرى الهلال بالعين المجرّدة واضحاً ومرتفعاً في ليلة إلّا ويكون في الليلة السابقة عليها قابلاً للرؤية بأداة مقرّبة قويّة لو كانت متوفّرة، فلماذا لم يعهد منهم ولا من غيرهم التعويل على ذلك في عدّ الهلال لليلتين عندما يرى لأوّل مرّة واضحاً ومرتفعاً؟!",
+          "url": "https://www.sistani.org/arabic/qa/26516/"
+        },
+        {
+          "question": "إنّ ما ذكر ــ من أنّ النبي (صلّى الله عليه وآله) والأئمة (عليهم السلام) كانوا يعتمدون على الرؤية المتعارفة في تعيين بدايات الأشهر الهلالية مع أنّهم كانوا على علمٍ بأنّ الهلال إذا رُئي بالعين المجرّدة واضحاً ومرتفعاً في ليلة يكون في الليلة السابقة عليها قابلاً للرؤية بأداة مقرّبة قويّة لو كانت متوفّرة ــ وإن كان صحيحاً ولكن لعلّ السبب فيه هو أنّهم (عليهم السلام) كانوا مأمورين بمتابعة الطرق الظاهرية والعمل بما تقتضيه دون العمل بما يعلمونه من واقع الحال، ولذلك ورد عن النبي (صلّى الله عليه وآله) أنّه قال: (إنّما أقضي بينكم بالأيمان والبيّنات) وكان الأئمة (عليهم السلام) يتعاملون في النسب بما تقتضيه قاعدة الفراش وإن علموا مخالفتها للواقع في بعض الموارد، وأيضاً كانوا يصومون في يوم الشكّ في آخر رمضان إذا كان في السماء غيم أو نحوه ولا يعملون بما يعلمونه من وجود الهلال خلف الغيم، فلماذا لا يكون المقام من هذا القبيل؟",
+          "answer": "يجب التفريق بين العلم بالواقع الذي لا سبيل إلى الوصول إليه إلّا بإفاضة غيبيّة وبين الذي يمكن الوصول إليه بمحاسبة رياضية أو بالتنبّه إلى أمارة خارجية.\nوالمقام من قبيل الثاني، فإنّه إذا كان الهلال عندما يشاهد لأوّل مرّة واضحاً ومرتفعاً جدّاً فإنّ العلم بكونه في الليلة الماضية موجوداً في الأفق بحيث لو كان هناك تلسكوب ــ مثلاً ــ لأمكن رؤيته من خلاله لا يحتاج إلى علم الغيب، بل إلى مجرّد الالتفات بأنّه كلّما كان حجم الهلال وارتفاعه أكبر دلّ على أنّه ولد منذ وقتٍ أطول ممّا يعني ــ في مفروض الكلام ــ أنّه كان موجوداً في الأفق في الليلة الماضية، أقصى الأمر أنّه لضآلة حجمه أو لقلّة ارتفاعه عند الغروب لم يمكن مشاهدته بالعين المجرّدة، ولو كانت العين مسلّحةً بالتلسكوب لأمكن مشاهدته يقيناً، وليس هذا من العلم المختص بالمعصوم (عليه السلام)، بل هو ــ كما ذكر في جواب السؤال السابق ــ ممّا كان يحصل حتّى للنابهين في عصرهم.\nوبذلك يظهر الفرق بينه وبين علم المعصوم (عليه السلام) بالواقع في الأمثلة المذكورة حيث لا يحصل له إلّا بإفاضة غيبية، أي: العلم بكون الحقّ لغير من له البيّنة الشرعية من المتخاصمين، أو كون الولد لغير من ولد على فراشه، أو كون الهلال موجوداً بنحو قابل للرؤية بالعين المجرّدة لو لم يحجبه الغيم، وفي هذه الموارد لو كان يحصل لهم العلم من الأمارات المتعارفة والشواهد الخارجية ــ كما يحصل لغيرهم إذا التفت إليها ــ لعملوا بمقتضاه.",
+          "url": "https://www.sistani.org/arabic/qa/26517/"
+        },
+        {
+          "question": "قد يقال: إنّ في زمن النبي (صلّى الله عليه وآله) والأئمة (عليهم السلام) كانت قوّة البصر أقوى بمراحل من هذا الزمن وكان صفاء السماء وقلّة التلوّث يسمحان بالرؤية بالعين المجرّدة، أمّا في زماننا هذا فليس الأمر كذلك، فلماذا لا يتمّ البناء على كفاية الرؤية بالأدوات المقرّبة؟",
+          "answer": "لا دليل على أنّ العيون كانت فيما مضى أقوى بمراحل، بل في زماننا هذا يمكن استخدام النظارة الطبية لمن يعاني من قصر النظر حيث لا يرى الأشياء البعيدة بوضوح، ولم يكن هذا متاحاً في الأزمنة السابقة.\nوأمّا التلوّث البيئي فيختلف مستواه من منطقة إلى أخرى، فإذا تأكّد المكلّف في مكان معيّن أنّ المانع من رؤية الهلال بالعين المجرّدة الاعتيادية هو وجود الملوّثات الجوّية في ذلك المكان فلا بأس بالبناء على دخول الشهر الجديد فيه، وأمّا جعل ذلك ذريعةً للاعتماد على التلسكوب والمناظير بصورة عامّة ــ وهي التي تفوق إمكانيتها لرؤية الأشياء البعيدة عشرات المرّات ما يتسبّب فيه التلوّث الجوّي من حاجب عن الرؤية البصرية غير المسلّحة ــ فهو ممّا لا مجال له.",
+          "url": "https://www.sistani.org/arabic/qa/26518/"
+        },
+        {
+          "question": "الدين الإسلامي دين متجدّد صالح لكلّ الأزمان، والاعتماد على الرؤية بالعين المجرّدة كان يصلح لزمنٍ لا تتوفّر فيه الأدوات المقرّبة، فلماذا لا يفتى بالاعتماد عليها في هذا الزمان؟",
+          "answer": "نعم، الدين الإسلامي الحنيف يصلح لكلّ زمان، ولكن من قال أنّ الاعتماد على الرؤية المحلّية بالعين المجرّدة لا يصلح لهذا الزمان؟ بل لو كان أهل كلّ منطقة يعتمدون على الرؤية غير المسلّحة فيها فيفطروا إن شاهدوا هلال شوال ويصوموا إن لم يشاهدوه لما حدث هذا الاختلاف والإرباك الذي نشهده في كثير من السنين.\nهذا، بالإضافة إلى أنّ الفقيه ليس مشرّعاً، ولا يحقّ له أن يضيف على الأحكام الشرعية شيئاً لا يقوم عليه الدليل من الكتاب والسنّة ــ حسب ما يستفيده منهما ــ بزعم أنّه ممّا يلائم هذا العصر.",
+          "url": "https://www.sistani.org/arabic/qa/26519/"
+        },
+        {
+          "question": "إنّ الآية الكريمة: (يسألونك عن الأهلّة قل هي مواقيت للناس) لا تدلّ على حصر ما يعرف به دخول الشهر الجديد في الهلال ـ إن سلّم كون المراد به خصوص ما يكون قابلة للرؤية بالعين المجرّدة ـ وعلى ذلك فأيّ مانع من أن يكون الهلال المرئي بالتلسكوب أيضاً ممّا جُعل مؤشّراً إلى بدء الشهر الجديد؟",
+          "answer": "إنّ الآية الكريمة وإن لم تدلّ على حصر المواقيت في الأهلّة ولكن بعد فرض أنّ المراد بالهلال الذي هو مؤشّر إلى حلول أوّل الشهر خصوص ما يكون قابلاً للرؤية بالعين المجرّدة لا يمكن أن يجعل في الوقت نفسه الهلال المرئي بالتلسكوب مؤشّراً إلى ذلك، لحصول التضارب بينهما في تحديد أوّل الشهر.\nوببيان آخر: يجوز أن يكون عدّاد الوقت متنوّعاً ولكن لا بدّ من أن تشير الجميع إلى وقت واحد ــ كما في الساعة الميكانيكية والإلكترونية ــ ولا يجوز أن تختلف في ذلك، ومن هنا لا يجوز الجمع بين كون الهلال القابل للرؤية بالعين المجرّدة والهلال الذي يرى بالأجهزة المقرّبة فقط مؤشّراً إلى دخول أوّل الشهر، وإذ دلّت الآية الكريمة على الأوّل فلا مجال للالتزام بالثاني.",
+          "url": "https://www.sistani.org/arabic/qa/26520/"
+        },
+        {
+          "question": "اختلفت الآراء في إثبات الهلال من عدمه وتمّت النيّة على إتمام الشهر الفضيل لعام ١٤٤١هـ، وفي وقتٍ لاحق وبعد صلاة الفجر وصلت بعض الأنباء التصحيحيّة من بعض المشايخ الثقات في مدينة القطيف على أنّه عيد بناءً على ما أثبته بعض المراجع الكرام، وبناءً عليه أفطر جمع كثير من أتباع السيد حفظه الله، بالرغم من ذلك بقي على إتمام الصيام جمع آخر وزاد اللغط بينهم. ما رأي سماحة السيد في هذه المسألة؟ وهل يكفي ثبوت الهلال عند مرجع آخر؟ وماذا يترتب عليه؟",
+          "answer": "من أفطر من مقلّدي سماحة السيد (دام ظله) في يوم الأحد ثقةً ببعض المشايخ ثمّ تبيّن أنّه اعتمد على ثبوت الهلال عند من يكتفي برؤيته في غير المنطقة من المراجع الأعلام (أيّدهم الله) فعليه القضاء، وكذلك يجب القضاء على من أفطر أخذاً بعدد من شهادات الرؤية في المنطقة ثمّ تبيّن أنّها لم تكن جديرة بالاعتماد لمعارضتها الحكميّة بشهادات مَن استهلّوا ولم يروا الهلال ولا سيّما أنّه كان فيهم عدد من أهل الاختصاص مع استعانتهم بالأدوات المقرّبة.\nولا بدّ للمؤمنين (وفّقهم الله تعالى لمراضيه) من أن لا يبادروا إلى الإفطار عند إعلان العيد في المنطقة قبل أن يتأكدوا أنّه وفق المبنى الفقهي لمرجعهم في التقليد لئلّا يقعوا في خلاف ما تقتضيه وظيفتهم الشرعية.\nكما نوصيهم بالابتعاد عن إثارة الفرقة والدخول في المهاترات الكلاميّة بسبب الاختلاف في أمر الهلال، بل ليعمل كلّ بوظيفته الشرعية وليحمل فعل الآخرين على الصحّة.",
+          "url": "https://www.sistani.org/arabic/qa/26448/"
+        },
+        {
+          "question": "ذكر سيدنا (دام ظله) أنّ الهلال لا يثبت بإخبار الفلكيين، مع أنّ علم الفلك يقوم على أسس علميّة متينة وحسابات رياضية دقيقة، ونسبة احتمال الخطأ فيها لا تكاد تذكر، ولا يزال الفلكيون يعدّون جداول شروق الشمس والقمر وسائر الكواكب السيّارة المعروفة في المجموعة الشمسيّة، ويلاحظ أنّها في نهاية الدقّة بحيث لم تتخلّف عن الواقع ــ وعلى الأقل خلال هذا القرن ــ ولا مرّة واحدة، وأيضاً أنّ أرصاد علماء الفلك بخصوص وقت دخول القمر في المحاق وخروجه والوقت المحدّد لرؤيته ومقدار بُعده الزاويّ مقاساً بالدرجات القوسيّة عن الشمس ومقدار ارتفاعه فوق الأفق مقاساً بالدرجات القوسيّة ورصد بُعده الأقصى عن الأرض وبُعده الأدنى عنها كلّها معلومات دقيقة يقينية معروفة لعلماء وطلاب علم الفلك وليست من قبيل الظنيّات.\nوعلى ذلك، فلماذا لا يتمّ الاعتماد على إخبار الفلكيين الثقات عن ولادة الهلال للحكم بدخول الشهر الجديد؟",
+          "answer": "إنّ المستفاد من الأدلّة الشرعية كون العبرة في بداية الشهر القمري بظهور الهلال على الأفق بنحوٍ قابل للرؤية بالعين المجرّدة لولا الغيم ونحوه من الموانع الخارجية، فلا تكفي ولادة الهلال وكونه موجوداً على الأفق ولكن بنحوٍ غير قابل للرؤية مطلقاً أو بنحوٍ غير قابل للرؤية إلّا بالأدوات المقرّبة والرصد المركّز.\nوعلى هذا الأساس فإنّ إخبار الفلكيين عن ولادة الهلال وخروجه عن المحاق ممّا لا ينفع في الحكم بدخول الشهر القمري الجديد وإن كان معتمداً على الحسابات الرياضية القطعية.\nوأمّا إخبارهم عن إمكانية رؤية الهلال بالعين المجرّدة في مناطق معيّنة إمّا مطلقاً أو في الأجواء المثالية ــ كما يعبّرون ــ فهو يعتمد على عنصرين:\nأحدهما: المحاسبات الفلكيّة الخاصّة بوضع الهلال في تلك المناطق، أي: من حيث عمره ودرجة ارتفاعه عن الأفق ومقدار بُعده الزاويّ عن الشمس ونحو ذلك من العوامل المؤثّرة في الرؤية.\nوثانيهما: التجارب الفلكية المعتمدة على رصد الهلال ميدانيّاً للتحقّق من أدنى الشروط المطلوبة لرؤيته بالعين المجرّدة، أي: من حيث العمر والارتفاع والبُعد عن الشمس وغير ذلك.\nوهذا ما اختلفت بشأنه آراء الفلكيين، مثلاً بنى بعضهم على إمكانية رؤية الهلال وهو بعمر ١٤ ساعة في حين اشترط آخرون أن يكون في الحدّ الأدنى بعمر ١٦ ساعة، وقال بعضهم ١٨ ساعة وقيل غير ذلك، وأيضاً ادّعى بعضهم إمكانية رؤية الهلال وهو بارتفاع ٤ درجات على الأفق حين غروب الشمس، وقال آخرون أنّ الحدّ الأدنى من الارتفاع المطلوب لرؤيته هو ٥ درجات، وقال جمع أنّه ٦ درجات وقيل غير ذلك، وهكذا الحال في سائر العوامل المؤثّرة في الرؤية.\nوعلى ذلك فلا سبيل للمكلّف إلى الأخذ بإخبار الفلكيين من إمكانية رؤية الهلال في منطقة كذا وكذا ممّا لا يتأكّد من ظهور الهلال فيها بنحوٍ قابل للرؤية بالعين المجرّدة، للنصوص الدالّة على النهي عن الاعتماد على الرأي والتظنّي في أمر الهلال، كقول الباقر(عليه السلام): (إذا رأيتم الهلال فصوموا وإذا رأيتموه فأفطروا، وليس هو بالرأي ولا بالتظنّي ولكن بالرؤية)(١).\nنعم، إذا حصل للمكلّف العلم أو الاطمئنان ــ ولو من خلال التجربة والممارسة ــ بأنّ الهلال الموجود على الأفق المحلّي بحجم كذا وبارتفاع كذا وبسائر الخصوصيّات المؤثرة في الرؤية قابل لأن يُرى بالعين المجرّدة وإنّما لم يُرَ بسبب السحاب أو الضباب أو الغبار أو نحوها يلزمه العمل بموجب ما حصل له من العلم أو الاطمئنان.\n---------\n(١) تهذيب الأحكام: ج٤، ص١٥٦.",
+          "url": "https://www.sistani.org/arabic/qa/23509/"
+        },
+        {
+          "question": "يُحكى عن سيدّنا المرجع (دام ظلّه) أنّه لا يأخذ أحياناً بشهادات الشهود على رؤية الهلال إذا خالفت إخبار الفلكيين بعدم قابليته للرؤية مع أنّ الشهادات حسّية والإخبار حدسي، فما الوجه في ذلك؟",
+          "answer": "إنّ إخبار الفلكيين على قسمين:\n١ـ ما يعتمد الحسابات الرياضية ولا يتخلّله الاجتهاد والحدس الشخصي كإخبارهم عن زمان ولادة الهلال ووقت خروجه من المحاق ومقدار ارتفاعه فوق الأفق ونسبة القسم المنار إلى أكبر قطر يبلغه القرص ونحو ذلك، ولا يحدث عادةً اختلاف بين الفلكيين في هذا القسم، نعم ربما يخطئُ بعضهم في المحاسبة.\n٢ـ ما يخضع للحدس والاجتهاد ويعتمد التجربة والممارسة، كقول بعضهم أنّ الهلال لا يكون قابلاً للرؤية إلّا إذا كان بارتفاع ٦ درجات فوق الأفق أو بعمر ٢٢ ساعة أو ببُعد كذا عن الشمس وأشباه ذلك، وفي هذا القسم يكثر الاختلاف في وجهات النظر.\nفإذا كانت شهادات الشهود على رؤية الهلال مخالفة لإخبار الفلكيين من القسم الأوّل يحصل عادةً العلم أو الاطمئنان بخطأ الشهادة إذا أخبروا وفق حسابات دقيقة أنّ الهلال بعدُ في المحاق أو أنّه قد غرب قبل غروب الشمس ومع ذلك شهد اثنان أو أزيد برؤيته.\nوأمّا إذا كانت الشهادات مخالفة لإخبار الفلكيين من القسم الثاني فربما يحصل الاطمئنان بخطأ الشهادات ــ بتجميع القرائن والشواهد ــ وربما لا يحصل الاطمئنان بذلك، وإن لم يحصل وكان من ضمن الشهود عدلان تتوفّر في شهادتهما شروط الحجيّة لزم العمل بمقتضاها ولا أثر للظن بخلافها.\nوبالجملة : إنّ من شروط حجّية البيّنة (شهادة العدلين) على رؤية الهلال هو عدم العلم أو الاطمئنان باشتباهها، فإن حصل العلم أو الاطمئنان بذلك ولو من إخبار الفلكي ــ مثلاً ــ بكون الهلال بعدُ في المحاق أو بكونه بعدُ رفيعاً جدّاً بحيث لم ير مثله بالعين المجرّدة من قبل فلا عبرة بالبيّنة، وإلّا يؤخذ بها ولا أثر لإخبار الفلكي.",
+          "url": "https://www.sistani.org/arabic/qa/23508/"
+        },
+        {
+          "question": "نحن قسم من أهالي منطقة جبلة في محافظة الحلّة وتوجد في منطقتنا حسينية كنّا نعتمد عليها في الإفطار، وفي هذه المرّة سمعنا فيها صلاة العيد وقد شاع يبن أهالي المنطقة أنّه عيد وتعذّر علينا الاتّصال بالنجف الأشرف وتمّ الافطار، فهل يجب القضاء مع الكفارة أم القضاء فقط؟",
+          "answer": "إذا حصل الاطمئنان بثبوت هلال شوال من شياع ونحوه ثمّ تبيّن خلافه فلا كفارة ولكن يجب القضاء، وإن لم يحصل الاطمئنان ومع ذلك تمّ الإفطار لزمت الكفارة مع القضاء.",
+          "url": "https://www.sistani.org/arabic/qa/2991/"
+        },
+        {
+          "question": "لماذا لا نتّبع التقنية العلميّة (أقصد الأجهزة فيما يخصّ رؤية الهلال في الأعياد وبدايات الأشهر) ونعتمد الرؤية بالعين المجرّدة؟",
+          "answer": "لأنّ المستفاد من النصوص الشرعية أنّ العبرة في دخول الشهر القمري بوجود الهلال في الأفق عند غروب الشمس بدرجة من الارتفاع والإضاءة بحيث يكون قابلاً للرؤية بالعين المجرّدة الاعتيادية لولا الموانع.",
+          "url": "https://www.sistani.org/arabic/qa/3709/"
+        },
+        {
+          "question": "هل يوجب ثبوت الهلال في بلدٍ ثبوته في الآخر أم يشترط اتّفاق الأفق؟",
+          "answer": "يشترط الاتّفاق في الأفق بمعنى كون الرؤية في البلد الأوّل مستلزمة للرؤية في البلد الثاني لولا المانع من سحاب أو جبل أو نحوهما، ويتحقّق ذلك فيما إذا كان الهلال في الثاني وفق الحسابات الدقيقة الفلكيّة بمواصفات أفضل أو مماثلة لما كان عليه في البلد الأوّل من حيث الحجم والارتفاع عن الأفق وقت الغروب والبُعد الزاويّ عن الشمس.",
+          "url": "https://www.sistani.org/arabic/qa/4968/"
+        },
+        {
+          "question": "ما حكم الهلال الذي يثبت في مكانٍ دون غيره؟",
+          "answer": "لكلّ مكانٍ حكمه إلّا إذا ثبتت وحدة المكانين في الأفق.",
+          "url": "https://www.sistani.org/arabic/qa/4969/"
+        },
+        {
+          "question": "إذا كان بين البلدين نحو ساعة أو أكثر في طلوع الشمس وغروبها فهل يعتبر أفقها في الهلال واحداً أم لا؟",
+          "answer": "لا يعتبران متّحدين في الأفق، نعم رؤية الهلال في البلد ملازمة عادةً لرؤيته ــ لولا الموانع ــ في البلدان التي تقع على الغرب منه مع تقاربها في خطوط العرض، وكذلك إذا مكث الهلال في بلد الرؤية بأزيد ممّا يختلف مع البلدان الواقعة على شرقه في طلوع الشمس وغروبها كشف ذلك عن إمكانية رؤيته في تلك البلدان في صورة تقاربها مع بلد الرؤية في خطوط العرض.",
+          "url": "https://www.sistani.org/arabic/qa/4970/"
+        },
+        {
+          "question": "هل يمكن تحديد المدى الذي نستطيع أن نقول فيه عن منطقتين أنّهما متوافقتان في الأفق؟",
+          "answer": "لا يمكن تحديد ذلك بصورة مضبوطة، نعم إذا كان بلد المكلّف في غربي بلد الرؤية وكانا متقاربين في خطوط العرض ــ بأن لم يختلفا إلّا بدرجة أو درجتين ــ تكفي الرؤية لبلده أيضاً.",
+          "url": "https://www.sistani.org/arabic/qa/6516/"
+        },
+        {
+          "question": "إذا حلّت الليلة الثلاثون من شهر شعبان ولم يُرَ الهلال فهل يجوز صوم نهارها؟",
+          "answer": "يجوز صومه لا بنيّة رمضان، بل بنيّة اليوم الأخير من شعبان أو بنيّة القضاء مثلاً.",
+          "url": "https://www.sistani.org/arabic/qa/8186/"
+        },
+        {
+          "question": "جاء في كتاب الفقه للمغتربين المسألة ١١٣: (إذا ثبت الهلال في الشرق فهل يثبت عندنا في الغرب؟)\nوكان الجواب من سماحتكم: (إذا ثبت الهلال في الشرق فهو ثابت للغرب أيضاً مع عدم ابتعاد المكانين في خطوط العرض كثيراً)\nوهذا الاستثناء ــ أي: عدم ابتعاد المكانين في خطوط العرض كثيراً ــ قد فُهم منه عدم التلازم بين ثبوت الهلال في الشرق الأوسط ــ كإيران والعراق والخليج ــ وثبوته في بلاد الغرب ــ كبريطانيا وفرنسا ــ لاختلاف خطوط العرض، وهذا ممّا أوجب بلبلةً وإرباكاً في ثبوت الهلال لدى أفراد الأسرة الواحدة داخل الجالية الشيعية في هذه البلدان، حيث إنّ السيد الخوئي (قدس سره) قد حكى الوفاق بين القائلين بمسلكه في الهلال ومسلك المشهور سواء اشترطنا أم لم نشترط اتّحاد الأفق في ثبوت الهلال في تلازم الرؤية وثبوت الهلال بين بلد الرؤية والبلاد التي تقع على الغرب منه، في حالة فرض تأخّر غروب الشمس في ذلك البلد الغربي عن بلد الرؤية، وإن اختلف خط العرض مادام الخط الفاصل بين النهار والليل وهو خط غروب الشمس يمرّ على بلد الرؤية قبل مروره على البلد الغربي، حكى ذلك السيد الخوئي في مراسلاته مع بعض تلاميذه في مسألة رؤية الهلال التي طبعت في رسالة مستقلّة تحت عنوان (مسألة في رؤية الهلال)، وقد حكي في ضمن تلك الرسالة كلام كلّ من الشهيدين الأوّل والثاني والنراقي في المستند دعواهم الوفاق من المشهور على ذلك.\nهذا مع أنّ لازم الاستثناء المذكور في جوابكم هو حصول التعدّد في بداية الشهر الهلالي إلى ثلاثة أيّام، كما هو حاصل في عامنا هذا وفق التفصيل الذي ذكرتموه في الجواب بضميمة بيانات علماء الأرصاد الفلكية حيث قرّروا تولّد الهلال وإمكانية الرؤية المجرّدة في مناطق المحيط الهادئ ليلة الثلاثاء وامتناع الرؤية فيما سواها في تلك الليلة وإمكان الرؤية ليلة الأربعاء في بلاد العراق وإيران والخليج وحوض المتوسط دون شمال أوروبا الذي يزيد في خطوط العرض والذي يمتنع عندهم الرؤية ليلة الأربعاء، ويمكن لهم الرؤية ليلة الخميس فيكون مبدأ الشهر الهلالي في بقاع الأرض ثلاثة أيّام وبنحوٍ حلزوني الشكل، وهذا ممّا يقتضي عدم تطابق وعدم إمكان تطبيق اليوم القمري على اليوم الشمسي. فكيف التوفيق بين هذا التسالم المحكيّ والتفصيل المذكور في جوابكم مع ملاحظة المحاذير المتقدّمة؟\nثمّ إنّ هاهنا بحثاً صغرويّاً وتطبيقياً آخر وهو أنّه مع ثبوت الهلال في الشرق الأوسط كبلاد إيران والعراق والخليج وعدم إمكان الرؤية في بلاد الغرب كبريطانيا وفرنسا بسبب مانع في الأفق كالضباب، فهل يوجب ذلك التعدّد في ثبوت الهلال بحسب الظاهر؟\nوهل دعوى الفلكيين بامتناع الرؤية في الغرب وإمكانها في الشرق توجب تعدّد الثبوت؟",
+          "answer": "هنا عدّة أمور:\n١ـ إنّه وإن ذكر جمع من فقهاء الفريقين أنّ رؤية الهلال في أيّ مكانٍ تستلزم رؤيته في الأمكنة الواقعة في غربه(١) إلّا أنّه لم يثبت كون ذلك مشهوراً حتّى بين المتأخرين فضلاً عن التسالم عليه، بل يستفاد من كلام شيخنا الشهيد الأوّل خلاف ذلك حيث ذكر ما نصّه: (ويحتمل ثبوت الهلال في البلاد المغربية برؤيته في البلاد المشرقية وإن تباعدت، للقطع بالرؤية عند عدم المانع)(٢).\nفيلاحظ أنّه (قدس سره) لم يتبنّ الملازمة بين الرؤية في البلاد المشرقية وثبوت الرؤية في البلاد المغربية، وإنّما ذكرها على سبيل الاحتمال بالرغم من التزامه بالملازمة بحسب الضوابط الفلكية.\nوبعض الفقهاء الآخرين الذين التزموا بالملازمة المذكورة إنّما قالوا بها اعتقاداً منهم بالأولويّة القطعية، قال السيد الحكيم (قدس سره): (وإذا رُئي في البلاد الشرقية فإنّه تثبت رؤيته في الغربية بطريق أولى) وعلّل ذلك بعضهم بأنّ القمر لا يرجع ولا يتوقف.\nولكن الوجه المذكور لا يقتضي إلّا إزدياد القسم المُنار من القمر كلّما اتّجه غرباً، فإذا كان عمره عند غروب الشمس في استراليا ٢١ ساعة و ٣٦ دقيقة يكون عمره في طهران ٢٧ ساعة و ٥٠ دقيقة، وفي النجف ٢٨ ساعة و ١٩ دقيقة، وفي لندن ٣٠ ساعة و ٥٧ دقيقة وهكذا، ولكن هذا لا يقتضي كونه قابلاً للرؤية في جميع تلك البلاد، إذ لدرجة ارتفاع الهلال عن الأفق دخلٌ تامّ في إمكانية الرؤية وعدمها، فقد يكون الهلال بعمر ٢١ ساعة في ارتفاع ٨ درجات قابلاً للرؤية ولا يكون بعمر ٣٠ ساعة قابلاً لها، لكونه في ارتفاع ١ درجة فقط.\nإن قيل: إنّ عدم إمكانية الرؤية عند كون الهلال قريباً من الأفق وقت الغروب إنّما هو من جهة المانع الخارجي وهو اجتماع الغبار والبخار ونحوهما حوالي الأفق، وقد ادّعى المحقّق النراقي الإجماع على عدم العبرة بالموانع الخارجية الهوائية والأرضية(٣).\nقلت: إنّ ذلك في الموانع الطارئة المتغيّرة كالسحاب والضباب، وأمّا الموانع الطبيعية التي لا تنفكّ عن المناطق القريبة من الأفق في مختلف الأزمنة والأمكنة فليست كذلك، لعدم الدليل عليه، بل مقتضى كون الأهلّة مواقيت للناس ــ كما ورد في الآية الكريمة ــ عدم العبرة بوجود الهلال في الأفق إلّا إذا كان من حيث الحجم ومن حيث الارتفاع عن الأفق ومن حيث البُعد عن الشمس قابلاً للرؤية بالعين المجرّدة لولا الغيم ونحوه، فالهلال الذي يكون بارتفاع ٣ درجات مثلاً حيث إنّه لا يكون قابلاً للرؤية عادةً لا يصلح أن يكون ميقاتاً للناس.\n٢ـ المعلومات الفلكية المتوفّرة لدينا لا تشير إلى حصول التعدّد في بداية الشهر بثلاثة أيّام في رمضان الجاري، إذ لم يكن الهلال في ليلة الثلاثاء قابلاً للرؤية في أيٍّ من البقاع، لأنّ القسم المنار منه كان دون الحدّ الأدنى المطلوب وإنّما كان يرى في ليلة الأربعاء حتّى في سيدني ونحوه من البلاد، مع أنّه لو فرض حصول التعدّد في بداية الشهر بثلاثة أيّام فليس في ذلك محذور أصلاً.\n٣ـ قد ظهر ممّا مرّ أنّه مع رؤية الهلال في بلاد الشرق إن كان عدم إمكان الرؤية في بلاد الغرب من جهة الغيم والضباب ونحوهما يحكم بدخول الشهر فيها أيضاً، وأمّا إذا لم يكن الهلال في أفقها بالارتفاع الذي يمكن رؤيته عادةً فلا يحكم بدخول الشهر فتعدّد بداية الشهر الهلالي، وهذا التعدّد واقعي لا ظاهري.\nودعوى الفلكيين عدم إمكان الرؤية لانخفاض درجة الهلال في الأفق ممّا لا عبرة بها إلّا من حيث عدم حصول الاطمئنان بإمكانية الرؤية عادةً. والله العالم.\n--------------------------------\n(١) جواهر الكلام: ج١٦، ص٣٦١ ـ التحفة السنيّة: ص١٦٧ ـ مستمسك العروة الوثقى: ج٨، ص٤٧٠ ـ مستند العروة: ج٢، ص١١٢ ـ مغني المحتاج: ج١، ص٤٢٢.\n(٢) الدروس: ج١، ص٢٨٥.\n(٣) مستند الشيعة: ج١٠، ص٤٢٣.",
+          "url": "https://www.sistani.org/arabic/qa/8752/"
+        },
+        {
+          "question": "سبق أن سُئل سيدنا المرجع (دام ظلّه) عمّا إذا رئي الهلال بالتلسكوب (المنظار) وحصل اليقين للرائي بكونه هلالاً ولكن لم يمكن رؤيته بالعين المجرّدة، فهل يعتدّ الرائي بهذه الرؤية وهل يعتدّ بها غيره أم لا؟\nفأجاب (دام ظلّه): (لا عبرة برؤية الهلال بالعين المسلّحة سواء بالنسبة إلى الرائي وغيره).\nويسأل بعض أهل العلم عن الوجه في هذه الفتوى مع أنّ الرؤية المذكورة في النصوص تعمّ بإطلاقها الرؤية بالعين المجرّدة والعين المسلّحة، ومجرّد كون الرؤية بالعين المسلّحة غير متعارفة لا يمنع من شمول الإطلاق لها كما في نظائر المورد ولا سيّما أنّ الرؤية طريق إلى ظهور الهلال على الأفق ولا موضوعية لها.\nهذا، بالإضافة إلى صحيحة علي بن جعفر عن أخيه موسى بن جعفر (عليه السلام) قال: (سألته عن الرجل يرى الهلال في شهر رمضان وحده لا يبصره غيره له أن يصوم؟ قال: إذا لم يشكّ فيه فليصم وإلّا فليصم مع الناس) (تهذيب الأحكام: ج٤، ص٣١٧).\nفإنّها لو لم تختصّ بذي البصر الحادّ بقرينة قوله: (ولا يبصره غيره) بدل (ولم يبصره غيره) فلا أقلّ من شمولها له بإطلاقها، وعلى ذلك فهي دليل على كفاية رؤية الهلال بالعين الحادّة جدّاً فتلحق بها الرؤية بالمنظار لوحدة المناط.",
+          "answer": "١ـ أمّا التمسّك بإطلاق نصوص الرؤية فهو مخدوش من جهة أنّ الهلال كان عند العرب ميقاتاً يبتدئون به الشهر القمري الذي اعتمدوا عليه في مختلف شؤون حياتهم، ولمّا جاء الدين الإسلامي الحنيف أقرّهم على ذلك، قال تعالى: (يسألونك عن الأهِلّة قل هي مواقيت للناس والحج) ومن المؤكّد أنّ ما يصلح أن يكون ميقاتاً للناس بصورة عامّة هو الهلال الذي يظهر على الأفق المحلّي بنحوٍ قابل للرؤية بالعين المتعارفة المجرّدة، وأمّا ما لا يرى إلّا بالأدوات المقرّبة أو ما لا يراه إلّا نادرٌ من الناس يمتاز برؤية بصرية حادّة جدّاً، فهو لا يصلح أن يكون ميقاتاً للناس عامّةً.\nفبهذه القرينة لا بدّ من البناء على أنّ الرؤية المذكورة في النصوص إنّما أخذت طريقاً إلى ظهور الهلال على الأفق بحجمٍ وبارتفاعٍ مناسبَين لأن يُرى بالعين المتعارفة غير المسلّحة لولا الموانع الخارجية من سحاب ونحوه.\n٢ـ وأمّا صحيحة علي بن جعفر، فالظاهر أنّ المراد بقول الراوي فيها: (ولا يبصره غيره) هو مجرّد عدم تحقّق الرؤية من غيره لا عدم إمكانية تحقّقها من جهة تفرّد الرائي بحدّة البصر بحيث لا يوجد نظير له، فإنّه فرض لا واقع له في أيّ عصر كما لا يخفى، وعلى ذلك فليس مورد الصحيحة هو خصوص ذي البصر الحادّ جدّاً الذي يرى من الهلال ما لا يراه غيره، وأمّا إطلاقها لهذا المورد فهو مخدوش لما سبق.\nعلى أنّه يمكن أن يقال: إنّ هذه الصحيحة ناظرة ــ سؤالاً وجواباً ــ إلى أمر آخر وهو أنّ رؤية الهلال حجّة للمتفرّد بها أم لا؟ وذلك أنّه لمّا ورد في العديد من النصوص ــ ومنها روايات محمد بن مسلم وأبي أيّوب الخزاز وعبد الله بن بكير وأبي العباس(١) ــ التأكيد على أنّه لا عبرة بالرؤية إذا ادّعاها شخص ولم يصدّقه سائر المستهلّين أراد الراوي أن يستفسر عن اختصاص هذا الحكم بالآخرين أو شموله للرائي نفسه ــ و لا سيّما أنّه قد ذهب عدد من فقهاء الجمهور إلى شموله للرائي وأنّه لا يصوم إلّا مع الناس ــ وقد أجاب الإمام (عليه السلام) بأنّ الرائي إذا كان متيقّناً من رؤيته للهلال فليعمل بموجبها وإلّا فليتابع الناس، أي: أنّ رؤيته معتبرة لنفسه وإن لم تكن معتبرة للآخرين.\nوعلى ذلك فالصحيحة مسوقة لبيان أنّ رؤية المتفرّد بها حجّة لنفسه دون غيره ولا ينعقد لها الإطلاق من جهة كون الهلال غير قابل للرؤية بالعين المتعارفة.\nهذا كلّه مضافاً إلى أنّه لو بني على كون المناط في دخول الشهر بظهور الهلال في الأفق بنحوٍ قابل للرؤية ولو بأقوى التلسكوبات والأدوات المقرّبة لاقتضى ذلك أنّ صيام النبي (صلّى الله عليه وآله) والأئمة (عليهم السلام) وفطرهم وحجّهم وسائر أعمالهم التي لها أيّام خاصّة من الشهور لم تكن تقع في كثير من الحالات في أيّامها الحقيقية، لوضوح أنّهم (عليهم السلام) كانوا يعتمدون على الرؤية المتعارفة في تعيين بدايات الأشهر الهلالية مع أنّه قلّما يُرى الهلال بالعين المجرّدة واضحاً ومرتفعاً في ليلة ولا يكون قابلاً للرؤية في الليلة السابقة عليها ببعض الأدوات المقرّبة القوية، وهل هذا ما يمكن الالتزام به؟!\n----------------------------\n(١) تهذيب الأحكام: ج٤، ص١٥٦، ١٦٠، ١٦٤.",
+          "url": "https://www.sistani.org/arabic/qa/8754/"
+        },
+        {
+          "question": "هناك شخص مؤمن قد اشتهر برؤيته الهلال لسنوات عديدة، فهل يكفي حصول الاطمئنان من قوله في ثبوت الهلال؟ وهل يكفي هذا الاطمئنان للآخرين بمعنى أن آمر أهل بيتي ليعملوا باطمئناني؟",
+          "answer": "مَن حصل له الاطمئنان يعمل بمقتضاه ومَن لم يحصل له فعليه العمل وفق الموازين الأخرى، ولا ينفع اطمئنان شخصٍ لشخصٍ آخر، علماً أنّ انفراد شخص بدعوى رؤيته للهلال مع وجود مستهلّين آخرين يماثلونه في معرفة مكان الهلال وحدّة النظر مع فرض صفاء الجوّ وعدم وجود ما يحتمل أن يكون مانعاً عن رؤيتهم يثير الريب عادةً في صحّة دعواه، بل يظنّ وقوعه فريسة الخطأ في الحسّ، فكيف يتصوّر حصول الاطمئنان من قوله؟!",
+          "url": "https://www.sistani.org/arabic/qa/8755/"
+        },
+        {
+          "question": "يقوم علم الفلك في يومنا هذا على أسس علمية متينة وحسابات رياضية دقيقة، حيث إنّ احتمال نسبة الخطأ فيها قد تكون لا تُذكر، حيث يخبر الفلكيون بخسوف القمر وكسوف الشمس لعدّة سنوات مقبلة بدقّة متناهية وغيرها من الأمور الأخرى.\nالسؤال: لماذا لا يعتدّ بقول هؤلاء الفلكيين في ثبوت الهلال عندما يفتي هؤلاء الفلكيون بخروج القمر من المحاق وولادته إلّا أنّه لا يمكن رؤيته، وهل الأساس في ثبوت الهلال ولادة الهلال أم رؤيته؟",
+          "answer": "هنا عدّة أمور:\n١ـ إنّ إخبار الفلكيين عن الكسوف والخسوف والمحاق وولادة الهلال ونحو ذلك يبتني على محاسبات رياضية كانت معروفة منذ مئات السنين ولا يقع فيها خطأ عادةً إلّا ممّن لا يكون خبيراً بإجرائها، وعلى هذا الأساس يحصل الاطمئنان عادةً من قول الفلكيين أنّ القمر في الشهر الفلاني يدخل في المحاق في الساعة كذا ويخرج منه في الساعة كذا.\n٢ـ العبرة في بداية الشهر شرعاً بظهور الهلال في الأفق على نحوٍ قابل للرؤية بالعين المجرّدة لولا السحاب ونحوه من الموانع، فلا يكفي العلم بوجوده بعد ولادته ولكن على نحوٍ غير قابل للرؤية مطلقاً أو على نحوٍ غير قابل للرؤية إلّا بالأدوات المقرّبة والرصد المركّز، ومن هنا لا ينفع إخبار الفلكي عن ولادة الهلال وخروجه من المحاقّ في ثبوت أوّل الشهر. نعم، إذا أخبروا عن عدم ولادة الهلال بعد عند الغروب أو أخبروا أنّ له من العمر ساعة أو ساعتين مثلاً أوجب ذلك ــ عادةً ــ الاطمئنان بعدم صحّة الشهادة على رؤيته في تلك الليلة.\n٣ـ هناك اختلاف كثير بين الفلكيين في خصوصيات الهلال الذي يكون قابلاً للرؤية بالعين المجرّدة ــ لولا العوائق الخارجية ــ من حيث نسبة القدر المُنار منه ودرجة ارتفاعه عن الأفق ومقدار بُعده الزاويّ عن الشمس وغير ذلك من الخصوصيات، ولا يمكن الاعتماد على قول أيٍّ منهم في هذا المجال، والعبرة بما يحصل من الاطمئنان بملاحظة مجموع الخصوصيات والقرائن.",
+          "url": "https://www.sistani.org/arabic/qa/8756/"
+        },
+        {
+          "question": "بأيّ شيءٍ يثبت الهلال؟ وهل يثبت بقول المنجّم؟",
+          "answer": "طرق ثبوت الهلال مشروحة في الرسائل الفتوائية كالعروة الوثقى مع تعليقتنا عليها ومنهاج الصالحين، وليس منها إخبار الفلكي.\nنعم، قد يكون إخباره من بواعث حصول الاطمئنان بكون الهلال ظاهراً على الأفق بنحوٍ قابل للرؤية بالعين المجرّدة، كما أنّ إخباره بعدم تولّد الهلال وكونه بعدُ في المحاق أو مرور وقتٍ قصير جدّاً ــ كبضع ساعات ــ على ولادته قد يكون من موجبات حصول الاطمئنان بعدم ظهوره في الأفق على الوجه القابل للرؤية بالعين المجرّدة.",
+          "url": "https://www.sistani.org/arabic/qa/8757/"
+        },
+        {
+          "question": "ألم يكن هناك شياع عالمي على رؤية هلال العيد في هذا العام؟ فلماذا لم يأخذ به سماحة السيد؟\nأليس احتياط سماحته في أمر الهلال زائد على الحدّ؟ ألا يخشى أن يصوم الناس بسبب ذلك في يوم العيد؟\nأليس من الأجدر أن يحتاط سماحته في مسألة الهلال لكي يرجع الناس إلى غيره من المراجع ويرتفع الحرج عن المؤمنين ولا يحدث الهرج والمرج في الأسرة الواحدة؟ فإنّ كبار السن يقلّدون السيد الخوئي وأبناؤهم يقلّدون سماحته، فنرى الآباء يفطرون والأبناء يصومون!!",
+          "answer": "١ـ عن أيّ شياع عالميّ تتحدّث؟!\nلعلّك لا تعلم أنّ معظم المراجع الذين أثبتوا الهلال في ليلة الجمعة إنّما اعتمدوا على ثبوت رؤيته في استراليا وأفريقيا بناءً منهم على القول بوحدة الآفاق، وبعضهم اعتمد على كفاية رؤيته بالتلسكوب، وبعضهم بناءً على اعتبار حكم الحاكم الشرعي في الهلال، وسماحة السيد (دام ظلّه) لا يرى شيئاً من ذلك.\nولعلّك لا تعلم أنّ مئآت الأشخاص في الأحساء والقطيف والكويت والعراق وفي سائر أرجاء المنطقة استهلّوا ليلة الجمعة ومعهم الأدوات المقرّبة وفيهم الكثير ممّن يعلم مكان الهلال بدقّة ومع ذلك لم يتيسّر لهم رؤيته، ولكنّ هناك أشخاصاً آخرين ادّعوا الرؤية وفيهم ــ كما قيل ــ عدول أو ثقات فاعتمدهم جمع من وكلاء المنطقة، وهذا لا ينسجم مع مبنى سماحة السيد (دام ظلّه) من وقوع التعارض الحكمي بين الشهادات المثبتة والنافية في مثل هذه الحالة لما ورد في النص الصحيح عن أبي عبد الله (عليه السلام) من أنّه: (إذا رآه واحد رآه مائة، وإذا رآه مائة رآه ألف).\n٢ـ لعلّك لا تعلم أنّ حرمة صوم يوم العيد إنّما هي حرمة تشريعية لا ذاتية، أي: إنّ من يعلم أنّه يوم عيد ويصومه بداعي كونه مأموراً به يرتكب الحرام، وأمّا من لا يعلم أنّه يوم عيد فلو صامه لا يكون مرتكباً للحرام واقعاً، وهذا بخلاف حرمة الإفطار في يومٍ من شهر رمضان، فإنّ من اعتقد اشتباهاً أنّ آخر أيّام رمضان هو يوم العيد فأفطر فيه يكون مرتكباً للحرام واقعاً وإن لم يستحقّ العقاب إذا كان معذرواً في اعتقاده.\n٣ـ إنّ الاختلاف في بداية الأشهر القمرية ممّا لا محيص منه في ضوء اختلاف مباني الفقهاء فيما هو المناط في بداية الشهر القمري. وعلى كلّ مكلّف أن يعمل وفق رأي مرجع تقليده ولا يحدث هرج ولا مرج بذلك، وأيّ ضيرٍ في أن يكون الأب مفطراً والولد صائماً كلٌّ حسب فتوى مقلّده؟!\n٤ـ إنّ سماحة السيد (دام ظلّه) لا يحتاط في أمر الهلال إلّا بمقدار ما تلزمه به الأدلّة، وهو أعلم بموارد الفتوى والاحتياط، وإذا كنت ترغب فيمن يفتي أو يحتاط مثل ما تحبّ فقلّد غير سماحة السيد (دام ظلّه).",
+          "url": "https://www.sistani.org/arabic/qa/8758/"
+        },
+        {
+          "question": "هل يثبت الهلال بالرؤية عن طريق الأرصاد الفلكية، حيث تقول الآية الكريمة: (فَمَن شَهدَ مِنكم الشَّهرَ فليَصُمهُ)؟ فهل الآية الكريمة تختصّ بمن شهد الشهر بعينه المجرّدة أم تشمل كلّ من شهده بأيّ طريق كان؟",
+          "answer": "دخول الشهر منوط شرعاً ــ بمقتضى الدليل المذكور في محلّه ــ بظهور الهلال فوق الأفق على نحوٍ قابل للرؤية بالعين المجرّدة الاعتيادية، فلا تكفي رؤيته بالأدوات المقرّبة إذا لم يمكن رؤيته بدونها.",
+          "url": "https://www.sistani.org/arabic/qa/8759/"
+        },
+        {
+          "question": "إذا رؤي في بلدٍ كفى في الثبوت في غيره مع اشتراكهما في الأفق بمعنى كون الرؤية الفعلية في البلد الأوّل ملازماً للرؤية في البلد الثاني لولا المانع من سحاب أو غيم أو جبل أو نحو ذلك. السؤال هو:\n١ـ يرجى من سماحتكم توضيح الاشتراك في الأفق والتلازم في الرؤية، لأنّ البعض يعتقد أنّ التلازم يقع حتّى إذا اشترك البلدان في جزءٍ من الليل.\n٢ـ هل يفرق إذا كان البلد الملازم في الشرق أو الغرب؟\n٣ـ هل الاشتراك في الأفق متغيّر من شهرٍ لآخر أم أنّه ثابت على ضوء التعريف الآنف الذكر؟ وهل تعتبر سلطنة عمان ملازماً لأيٍّ من دول الخليج مثل البحرين أو السعودية أو حتّى العراق؟\n٥- بالنسبة لثبوت الهلال هل يعتدّ بالاطمئنان الناشئ من استهلال الحكومة المخالفة لمذهب الإمامية؟",
+          "answer": "١ـ العوامل الرئيسية المؤثّرة في رؤية الهلال هي: حجمه (أي: المقدار المنار من القمر)، وارتفاعه عن الأفق، وبُعده الزاويّ عن الشمس.\nفإذا رُئي الهلال في بلدٍ عند غروب الشمس فيه وكان حجمه ٤% وارتفاعه ٨ درجات وبُعده عن الشمس ٢٥ درجة ــ مثلاً ــ فمن المطمأنّ به أن يكون قابلاً للرؤية ــ لولا الموانع الخارجية ــ في بلد المكلّف إذا لم يقلّ عمّا ذكر في المواصفات، وأمّا الاشتراك في جزءٍ من الليل فهذا شرطٌ عند بعض القائلين بوحدة الأفق ولا أثر له عند القائل بتعدّد الأفق.\n٢ـ إذا كان بلد الرؤية في غرب بلد المكلّف فلا ملازمة بينهما في الرؤية إلّا إذا كانا متقاربين جدّاً، لأنّ حجم الهلال قد يكون أقلّ بدرجةٍ لا تسمح فيه بالرؤية، وأمّا إذا كان بلد الرؤية في شرق بلد المكلّف فلا ملازمة أيضاً إلّا مع تقاربهما في خطوط العرض، لأنّ الحجم وإن كان أكبر ولكن ربما يكون الارتفاع أقلّ بما لا يسمح بالرؤية.\n٣ـ يتغيّر بين البلاد المتباعدة حسب اختلاف الفصول واختلافهما في خطوط العرض والطول.\n٤ـ لم يثبت ذلك بل الظاهر خلافه في بعض الأوقات.\n٥ـ لا بدّ من الاطمئنان بذلك وفق ما ذكر من الضوابط.",
+          "url": "https://www.sistani.org/arabic/qa/8761/"
+        },
+        {
+          "question": "هل يجوز في عيد الأضحى أن نتبع الحجاج في منى، أي: إذا كان العيد هو يوم السبت وفق ما ثبت من أوّل ذي الحجة عند السلطات السعودية وكان عندنا هو يوم الأحد، فهل يجوز أن نضحّي ونؤدّي صلاة العيد في بلدنا في يوم السبت اتّباعاً للحجاج؟",
+          "answer": "لا يجوز ذلك، بل إنّ سماحة السيد (دام ظلّه) يستشكل في الاجتزاء بأداء أعمال العيد في منى على خلاف ما تقتضيه الضوابط الشرعية في ثبوت الهلال، ولمقلّده الرجوع في ذلك إلى فقيهٍ آخر مع مراعاة الأعلم فالأعلم.",
+          "url": "https://www.sistani.org/arabic/qa/8768/"
+        },
+        {
+          "question": "ذكرتم في العروة الوثقى ج٢ في فصل في طرق ثبوت هلال رمضان وشوال للصوم والإفطار في الترقيم ٢١٥٦ مسألة ٤: (اذا ثبت رؤيته في بلدٍ آخر ولم يثبت في بلده فإن كانا متقاربين كفى وإلّا فلا، إلّا إذا علم توافق أفقهما وإن كانا متباعدين).\nوالسؤال:\n١ـ ما هو ضابط التقارب والتباعد عندكم؟\n٢ـ ما الفرق بين مبناكم الشريف في توافق الأفق ومبنى سيد الطائفة الخوئي (قدس سره) في اتّحاد الأفق؟",
+          "answer": "١ـ لا أثر للتباعد والتقارب بعنوانهما بل العبرة ــ كما أشير إليها في التعليقة رقم ٢١٢ ــ بكون الرؤية الفعلية في البلد الأوّل ملازمة للرؤية في البلد الثاني لولا المانع من سحاب أو جبل أو نحوهما، فإن كان البلدان متقاربين ــ كالنجف الأشرف وكربلاء المقدّسة ــ يحرز تحقّق الملازمة المذكورة عادةً، وأمّا إن كانا متباعدين فيتوقّف الأمر على استحصال المعلومات الخاصّة بوضع الهلال في كلّ شهر، فإذا كان يزيد ارتفاع الهلال وحجمه وبُعده الزاويّ عن الشمس في بلدٍ على ارتفاعه وحجمه وبُعده الزاويّ عن الشمس في بلد الرؤية حصل العلم بكونه ظاهراً في أفق البلد الآخر عند الغروب أيضاً وإن لم يُرَ لمانعٍ من غيم ونحوه.\n٢ـ مبناه (قدس سره) دخول الشهر الهلالي في بلد المكلّف وإن لم يكن الهلال قابلاً للرؤية فيه إذا كان قابلاً للرؤية في مكانٍ ما يشترك مع بلد المكلّف في جزءٍ من الليل، وأمّا مبنى سماحة السيد (دام ظلّه) فهو أنّ دخول الشهر الهلالي في كلّ بلدٍ يتبع رؤية الهلال في ذلك البلد إلّا لمانع كالغيم.",
+          "url": "https://www.sistani.org/arabic/qa/8769/"
+        },
+        {
+          "question": "إذا اختلف وكيل مرجعي ووكيل مرجع آخر في بلدي في تحديد أوّل أيّام شهر رمضان أو يوم العيد، فهل يجب عليّ اتّباع وكيل مرجعي أم يجوز لي أن أتّبع وكيل المرجع الآخر؟",
+          "answer": "يجب عليك أن تطبّق ضوابط ثبوت الهلال في فتوى مرجعك في التقليد، فإذا كان الثبوت عند أحد الوكيلين مطابقاً للضوابط المعتمدة لدى المرجع اعتمدت عليه وإلّا تركته.",
+          "url": "https://www.sistani.org/arabic/qa/8770/"
+        },
+        {
+          "question": "أنا في اليمن وليس لي خبرة في رؤية الهلال، فهل يمكنني الاعتماد في تحقّق الرؤية على قول العلماء هنا، أي: حسب الإعلان عنه في وسائل الإعلام أو بمعنى آخر أصوم معهم وأفطر معهم؟",
+          "answer": "يمكنك أن تستهل، أي: تبحث عن الهلال في الأفق عند غروب اليوم التاسع والعشرين من الشهر، فإن رأيته فلا إشكال، وإن لم تره فأكمل الشهر ثلاثين يوماً إلّا أن تطمئنّ برؤية غيرك له، ولا عبرة بالإعلان الرسمي في حدّ ذاته.",
+          "url": "https://www.sistani.org/arabic/qa/8771/"
+        },
+        {
+          "question": "إذا رأى الشخص الهلال ولكن الحاكم لم يحكم بالثبوت فما هو حكمه؟",
+          "answer": "إذا كان متأكّداً من رؤيته عمل بمقتضاها ولا حاجة إلى حكم الحاكم.",
+          "url": "https://www.sistani.org/arabic/qa/8772/"
+        },
+        {
+          "question": "إذا شهد عدلان بالرؤية ولكن الحاكم لم يحكم فما هو تكليف الناس؟",
+          "answer": "يثبت الهلال بذلك إذا لم يكن لشهادتهما معارض ولو حكماً، ولا حاجة إلى حكم الحاكم.",
+          "url": "https://www.sistani.org/arabic/qa/8773/"
+        },
+        {
+          "question": "إذا ثبت هلال شهر رمضان أثناء اليوم فماذا يفعل؟",
+          "answer": "إذا ثبت قبل الظهر ولم يمارس مفطراً وجب عليه الصوم ولا قضاء عليه، وإلّا وجب قضاؤه ويمسك بقيّة اليوم على الأحوط وجوباً، وإذا كان الثبوت بعد الظهر ولم يصدر منه مفطر فالأحوط وجوباً الصوم والقضاء، وأمّا إذا كان قد أتى بمفطر فعليه القضاء والأحوط وجوباً له الإمساك بقيّة اليوم.",
+          "url": "https://www.sistani.org/arabic/qa/8774/"
+        },
+        {
+          "question": "سيدنا إنّنا في استوكهولم عاصمة السويد نريد أن نعرف حكمنا الشرعي في إثبات الهلال بالنسبة لنا، فهل لنا أن نتبع النجف الأشرف أو قم أم غيرهما؟",
+          "answer": "مختار سماحة السيد (دام ظلّه) أنّ ثبوت رؤية الهلال في بلاد الشرق لا يقتضي الحكم بدخول الشهر في بلاد الغرب إلّا إذا تأكّد وجود الهلال في أفقها في الليلة نفسها بنحوٍ قابل للرؤية بالعين المجرّدة لولا الغيم والضباب ونحوها، وأمّا وجوده بنحوٍ غير قابل للرؤية فلا أثر له.\nوهناك كثير من الفقهاء ــ كالسيد الخوئي والسيد السبزواري (قدس سرهما) ــ يكتفون برؤية الهلال في الشرق في الحكم بدخول الشهر في مثل الدول الأوربية، وكلٌّ يعمل وفق فتوى مقلّده.",
+          "url": "https://www.sistani.org/arabic/qa/8775/"
+        },
+        {
+          "question": "ما هي المناطق المتّحدة مع استراليا في الأفق حتّى يمكن أن تكون لنا مرجعاً في ثبوت هلال شهر رمضان المبارك وبقيّة أشهر السنة؟",
+          "answer": "استراليا أرضٌ واسعة وقد لا تتّحد مناطقها في الأفق فضلاً عن اتّحادها مع مناطق أخرى في ذلك، وعليكم بالتحقّق من رؤية الهلال في مكان تواجدكم، فإن لم تثبت رؤيته فأكملوا الشهر ثلاثين يوماً إلّا أن تثبت رؤيته في مكانٍ آخر متّحد الأفق مع بلدكم.",
+          "url": "https://www.sistani.org/arabic/qa/8776/"
+        },
+        {
+          "question": "في البلاد التي لا يمكن فيها الرؤية لوجود الغيوم إذا صعد الإنسان فوق الغيوم وشاهد الهلال فهل يثبت بذلك؟",
+          "answer": "نعم، إذا اطمأنّ بكونه قابلاً للرؤية من على سطح الأرض أيضاً لولا وجود الغيوم.",
+          "url": "https://www.sistani.org/arabic/qa/8777/"
+        },
+        {
+          "question": "هل يعتبر الإسلام في الشهادة برؤية الهلال؟",
+          "answer": "نعم، هو معتبر في البيّنة الشرعية بل تعتبر العدالة فيها أيضاً، ولكن إذا حصل الاطمئنان بإمكانية الرؤية بالعين المجرّدة ولو من إخبار غير المسلم يعمل بمقتضاه.",
+          "url": "https://www.sistani.org/arabic/qa/8778/"
+        },
+        {
+          "question": "إذا حكم الحاكم في بلدٍ بثبوت الهلال في يوم وحكم آخر بثبوته في يومٍ آخر، فما هو حكم من يسكن في حدود البلدين؟",
+          "answer": "فتوى سماحة السيد (دام ظلّه) أنّ الهلال لا يثبت بحكم الحاكم، فلا موضوع لهذا السؤال أصلاً.",
+          "url": "https://www.sistani.org/arabic/qa/8779/"
+        },
+        {
+          "question": "١ـ هل يعدّ التصدّي للأهلّة في الأشهر من خصوصيات القاضي فقط؟ وهل يجوز لغيره؟\n٢ـ مَن يحقّ له التصدّي للأهلّة؟\n٣ـ هل توجد إجازة من مرجع التقليد للتصدّي للأهلّة؟\n٤ـ أنا من مقلّدي سماحتكم وفي مطلع شهر رمضان المبارك ثبت الشهر للمتصدّي للأهلّة على حسب مبدأ التطويق في الليلة الثانية، فهل يجب عليّ اتّباعه؟\n٥ـ في شأن الأموال الموقوفة بخصوص المناسبات الشريفة لأهل البيت (عليهم السلام) كيف أقيمها في حال اختلاف المتصدّين للهلال في بلادي؟",
+          "answer": "١ـ الاستهلال مستحب للجميع، وأمّا التصدّي لاستقبال الشهود وتمحيص شهاداتهم والإعلان عن أوّل الشهر فهذا شأن من تتوفّر له إمكانية ذلك ويحظى بثقة المؤمنين.\n٢ـ ظهر الجواب ممّا مرّ.\n٣ـ لا.\n٤ـ لا عبرة بالتطويق عند سماحة السيد (دام ظلّه).\n٥ـ طرق ثبوت الهلال مذكورة في الرسالة الفتوائية، فلا يبنى على دخول الشهر الجديد ما لم يثبت ذلك بواحد منها.",
+          "url": "https://www.sistani.org/arabic/qa/8780/"
+        },
+        {
+          "question": "متى يحقّ للمكلّف أن يصوم بنيّة رمضان؟",
+          "answer": "إذا رآه بنفسه أو شهد عادلان برؤيته من دون معارض ولم يطمئنّ باشتباههما أو حصل له الوثوق برؤيته من جهة الشياع أو غيره أو مضى ثلاثون يوماً على ثبوت هلال شعبان.",
+          "url": "https://www.sistani.org/arabic/qa/8781/"
+        },
+        {
+          "question": "ما هو التكليف الشرعي لمن أراد الذهاب إلى الحج في حال وجود اختلاف في رؤية هلال شهر ذي الحجة؟",
+          "answer": "سماحة السيد (دام ظلّه) لا يفتي بالاجتزاء بالوقوف مع العامّة في حال عدم ثبوت الهلال بالطرق المعتبرة عندنا، فلمن يقلّد سماحته أن يرجع في هذه المسألة إلى غيره مع رعاية الأعلم فالأعلم.",
+          "url": "https://www.sistani.org/arabic/qa/8782/"
+        },
+        {
+          "question": "كيف يمكنني أن أتحقّق من رؤية الهلال هنا في المغرب؟ وهل يجوز أن أعتمد على ما يُعلن عند الجهات الرسمية؟",
+          "answer": "طرق ثبوت الهلال مذكورة في الرسالة العملية والإعلان الرسمي لا عبرة به في حدّ ذاته، ولكن المسموع أنّ في المغرب لجاناً كثيرة في مختلف أنحاء البلاد للتحقّق من رؤية الهلال وتمحّص شهادات الشهود بدقّة، فإن حصل الاطمئنان بما تعلن عنه عُمِلَ به.",
+          "url": "https://www.sistani.org/arabic/qa/8783/"
+        },
+        {
+          "question": "نحن في العراق وقد ثبت رؤية شهر شوال عند عالم البلد الذي يعرف بين الناس بأنّه وكيل لمرجعهم في التقليد من دون أن يثبت ذلك عند موكّله المرجع، فهل يحقّ له الإعلان عن حلول العيد وإقامة صلاته من دون أن يوضّح للجميع ويصارحهم بالاختلاف بينه وبين المرجع في أمر الهلال أو لا؟",
+          "answer": "لا ينبغي له أن يفعل ذلك لما يتسبّبه من إرباك في الوضع إلى حدٍّ بعيد، حيث إنّ كثيراً من الناس سيفطرون ذلك اليوم اعتقاداً منهم بأنّ الوكيل لا يتصرّف إلّا وفق رأي موكّله، فيكون عدم مصارحتهم موجباً لما يشبه الإغراء بالجهل.",
+          "url": "https://www.sistani.org/arabic/qa/8784/"
+        },
+        {
+          "question": "نحن نعيش في بلد غير إسلامي بالنسبة، فهل نعتمد في تحديد التاريخ الهجري على تقويم البلاد التي نعيش فيها أم نعتمد على تقويم بلد إسلامي رغم اختلافه عنّا قليلاً؟ وما هو الحكم هنا في تعيين بداية شهر رمضان ويوم العيد ورأس السنة الخمسية؟",
+          "answer": "لا يصحّ الاعتماد على التقويم في تحديد أوّل الشهر القمري إلّا إذا حصل الاطمئنان بكون الهلال قابلاً للرؤية بالعين المجرّدة في بلد المكلّف في الوقت المحدّد في التقويم.",
+          "url": "https://www.sistani.org/arabic/qa/8785/"
+        },
+        {
+          "question": "لماذا يوجد الاختلاف غالباً في رؤية هلال شهر رمضان المبارك وشهر شوال؟",
+          "answer": "بعض الاختلاف في ذلك يستند إلى اختلاف الفتاوى، مثلاً بعض الفقهاء يرون كفاية رؤية الهلال في أيّ مكان آخر يشترك في جزءٍ من الليل مع بلد المكلّف في الحكم بدخول الشهر في بلد المكلّف أيضاً، وبعض الفقهاء لا يرون ذلك، وأيضاً بعضهم يرى كفاية الرؤية بالتلسكوب ونحوه وبعضهم يشترط الرؤية بالعين المجرّدة، وبعض الاختلاف ينشأ من اعتماد البعض على شهادات برؤية الهلال في مناطق يرى البعض الآخر عدم إمكانية رؤية الهلال فيها وفق المعلومات الفلكيّة الدقيقة ولذلك لا يعتمد تلك الشهادات.",
+          "url": "https://www.sistani.org/arabic/qa/8786/"
+        },
+        {
+          "question": "هل يجب التحقّق من ثبوت هلال شهر رمضان؟",
+          "answer": "لا يجب التحقّق من ذلك، ولو أراد الصوم نوى كونه من شعبان إلّا إذا ثبت كونه من شهر رمضان في أثناء النهار فيعدل عن نيّته الأولى.",
+          "url": "https://www.sistani.org/arabic/qa/9695/"
+        },
+        {
+          "question": "هل العبرة في أداء مناسك الحج بأوّل الشهر في وطن المكلّف أو في الديار المقدّسة في حالة اختلاف بداية الشهر بينهما؟",
+          "answer": "العبرة بأوّل الشهر في الديار المقدّسة، نعم إذا ثبت الهلال فيها عند السلطات الرسميّة ولم يثبت وفق الضوابط الشرعية عندنا ففي الاجتزاء بأداء مناسك الحج معهم إشكال، ويمكن الرجوع في المسألة إلى فقيه آخر مع رعاية الأعلم فالأعلم.",
+          "url": "https://www.sistani.org/arabic/qa/9820/"
+        },
+        {
+          "question": "وجّه لسماحتكم سؤال حول رؤية الهلال، وكان الجواب الصادر من جهة المكتب هكذا: (في شهادة العدلين بالهلال لا بدّ أن تكون شهادتهما غير معارضة حكماً بشهادة أخرى، وإلّا فلا يؤخذ بها، فإذا أخبر الفلكيون بعدم كون الهلال قابلاً للرؤية بالعين المجرّدة وحصل الوثوق بصحّة ما يقولون فهذا يعني الوثوق بوقوع العدلين في الخطأ والاشتباه فتترك شهادتهما لذلك).\nوعليه وجّهت بعض الأسئلة وهي:\n١ـ الفلك من العلوم الظنّية، أمّا الرؤية بالعين المجرّدة فحجّة شرعية أمرنا الشارع بالتعبّد بها، فكيف يسقط العلم الظنّي لذلك؟\n٢ـ لو كان هناك أكثر من شاهدين عدلين بالرؤية (أربعة أو ستّة أو ثمانية شهود بالرؤية) فهل هذا يعني وقوعهم بالخطأ والاشتباه وعليه تترك شهادتهم؟\n٣ـ ما هي المراصد الفلكية التي يمكن الاعتماد عليها؟\n٤ـ لو تفرّد فلكي في قولٍ وهو كون الهلال قابلاً للرؤية وفي مقابله مجموعة من الفلكيين أجمعوا بعدم كون الهلال قابلاً للرؤية، فهل يكون ذلك داخلاً تحت وثوق وقوع العدلين في الخطأ والاشتباه، بمعنى كون قول الفلكي الواحد خارقاً لإجماع الفلكيين؟\n٥ـ نلاحظ في كثير من الإجابات وكثير من المسائل أنّ الركيزة الأساسية في إثبات الهلال هو الاطمئنان، ففي حالة ما إذا لم يحصل الاطمئنان بقول الفلكي بعدم كون الهلال قابلاً للرؤية بالعين المجرّدة وفي مقابل ذلك حصل الاطمئنان بقول الشاهدين إضافةً إلى عدالتهما، فهل يؤخذ بقول الشهود أم لا؟\n٦ـ إذا لم يحصل الوثوق بقول الفلكيين بعدم الرؤية كما هو الحاصل عند بعض الفضلاء (حفظهم الله) وكثير من المؤمنين فما هو الحكم؟\n٧ـ من أفطر على البيّنة ولم يكن يعلم بهذه المسألة، فهل يجب عليه قضاء ذلك اليوم؟ وكذلك من أفطر على قول الثقة المورث للاطمئنان هل يجب عليه الإعادة؟\n٨ـ ما هي العبرة في ثبوت رؤية الهلال في بلدٍ ما لثبوتها في بلد آخر؟",
+          "answer": "في الكلام المنقول أولاً خلطٌ بين أمرين:\nالأوّل: إنّ من شروط حجيّة البيّنة على رؤية الهلال هو عدم العلم أو الاطمئنان باشتباههما، فإن حصل العلم أو الاطمئنان بذلك ولو من إخبار الفلكيين بكون الهلال بعدُ في المحاق فلا عبرة بالبيّنة.\nالثاني: إنّ من شروط حجيّة البيّنة ــ أيضاً ــ أن لا يكون لها معارض حكمي، كما إذا استهلّ جماعة كبيرة من أهل البلد فادّعى الرؤية منهم عدلان فقط.\nوأمّا الجواب على الأسئلة فهو كما يأتي:\n١ـ إخبارات الفلكيين على قسمين:\nفمنها ما يعتمد على الحسابات الرياضية ولا يتخلّلها الاجتهاد والحدس الشخصي، كإخبارهم عن زمان ولادة الهلال ووقت خروجه من المحاق ومقدار ارتفاعه فوق الأفق ونسبة القسم المنار منه ونحو ذلك، ولا يحدث اختلاف بين الفلكيين في هذا القسم. نعم، ربما يُخطئ أحدهم في المحاسبة.\nومنها ما يخضع للحدس والاجتهاد ويعتمد التجربة والممارسة، كقول بعضهم أنّ الهلال لا يكون قابلاً للرؤية إلّا إذا كان بارتفاع ٥ درجات فوق الأفق أو بحجم كذا أو يبعد كذا عن الشمس وأشباه ذلك، وفي هذا القسم يكثر الاختلاف في وجهات النظر.\nفإذا كانت شهادة الشاهدين على رؤية الهلال مخالفة لإخبار الفلكيين من القسم الأوّل يحصل العلم والاطمئنان بخطأ الشهادة، كما إذا أخبروا وفق محاسبات دقيقة أنّ الهلال بعدُ في المحاق أو أنّه قد غرب قبل غروب الشمس ومع ذلك شهد اثنان أو أزيد برؤيته. وأمّا إذا كانت الشهادة مخالفة لإخبار الفلكيين من القسم الثاني فربما يحصل الاطمئنان بخطأ الشهادة وربما لا يحصل.\n٢ـ قد ظهر الحال فيه ممّا مرّ.\n٣ـ تقدّم ضابط ما يعتمد عليه من إخبار الفلكيين، والمراصد التي تشتهر بدقّتها معروفة في العالم.\n٤ـ إذا كان الاختلاف في ذلك ناشئاً من الاختلاف في الحدس والتجربة (القسم الثاني المتقدّم) فقد تقدح مخالفة فلكي معروف بدقّته في حصول الاطمئنان بخطأ الشهادة.\n٥ـ إذا لم يحصل الاطمئنان بخطأ الشاهدين العادلين يؤخذ بشهادتهما بشرط عدم وجود المعارض الحكمي، كما تقدّم.\n٦ـ كلٌّ يعمل وفق علمه أو اطمئنانه.\n٧ـ إذا لم يظهر له الخلاف فلا شيء عليه في إفطاره.\n٨ـ العبرة بالعلم بأنّ التمكّن من رؤية الهلال في أحد المكانين يلازم التمكّن من رؤيته في المكان الثاني لولا السحاب ونحوه من الموانع الطارئة.\nوهذا يختلف باختلاف الأماكن بل باختلاف الأشهر والأزمنة، فقد يكون التمكّن من رؤية الهلال في استراليا مثلاً مستلزماً للتمكّن من رؤيته في العراق، وفي شهر آخر لا يكون كذلك لكون الهلال في استراليا في هذا الشهر مرتفعاً جدّاً وإن كان ضعيفاً فيكون قابلاً للرؤية، وأمّا في العراق فهو على الرغم من زيادة حجمه إلّا أنّه يكون عند الغروب قريباً من الأفق، فلا يمكن رؤيته.",
+          "url": "https://www.sistani.org/arabic/qa/10168/"
+        },
+        {
+          "question": "إذا شهد لدى الإنسان ــ برؤية الهلال ــ زوجته وبناته وأخواته وأمثالهن ممّن يثق بهنّ ويعتمد عليهنّ، فهل تكون شهادتهنّ ماضية لديه ويجب عليه ترتيب الآثار على شهادتهنّ إذا لم تبلغ حدّ الشياع؟",
+          "answer": "إذا حصل له الاطمئنان برؤية الهلال عمل وفق اطمئنانه، وإلّا فلا عبرة بشهادة النساء في هذا المورد.",
+          "url": "https://www.sistani.org/arabic/qa/10373/"
+        },
+        {
+          "question": "من صام باعتقاد أنّه أوّل يوم من شهر رمضان وكان هو ٣٠ من شعبان لجهله برأي مرجعه بوحدة الأفق معتمداً على ثبوت الهلال في الشرق، وفي خلال نهار صومه أو في اليوم التالي علم بالحكم، فهل يحسب من شعبان رغم عدم النيّة؟",
+          "answer": "نعم، يقع مندوباً إلّا إذا كانت ذمّته مشغولة بقضاء رمضان وعلم قبل الزوال أنّ هذا اليوم ليس من رمضان فإنّه يعدل به إلى القضاء ويصحّ أيضاً.",
+          "url": "https://www.sistani.org/arabic/qa/11001/"
+        },
+        {
+          "question": "ما معنى الاستهلال؟",
+          "answer": "هو مشاهدة الأفق طلباً لرؤية الهلال، ويكون ذلك عادةً بعد غروب الشمس من اليوم التاسع والعشرين.",
+          "url": "https://www.sistani.org/arabic/qa/11004/"
+        },
+        {
+          "question": "ما هو حكم من أفطر في آخر يوم من شهر رمضان بتصوّر ثبوت شهر شوال؟ وهل يفرق في المقام بين وجود الحجة الشرعية وعدمها؟",
+          "answer": "إذا أفطر وهو واثق من جواز الإفطار له ــ مهما كان سبب الوثوق ــ أو كانت له حجّة شرعية أخرى كشهادة العدلين ثمّ انكشف الخلاف فليس عليه سوى قضاء ذلك اليوم.\nوأمّا لو لم يكن واثقاً بجواز الإفطار ولم تكن له حجّة شرعية أخرى ومع ذلك أفطر فعليه القضاء والكفارة.",
+          "url": "https://www.sistani.org/arabic/qa/11134/"
+        },
+        {
+          "question": "سبق أن سألتكم عن حكم مَن أفطر في آخر يوم من شهر رمضان المبارك اعتماداً على الإعلان عن رؤية هلال العيد في بلد مجاور ونحو ذلك، فذكرتم في الجواب: (إنّ من أفطر واثقاً بجواز الإفطار في ذلك اليوم يلزمه القضاء فقط، وأمّا من أفطر من دون الوثوق بذلك فتلزمه الكفارة مع القضاء).\nوسؤالنا هو: إنّ الحكم بوجوب القضاء هل يشمل من أفطر واثقاً بحلول يوم العيد ولا يزال على وثوقه بذلك؟ وأيضاً هل يشمل من أفطر اعتماداً على قيام البيّنة وفق شروطها الشرعية على رؤية هلال العيد عند أحد وكلائكم المعتمدين في المنطقة ولم يثبت عنده خطأ تلك البيّنة؟\nأفتونا مأجورين فقد استغلّ البعض هذا الأمر لإثارة البلبلة والإساءة إلى وكلائكم.",
+          "answer": "وجوب القضاء لا يشمل الموردين المذكورين، ولا وجه للاعتراض على من أفطر وفق ما حصل له من الاطمئنان بحلول يوم العيد أو استناداً إلى شهادة العدلين رؤية الهلال بشروطها المذكورة في الرسالة الفتوائية.\nوالمرجو من إخواننا المؤمنين (وفّقهم الله تعالى لمراضيه) أن لا يفسحوا المجال لمن يريد أن يتّخذ الخلاف في أمر العيد ذريعةً لإيقاع الفرقة بينهم والإساءة إلى علمائهم العاملين في خدمة الشرع الحنيف حفظهم الله تعالى وسدّد خطاهم.",
+          "url": "https://www.sistani.org/arabic/qa/11321/"
+        },
+        {
+          "question": "هل نقوم بأعمال يوم عرفة مع الحجاج في مكة بالرغم من أنّ العيد لدينا بعدهم بيوم؟",
+          "answer": "بل تقومون بالأعمال بحسب ثبوت الرؤية الشرعية في بلدانكم.",
+          "url": "https://www.sistani.org/arabic/qa/11551/"
+        },
+        {
+          "question": "غالباً ما يحدث الاختلاف في تحديد رؤية الهلال لتحديد بداية الشهر، فما حكم الاختلاف في شهر ذي الحجة حيث مراسم الحج والوقوف على عرفات وتحديد أوّل يوم العيد ومسألة صوم عرفة حيث سيتمّ صيام أوّل أيّام العيد الذي هو يوم عرفة عندنا؟",
+          "answer": "إنّ التعويل في صيام يوم عرفة وأعمال العيد إنّما يتبع على ثبوت رؤية الهلال حسب الموازين الشرعيّة في البلد الذي يكون المكلّف موجوداً فيه في ذلك الزمان، وأمّا مسألة أداء مناسك الحج من الوقوف بعرفة ومزدلفة وأعمال منى فإن تيسّر الإتيان بها في أزمنتها بموجب ثبوت الرؤية بحجّة شرعية فلا إشكال، ولا يجوز الاكتفاء بالوقوف معهم على الأحوط وجوباً، ويمكن الرجوع في ذلك إلى مجتهدٍ آخر مع رعاية الأعلم فالأعلم.",
+          "url": "https://www.sistani.org/arabic/qa/11561/"
+        },
+        {
+          "question": "إذا حدث اختلاف بين طائفتين مؤمنتين في ثبوت الهلال وعدمه وكلتاهما ثقة، فما العمل هنا؟",
+          "answer": "لا أثر لهذا الاختلاف فيما هو وظيفة المكلّف من اتّباع الطرق المقرّرة لثبوت الهلال، فإن لم يكن شيء منها أكمل الشهر ثلاثين يوماً.",
+          "url": "https://www.sistani.org/arabic/qa/11617/"
+        },
+        {
+          "question": "هل المراد بتطوّق الهلال بروز طرفيه أو كونه محاطاً بهالة من النور؟",
+          "answer": "المراد ظهور النور حوله كطوقٍ مع ظلام دامس في الوسط، علماً بأنّه لا أثر للتطويق عند سماحة السيد (دام ظلّه).",
+          "url": "https://www.sistani.org/arabic/qa/11618/"
+        },
+        {
+          "question": "لو حصل لديّ اطمئنان شخصي بصحّة الحسابات الفلكية لتولّد الهلال بعد صدورها من مختصّين، فهل يمكنني أن أعتمد على اطمئناني هذا في إثبات أوّل الشهر فأصوم أو العيد فأفطر؟",
+          "answer": "لا أثر للاطمئنان بتولّد الهلال، بل لا بدّ من الاطمئنان بكون الهلال قابلاً للرؤية بالعين المجرّدة في أفق بلد المكلّف، وهو ما لا يحصل عادةً من مجرّد توقّعات الفلكيين بالرؤية.",
+          "url": "https://www.sistani.org/arabic/qa/21084/"
+        },
+        {
+          "question": "نحن في بريطانيا وفي بعض الشهور يعلن عن ثبوت الهلال عند بعض العلماء في بعض بلاد الشرق استناداً إلى أقوال بعض من شهدوا برؤيته فيها، ولكن يقترن ذلك ببعض الأمور:\n١ـ كون الشهود وعددهم ٣٠ ــ مثلاً ــ موزّعين على عدّة بلدان، مثلاً في اصفهان، قم، يزد، الكويت، البحرين، الأحساء، سوريا، وهكذا.\n٢ـ صفاء الأفق في عدد من البلاد الغربية واستهلال المؤمنين فيها مع عدم وجود مانع من الرؤية.\n٣ـ إعلان المرصد الفلكي البريطاني استحالة رؤية الهلال في تلك الليلة في بريطانيا ما لم يستخدم المنظار (التلسكوب) وأنّ رؤيته بالعين المجرّدة إنّما تتيسّر في الليلة اللاحقة.\nفما هو الحكم في هذه الحالة؟",
+          "answer": "هنا أمران:\nأوّلاً: إنّ توزّع الشهادات على عدّة بلدان قد يمنع من الاعتماد عليها، وذلك فيما إذا استهلّ في كلّ بلدٍ جمع من الناس ولم يدّع الرؤية إلّا نفر قليل منهم، وفي الباقين من يماثلونهم في معرفة مكان الهلال وحدّة البصر مع فرض صفاء الجو وعدم وجود ما يحتمل أن يكون مانعاً عن رؤية الآخرين، فإنّ في مثل هذه الحالة لا يعتدّ بدعاوى الرؤية حسب فتوى سماحة السيد(دام ظلّه).\nثانياً: إنّ ثبوت رؤية الهلال في ايران وبلاد المشرق العربي لا يقتضي إمكانية رؤيته في بريطانيا ونحوها من البلاد الأوربية، فإنّ لدرجة ارتفاع الهلال عن الأفق دخلاً تامّاً في إمكانية الرؤية وعدمها وقد يكون الهلال قابلاً للرؤية في الشرق لارتفاعه عن الأفق بما يزيد عن ثمان درجات ولا يكون قابلاً للرؤية في الغرب لكون ارتفاعه دون خمس درجات مثلاً.",
+          "url": "https://www.sistani.org/arabic/qa/21943/"
+        },
+        {
+          "question": "إذا ثبت الهلال في الشرق فهل يثبت عندنا في الغرب؟ وإذا ثبت في أمريكا فهل يثبت في أوروبا كذلك؟",
+          "answer": "إذا ثبت الهلال في الشرق فهو ثابتٌ في الغرب أيضاً، مع تقارب المكانين في خطوط العرض بأن لم يكن الاختلاف بينهما إلّا بدرجة أو درجتين مثلاً.\nوأمّا إذا ثبت في الغرب فلا يقتضي ثبوته في الشرق. نعم، إذا مكث الهلال في الأوّل بعد الغروب بأزيد ممّا يختلف به المكانان في طلوع الشمس وغروبها ولم يكن الاختلاف بين المكانين في خطوط العرض بمقدار معتدّ به ــ كأن كان بنحو درجة أو درجتين ــ ثبت الهلال في الشرق أيضاً.",
+          "url": "https://www.sistani.org/arabic/qa/21944/"
+        }
+      ]
+    },
+    "en": {
+      "title": "Moon Sighting",
+      "entries": [
+        {
+          "question": "What is the proof of sighting the moon?",
+          "answer": "The evidence could be one or more of the following:\n1. You have sighted it yourself.\n2. The testimony of two men of impeccable character, provided that you do not have any knowledge of instances that they may be wrong, and that you do not dispute their testimony.\n3. The lapse of thirty days on the month of Sha’ban, thus reaching certitude that Sha’ban has come to an end and that Ramadhan shall commence.\n4. When the news of the birth of the moon of Ramadhan becomes commonplace that you are sure of the sighting.",
+          "url": "https://www.sistani.org/english/qa/14985/"
+        },
+        {
+          "question": "I felt so humble and said to my father, “It is time I should fast the month of Ramadhan, and I shall start this year. However, what is the way to knowing that the month has started?",
+          "answer": "You should be able to know that by sighting the new moon in your country or nearby countries that share the same horizon; in other words, if the crescent is sighted in one country, it should be seen in the other, were it not for natural barriers, such as clouds, mountainous terrain, and the like.",
+          "url": "https://www.sistani.org/english/qa/14986/"
+        },
+        {
+          "question": "If Ramadhan crescent is sighted in one city would it suffice the sighting in another city?",
+          "answer": "Should the new moon be sighted in a city, it would suffice the sighting in another city, provided the two fall on the same horizon. That is, if the new moon was sighted in the first town, there would be a distinct possibility of sighting it in the second, barring any obstacles, such as clouds and high mountains .",
+          "url": "https://www.sistani.org/english/qa/14987/"
+        },
+        {
+          "question": "What is the rulings of His Eminence Grand Ayatullah Sayyid Ali Sistani (May Allah protect him) on sighting of the new moon crescent and determining the 1st day of the month?",
+          "answer": "Sighting of the new moon is ascertained by knowledge of the actual sighting or through solid news of such sighting, or some other means. Certainty can also be achieved through common knowledge. Amongst other sources of ascertaining the sighting of the new moon is the lapse of thirty days on Sha’ban’s crescent for the start of Ramadhan to be confirmed, or thirty days on the crescent of Ramadhan for the new moon of Shawwal to be confirmed [and so on]. Sighting can also be confirmed by the evidence of two witnesses of impeccable character (adl).\nHowever, sighting of the new moon is not recognised by the evidence of women, or by the evidence of one just witness, even with oath, or by the words of astrologers. Neither by its absence after dawn dusk, so that it could be said that it belongs to a previous night, nor by the evidence of two just witnesses, if the evidence is not confined to their own sighting of the newly born moon. Sighting is not recognised too when it is seen before zawaal so that the day of sighting be from the ensuing month. The impression of a ring it may give, proving that it could belong to a previous night, cannot be accepted as well.",
+          "url": "https://www.sistani.org/english/qa/14988/"
+        }
+      ]
+    }
+  },
+  "fasting": {
+    "ar": {
+      "title": "الصوم",
+      "entries": [
+        {
+          "question": "ما هو تكليف المؤمنين بشأن صيام شهر رمضان مع انتشار جائحة كورونا؟",
+          "answer": "هناك أمور ينبغي الالتفات إليها:\n١ـ إنّ صيام شهر رمضان من أهمّ الفرائض الشرعيّة ولا يجوز تركه إلّا لعذر حقيقي، أي: ما يتأكّد منه صاحبه دون ما لا واقع له.\n٢ـ إنّ من تلقّى نصيحة طبّية بترك الصيام في بعض الشهر أو كلّه من جهة أنّه يرفع من احتمال اصابته بالمرض ــ مثلاً ــ وأثار ذلك في نفسه الخوف يسقط عنه وجوب الصيام أداءً ويلزمه القضاء.\nهذا إذا لم يتمكّن من إزالة الخوف من نفسه باتّخاذ الإجراءات الوقائيّة المناسبة كالبقاء في البيت وعدم الاختلاط مع الآخرين عن قرب واستخدام الكمامة والكفوف الطبيّة ونحو ذلك، وإلّا لزمه اتّخاذها، ولا يسقط عنه وجوب الصيام في الشهر الفضيل.\n٣ـ من يخاف الإصابة بالمرض إذا خرج للعمل ــ المستلزم للاختلاط مع الآخرين ــ يلزمه ترك العمل في شهر رمضان ليؤدّي الصوم، وإذا لم يسعه ترك عمله ــ لأيّ سببٍ كان ــ لم يجب عليه الصيام ولكن لا يجوز له التجاهر بالإفطار في الملأ العام، ويلزمه القضاء.",
+          "url": "https://www.sistani.org/arabic/qa/26415/"
+        },
+        {
+          "question": "ما هو صوم الوصال وهل هو جائز عندنا؟",
+          "answer": "يحرم صوم الوصال وهو صوم يوم وليلة إلى السحر أو صوم يومين بلا إفطار في البين. ولا بأس بتأخير الإفطار ولو إلى الليلة الثانية إذا لم يكن عن نية الصوم، والأحوط استحباباً اجتنابه.",
+          "url": "https://www.sistani.org/arabic/qa/23869/"
+        }
+      ]
+    },
+    "en": {
+      "title": "Fasting",
+      "entries": [
+        {
+          "question": "What is the Islamic law about someone who breaks his fast thinking it is not obligatory on him to fast?",
+          "answer": "If he was certain that fasting is not obligatory on him, there is no kaffara on him nor is any fidya payable. However, Qadha is obligatory on him but if he was not certain about fasting not being obligatory, he should give both Qadha and kaffara. The kaffara is to feed sixty poor Shia Muslims by one mudd (750 grams) of foodstuffs to each 60 different needy Shia Muslims. Qadha should be performed in the same year and if it is delayed until the next Ramadhan, he should give the Qadha and kaffara of 750 grams of food stuffs for each day to the poor. If the Qadha is delayed again in the following years, the kaffara is not repeated.",
+          "url": "https://www.sistani.org/english/qa/25366/"
+        },
+        {
+          "question": "Can a person who is fasting in the holy month of Ramadhan serve food to non-Muslims?",
+          "answer": "By looking at the issue on its own merit, there is no problem in it.",
+          "url": "https://www.sistani.org/english/qa/25367/"
+        },
+        {
+          "question": "According to some jurists, a person who intentionally invalidates his fast during the month of Ramadhan by committing a sin has to pay all three kinds of penalty [that is, fasting for sixty days, feeding sixty poor people, and emancipating a slave]. What should a person therefor do during our time when emancipating a slave is impossible since there are virtually no slaves?",
+          "answer": "The penalty of emancipating a slave is waived when it is no more possible. It should, however, be clarified that in our view, it is not obligatory to pay all three kinds of penalty for invalidating a fast during Ramadhan by committing a sin.",
+          "url": "https://www.sistani.org/english/qa/25369/"
+        },
+        {
+          "question": "I wanted to know if we can brush our teeth during a fast. If so, how?",
+          "answer": "Washing the teeth with brush and toothpaste does not invalidate the fast as long as the person does not swallow the saliva that has mixed with the toothpaste. However, the lingering flavor or taste of the paste that mixes with the saliva does not affect the fasting.",
+          "url": "https://www.sistani.org/english/qa/25372/"
+        },
+        {
+          "question": "Is it necessary to perform last year's qadha fast before the beginning of this year's Ramadhan or can I keep it later?",
+          "answer": "It is necessary to observe the Qadha of the previous year's fast before the next Ramadhan but if you have failed to do so, you should observe the Qadha in the following year(s) and you should also give kaffara of 750 grams of food stuffs for each day to the poor. If the Qadha is delayed again in the following years, the kaffara is not repeated.",
+          "url": "https://www.sistani.org/english/qa/25373/"
+        },
+        {
+          "question": "What is the Islamic ruling in regards to swallowing one's own phlegm?",
+          "answer": "It is preferable for the fasting person not to swallow phlegm that has reached the mouth as a measure of recommended precaution, although it is permissible for him to swallow it. Similarly, it is permissible for him to swallow the saliva that has gathered in the mouth, even in large quantities.",
+          "url": "https://www.sistani.org/english/qa/25375/"
+        },
+        {
+          "question": "What is the ruling about chewing gum in the month of Ramadhan?",
+          "answer": "There is no problem in chewing a gum though he might feel the flavor insofar as the gum does not have particles to be swallowed. But if it has particles which spread in the saliva, it is necessary to avoid chewing it or swallowing the saliva which contains the particles. In case there are no particles or substance to be swallowed, there is no problem in chewing it.",
+          "url": "https://www.sistani.org/english/qa/25376/"
+        },
+        {
+          "question": "Some people have asthma and need to use puffers when fasting. What is the ruling on that ?",
+          "answer": "If the spray that comes out of the nozzle enters the respiratory tract and not the passage of food and drink, it does not invalidate fast.",
+          "url": "https://www.sistani.org/english/qa/25377/"
+        },
+        {
+          "question": "I am a married woman, and my husband is of another sect, he requests that I break my fast and have Iftar in accordance to his Maghreb (sunset), which is usually 15 minutes before our Maghreb prayer, can I break my fast with him?",
+          "answer": "The obligatory precaution is that as long as the redness in the eastern sky appearing after sunset has not passed overhead, one should not break the fast.",
+          "url": "https://www.sistani.org/english/qa/25378/"
+        }
+      ]
+    }
+  },
+  "eid": {
+    "ar": {
+      "title": "صلاة العيد",
+      "entries": [
+        {
+          "question": "هل صلاة العيد واجبة أم مستحبة؟",
+          "answer": "مستحبة.",
+          "url": "https://www.sistani.org/arabic/qa/6354/"
+        },
+        {
+          "question": "هل يجوز اقامة صلاة العيد في اليوم الذي يصلي فيه الحجاج في مكة المكرمة ؟",
+          "answer": "نعم اذا ثبت هلال ذي الحجة وفق الشرائط المعتبرة عندنا .",
+          "url": "https://www.sistani.org/arabic/qa/6357/"
+        },
+        {
+          "question": "ما حكم صلاة العيدين (الفطر و الاضحى) بالنسبة للمرأة ؟",
+          "answer": "لاتجب.",
+          "url": "https://www.sistani.org/arabic/qa/6358/"
+        },
+        {
+          "question": "هل يجب في صلاة العيد الجماعة ؟ وهل يشترط في امام جماعة العيد العدالة المطلوبة في امامة صلاة الجماعة ؟",
+          "answer": "صلاة العيد مستحبة واقامتها جماعة مستحبة ايضا ولكن يشترط فيها كون الامام عادلا.",
+          "url": "https://www.sistani.org/arabic/qa/10773/"
+        }
+      ]
+    },
+    "en": {
+      "title": "Eid Prayer",
+      "entries": [
+        {
+          "question": "Can one lead Eid prayers, if they are a traveller?",
+          "answer": "There is no problem in it,",
+          "url": "https://www.sistani.org/english/qa/15411/"
+        },
+        {
+          "question": "When is the time for Eid prayer?",
+          "answer": "The time for Eid prayers is from sunrise till the time of Dhuhr prayers.",
+          "url": "https://www.sistani.org/english/qa/15412/"
+        },
+        {
+          "question": "If Eid al-Fitr coincided with the day of Friday, can we pray both Friday and Eid prayers?",
+          "answer": "Yes, it is in fine,",
+          "url": "https://www.sistani.org/english/qa/15413/"
+        },
+        {
+          "question": "I joined the Eid prayers in first Rak`ah when the imam had already said 2 or 3 Takbirs. At that time I was not sure that it’s the first Rak`ah or second, so I made the Niyyah & joined the prayer. Afterwards when the prayer proceeded I came to know that I joined the prayer in the first Rak`ah but had missed around 2 takbirs (& Qunuts). Is the prayer correct or not?",
+          "answer": "The prayer is in order.",
+          "url": "https://www.sistani.org/english/qa/15414/"
+        },
+        {
+          "question": "Can an Imam of prayer, lead two separate Eid prayers?",
+          "answer": "He should not lead the second prayer (obligatory prayer),",
+          "url": "https://www.sistani.org/english/qa/26253/"
+        },
+        {
+          "question": "Can one perform Eid prayers, (Eid al-Fitr or Eid al-Adha), at home, by myself, or must I recite these prayers in congregation at the mosque?",
+          "answer": "There is no problem in reciting the Eid prayers by yourself alone (Furada).",
+          "url": "https://www.sistani.org/english/qa/26254/"
+        }
+      ]
+    }
+  }
+}

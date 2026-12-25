@@ -244,3 +244,37 @@
 .wrap.home-content {
   max-width: 52rem;
 }
+.short-label {
+  display: none;
+}
+@media (max-width: 1020px) {
+  .wide-label {
+    display: none;
+  }
+  .short-label {
+    display: inline;
+  }
+
+  .mast {
+    flex-wrap: wrap;
+  }
+  .mast nav,
+  .quick {
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 0.1rem;
+  }
+  .mast nav {
+    order: 5;
+    width: 100%;
+  }
+  .over-sky nav {
+    display: none;
+  }
+  .quick {
+    display: flex;
+  }
+  .quick a {
+    padding: 0.65rem 0.45rem;
+  }
+}

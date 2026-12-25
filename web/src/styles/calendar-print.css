@@ -1,4 +1,9 @@
 /* Print the same event nodes shown on screen, including rows hidden by search. */
+@font-face {
+  font-family: 'Calendar symbols';
+  src: url('../../../apple/Muntathir/Resources/ScheherazadeNew-Regular.ttf');
+  unicode-range: U+FD40-FDFF;
+}
 @page {
   size: A4 portrait;
   margin: 7mm;
@@ -22,8 +27,9 @@
     display: grid;
     height: 281mm;
     gap: 2mm;
-    grid-template: repeat(4, minmax(0, 1fr))/repeat(3, minmax(0, 1fr));
-    color: #203f35;
+    grid-template: repeat(4, minmax(max-content, 1fr))/repeat(3, minmax(0, 1fr));
+    color: #123b37;
+    font-family: 'Calendar symbols', var(--font-arabic), sans-serif;
   }
   [data-months] section {
     padding: 0;
@@ -37,7 +43,7 @@
     display: flex;
     align-items: center;
     gap: 2mm;
-    background: #e8eee6;
+    background: #d9eae4;
     border-radius: 2mm 2mm 0 0;
     border-bottom: 0.7pt solid #b89958;
     height: 6.6mm;
@@ -67,28 +73,32 @@
   [data-months] section > ul {
     border: none;
     overflow: visible;
-    padding: 1mm 1.5mm;
+    padding: 1.3mm 0.4mm;
     display: flex;
     flex-direction: column;
     height: calc(100% - 7mm);
     font:
-      clamp(6pt, calc(11.7pt - 0.33pt * var(--events)), 8.6pt)/1.12 Arial,
+      9pt/1.16 Arial,
       sans-serif;
   }
   [data-months] section > ul:lang(ar) {
-    font-family: var(--font-arabic), sans-serif;
+    font-family: 'Calendar symbols', var(--font-arabic), sans-serif;
+    font-size: 9.5pt;
   }
   [data-months] li[id] {
-    padding: 0;
+    padding: 0.24mm 0;
     background: transparent;
     border: none;
     display: grid;
     grid-template-columns: 1.45em 1fr;
-    gap: 1.1mm;
+    gap: 0.6mm;
     flex: 1 0 auto;
     min-height: max-content;
     max-height: 7mm;
     align-content: center;
+  }
+  [data-months] li[id]:nth-child(even) {
+    background: #eaf2ef;
   }
   [data-months] li[id] + li[id] {
     box-shadow: inset 0 0.15mm #203f3524;
@@ -105,7 +115,7 @@
     text-align: center;
     border-radius: 0.6mm;
     color: #705931;
-    background: #f5f3ec;
+    background: #faf1da;
   }
   .birth {
     color: #00743b;

@@ -20,11 +20,11 @@
 
 @media screen {
   :root {
-    --color-ivory: #f5f7f3;
-    --color-emerald: #123f34;
-    --color-moss: #176551;
-    --color-muted: #53665f;
-    --color-gold: #92702f;
+    --color-ivory: #faf8f2;
+    --color-emerald: #103c44;
+    --color-moss: #086653;
+    --color-muted: #526569;
+    --color-gold: #926320;
   }
   body {
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;

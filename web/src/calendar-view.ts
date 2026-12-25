@@ -80,7 +80,7 @@ export function renderCalendar(
       const expected = month.expected
         ? `<span class="text-sm font-normal text-muted">${copy.expected}</span>`
         : ''
-      return `<section id="month-${month.month}" class="scroll-mt-28 py-6" style="--events:${month.days.reduce((sum, day) => sum + day.events.length, 0)}" aria-labelledby="month-title-${month.month}"><h2 id="month-title-${month.month}" class="mb-4 flex items-center justify-between gap-4 text-xl font-medium"><i class="hidden" aria-hidden="true">${String(month.month).padStart(2, '0')}</i><a href="#month-${month.month}" class="underline-offset-4 hover:underline">${name}</a>${expected}</h2>${
+      return `<section id="month-${month.month}" class="scroll-mt-28 py-6" aria-labelledby="month-title-${month.month}"><h2 id="month-title-${month.month}" class="mb-4 flex items-center justify-between gap-4 text-xl font-medium"><i class="hidden" aria-hidden="true">${String(month.month).padStart(2, '0')}</i><a href="#month-${month.month}" class="underline-offset-4 hover:underline">${name}</a>${expected}</h2>${
         month.days.length
           ? `<ul class="divide-y divide-emerald/10 overflow-hidden rounded-2xl border border-emerald/15">${month.days
               .map(day => {

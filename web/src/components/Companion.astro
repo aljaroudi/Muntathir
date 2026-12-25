@@ -146,9 +146,11 @@ const schema = {
         {tool === 'occasions' && <Occasions locale={locale} slug={slug} />}
         {!tool && (
           <nav class="quick">
-            <a href={home + 'prayer-times/'}>{tools['prayer-times'][locale]}</a>
-            <a href={home + 'calendar/'}>{ar ? 'التقويم الهجري' : 'Hijri calendar'}</a>
-            <a href={home + 'converter/'}>{tools.converter[locale]}</a>
+            <a href={home + 'prayer-times/'}>{ar ? 'الصلاة' : 'Prayer'}</a>
+            <a href={home + 'calendar/'}>{ar ? 'التقويم' : 'Calendar'}</a>
+            <a href={home + 'converter/'}>{ar ? 'التحويل' : 'Convert'}</a>
+            <a href={home + 'sermons/'}>{ar ? 'الخطب' : 'Sermons'}</a>
+            <a href={home + 'rulings/'}>{ar ? 'الاستفتاءات' : 'Rulings'}</a>
           </nav>
         )}
         {!tool && <Occasions locale={locale} compact />}

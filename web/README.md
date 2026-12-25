@@ -56,3 +56,11 @@ bun run build && bun test
 - **Calendar pages:** `/calendar/` and `/en/calendar/` show the current Hijri year without JavaScript; year pages `/calendar/1350/`–`/calendar/1500/` (and `/en/calendar/{year}/`) are pre-rendered with canonical URLs and sitemap entries. Today follows the visitor's civil date (no sunset rollover); unconfirmed future months are labeled estimates.
 
 Feeds and pages never fetch live data: publish reviewed announcements to the corrections file, then rebuild and deploy.
+
+### Static library
+
+Astro reads the tracked shared sermons database during the build. Refresh the six
+Sistani Q&A topics with `python3 scripts/export-rulings.py` from web/ after
+rebuilding the native rulings database. Commit the refreshed JSON. Neither
+database is served to readers. Arabic and English questions come from their
+respective source sections and may differ.
