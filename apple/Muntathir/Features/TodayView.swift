@@ -95,6 +95,8 @@ struct TodayView: View {
                             HorizontalPrayerTimes(prayers: prayers, next: next?.name) { prayer in
                                 prayerCard(prayer, next: prayer.name == next?.name ? next : nil, now: now)
                             }
+                            PrayerYearPreview(location: location, method: model.preferences.prayerMethod, engine: engine,
+                                              today: engine.gregorian.startOfDay(for: now), grayscale: mourning.grayscale)
                         }
                     } else {
                         LocationPrompt(
