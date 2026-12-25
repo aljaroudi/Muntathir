@@ -19,6 +19,10 @@ const copy = {
   },
 }
 
+export function isSupportPrompt(text?: string) {
+  return text === copy.en.prompt || text === copy.ar.prompt
+}
+
 export async function promptSupport(context: Context, locale: Locale, available: boolean) {
   await context.reply(available ? copy[locale].prompt : copy[locale].unavailable, {
     reply_markup: available ? { force_reply: true } : undefined,
@@ -58,13 +62,13 @@ export class Support {
       }
     }
 
-    if (reply.text !== copy.en.prompt && reply.text !== copy.ar.prompt) return false
+    if (!isSupportPrompt(reply.text)) return false
     this.db.run(
       'INSERT OR IGNORE INTO request (sender, message, question, owner) VALUES (?, ?, ?, ?)',
       [chat.id, message.message_id, message.text, this.owner],
     )
-    const request = this.db.query<{ notification: number | null; owner: number }, [number, number]>(
-      'SELECT notification, owner FROM request WHERE sender = ? AND message = ?',
+    const request = this.db.query<{ notification: number | null }, [number, number]>(
+      'SELECT notification FROM request WHERE sender = ? AND message = ?',
     ).get(chat.id, message.message_id)!
     if (request.notification === null) {
       const notice = await api.forwardMessage(this.owner, chat.id, message.message_id)

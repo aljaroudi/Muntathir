@@ -21,7 +21,7 @@ import type { CalendarSource } from './calendar.ts'
 import type { Content } from './content.ts'
 import { isPublicID, PREFIX } from './ids.ts'
 import { log } from './log.ts'
-import { promptSupport, type Support } from './support.ts'
+import { isSupportPrompt, promptSupport, type Support } from './support.ts'
 import type { Languages } from './languages.ts'
 import type { Search } from './search.ts'
 import { zoneAt } from './timezone.ts'
@@ -349,7 +349,12 @@ export function createBot(options: Options) {
   })
 
   privateChat.on('message:text', async context => {
-    if (await options.support?.handle(context, localeFor(context))) return
+    const reply = context.message.reply_to_message
+    if (reply?.from?.id === context.me.id) {
+      const locale = localeFor(context)
+      if (await options.support?.handle(context, locale)) return
+      if (isSupportPrompt(reply.text)) return promptSupport(context, locale, false)
+    }
     // An unknown command gets help rather than becoming a search.
     if (context.message.text.startsWith('/')) {
       const locale = localeFor(context)
