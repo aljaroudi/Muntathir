@@ -58,8 +58,16 @@ final class PrayerGuideUITests: XCTestCase {
         playback.tap()
         XCTAssertTrue(app.staticTexts["Recite al-Fātiḥah"].waitForExistence(timeout: 20))
         playback.tap()
-        let position = app.sliders["prayer-position"]
-        position.adjust(toNormalizedSliderPosition: 1)
+        let back = app.buttons["prayer-back"]
+        let forward = app.buttons["prayer-forward"]
+        back.tap()
+        XCTAssertTrue(app.staticTexts["Stand"].exists)
+        XCTAssertEqual(playback.label, "Play")
+        for _ in 0 ..< 60 {
+            if !forward.isEnabled { break }
+            forward.tap()
+        }
+        XCTAssertFalse(forward.isEnabled)
         XCTAssertTrue(app.staticTexts["Salām"].waitForExistence(timeout: 3))
         playback.tap()
         XCTAssertTrue(app.staticTexts["Opening takbīr"].waitForExistence(timeout: 6))
@@ -85,7 +93,10 @@ final class PrayerGuideUITests: XCTestCase {
         app.openTool("learnPrayer")
         app.buttons["الفجر"].firstMatch.tap()
         XCTAssertTrue(app.staticTexts["القيام"].waitForExistence(timeout: 6))
-        app.buttons["prayer-playback"].tap()
+        let playback = app.buttons["prayer-playback"]
+        XCTAssertLessThan(app.buttons["prayer-back"].frame.midX, playback.frame.midX)
+        XCTAssertGreaterThan(app.buttons["prayer-forward"].frame.midX, playback.frame.midX)
+        playback.tap()
         XCTAssertTrue(app.staticTexts["تكبيرة الإحرام"].waitForExistence(timeout: 6))
     }
 }

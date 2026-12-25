@@ -112,11 +112,10 @@ final class MarketingScreenshotTests: XCTestCase {
         XCTAssertTrue(fajr.waitForExistence(timeout: 15))
         fajr.tap()
         XCTAssertTrue(app.descendants(matching: .any)["prayer-figure-ready"].firstMatch.waitForExistence(timeout: 20))
-        let position = app.sliders["prayer-position"]
-        let standing = try XCTUnwrap(position.value as? String)
         let playback = app.buttons["prayer-playback"]
+        let standing = try XCTUnwrap(playback.value as? String)
         playback.tap()
-        let nextStep = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value != %@", standing), object: position)
+        let nextStep = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value != %@", standing), object: playback)
         XCTAssertEqual(XCTWaiter.wait(for: [nextStep], timeout: 8), .completed)
         playback.tap()
         snapshot("06-PrayerGuide", timeWaitingForIdle: 2)
