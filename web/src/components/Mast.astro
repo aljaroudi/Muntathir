@@ -1,0 +1,46 @@
+---
+import '@/styles/companion.css'
+import { paths, type Locale } from '@/site'
+import { translations } from '@/i18n'
+import { tools } from '@/lib/routes'
+interface Props {
+  locale: Locale
+  route: string
+}
+const { locale, route } = Astro.props
+const home = paths[locale]
+const ar = locale === 'ar'
+const links = [
+  ['prayer-times', tools['prayer-times'][locale]],
+  ['calendar', ar ? 'التقويم الهجري' : 'Hijri calendar'],
+  ['converter', tools.converter[locale]],
+]
+---
+
+<header class:list={['mast', { 'over-sky': !route }]}>
+  <a class="wordmark" href={home}>
+    <img alt="" src="/favicon.svg" width="37" height="37" />
+    {translations[locale].name}
+  </a>
+  <nav>
+    {links.map(([path, label]) => (
+      <a
+        aria-current={route.startsWith(path + '/') ? 'location' : undefined}
+        href={home + path + '/'}
+      >
+        {label}
+      </a>
+    ))}
+  </nav>
+  <a lang="ar" hreflang="ar" hidden={ar} href={'/' + route}>
+    العربية
+  </a>
+  <a lang="en" hreflang="en" hidden={!ar} href={'/en/' + route}>
+    English
+  </a>
+  {route !== 'app/' && (
+    <a class="app-link" href={home + 'app/'}>
+      {ar ? 'التطبيق' : 'Get the app'}
+    </a>
+  )}
+</header>

@@ -5,7 +5,6 @@ import {
   localDate,
   methods,
   nextPrayer,
-  qibla,
   savePreferences,
   schedule,
   times,
@@ -20,14 +19,10 @@ test('all bilingual cities have distinct routes, working time zones and Rust cal
     expect(city.slug).toMatch(/^[a-z]+(-[a-z]+)*$/)
     expect(city.ar).toMatch(/\p{Script=Arabic}/u)
     expect(localDate(city.zone)).toMatch(/^\d{4}-\d{2}-\d{2}$/)
-    expect(qibla(city)).toBeGreaterThanOrEqual(0)
-    expect(qibla(city)).toBeLessThan(360)
     for (const method of methods) {
       expect(schedule(city, '2026-03-11', method).map(t => t.name)).toEqual([...times])
     }
   }
-  expect(qibla(newYork)).toBeCloseTo(58.48, 1)
-  expect(qibla({ ...newYork, latitude: 91 })).toBeUndefined()
 })
 
 test('Karbala matches the Jafari reference schedule with ten-minute imsak', () => {
@@ -70,7 +65,7 @@ test('only method and city persist, GPS expires with session or selecting anothe
   }
   const saved = storage()
   const tab = storage()
-  const defaults = { city: '', method: 'tehran' } as const
+  const defaults = { city: 'makkah', method: 'tehran' } as const
   const city = { city: 'karbala', method: 'jafari' } as const
   const gps = {
     latitude: 54.123,
@@ -81,6 +76,10 @@ test('only method and city persist, GPS expires with session or selecting anothe
   try {
     Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: saved })
     Object.defineProperty(globalThis, 'sessionStorage', { configurable: true, value: tab })
+    expect(loadPreferences()).toEqual(defaults)
+    expect(cities.some(c => c.slug === defaults.city)).toBe(true)
+    saved.setItem('muntathir.city', 'obsolete')
+    tab.setItem('muntathir.gps', JSON.stringify({ ...gps, longitude: 181 }))
     expect(loadPreferences()).toEqual(defaults)
     savePreferences(city)
     savePreferences({ ...city, city: '', gps })

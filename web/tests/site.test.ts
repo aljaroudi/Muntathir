@@ -235,11 +235,16 @@ test('city and tool pages are linked and machine-readable without a prayer API',
   const { toolPaths } = await import('@/lib/routes')
   const sitemap = await Bun.file('dist/sitemap.xml').text()
   const guide = await Bun.file('dist/llms.txt').text()
+  expect(sitemap).not.toContain('/qibla/')
   expect(guide).toContain(site.href + 'cities.json')
   const data = await Bun.file('dist/cities.json').json()
   expect(data.defaultMethod).toBe('tehran')
   for (const city of data.cities) expect(toolPaths).toContain('prayer-times/' + city.slug)
   for (const locale of ['ar', 'en'] as const) {
+    const atlas = await Bun.file('dist' + paths[locale] + 'prayer-times/index.html').text()
+    for (const city of data.cities) {
+      expect(atlas).toContain('href="' + paths[locale] + 'prayer-times/' + city.slug + '/"')
+    }
     for (const route of ['', ...toolPaths]) {
       const path = paths[locale] + (route ? route + '/' : '')
       const html = await Bun.file('dist' + path + 'index.html').text()

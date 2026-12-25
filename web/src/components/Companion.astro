@@ -4,7 +4,8 @@ import '@/styles/global.css'
 import '@/styles/companion.css'
 import { paths, site, isPreview, appStore, type Locale } from '@/site'
 import { translations } from '@/i18n'
-import { qibla } from '@/lib/prayer'
+import Atlas from './Atlas.astro'
+import Mast from './Mast.astro'
 import { cities } from '@/lib/cities'
 import { tools, type Tool } from '@/lib/routes'
 import { occasionTitle, occasionDescription } from '@/lib/occasions'
@@ -24,9 +25,6 @@ const home = paths[locale]
 const route = tool ? tool + '/' + (slug ? slug + '/' : '') : ''
 const canonical = new URL(home + route, site).href
 const city = tool === 'prayer-times' ? cities.find((c) => c.slug === slug) : undefined
-const bearing = city
-  ? new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(qibla(city)!)
-  : ''
 const occasion = tool === 'occasions' ? slug : undefined
 const heading = city
   ? (ar ? 'مواقيت الصلاة في ' : 'Prayer times in ') + city[locale]
@@ -41,8 +39,8 @@ const title =
   (tool
     ? heading
     : ar
-      ? 'مواقيت الصلاة اليوم والتقويم الهجري والقبلة'
-      : 'Today’s prayer times, Hijri calendar and Qibla') +
+      ? 'مواقيت الصلاة اليوم والتقويم الهجري'
+      : 'Today’s prayer times and Hijri calendar') +
   ' · ' +
   t.name
 const description = city
@@ -54,8 +52,8 @@ const description = city
     : tool
       ? tools[tool].description[locale]
       : ar
-        ? 'تابع الصلاة القادمة والتاريخ الهجري والمناسبات الإسلامية وحدّد اتجاه القبلة من موقعك.'
-        : 'See the next prayer, today’s Hijri date and upcoming Islamic occasions. Find the Qibla or convert dates.'
+        ? 'تابع الصلاة القادمة والتاريخ الهجري والمناسبات الإسلامية.'
+        : 'See the next prayer, today’s Hijri date and upcoming Islamic occasions. Convert between Hijri and Gregorian dates.'
 const social = new URL('/social/' + locale + '.png', site).href
 const schema = {
   '@context': 'https://schema.org',
@@ -74,13 +72,6 @@ const schema = {
       }
     : {}),
 }
-const links = [
-  ['prayer-times', tools['prayer-times'][locale]],
-  ['calendar', ar ? 'التقويم الهجري' : 'Hijri calendar'],
-  ['qibla', tools.qibla[locale]],
-  ['converter', tools.converter[locale]],
-  ['occasions', tools.occasions[locale]],
-]
 ---
 
 <!doctype html>
@@ -115,30 +106,10 @@ const links = [
     <a href="#main" class="skip">
       {t.skip}
     </a>
-    <header class:list={['mast', { 'over-sky': !tool }]}>
-      <a class="wordmark" href={home}>
-        <img alt="" src="/favicon.svg" width="37" height="37" />
-        {t.name}
-      </a>
-      <nav>
-        {links.slice(0, 3).map(([path, label]) => (
-          <a href={home + path + '/'}>{label}</a>
-        ))}
-      </nav>
-      <a lang="ar" hreflang="ar" hidden={ar} href={'/' + route}>
-        العربية
-      </a>
-      <a lang="en" hreflang="en" hidden={!ar} href={'/en/' + route}>
-        English
-      </a>
-      <a class="app-link" href={home + 'app/'}>
-        {ar ? 'التطبيق' : 'Get the app'}
-      </a>
-    </header>
+    <Mast locale={locale} route={route} />
     <main id="main">
       {!tool && (
         <section class="horizon">
-          <Sky />
           <div class="daily">
             <h1 class="date-heading">
               <span>{heading}</span>
@@ -147,6 +118,7 @@ const links = [
             <a id="hijri" class="display" href={home + 'calendar/'}>
               {ar ? 'التقويم الهجري' : 'Hijri calendar'}
             </a>
+            <Sky />
             <Prayer locale={locale} mode="today" />
           </div>
         </section>
@@ -154,88 +126,58 @@ const links = [
       <div class="wrap">
         {tool && (
           <div class="tool-intro">
-            <a href={home}>{ar ? 'اليوم' : 'Today'}</a>
+            {occasion && (
+              <a href={home + 'calendar/'}>{ar ? 'التقويم الهجري' : 'Hijri calendar'}</a>
+            )}
             <h1 class="display">{heading}</h1>
-            {!occasion && <p>{description}</p>}
+            {occasion && <p>{description}</p>}
           </div>
         )}
         {tool === 'prayer-times' && <Prayer locale={locale} mode="prayer" city={slug} />}
-        {tool === 'qibla' && <Prayer locale={locale} mode="qibla" />}
         {tool === 'converter' && <Converter locale={locale} />}
         {tool === 'occasions' && <Occasions locale={locale} slug={slug} />}
+        {!tool && (
+          <nav class="quick">
+            <a href={home + 'prayer-times/'}>{tools['prayer-times'][locale]}</a>
+            <a href={home + 'calendar/'}>{ar ? 'التقويم الهجري' : 'Hijri calendar'}</a>
+            <a href={home + 'converter/'}>{tools.converter[locale]}</a>
+          </nav>
+        )}
         {!tool && <Occasions locale={locale} compact />}
         {tool === 'prayer-times' && (
-          <section class="atlas">
-            {city && (
-              <>
-                <p>
-                  {city[locale]} ·{' '}
-                  <bdi>
-                    {city.zone} · {city.latitude}°, {city.longitude}°
-                  </bdi>
-                </p>
-                <p>
-                  <a class="underline" href={home + 'qibla/'}>
-                    {tools.qibla[locale]}
-                  </a>{' '}
-                  ·{' '}
-                  {ar
-                    ? `من وسط ${city.ar}، نحو ${bearing}° مع عقارب الساعة من الشمال الحقيقي.`
-                    : `From central ${city.en}, approximately ${bearing}° clockwise from true north.`}
-                </p>
-              </>
-            )}
-            <p>
+          <>
+            <p class="schedule-note">
               {ar
-                ? 'تُحسب المواقيت على جهازك وفق إحداثيات مركز المدينة. قد تختلف عن مواقيت المسجد المحلي.'
-                : 'City schedules use approximate centre coordinates. Calculations run on your device. Local mosque schedules may differ.'}
+                ? 'تُحسب المواقيت على جهازك وقد تختلف عن توقيت المسجد المحلي.'
+                : 'Times are calculated on this device and may differ from your local mosque’s schedule.'}
             </p>
-            <h2 class="display">{ar ? 'مواقيت المدن' : 'Prayer times by city'}</h2>
-            <div>
-              {cities
-                .filter((c) => c !== city)
-                .map((c) => (
-                  <a href={home + 'prayer-times/' + c.slug + '/'}>{c[locale]}</a>
-                ))}
-            </div>
-          </section>
+            <Atlas locale={locale} city={city} />
+          </>
         )}
-        <section class="directory">
-          <h2 class="display">{ar ? 'أدوات منتظِر' : 'Explore Muntathir'}</h2>
-          <div>
-            {links
-              .filter(([path]) => path !== tool || slug)
-              .map(([path, label]) => (
-                <a href={home + path + '/'}>
-                  {label}
-                  <span aria-hidden="true">{ar ? '↖' : '↗'}</span>
-                </a>
-              ))}
-          </div>
-          <a class="subscribe" href={`webcal://${site.host}/calendar/${locale}.ics`}>
-            {t.calendar.subscribe}
-          </a>
-        </section>
-        <aside class="promo">
-          <img alt="" width="60" height="60" loading="lazy" src="/favicon.svg" />
-          <div>
-            <a class="display" href={home + 'app/'}>
-              {ar ? 'منتظِر على أجهزتك' : 'Take Muntathir with you'}
+        {!tool && (
+          <aside class="promo">
+            <img alt="" width="60" height="60" loading="lazy" src="/favicon.svg" />
+            <div>
+              <a class="display" href={home + 'app/'}>
+                {ar ? 'منتظِر على أجهزتك' : 'Take Muntathir with you'}
+              </a>
+              <p>
+                {ar
+                  ? 'تنبيهات الصلاة والقرآن والأدعية على iPhone وiPad وApple Watch.'
+                  : 'Prayer alerts, Quran and supplications on iPhone, iPad and Apple Watch.'}
+              </p>
+            </div>
+            <a class="app-link" href={appStore}>
+              {ar ? 'حمّل التطبيق' : 'Download for iOS'}
             </a>
-            <p>
-              {ar
-                ? 'تنبيهات الصلاة والقرآن والأدعية على iPhone وiPad وApple Watch.'
-                : 'Prayer alerts, Quran and supplications on iPhone, iPad and Apple Watch.'}
-            </p>
-          </div>
-          <a class="app-link" href={appStore}>
-            {ar ? 'حمّل التطبيق' : 'Download for iOS'}
-          </a>
-        </aside>
+          </aside>
+        )}
       </div>
     </main>
     <footer class="wrap foot">
       <a href={home}>{t.name}</a>
+      <a href={home + 'calendar/'}>{ar ? 'التقويم' : 'Calendar'}</a>
+      <a href={home + 'converter/'}>{tools.converter[locale]}</a>
       <a href={home + 'privacy/'}>{ar ? 'الخصوصية' : 'Privacy'}</a>
       <a href="/support/">{ar ? 'الدعم' : 'Support'}</a>
       <a href={home + 'app/'}>{ar ? 'عن التطبيق' : 'About the app'}</a>

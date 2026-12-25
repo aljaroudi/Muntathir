@@ -10,7 +10,7 @@ const ar = locale === 'ar'
 const number = new Intl.NumberFormat(locale, { useGrouping: false })
 ---
 
-<p>
+<p class="instructions">
   {ar
     ? 'غيّر أحد التاريخين لعرض ما يقابله في التقويم الآخر.'
     : 'Change either date to see its equivalent in the other calendar.'}
@@ -18,11 +18,31 @@ const number = new Intl.NumberFormat(locale, { useGrouping: false })
 <div data-converter lang={locale}>
   <fieldset disabled>
     <label for="gregorian">{ar ? 'التاريخ الميلادي' : 'Gregorian date'}</label>
+    <svg aria-hidden="true" viewBox="0 0 180 70">
+      <circle cx="90" cy="57" r="31" fill="#efaf48" />
+      <path
+        d="M90 14V3M60 27l-8-8M120 27l8-8M49 46l-10-3M131 46l10-3"
+        stroke="#cc8125"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+      <path d="M0 56H180V70H0Z" fill="#fff2d6" />
+      <path d="M8 56H172M47 63H133" stroke="#c68940" />
+    </svg>
     <input type="date" id="gregorian" min={iso(start(firstMonth))} max={iso(start(endMonth) - 1)} />
   </fieldset>
-  <span aria-hidden="true">⇅</span>
-  <fieldset disabled>
-    <legend>{ar ? 'التاريخ الهجري' : 'Hijri date'}</legend>
+
+  <fieldset disabled aria-labelledby="h-label">
+    <div id="h-label">{ar ? 'التاريخ الهجري' : 'Hijri date'}</div>
+    <svg aria-hidden="true" viewBox="0 0 180 70">
+      <path d="M100 7a29 29 0 1 0 18 40A31 31 0 0 1 100 7" fill="#ffedbb" />
+      <path
+        d="m124 12 2 7 7 2-7 2-2 7-2-7-7-2 7-2zM50 29l1 5 5 1-5 1-1 5-1-5-5-1 5-1z"
+        fill="#fff"
+      />
+      <circle cx="73" cy="8" r="1.2" fill="white" />
+      <circle cx="145" cy="44" r="1.4" fill="white" />
+    </svg>
     <div class="parts">
       <select aria-label={ar ? 'اليوم' : 'Day'} id="h-day">
         {Array.from({ length: 30 }, (_, i) => (
@@ -57,53 +77,97 @@ const number = new Intl.NumberFormat(locale, { useGrouping: false })
   {ar ? 'فعّل JavaScript لتحويل التاريخ.' : 'Enable JavaScript to convert dates.'}
 </noscript>
 <style>
+  .instructions,
+  .source {
+    margin: 0.75rem auto;
+    color: #455e62;
+    text-align: center;
+  }
   [data-converter] {
-    max-width: 40rem;
-    margin-block: 1.5rem;
-    padding: clamp(0.75rem, 3vw, 2rem);
-    border: 1px solid #18374825;
-    border-radius: 1.5rem;
-    background: #ffffff9c;
+    max-width: 53rem;
+    margin: 2rem auto 1rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1.25rem;
+    text-align: center;
   }
   fieldset {
     min-width: 0;
+    padding: clamp(1rem, 2.5vw, 2rem);
+    background: #fff2d6;
+    border-radius: 1.6rem 0 0 1.6rem;
+    color: #643e1a;
   }
-  legend,
+  fieldset + fieldset {
+    background: radial-gradient(ellipse at 50% 100%, #386076, #142f47);
+    color: white;
+    border-radius: 0 1.6rem 1.6rem 0;
+  }
+  :dir(rtl) fieldset:first-child {
+    border-radius: 0 1.6rem 1.6rem 0;
+  }
+  :dir(rtl) fieldset + fieldset {
+    border-radius: 1.6rem 0 0 1.6rem;
+  }
+  #h-label,
   label {
     display: block;
-    color: #14675e;
+    width: 100%;
+    font-size: 1.15rem;
     font-weight: 600;
-    margin-bottom: 0.5rem;
+  }
+
+  svg {
+    width: 11rem;
+    margin: 1rem auto 1.5rem;
+    clear: both;
+  }
+  @media (max-width: 720px) {
+    [data-converter] {
+      display: block;
+      margin-top: 1rem;
+    }
+    [data-converter] fieldset:first-child {
+      border-radius: 1.3rem 1.3rem 0 0;
+    }
+    [data-converter] fieldset + fieldset {
+      border-radius: 0 0 1.3rem 1.3rem;
+    }
+    svg {
+      width: 8rem;
+      margin: 0.4rem auto 0.8rem;
+    }
   }
   .parts {
     display: grid;
-    grid-template-columns: minmax(3.1rem, 0.7fr) minmax(0, 2fr) minmax(5rem, 1fr);
+    grid-template-columns: minmax(3.1rem, 0.7fr) minmax(0, 2fr) minmax(5.7rem, 1fr);
     gap: 0.4rem;
   }
   select,
   input {
     font: inherit;
-    color: inherit;
+    color: #132f3b;
     width: 100%;
     min-width: 0;
-    min-height: 3.2rem;
+    height: 3.2rem;
     padding-inline: clamp(0.25rem, 1vw, 0.75rem);
     border-radius: 0.65rem;
     background: white;
     border: 1px solid #18374842;
   }
-  span {
-    display: block;
-    font-size: 1.5rem;
-    color: #14675e;
-    text-align: center;
-    margin-block: 0.25rem;
+
+  output,
+  button {
+    grid-column: 1/-1;
+    justify-self: center;
   }
   output {
     display: block;
-    margin-block: 1.5rem 0.75rem;
-    font-weight: 600;
-    line-height: 1.9;
+    font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+    margin-block: 1rem;
+  }
+  select {
+    padding-inline: 0.25rem;
   }
   button {
     color: #fff;

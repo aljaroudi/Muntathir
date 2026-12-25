@@ -1,4 +1,4 @@
-import { prayer_times, qibla as bearing } from '@shared/generated/core/index.js'
+import { prayer_times } from '@shared/generated/core/index.js'
 import { cities } from './cities'
 
 export const methods = ['tehran', 'jafari', 'ummAlQura'] as const
@@ -43,10 +43,6 @@ export function nextPrayer(place: Place, method: Method, now = Date.now()): Mome
   return null
 }
 
-export function qibla(place: Place) {
-  return bearing(place.latitude, place.longitude)
-}
-
 export type Preferences = { city: string; method: Method; gps?: Place }
 
 const cityKey = 'muntathir.city'
@@ -54,11 +50,11 @@ const methodKey = 'muntathir.method'
 const gpsKey = 'muntathir.gps'
 
 export function loadPreferences(): Preferences {
-  const prefs: Preferences = { city: '', method: 'tehran' }
+  const prefs: Preferences = { city: 'makkah', method: 'tehran' }
   try {
     const city = localStorage.getItem(cityKey)
     const method = localStorage.getItem(methodKey)
-    prefs.city = cities.find(c => c.slug === city)?.slug ?? ''
+    prefs.city = cities.find(c => c.slug === city)?.slug ?? prefs.city
     prefs.method = methods.find(m => m === method) ?? 'tehran'
   } catch {
     // Private browsing may disable persistent storage.
@@ -69,7 +65,8 @@ export function loadPreferences(): Preferences {
       gps &&
       Number.isFinite(gps.latitude) &&
       Number.isFinite(gps.longitude) &&
-      qibla(gps) !== undefined
+      Math.abs(gps.latitude) <= 90 &&
+      Math.abs(gps.longitude) <= 180
     ) {
       prefs.gps = {
         latitude: gps.latitude,

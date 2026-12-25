@@ -10,14 +10,6 @@ export const tools = {
       ar: 'اعرف وقت الصلاة القادمة ومواقيت اليوم من الإمساك إلى منتصف الليل. اختر مدينة أو استخدم موقعك.',
     },
   },
-  qibla: {
-    en: 'Qibla direction',
-    ar: 'اتجاه القبلة',
-    description: {
-      en: 'Find the direction of the Kaaba from your location, measured clockwise from true north.',
-      ar: 'اعرف اتجاه الكعبة من موقعك بالدرجات مع عقارب الساعة بدءًا من الشمال الحقيقي.',
-    },
-  },
   converter: {
     en: 'Date converter',
     ar: 'تحويل التاريخ',
@@ -37,7 +29,7 @@ export const tools = {
 }
 export type Tool = keyof typeof tools
 export const toolPaths = [
-  ...Object.keys(tools),
+  ...Object.keys(tools).filter(key => key !== 'occasions'),
   ...cities.map(city => 'prayer-times/' + city.slug),
   ...occasionSlugs.map(slug => 'occasions/' + slug),
 ]

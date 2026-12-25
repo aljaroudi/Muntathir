@@ -4,13 +4,12 @@ import { cities } from '@/lib/cities'
 
 interface Props {
   locale: Locale
-  mode: 'today' | 'prayer' | 'qibla'
+  mode: 'today' | 'prayer'
   city?: string
 }
 const { locale, mode, city } = Astro.props
 const ar = locale === 'ar'
 const today = mode === 'today'
-const compass = mode === 'qibla'
 const choose = ar ? 'اختر مدينة' : 'Choose a city'
 const gps = ar ? 'استخدم موقعي' : 'Use my location'
 const names = {
@@ -23,6 +22,17 @@ const names = {
   maghrib: ar ? 'المغرب' : 'Maghrib',
   isha: ar ? 'العشاء' : 'Isha',
   midnight: ar ? 'منتصف الليل' : 'Midnight',
+}
+const symbols = {
+  imsak: 'M18 3v6m-3-3h6M11 3a9 9 0 1 0 10 10A8 8 0 0 1 11 3Z',
+  fajr: 'M2 17h20M5 21h14M6 17a6 6 0 1 1 12 0M12 7V2m-3 3 3-3 3 3',
+  sunrise: 'M2 17h20M6 17a6 6 0 1 1 12 0M12 7V4M5 10 3 8m16 2 2-2',
+  dhuhr: 'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
+  asr: 'M17 12a5 5 0 1 0-10 0M12 1v3M1 12h3m16 0h3M4 4l2 2M18 6l2-2M4 16h16M8 20h8',
+  sunset: 'M2 17h20M6 17a6 6 0 1 1 12 0M12 2v5m-3-3 3 3 3-3M5 10 3 8m16 2 2-2',
+  maghrib: 'M2 17h20M6 21h12M9 3a7 7 0 0 0 9 9A9 9 0 0 1 9 3Z',
+  isha: 'M11 3a9 9 0 1 0 10 10A8 8 0 0 1 11 3Z',
+  midnight: 'M12 1q0 11 10 11-10 0-10 11 0-11-10-11 10 0 10-11ZM19 1v5m-2.5-2.5h5',
 }
 const slots = Object.entries(names).filter(
   ([key]) => !today || !['imsak', 'sunset', 'midnight'].includes(key),
@@ -41,18 +51,6 @@ const slots = Object.entries(names).filter(
       ? 'فعّل جافاسكربت لإجراء الحسابات على جهازك.'
       : 'Enable JavaScript to calculate results on your device.'}
   </noscript>
-  <div data-welcome hidden>
-    {today && <h2>{ar ? 'مواقيت الصلاة اليوم' : 'Today’s prayer times'}</h2>}
-    <p>
-      {compass
-        ? ar
-          ? 'حدّد موقعك لمعرفة اتجاه القبلة.'
-          : 'Choose your location to find the direction of the Kaaba.'
-        : ar
-          ? 'حدّد موقعك لمعرفة الوقت المتبقي للصلاة القادمة.'
-          : 'Choose your location to see the countdown to your next prayer.'}
-    </p>
-  </div>
   <div class="controls" data-controls hidden>
     <button type="button" data-open aria-haspopup="dialog">
       <svg
@@ -80,27 +78,11 @@ const slots = Object.entries(names).filter(
         <path d="m1 1 5 5 5-5" />
       </svg>
     </button>
-    <button type="button" data-gps>
-      <svg
-        width="17"
-        height="17"
-        viewBox="0 0 20 20"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.6"
-        aria-hidden="true"
-      >
-        <path d="m2 9 15-6-6 15-2-7Z" />
-      </svg>
-      {gps}
-    </button>
-    {!compass && (
-      <select hidden data-method aria-label={ar ? 'طريقة الحساب' : 'Calculation method'}>
-        <option value="tehran">{ar ? 'الجعفري، طهران' : 'Jafari, Tehran'}</option>
-        <option value="jafari">{ar ? 'الجعفري، قم' : 'Jafari, Qum'}</option>
-        <option value="ummAlQura">{ar ? 'أم القرى' : 'Umm al-Qura'}</option>
-      </select>
-    )}
+    <select data-method aria-label={ar ? 'طريقة الحساب' : 'Calculation method'}>
+      <option value="tehran">{ar ? 'الجعفري، طهران' : 'Jafari, Tehran'}</option>
+      <option value="jafari">{ar ? 'الجعفري، قم' : 'Jafari, Qum'}</option>
+      <option value="ummAlQura">{ar ? 'أم القرى' : 'Umm al-Qura'}</option>
+    </select>
   </div>
   <p data-error role="status"></p>
   <dialog aria-labelledby="city-title">
@@ -137,91 +119,53 @@ const slots = Object.entries(names).filter(
     </p>
   </dialog>
   <div data-result hidden>
-    {compass ? (
-      <>
-        <div class="dial" aria-hidden="true" dir="ltr">
-          <svg viewBox="0 0 300 300">
-            <circle
-              cx="150"
-              cy="150"
-              r="123"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="9"
-              stroke-dasharray="1.1 9.63"
-              opacity=".45"
-            />
-            <circle cx="150" cy="150" r="105" fill="none" stroke="currentColor" opacity=".25" />
-            <g text-anchor="middle" fill="currentColor" font-size="13" font-weight="600">
-              <text x="150" y="15">
-                {ar ? 'ش' : 'N'}
-              </text>
-              <text x="150" y="295">
-                {ar ? 'ج' : 'S'}
-              </text>
-              <text x="290" y="155">
-                {ar ? 'ق' : 'E'}
-              </text>
-              <text x="10" y="155">
-                {ar ? 'غ' : 'W'}
-              </text>
-            </g>
-            <g data-pointer>
-              <path d="M150 26 135 94 150 83 165 94Z" fill="#af7432" />
-              <path d="M150 26 150 83 165 94Z" fill="#774724" />
-              <path d="M150 245 140 208 160 208Z" fill="currentColor" opacity=".5" />
-            </g>
-          </svg>
-          <span data-angle></span>
-        </div>
-        <p data-bearing></p>
-        <p data-approx>
-          {ar
-            ? 'الاتجاه تقريبي من مركز المدينة. استخدم موقعك الفعلي عند الاقتراب من الكعبة.'
-            : 'The bearing uses the city centre. Near the Kaaba, use your exact location instead.'}
-        </p>
-        <p>
-          {ar
-            ? 'ضع أعلى الرسم باتجاه الشمال الحقيقي. يشير السهم إلى القبلة ولا يدور مع الهاتف.'
-            : 'Align the top of the dial with true north. The arrow points toward the Kaaba and does not track device rotation.'}
-        </p>
-      </>
-    ) : (
-      <>
-        <div data-next hidden>
-          <p data-label></p>
-          <div data-countdown dir="ltr" role="timer"></div>
-        </div>
-        {!today && (
-          <div class="controls">
-            <input
-              data-date
-              type="date"
-              aria-label={ar ? 'تاريخ الصلاة' : 'Prayer date'}
-              min="1900-01-01"
-              max="2100-12-31"
-            />
-            <button type="button" data-reset>
-              {ar ? 'اليوم' : 'Today'}
-            </button>
-          </div>
-        )}
-        <p data-unavailable hidden>
-          {ar
-            ? 'لا تتوفر المواقيت لهذا الموقع والتاريخ بهذه الطريقة.'
-            : 'Times are unavailable for this location, date and calculation method.'}
-        </p>
-        <dl>
-          {slots.map(([key, name]) => (
-            <div data-slot={key}>
-              <dt>{name}</dt>
-              <dd dir="ltr"></dd>
-            </div>
-          ))}
-        </dl>
-        {!today && <p data-zone dir="ltr"></p>}
-      </>
+    <div data-next hidden>
+      <p data-label></p>
+      <div data-countdown dir="ltr" role="timer"></div>
+    </div>
+    {!today && (
+      <div class="controls">
+        <input
+          data-date
+          type="date"
+          aria-label={ar ? 'تاريخ الصلاة' : 'Prayer date'}
+          min="1900-01-01"
+          max="2100-12-31"
+        />
+        <button type="button" data-reset>
+          {ar ? 'اليوم' : 'Today'}
+        </button>
+      </div>
     )}
+    <p data-unavailable hidden>
+      {ar
+        ? 'لا تتوفر المواقيت لهذا الموقع والتاريخ بهذه الطريقة.'
+        : 'Times are unavailable for this location, date and calculation method.'}
+    </p>
+    <dl>
+      {slots.map(([key, name]) => (
+        <div data-slot={key}>
+          <dt>
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              stroke="currentColor"
+              fill="none"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d={symbols[key as keyof typeof symbols]} />
+            </svg>
+            {name}
+          </dt>
+          <dd dir="ltr"></dd>
+        </div>
+      ))}
+    </dl>
+    {!today && <p data-zone dir="ltr"></p>}
   </div>
 </section>
 <script>
@@ -232,7 +176,6 @@ const slots = Object.entries(names).filter(
     localDate,
     schedule,
     nextPrayer,
-    qibla,
     type Method,
     type Moment,
     type Preferences,
@@ -260,14 +203,16 @@ const slots = Object.entries(names).filter(
   let next: Moment | null = null
   let lastMinute = -1
   const two = new Intl.NumberFormat(locale, { minimumIntegerDigits: 2, useGrouping: false })
-  const degrees = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 })
 
   function update() {
     const selected = cities.find((c) => c.slug === prefs.city)
-    const place = prefs.gps ?? selected
+    const place = prefs.gps ?? selected!
     const now = Date.now()
     lastMinute = Math.floor(now / 60000)
-    const timeZone = place?.zone ?? Intl.DateTimeFormat().resolvedOptions().timeZone
+    const timeZone = place.zone
+    const today = localDate(timeZone, now)
+    const day = selectedDate || today
+    const times = schedule(place, day, prefs.method)
     if (mode === 'today') {
       const formatter = new Intl.DateTimeFormat('en-GB', {
         hour: '2-digit',
@@ -279,7 +224,6 @@ const slots = Object.entries(names).filter(
         const [h, m] = formatter.format(at).split(':').map(Number)
         return h! + m! / 60
       }
-      const times = place ? schedule(place, localDate(timeZone, now), prefs.method) : []
       const rise = times.find((t) => t.name === 'sunrise')
       const set = times.find((t) => t.name === 'sunset')
       window.dispatchEvent(
@@ -287,6 +231,7 @@ const slots = Object.entries(names).filter(
           detail: {
             hour: hour(now),
             timezone: timeZone,
+            mirrored: place.latitude < 0,
             sunrise: rise && hour(rise.at),
             sunset: set && hour(set.at),
           },
@@ -294,36 +239,11 @@ const slots = Object.entries(names).filter(
       )
     }
     get('[data-controls]').hidden = false
-    get('[data-welcome]').hidden = !!place
-    get('[data-result]').hidden = !place
-    get('[data-controls] [data-gps]').hidden = !!place
-    if (!place) return
+    get('[data-result]').hidden = false
     get('[data-place]').textContent = prefs.gps ? (ar ? 'موقعي' : 'My location') : selected![locale]
-    if (mode === 'qibla') {
-      get('[data-approx]').hidden = !!prefs.gps
-      const value = qibla(place)
-      get('.dial').hidden = value == null
-      if (value == null) {
-        get('[data-bearing]').textContent = ar
-          ? 'لا يتوفر اتجاه لهذا الموقع.'
-          : 'No bearing available here.'
-        return
-      }
-      get('[data-pointer]').setAttribute('transform', 'rotate(' + value + ' 150 150)')
-      const angle = degrees.format(value) + '°'
-      get('[data-angle]').textContent = angle
-      get('[data-bearing]').textContent = ar
-        ? angle + ' مع عقارب الساعة من الشمال الحقيقي'
-        : angle + ' clockwise from true north'
-      return
-    }
-    method.hidden = false
     method.value = prefs.method
-    const today = localDate(timeZone, now)
-    const day = selectedDate || today
     if (date && date.value !== day) date.value = day
     if (date) get('[data-zone]').textContent = timeZone
-    const times = schedule(place, day, prefs.method)
     const clock = new Intl.DateTimeFormat(locale, {
       timeZone,
       hour: '2-digit',
@@ -343,7 +263,7 @@ const slots = Object.entries(names).filter(
       )
       if (moment) row.querySelector('dd')!.textContent = clock.format(moment.at)
       if (next && next.name === row.dataset.slot) {
-        const name = row.querySelector('dt')!.textContent!
+        const name = row.querySelector('dt')!.textContent!.trim()
         const tomorrow = localDate(timeZone, next.at) !== today
         get('[data-label]').textContent = ar
           ? 'باقٍ على ' + name + (tomorrow ? ' غدًا' : '')
@@ -377,7 +297,8 @@ const slots = Object.entries(names).filter(
       dialog.close()
       select({ city: button.dataset.slug! })
     }
-    return { row, key: search_key(button.textContent!).toLowerCase() }
+    const alias = button.dataset.slug === 'makkah' ? ' Mecca' : ''
+    return { row, key: search_key(button.textContent! + alias).toLowerCase() }
   })
   function filter() {
     const value = search_key(search.value.trim()).toLowerCase()
@@ -391,36 +312,33 @@ const slots = Object.entries(names).filter(
     dialog.showModal()
     search.focus()
   }
-  for (const button of root.querySelectorAll<HTMLButtonElement>('[data-gps]')) {
-    button.onclick = () => {
-      dialog.close()
-      const id = ++pending
-      const error = get('[data-error]')
-      const fail = () => {
+  get('[data-gps]').onclick = () => {
+    dialog.close()
+    const id = ++pending
+    const error = get('[data-error]')
+    const fail = () => {
+      if (id !== pending) return
+      error.textContent = ar
+        ? 'تعذر تحديد موقعك. اختر مدينة.'
+        : 'Location unavailable. Choose a city instead.'
+    }
+    if (!navigator.geolocation) return fail()
+    error.textContent = ar ? 'جارٍ تحديد موقعك…' : 'Finding your location…'
+    navigator.geolocation.getCurrentPosition(
+      ({ coords: { latitude, longitude } }) => {
         if (id !== pending) return
-        error.textContent = ar
-          ? 'تعذر تحديد موقعك. اختر مدينة.'
-          : 'Location unavailable. Choose a city instead.'
-      }
-      if (!navigator.geolocation) return fail()
-      error.textContent = ar ? 'جارٍ تحديد موقعك…' : 'Finding your location…'
-      navigator.geolocation.getCurrentPosition(
-        ({ coords: { latitude, longitude } }) => {
-          if (id !== pending) return
-          const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
-          select({ city: '', gps: { latitude, longitude, zone } })
-        },
-        fail,
-        { timeout: 12000 },
-      )
-    }
+        const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
+        select({ city: '', gps: { latitude, longitude, zone } })
+      },
+      fail,
+      { timeout: 12000 },
+    )
   }
-  if (method)
-    method.onchange = () => {
-      prefs.method = method.value as Method
-      savePreferences(prefs)
-      update()
-    }
+  method.onchange = () => {
+    prefs.method = method.value as Method
+    savePreferences(prefs)
+    update()
+  }
   if (date) {
     date.onchange = () => {
       selectedDate = date.validity.valid ? date.value : ''
@@ -439,13 +357,12 @@ const slots = Object.entries(names).filter(
     else update()
   })
   setTimeout(update)
-  if (mode !== 'qibla')
-    setInterval(() => {
-      if (document.hidden) return
-      const now = Date.now()
-      if (Math.floor(now / 60000) !== lastMinute || (next && now >= next.at)) update()
-      else countdown(now)
-    }, 1000)
+  setInterval(() => {
+    if (document.hidden) return
+    const now = Date.now()
+    if (Math.floor(now / 60000) !== lastMinute || (next && now >= next.at)) update()
+    else countdown(now)
+  }, 1000)
 </script>
 <style>
   .prayers {
@@ -453,18 +370,26 @@ const slots = Object.entries(names).filter(
     text-align: center;
     margin: 2rem auto;
     max-width: 58rem;
+    border: 1px solid #d8dfda;
+    background: #fffef9;
+    box-shadow: 0 10px 36px #1635440a;
+    border-radius: 1.6rem;
+    padding: 1.25rem;
+    color: #173944;
+  }
+  @media (scripting: enabled) {
+    .prayers:has([data-controls][hidden]) {
+      min-height: 16rem;
+    }
   }
   .prayers [hidden] {
     display: none;
   }
   .prayers[data-mode='today'] {
-    color: white;
-    --line: #fff5;
-    margin: 1.3rem auto 0;
-  }
-  [data-welcome] h2 {
-    font-weight: 500;
-    font-size: clamp(1.25rem, 3vw, 1.6rem);
+    margin: 0 auto;
+    background: #fffef9f7;
+    border-color: #ffffff77;
+    box-shadow: 0 12px 28px #16354412;
   }
   p {
     font-size: 0.95rem;
@@ -480,7 +405,7 @@ const slots = Object.entries(names).filter(
     justify-content: center;
     flex-wrap: wrap;
     gap: 0.65rem;
-    margin: 1rem 0;
+    margin: 0;
   }
   button,
   select,
@@ -499,64 +424,72 @@ const slots = Object.entries(names).filter(
     align-items: center;
     justify-content: center;
   }
-  [data-mode='today'] .controls > * {
-    background: #07192c45;
-  }
   button:hover,
   select:hover {
     border-color: currentColor;
   }
-  .prayers [data-welcome]:not([hidden]) + .controls [data-open] {
-    background: var(--color-emerald);
-    color: white;
-    border: none;
+  [data-controls] {
+    margin-bottom: 0.8rem;
   }
-  .prayers[data-mode='today'] [data-welcome]:not([hidden]) + .controls [data-open] {
-    color: var(--color-emerald);
-    background: var(--color-ivory);
-    text-shadow: none;
+  [data-open] {
+    color: #12665e;
+    font-weight: 600;
+  }
+  [data-next] {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: wrap;
+    column-gap: 0.65rem;
+    margin: 0 auto 0.8rem;
   }
   [data-countdown] {
-    font:
-      300 clamp(3rem, 9vw, 5.6rem)/1.15 system-ui,
-      sans-serif;
+    font: 400 clamp(1.6rem, 4vw, 2.25rem)/1.25 system-ui, sans-serif;
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.04em;
-    margin: 0 auto 1rem;
+    letter-spacing: -0.03em;
   }
   [data-label] {
     font-weight: 500;
-    font-size: 1.15rem;
-    margin: 0.25rem auto 0;
+    font-size: 1.05rem;
+    margin: 0;
   }
   dl {
     display: grid;
     grid-template-columns: repeat(9, 1fr);
-    border-block: 1px solid var(--line);
-    margin: 1.5rem auto 0.65rem;
+    border-top: 1px solid #1739441a;
+    padding-top: 0.8rem;
+    margin: 1rem auto 0;
   }
   [data-mode='today'] dl {
     grid-template-columns: repeat(6, 1fr);
-    max-width: 44rem;
   }
   [data-slot] {
-    padding: 0.8rem 0.1rem;
+    padding: 0.6rem 0;
+    border-radius: 1rem;
   }
   dt {
-    font-size: 0.83rem;
-    margin-bottom: 0.25rem;
+    font-size: 0.86rem;
+  }
+  dt svg {
+    margin: 0 auto 0.3rem;
+    color: #497b7f;
   }
   dd {
     font-size: 1.15rem;
-    font-weight: 500;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
   [data-active] {
-    background: #24443110;
-    box-shadow: inset 0 -3px currentColor;
+    background: #154952;
+    color: white;
   }
-  [data-mode='today'] [data-active] {
-    background: #fff2;
+  [data-active] svg {
+    color: #ffe0a6;
+  }
+  [data-zone] {
+    color: #55706e;
+    font-size: 0.84rem;
+    margin-bottom: 0;
   }
   option {
     color: var(--color-emerald);
@@ -621,32 +554,23 @@ const slots = Object.entries(names).filter(
     color: var(--color-muted);
     font-size: 0.85rem;
   }
-  .dial {
-    position: relative;
-    max-width: min(74vw, 20rem);
-    margin: 1.8rem auto;
-  }
-  .dial span {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    font:
-      400 2.2rem Georgia,
-      serif;
-  }
-  [data-bearing] {
-    font-weight: 600;
-  }
   @media (max-width: 50rem) {
     [data-mode='prayer'] dl {
       grid-template-columns: repeat(3, 1fr);
     }
   }
   @media (max-width: 32rem) {
-    [data-mode='today'] dl {
-      grid-template-columns: repeat(3, 1fr);
-      margin-top: 1rem;
+    .prayers {
+      padding: 1rem 0.45rem 0.55rem;
+    }
+    [data-mode='today'] dt {
+      font-size: clamp(0.65rem, 3.1vw, 0.86rem);
+    }
+    [data-mode='today'] dd {
+      font-size: clamp(0.8rem, 3.9vw, 1rem);
+    }
+    [data-mode='today'] dt svg {
+      width: 18px;
     }
     [data-slot] {
       padding-block: 0.4rem;

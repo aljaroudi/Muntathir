@@ -3,9 +3,8 @@ import events from '@shared/generated/events.json'
 import { validateEvents } from '@/calendar'
 import { calendarPath, calendarCopy, monthName } from '@/calendar-view'
 import { occasionSlugs } from '@/lib/occasions'
-import { firstMonth, start, toHijri, upcoming, dayMs, iso, isEstimate } from '@/lib/dates'
-import { search_key } from '@shared/generated/core/index.js'
-import type { Locale } from '@/site'
+import { firstMonth, start, upcoming, dayMs, iso, isEstimate } from '@/lib/dates'
+import { site, type Locale } from '@/site'
 
 interface Props {
   locale: Locale
@@ -16,7 +15,6 @@ const { locale, slug, compact = false } = Astro.props
 const ar = locale === 'ar'
 const path = ar ? '/occasions/' : '/en/occasions/'
 const rows = validateEvents(events, locale).filter((event) => !slug || event.id === slug)
-const aliases: Record<string, string> = { 'husayn-death': 'عاشوراء Ashura', arbaeen: 'الأربعين' }
 const all = ar ? 'كل المناسبات' : 'All occasions'
 const months = Array.from({ length: 12 }, (_, i) => monthName(start(firstMonth + i), locale))
 const numbers = new Intl.NumberFormat(locale, { useGrouping: false })
@@ -26,40 +24,18 @@ const dates = new Intl.DateTimeFormat(locale, {
   dateStyle: 'long',
   timeZone: 'UTC',
 })
-const dynamic = compact || !!slug
-const year = Math.floor(toHijri(today)!.month / 12)
-const items = dynamic
-  ? upcoming(rows, today, 3)
-  : rows.map((event) => ({ ...event, year, date: null }))
+
+const items = upcoming(rows, today, 3)
 ---
 
 <section class="occasions" lang={locale} data-compact={compact || undefined}>
   {compact && (
     <header>
       <h2 class="display">{ar ? 'مناسبات قادمة' : 'Coming up'}</h2>
-      <a href={path}>{all}</a>
+      <a href={calendarPath(locale)}>{all}</a>
     </header>
   )}
-  {slug && (
-    <>
-      <h2 class="display">{ar ? 'المواعيد القادمة' : 'Upcoming dates'}</h2>
-    </>
-  )}
-  {!dynamic && (
-    <>
-      <label hidden>
-        {ar ? 'ابحث باسم المناسبة أو الشهر' : 'Search by occasion or month'}
-        <input
-          type="search"
-          autocomplete="off"
-          placeholder={ar ? 'مثلاً، عيد الغدير' : 'For example, Eid al-Ghadir'}
-        />
-      </label>
-      <p role="status" hidden>
-        {ar ? 'لا توجد نتائج' : 'No matching occasions'}
-      </p>
-    </>
-  )}
+  {slug && <h2 class="display">{ar ? 'المواعيد القادمة' : 'Upcoming dates'}</h2>}
   <ul>
     {items.map((event) => {
       const { id, month, day, title, date, year } = event
@@ -67,64 +43,38 @@ const items = dynamic
       const link = !slug && occasionSlugs.includes(id)
       const hijri = numbers.format(day) + ' ' + name
       return (
-        <li
-          data-key={
-            !dynamic
-              ? search_key(
-                  [
-                    title,
-                    name,
-                    id,
-                    aliases[id],
-                    events.find((row) => row.id === id)?.title[ar ? 'en' : 'ar'],
-                  ].join(' '),
-                )
-              : undefined
-          }
-        >
-          <a
-            href={
-              link
-                ? path + id + '/'
-                : calendarPath(locale, dynamic ? year : undefined) + '#month-' + month
-            }
-          >
+        <li>
+          <a href={link ? path + id + '/' : calendarPath(locale, year) + '#observance-' + id}>
             <span>
               <strong>
                 {slug ? hijri + ' ' + numbers.format(year) + ' ' + calendarCopy[locale].ah : title}
               </strong>
               {compact && <small>{hijri}</small>}
             </span>
-            {date === null ? (
-              <small>{hijri}</small>
-            ) : (
-              <time datetime={iso(date)}>
-                {isEstimate(year * 12 + month - 1, today)
-                  ? calendarCopy[locale].expected + ' '
-                  : ''}
-                {dates.format(date * dayMs)}
-              </time>
-            )}
+            <time datetime={iso(date)}>
+              {isEstimate(year * 12 + month - 1, today)
+                ? calendarCopy[locale].expected + ' '
+                : ''}
+              {dates.format(date * dayMs)}
+            </time>
           </a>
         </li>
       )
     })}
   </ul>
-  {slug && (
-    <a class="back" href={path}>
-      {all}
+  {compact && (
+    <a class="subscribe" href={`webcal://${site.host}/calendar/${locale}.ics`}>
+      {calendarCopy[locale].subscribe}
     </a>
   )}
-  {dynamic && (
-    <script
-      type="application/json"
-      data-rows
-      set:html={JSON.stringify({ rows, months, slugs: occasionSlugs, path }).replace(
-        /</g,
-        '\\u003c',
-      )}
-    />
-  )}
+  <script
+    type="application/json"
+    data-rows
+    set:html={JSON.stringify({ rows, months, slugs: occasionSlugs, path }).replace(
+      /</g,
+      '\\u003c',
+    )}
+  />
 </section>
 <style>
   .occasions {
@@ -146,12 +96,21 @@ const items = dynamic
     padding-top: 2.5rem;
   }
   header a,
-  .back {
+  .subscribe {
     color: #12675e;
     text-decoration: underline;
     text-underline-offset: 0.3rem;
     padding-block: 0.75rem;
     display: inline-block;
+  }
+  :not([data-compact]).occasions {
+    max-width: 48rem;
+    margin: 2rem auto;
+  }
+  :not([data-compact]).occasions li:first-child a {
+    border-inline-start: 3px solid #a48246;
+    padding-inline-start: 1rem;
+    background: #a482460d;
   }
   ul {
     margin-block: 1rem;
@@ -184,46 +143,15 @@ const items = dynamic
     text-underline-offset: 0.25rem;
     color: #16655c;
   }
-  label {
-    font-size: 0.9rem;
-    color: #16655c;
-  }
-  input {
-    display: block;
-    width: 100%;
-    padding: 0.9rem 1rem;
-    margin-top: 0.6rem;
-    color: #163349;
-    border: 1px solid #18374842;
-    border-radius: 1rem;
-    background: #fff9;
-    font-size: 1rem;
-  }
 </style>
 <script>
-  import { search_key } from '@shared/generated/core/index.js'
   import { calendarPath, calendarCopy } from '@/calendar-view'
   import type { CalendarEvent } from '@/calendar'
   import type { Locale } from '@/site'
   import { upcoming, iso, isEstimate, dayMs } from '@/lib/dates'
   import { preferredDay } from '@/lib/preferredDay'
   for (const section of document.querySelectorAll<HTMLElement>('.occasions')) {
-    const search = section.querySelector('input')
     const list = section.querySelectorAll('li')
-    if (search) {
-      search.parentElement!.hidden = false
-      const empty = section.querySelector<HTMLElement>('[role=status]')!
-      search.addEventListener('input', () => {
-        const query = search_key(search.value.trim())
-        let found = false
-        for (const li of list) {
-          li.hidden = !li.dataset.key!.includes(query)
-          if (!li.hidden) found = true
-        }
-        empty.hidden = found
-      })
-      continue
-    }
     const locale = section.lang as Locale
     const compact = section.hasAttribute('data-compact')
     const {
@@ -254,7 +182,7 @@ const items = dynamic
         li.querySelector('a')!.href =
           compact && slugs.includes(id)
             ? path + id + '/'
-            : calendarPath(locale, year) + '#month-' + month
+            : calendarPath(locale, year) + '#observance-' + id
         li.querySelector('strong')!.textContent = compact
           ? title
           : hijri + ' ' + numbers.format(year) + ' ' + calendarCopy[locale].ah

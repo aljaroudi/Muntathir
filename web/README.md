@@ -1,6 +1,6 @@
 # Muntathir website
 
-Static Arabic (`/`) and English (`/en/`) site built with Astro, Tailwind CSS, Bun and Vite+. Static HTML covers navigation, calendar years, occasions and city facts. Live dates, prayer schedules, Qibla, filtering and conversion use JavaScript and the shared Rust WebAssembly module. Language links preserve the current route.
+Static Arabic (`/`) and English (`/en/`) site built with Astro, Tailwind CSS, Bun and Vite+. Static HTML covers navigation, calendar years, occasions and city facts. Live dates, prayer schedules, filtering and conversion use JavaScript and the shared Rust WebAssembly module. Language links preserve the current route.
 
 ## Development
 
@@ -25,7 +25,7 @@ Git hooks (from the repository root): `git config core.hooksPath .githooks`. Pre
 - `src/site.ts`: canonical origin, localized paths, App Store link.
 - `src/components/Companion.astro`: Today and the tool pages. Astro owns routing and metadata. Small TypeScript modules share preferences without a client router.
 - `src/components/Landing.astro`: localized app showcase at `/app/` and `/en/app/`.
-- `src/lib/cities.ts`: bilingual city list with approximate coordinates and IANA zones. Opening a city route saves that city. GPS uses the device time zone and tab session storage. Qibla is a true-north bearing, not a sensor compass.
+- `src/lib/cities.ts`: bilingual city list with approximate coordinates and IANA zones. Opening a city route saves that city. GPS uses the device time zone and tab session storage. Makkah is the default city.
 - `/llms.txt` describes the static `/cities.json` data, ICS feeds and corrections. Prayer times are computed on demand, never written into the build. City and event searches run locally.
 - Run `bash shared/rust/package-web.sh` from the repository root when changing the Rust exports. Commit the generated module and declarations together.
 - `src/styles/global.css`: Tailwind theme tokens and fonts; layout uses Tailwind utilities.

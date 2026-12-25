@@ -70,12 +70,11 @@
   position: relative;
   color: white;
   text-align: center;
-  background: #112c40;
+  background: inherit;
   isolation: isolate;
 }
 .daily {
-  position: relative;
-  padding: 9rem 1rem 10rem;
+  padding: 7.5rem 1rem 0;
   max-width: 54rem;
   margin: auto;
 }
@@ -104,55 +103,37 @@
 }
 #hijri {
   display: block;
-  margin: 0.65rem auto 2rem;
-  font-size: clamp(2rem, 5vw, 4rem);
+  margin: 0.3rem auto 0;
+  font-size: clamp(1.9rem, 4vw, 3.4rem);
+}
+
+.mast nav a[aria-current],
+.mast a:hover {
+  text-decoration: underline;
+  text-decoration-color: #ac9057;
+  text-underline-offset: 0.55rem;
 }
 .tool-intro {
-  padding-block: 3.5rem 2rem;
+  text-align: center;
+  padding-top: clamp(1.7rem, 4vw, 3rem);
 }
 .tool-intro > a {
   color: #42645c;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.tool-intro h1 {
-  margin: 0.7rem 0;
-}
 .tool-intro p,
-.atlas p {
+.schedule-note {
   color: #455e62;
-  max-width: 65ch;
+  margin: 0.75rem auto 1.5rem;
+  text-align: center;
+  max-width: 58ch;
 }
-.directory,
-.atlas {
-  margin-block: 3rem;
-  padding-top: 2rem;
-  border-top: 1px solid #17314133;
+.schedule-note {
+  font-size: 0.88rem;
 }
-.directory h2,
-.atlas h2,
 .promo .display {
   font-size: clamp(1.65rem, 3vw, 2.3rem);
-}
-.directory div,
-.atlas div {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 0 2rem;
-  margin-top: 1rem;
-}
-.directory a,
-.atlas a {
-  padding-block: 1rem;
-  border-bottom: 1px solid #17314122;
-  display: flex;
-  justify-content: space-between;
-}
-.directory span {
-  color: #927340;
-}
-.atlas h2 {
-  margin-top: 2rem;
 }
 .promo {
   background: #133945;
@@ -168,7 +149,9 @@
   font-size: 0.9rem;
 }
 .foot {
-  padding-block: 2.5rem;
+  margin-top: 3rem;
+  border-top: 1px solid #17314126;
+  padding-block: 2rem;
   font-size: 0.88rem;
   flex-wrap: wrap;
 }
@@ -176,15 +159,56 @@
   margin-inline-end: auto;
   font-weight: 600;
 }
+.quick {
+  display: none;
+}
 @media (max-width: 800px) {
+  .quick {
+    display: flex;
+    justify-content: space-evenly;
+    font-size: clamp(0.72rem, 3.4vw, 0.88rem);
+    border-bottom: 1px solid #17314126;
+  }
+  .quick a {
+    padding-block: 1rem;
+  }
+  .mast:not(.over-sky) {
+    flex-wrap: wrap;
+    padding-block: 0.8rem;
+  }
   .mast nav {
+    order: 5;
+    width: 100%;
+    justify-content: space-evenly;
+    gap: 0.25rem;
+    font-size: clamp(0.72rem, 3.4vw, 0.88rem);
+  }
+  .mast nav a {
+    padding-block: 0.4rem;
+  }
+  .over-sky nav {
     display: none;
+  }
+  .foot {
+    justify-content: center;
+  }
+  .foot a:first-child {
+    margin: 0;
+  }
+  .mast .wordmark {
+    gap: 0.35rem;
+  }
+  .wordmark img {
+    width: 1.85rem;
+  }
+  .mast .app-link {
+    padding-inline: 0.65rem;
   }
   .promo {
     flex-wrap: wrap;
   }
   .daily {
-    padding: 8rem 0.75rem 8.5rem;
+    padding: 6.5rem 0.75rem 0;
   }
   .mast {
     font-size: 0.8rem;
@@ -200,10 +224,4 @@
     font-size: 0.8rem;
     flex-wrap: wrap;
   }
-}
-.subscribe {
-  display: inline-block;
-  margin-top: 1.8rem;
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
