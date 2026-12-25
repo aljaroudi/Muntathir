@@ -39,3 +39,37 @@ tasks.register<JavaExec>("bundletool") {
     mainClass = "com.android.tools.build.bundletool.BundleToolMain"
     workingDir = rootDir
 }
+
+// Generate one matching set of wrappers and native libraries for phone, Wear and JVM tests.
+val rustRoot = file("../shared/rust")
+val rustBindings by tasks.registering(Exec::class) {
+    workingDir(rustRoot)
+    commandLine("bash", "generate.sh")
+    inputs.files(
+        fileTree(rustRoot) {
+            include("src/**/*.rs", "Cargo.*", "build.rs", "generate.sh")
+        },
+        file("../shared/ummalqura.json"),
+    )
+    outputs.dir(rustRoot.resolve("target/generated"))
+    outputs.file(rustRoot.resolve("target/debug/" + System.mapLibraryName("muntathir_core")))
+}
+val rustAndroid by tasks.registering(Exec::class) {
+    dependsOn(rustBindings)
+    workingDir(rustRoot)
+    commandLine("bash", "android.sh")
+    inputs.files(rustBindings, rustRoot.resolve("android.sh"))
+    outputs.dir(rustRoot.resolve("target/jniLibs"))
+}
+subprojects {
+    if (name == "core") {
+        tasks.matching { it.name == "compileKotlin" }.configureEach { dependsOn(rustBindings) }
+    }
+    if (name == "app" || name == "wear") {
+        tasks.matching { it.name == "preBuild" }.configureEach { dependsOn(rustAndroid) }
+    }
+    tasks.withType<Test>().configureEach {
+        dependsOn(rustBindings)
+        systemProperty("jna.library.path", rustRoot.resolve("target/debug").absolutePath)
+    }
+}

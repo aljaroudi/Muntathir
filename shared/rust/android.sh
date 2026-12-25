@@ -2,8 +2,10 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 export PATH="$PATH:$HOME/.cargo/bin:/opt/homebrew/opt/rustup/bin"
-ndk=${ANDROID_NDK_HOME:-"$HOME/Library/Android/sdk/ndk/27.1.12297006"}
-bin="$ndk/toolchains/llvm/prebuilt/darwin-x86_64/bin"
+sdk=${ANDROID_HOME:-"$HOME/Library/Android/sdk"}
+ndk=${ANDROID_NDK_HOME:-"$sdk/ndk/27.1.12297006"}
+host=$(uname -s | tr "[:upper:]" "[:lower:]")
+bin="$ndk/toolchains/llvm/prebuilt/$host-x86_64/bin"
 build() {
     local target=$1 abi=$2 compiler=$3
     local key

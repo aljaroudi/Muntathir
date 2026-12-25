@@ -9,7 +9,7 @@ apple-format:
     swiftformat apple --swift-version 6
 
 # Build the Apple app and embedded extensions for Simulator
-apple-build:
+apple-build: core-apple
     xcodebuild -project apple/Muntathir.xcodeproj -scheme Muntathir -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 
 # Validate and package already-built DBs as Apple Background Asset Packs (rebuild data first with `just data-build --assets-only`)
@@ -27,7 +27,7 @@ apple-localizations:
     python3 apple/scripts/check_localizations.py
 
 [doc("Run Apple unit tests after localizations; set TEST_DESTINATION to override simulator")]
-apple-test: apple-localizations
+apple-test: apple-localizations core-apple
     #!/usr/bin/env sh
     set -eu
     destination="${TEST_DESTINATION:-}"
@@ -182,7 +182,7 @@ telegram-configure *args:
 
 [arg("args", help="flags for build/build.py: --dry-run | --assets-only | --max-budget USD")]
 [doc("Rebuild reader databases, package assets, and refresh search")]
-data-build *args:
+data-build *args: core-search
     python3 build/build.py {{ args }}
 
 [doc("Format Apple Swift and web sources (apple-format + web-format)")]
@@ -234,3 +234,10 @@ core-check:
 core-package: core-check
     bash shared/rust/apple.sh
     bash shared/rust/android.sh
+
+core-search:
+    cd shared/rust && PATH="$PATH:$HOME/.cargo/bin:/opt/homebrew/opt/rustup/bin" cargo build --locked --release --bin search_keys
+
+core-apple:
+    bash shared/rust/generate.sh
+    bash shared/rust/apple.sh

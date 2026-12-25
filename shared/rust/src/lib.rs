@@ -1,4 +1,24 @@
 #[cfg(not(target_arch = "wasm32"))]
+mod lexicon;
+
+#[cfg(not(target_arch = "wasm32"))]
+mod relevance;
+
+#[cfg(not(target_arch = "wasm32"))]
+mod sessions;
+
+#[cfg(not(target_arch = "wasm32"))]
+mod sky;
+
+#[cfg(not(target_arch = "wasm32"))]
+mod quran;
+
+mod text;
+pub use text::search_key;
+mod calendar;
+mod prayer;
+
+#[cfg(not(target_arch = "wasm32"))]
 uniffi::setup_scaffolding!();
 
 const STARTS: &[i32] = include!(concat!(env!("OUT_DIR"), "/months.rs"));

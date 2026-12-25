@@ -4,7 +4,7 @@ iPhone/iPad app and Apple Watch companion in Swift 6 and SwiftUI. Requires iOS 2
 
 ## Setup
 
-Open `Muntathir.xcodeproj`. Schemes: `Muntathir` (iPhone/iPad), `MuntathirWatch` (Watch), `MuntathirWidgets` (widgets). For device builds, select your signing team and enable:
+Follow the [Rust setup](../shared/rust/README.md) and run `just core-apple` before opening `Muntathir.xcodeproj`. Repeat after changing the Rust core. Schemes: `Muntathir` (iPhone/iPad), `MuntathirWatch` (Watch), `MuntathirWidgets` (widgets). For device builds, select your signing team and enable:
 
 - iCloud Key-Value Store for the iPhone app.
 - App Group `group.com.aljaroudi.Muntathir` for every app and widget target.
@@ -21,7 +21,7 @@ From the repository root: `just apple-format`, `just apple-build` (unsigned simu
 - [Unit/integration tests](MuntathirTests/) and [UI tests](MuntathirUITests/)
 - [Manual releases with Fastlane](../fastlane/ios/SETUP.md)
 
-Core sources live in `Muntathir/Core` and are shared by all Apple targets. Prayer times come from Adhan 1.5.0, pinned in the package resolution file.
+Core sources live in `Muntathir/Core` and are shared by all Apple targets. The Rust prayer solver derives from Adhan Swift 1.5.0. Swift bindings and the XCFramework are generated together.
 
 ## Rules
 

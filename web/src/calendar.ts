@@ -1,3 +1,8 @@
+import {
+  baseline_start,
+  baseline_month,
+  corrected_start,
+} from '../../shared/generated/core/index.js'
 // This resolver also runs in the browser; keep validation independent of Node.
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message)
@@ -14,6 +19,15 @@ const baseline = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', {
 assert(baseline.resolvedOptions().calendar === 'islamic-umalqura', 'Unsupported calendar')
 
 export function hijri(date: Date) {
+  const epochDay = Math.floor(date.getTime() / dayMs)
+  const month = Number.isFinite(epochDay) ? baseline_month(epochDay) : undefined
+  if (month !== undefined) {
+    return {
+      year: Math.floor(month / 12),
+      month: (month % 12) + 1,
+      day: epochDay - baseline_start(month)! + 1,
+    }
+  }
   const parts = baseline.formatToParts(date)
   const value = (type: Intl.DateTimeFormatPartTypes) =>
     Number(parts.find(part => part.type === type)!.value)
@@ -23,6 +37,8 @@ export function hijri(date: Date) {
 const index = (month: { year: number; month: number }) => month.year * 12 + month.month - 1
 const baselineStarts = new Map<number, number>()
 export function baselineStart(month: number): number {
+  const shared = baseline_start(month)
+  if (shared !== undefined) return shared
   const cached = baselineStarts.get(month)
   if (cached !== undefined) return cached
   let low = Date.UTC(1800, 0, 1) / dayMs
@@ -143,42 +159,8 @@ export function calendarStarts(input: unknown): (month: number) => number {
       days = anchors.get(right)! - anchors.get(left)!
     assert(days >= 29 * (right - left) && days <= 30 * (right - left), 'Conflicting month lengths')
   }
-  const cache = new Map(anchors)
-  return (month: number) => {
-    const exact = cache.get(month)
-    if (exact !== undefined) return exact
-    const previous = months.findLast(value => value < month)
-    const next = months.find(value => value > (previous ?? month))
-    let result: number
-    if (previous === undefined) {
-      result = next === undefined ? baselineStart(month) : anchors.get(next)!
-      if (next !== undefined)
-        for (let cursor = next - 1; cursor >= month; cursor--) {
-          const candidate = baselineStart(cursor),
-            distance = result - candidate
-          result =
-            distance >= 29 && distance <= 30
-              ? candidate
-              : result - (baselineStart(cursor + 1) - candidate)
-        }
-    } else {
-      result = anchors.get(previous)!
-      for (let cursor = previous; cursor < month; cursor++) {
-        let length = baselineStart(cursor + 1) - baselineStart(cursor)
-        if (next !== undefined && cursor < next) {
-          const remaining = next - cursor - 1,
-            days = anchors.get(next)! - result
-          length = Math.min(Math.max(length, days - 30 * remaining), days - 29 * remaining)
-        } else {
-          const distance = baselineStart(cursor + 1) - result
-          if (distance >= 29 && distance <= 30) length = distance
-        }
-        result += length
-      }
-    }
-    cache.set(month, result)
-    return result
-  }
+  const days = months.map(month => anchors.get(month)!)
+  return (month: number) => corrected_start(month, months, days) ?? baselineStart(month)
 }
 
 function escapeText(value: string) {

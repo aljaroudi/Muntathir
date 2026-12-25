@@ -6,25 +6,11 @@ import kotlin.math.abs
 data class TasbihSession(
     val total: Int = 0,
 ) {
-    val phrase: String
-        get() =
-            when {
-                total < 34 -> "الله أكبر"
-                total < 67 -> "الحمد لله"
-                else -> "سبحان الله"
-            }
-
-    val target: Int get() = if (total < 34) 34 else 33
-
-    val count: Int
-        get() =
-            when {
-                total < 34 -> total
-                total < 67 -> total - 34
-                else -> total - 67
-            }
-
-    val complete: Boolean get() = total == TOTAL
+    private val state = uniffi.muntathir_core.beadState(total)
+    val phrase: String get() = state.phrase
+    val target: Int get() = state.target
+    val count: Int get() = state.count
+    val complete: Boolean get() = state.complete
 
     fun advanced(): TasbihSession = if (complete) this else copy(total = total + 1)
 

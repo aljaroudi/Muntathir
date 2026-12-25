@@ -12,6 +12,10 @@ Prayer times, Hijri calendar, daily Quran verses, and Qibla, localized into 15 l
 - [`shared/fixtures/`](shared/fixtures/): test fixtures for both platforms.
 - [`shared/figures/`](shared/figures/): religious-figure dataset.
 
+## Shared calculations
+
+[The Rust core](shared/rust/README.md) supplies calendar, prayer, text and other domain rules. Follow its toolchain setup before building native apps. Run `just core-package` to verify all bindings and regenerate the mobile packages. The web, Telegram and search API use the checked-in WebAssembly package. Run `just core-search` before standalone Python ingestion.
+
 ## Commands
 
 Install [just](https://github.com/casey/just) (`brew install just`) and run `just` from the repository root to list recipes. Common ones:

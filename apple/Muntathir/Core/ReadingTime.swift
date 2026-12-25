@@ -5,11 +5,11 @@ enum ReadingTime {
     static func words(arabic: String, english: String = "") -> Int {
         let source = arabic.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? english : arabic
         let plain = (try? AttributedString(markdown: source, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace)).characters).map(String.init) ?? source
-        return plain.split(whereSeparator: \.isWhitespace).filter { $0.contains(where: \.isLetter) }.count
+        return Int(readingWords(plain: plain))
     }
 
     static func minutes(words: Int) -> Int {
-        words > 0 ? max(1, (words + 199) / 200) : 0
+        Int(readingMinutes(words: UInt32(clamping: words)))
     }
 
     static func duration(words: Int) -> Measurement<UnitDuration>? {

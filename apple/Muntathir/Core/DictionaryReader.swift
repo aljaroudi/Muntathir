@@ -107,57 +107,15 @@ actor DictionaryReader: LibraryPackReader {
 }
 
 extension DictionaryReader {
-    // Ports of shared/lexicon/normalize.py; shared/fixtures/lexicon-normalize.json holds the cases they must agree on.
-    private static let marks = "[\u{0610}-\u{061A}\u{0640}\u{064B}-\u{0670}\u{06D6}-\u{06ED}]"
-    private static let nonLetters = "[^\u{0621}-\u{063A}\u{0641}-\u{064A}\u{0671}\u{06A9}\u{06CC}]"
-    private static let spelling: [Character: Character] = ["ٱ": "ا", "ة": "ه", "ک": "ك", "ی": "ي"]
-    private static let hamza: [Character: Character] = ["أ": "ا", "إ": "ا", "آ": "ا", "ى": "ي", "ؤ": "و", "ئ": "ي"]
-
-    /// A word as the pack's `words.spelling` keys it: no vowels or marks, standard spelling for
-    /// Uthmani forms, hamza seats kept.
     static func spell(_ text: String) -> String {
-        String(letters(text).replacingOccurrences(of: nonLetters, with: "", options: .regularExpression).map { spelling[$0] ?? $0 })
+        dictionaryKey(text: text, fold: false)
     }
 
-    /// `spell` with hamza seats and alef maqsura folded, as `words.norm` keys it.
     static func normalize(_ text: String) -> String {
-        String(spell(text).map { hamza[$0] ?? $0 })
+        dictionaryKey(text: text, fold: true)
     }
 
-    private static func letters(_ text: String) -> String {
-        // Uthmani: alef maqsura carrying a superscript alef is just the maqsura; any other
-        // superscript alef is a written alef (السمٰوٰت -> السماوات), and ءا is آ (ءامن، قرءان).
-        let text = text.precomposedStringWithCompatibilityMapping
-            .replacingOccurrences(of: "ىٰ", with: "ى")
-            .replacingOccurrences(of: "\u{0670}", with: "ا")
-        return text.replacingOccurrences(of: marks, with: "", options: .regularExpression)
-            .replacingOccurrences(of: "ءا(?=\\w)", with: "آ", options: .regularExpression)
-    }
-
-    /// Readings of a word with its clitics removed, longest first: conjunction, preposition or
-    /// article in front, pronoun behind. The article never takes a pronoun, and stems keep three letters.
     static func stems(of word: String) -> [String] {
-        var found: [String] = []
-        for conjunction in ["", "و", "ف"] where word.hasPrefix(conjunction) {
-            let rest = word.dropFirst(conjunction.count)
-            for attached in ["", "ب", "ك", "ل", "ال", "بال", "كال", "لل"] where rest.hasPrefix(attached) {
-                var stem = String(rest.dropFirst(attached.count))
-                // ل before the article drops its alef: للذين = ل + الذين.
-                if attached == "لل" {
-                    stem = "ال" + stem
-                } else if attached.hasSuffix("ال"), stem.hasPrefix("ال") {
-                    continue
-                }
-                if !conjunction.isEmpty || !attached.isEmpty {
-                    found.append(stem)
-                }
-                guard !attached.hasSuffix("ال"), attached != "لل", !stem.hasPrefix("ال") else { continue }
-                for pronoun in ["ه", "ها", "هما", "هم", "هن", "ك", "كما", "كم", "كن", "ي", "نا", "ني"] where stem.hasSuffix(pronoun) {
-                    found.append(String(stem.dropLast(pronoun.count)))
-                }
-            }
-        }
-        var seen: Set<String> = []
-        return found.filter { $0.count >= 3 && seen.insert($0).inserted }.sorted { $0.count > $1.count }
+        dictionaryStems(word: word)
     }
 }

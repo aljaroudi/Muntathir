@@ -24,16 +24,26 @@
       "zh-Hant",
     ],
   },
-  "packages": [
-    {
-      "kind": "remote",
-      "repository": "https://github.com/batoulapps/adhan-swift.git",
-      "version": {
-        "version": "1.5.0",
-      },
-    },
-  ],
   "files": [
+    { "path": "<PROJECT>/../shared/rust/NOTICES.txt", "target-membership": [ "Muntathir/resources", "MuntathirWatch/resources" ] },
+    {
+      "path": "<PROJECT>/../shared/rust/target/generated/muntathir_core.swift",
+      "target-membership": [
+        "Muntathir/compile-sources",
+        "MuntathirWidgets/compile-sources",
+        "MuntathirWatch/compile-sources",
+        "MuntathirWatchWidgets/compile-sources",
+      ],
+    },
+    {
+      "path": "<PROJECT>/../shared/rust/target/apple/MuntathirCore.xcframework",
+      "target-membership": [
+        "Muntathir/frameworks",
+        "MuntathirWidgets/frameworks",
+        "MuntathirWatch/frameworks",
+        "MuntathirWatchWidgets/frameworks",
+      ],
+    },
     { "kind": "folder", "path": "<PROJECT>/../shared/literature", "target-membership": [ "Muntathir" ] },
     { "kind": "folder", "path": "<PROJECT>/../shared/figures/artwork", "target-membership": [ "Muntathir" ] },
     {
@@ -310,25 +320,6 @@
         "frameworks",
         "resources",
       ],
-      "package-product-members": [
-        {
-          "package": "adhan-swift",
-          "product-name": "Adhan",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "adhan-swift",
-          "product-name": "Adhan",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "adhan-swift",
-          "product-name": "Adhan",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "adhan-swift",
-          "product-name": "Adhan",
-          "build-phase": { "build-phase": "frameworks" },
-        },
-      ],
       "build-settings": {
         "APPLICATION_EXTENSION_API_ONLY": "YES",
         "CODE_SIGN_ENTITLEMENTS": "MuntathirWatchWidgets/MuntathirWatchWidgets.entitlements",
@@ -373,25 +364,6 @@
           "bundle-base-path": "plugins-directory",
         },
       ],
-      "package-product-members": [
-        {
-          "package": "adhan-swift",
-          "product-name": "Adhan",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "adhan-swift",
-          "product-name": "Adhan",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "adhan-swift",
-          "product-name": "Adhan",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "adhan-swift",
-          "product-name": "Adhan",
-          "build-phase": { "build-phase": "frameworks" },
-        },
-      ],
       "build-settings": {
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
         "CODE_SIGN_ENTITLEMENTS": "MuntathirWatch/MuntathirWatch.entitlements",
@@ -428,25 +400,6 @@
         "compile-sources",
         "frameworks",
         "resources",
-      ],
-      "package-product-members": [
-        {
-          "package": "adhan-swift",
-          "product-name": "Adhan",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "adhan-swift",
-          "product-name": "Adhan",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "adhan-swift",
-          "product-name": "Adhan",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "adhan-swift",
-          "product-name": "Adhan",
-          "build-phase": { "build-phase": "frameworks" },
-        },
       ],
       "build-settings": {
         "APPLICATION_EXTENSION_API_ONLY": "YES",
@@ -507,25 +460,6 @@
           "kind": "copy",
           "name": "Embed Foundation Extensions",
           "bundle-base-path": "plugins-directory",
-        },
-      ],
-      "package-product-members": [
-        {
-          "package": "adhan-swift",
-          "product-name": "Adhan",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "adhan-swift",
-          "product-name": "Adhan",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "adhan-swift",
-          "product-name": "Adhan",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "adhan-swift",
-          "product-name": "Adhan",
-          "build-phase": { "build-phase": "frameworks" },
         },
       ],
       "build-settings": {

@@ -20,12 +20,10 @@ object ReadingTime {
         english: String = "",
     ): Int {
         val source = if (arabic.isBlank()) english else arabic
-        return stripInlineMarkdown(source)
-            .split(Regex("\\s+"))
-            .count { token -> token.codePoints().anyMatch(Character::isLetter) }
+        return uniffi.muntathir_core.readingWords(stripInlineMarkdown(source))
     }
 
-    fun minutes(words: Int): Int = if (words > 0) maxOf(1, (words + 199) / 200) else 0
+    fun minutes(words: Int): Int = if (words > 0) uniffi.muntathir_core.readingMinutes(words.toUInt()).toInt() else 0
 
     /** One unit: minutes below an hour, otherwise whole hours rounded up. */
     fun duration(words: Int): Duration? {

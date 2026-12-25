@@ -13,6 +13,8 @@ local content and fall back to local search when the service fails.
 
 ## Setup
 
+Run `just core-search` from the repository root before using the Python import scripts. The API and import tools use the [same search key function](../shared/rust/src/text.rs).
+
 Python 3.11+ with `backend/requirements.txt` (`requirements-eval.txt` for
 evaluation). Put credentials in ignored `backend/.env`. Only `submit` and `poll`
 need `GEMINI_API_KEY` and incur cost.

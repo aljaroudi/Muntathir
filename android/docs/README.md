@@ -30,7 +30,7 @@ The phased port (P0–P8) is done; the checklist was retired. For new work:
 - Simple, minimal code; four module types only: `core`, `app`, `wear`, asset packs (plus the test-only `:baselineprofile`).
 
 ### Core (P1)
-- **Adhan:** `core/prayer/adhan` is a direct port of Adhan Swift 1.5.0 (MIT notice kept). adhan2 0.0.7 lacks Maghrib angles, the Tehran preset and failable results needed for Jafari/Tehran and high-latitude failures.
+- **Prayer times.** The [Rust core](../../shared/rust/README.md) implements the three app methods. Gradle generates UniFFI bindings and NDK libraries. The Kotlin Adhan port remains a test reference.
 - **Umm al-Qura:** `shared/ummalqura.json` (exported by `shared/scripts/export-ummalqura.swift`) is the baseline on every platform; `HijrahChronology` only covers dates outside 1349/12–1501/1.
 - **Reader text:** `AndroidView(TextView)` for selectable, highlightable text.
 

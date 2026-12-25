@@ -26,7 +26,7 @@ Don't run `src/main.ts` with the production token: a second poller stops the liv
 
 ## Rules
 
-- **Prayer:** must equal `PrayerCalculator.kt` to the minute (`test/prayer-vectors.csv`). `adhan` is pinned: its main branch changes the solver and polar defaults.
+- **Prayer:** the bot and Mini App use the [shared Rust solver](../shared/rust/README.md) compiled to WebAssembly. Every binding must match `test/prayer-vectors.csv`.
 - **Calendar:** `web/src/calendar.ts` resolves months on the server; clients get month starts. The date changes at midnight, the verse and events at Jafari sunset.
 - **Without a location** the bot uses Riyadh's civil date (labeled) and, like the website and unlike iOS, still applies confirmed sightings.
 - **Content:** readers follow `HadithReader.swift` and `RulingsReader.swift`. Never edit Quran text. Rulings are plain text, always with authority, notice and official link.

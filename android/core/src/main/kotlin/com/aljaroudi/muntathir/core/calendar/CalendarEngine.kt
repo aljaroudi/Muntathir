@@ -63,39 +63,13 @@ class CalendarEngine(
 
     fun baselineLength(month: HijriMonth): Int = UmmAlQura.length(month)
 
-    fun start(month: HijriMonth): LocalDate {
-        corrections[month]?.let { return it.start.toLocalDate()!! }
-        val previous = anchors.lastOrNull { it < month } ?: return startBeforeFirstAnchor(month)
-        var cursor = previous
-        var date = anchorStart(previous)
-        val next = anchors.firstOrNull { it > previous }
-        while (cursor < month) {
-            var length = baselineLength(cursor)
-            if (next != null && cursor < next) {
-                val remaining = next.index - cursor.index - 1
-                val days = distance(date, anchorStart(next))
-                length = minOf(maxOf(length, days - 30 * remaining), days - 29 * remaining)
-            } else {
-                val gap = distance(date, baselineStart(cursor.advanced(1)))
-                if (gap in 29..30) length = gap
-            }
-            date = date.plusDays(length.toLong())
-            cursor = cursor.advanced(1)
-        }
-        return date
-    }
+    private val indices = anchors.map { it.index }
+    private val starts = anchors.map { anchorStart(it).toEpochDay().toInt() }
 
-    /** Walks back from the first later anchor, preferring baseline starts that keep 29–30 day months. */
-    private fun startBeforeFirstAnchor(month: HijriMonth): LocalDate {
-        val next = anchors.firstOrNull { it > month } ?: return baselineStart(month)
-        var cursor = next
-        var end = anchorStart(next)
-        while (cursor > month) {
-            cursor = cursor.advanced(-1)
-            val candidate = baselineStart(cursor)
-            end = if (distance(candidate, end) in 29..30) candidate else end.minusDays(baselineLength(cursor).toLong())
-        }
-        return end
+    fun start(month: HijriMonth): LocalDate {
+        if (anchors.isEmpty()) return baselineStart(month)
+        val day = uniffi.muntathir_core.correctedStart(month.index, indices, starts) ?: return baselineStart(month)
+        return LocalDate.ofEpochDay(day.toLong())
     }
 
     fun resolve(date: LocalDate): ResolvedDay {

@@ -26,6 +26,7 @@ if (providers.gradleProperty("requireUploadSigning").orNull == "true") {
 }
 
 android {
+    sourceSets.getByName("main").jniLibs.srcDir("../../shared/rust/target/jniLibs")
     namespace = "com.aljaroudi.muntathir.watch"
     compileSdk = 37
 
@@ -59,7 +60,7 @@ android {
             signingConfig = signingConfigs.findByName("upload") ?: signingConfigs.getByName("debug")
             isMinifyEnabled = true
             isShrinkResources = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            proguardFiles(rootProject.file("rust.pro"), getDefaultProguardFile("proguard-android-optimize.txt"))
         }
     }
 
@@ -73,6 +74,7 @@ android {
 }
 
 dependencies {
+    implementation("net.java.dev.jna:jna:5.17.0@aar")
     implementation(project(":core"))
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.play.services)

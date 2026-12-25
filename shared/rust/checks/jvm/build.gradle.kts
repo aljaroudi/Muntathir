@@ -3,7 +3,7 @@ plugins {
     application
 }
 repositories { mavenCentral() }
-dependencies { implementation("net.java.dev.jna:jna:5.14.0") }
+dependencies { implementation("net.java.dev.jna:jna:5.17.0") }
 kotlin.sourceSets.main { kotlin.srcDirs("../../target/generated/uniffi", "src") }
 application {
     mainClass.set("CheckKt")

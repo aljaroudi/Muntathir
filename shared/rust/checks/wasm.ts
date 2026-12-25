@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { initSync, baseline_month, baseline_start, qibla, verse_index, heading_error, reading_minutes } from "../target/web/muntathir_core.js"
+import { prayer_times, initSync, baseline_month, baseline_start, qibla, verse_index, heading_error, reading_minutes } from "../target/web/muntathir_core.js"
 import table from "../../ummalqura.json"
 
 initSync({ module: await Bun.file(new URL("../target/web/muntathir_core_bg.wasm", import.meta.url)).arrayBuffer() })
@@ -16,3 +16,12 @@ for (const length of table.lengths) {
   month++
 }
 assert.equal(baseline_month(day), undefined)
+
+const rows = await Bun.file(new URL("../../../telegram/test/prayer-vectors.csv", import.meta.url)).text()
+const schedules = rows.trim().split("\n")
+assert.ok(schedules.length > 1200)
+for (const row of schedules) {
+  const [, lat, lon, method, date, expected] = row.split(",")
+  const actual = prayer_times(Date.parse(date) / 86400000, +lat, +lon, method[0].toLowerCase() + method.slice(1), 10)
+  assert.equal(actual.join(" "), expected, row + " => " + actual.join(" "))
+}

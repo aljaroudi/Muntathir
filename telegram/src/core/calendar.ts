@@ -1,3 +1,4 @@
+import { verse_index } from '../../../shared/generated/core/index.js'
 import { hijri, monthIndex, type Day, type HijriDate, type Months } from './day.ts'
 import { religiousSunset, type Place } from './prayer.ts'
 
@@ -35,7 +36,7 @@ export function religiousDay(place: Place | null, today: Day, now: number): Day 
 
 /** Index into quran-daily-ids.json. Day 30 has its own slot. */
 export function verseIndex(date: HijriDate): number {
-  return (date.month - 1) * 30 + date.date - 1
+  return verse_index(date.month, date.date) ?? -1
 }
 
 export type Timing = 'today' | 'tonight' | 'tomorrow' | { days: number }

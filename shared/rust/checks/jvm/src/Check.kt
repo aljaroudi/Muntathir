@@ -8,4 +8,11 @@ fun main() {
     check(baselineStart(16199) == -14137)
     check(verseIndex(12u, 30u) == 359u)
     check(readingMinutes(201u) == 2u)
+    java.io.File("../../../../telegram/test/prayer-vectors.csv").forEachLine { row ->
+        val fields = row.split(',')
+        val day = java.time.LocalDate.parse(fields[4]).toEpochDay().toInt()
+        val method = fields[3].replaceFirstChar { it.lowercase() }
+        val times = prayerTimes(day, fields[1].toDouble(), fields[2].toDouble(), method, 10)
+        check(times.joinToString(" ") { it.toLong().toString() } == fields[5]) { row }
+    }
 }

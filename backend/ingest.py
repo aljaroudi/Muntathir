@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 import sqlite3
 import time
-import unicodedata
+import subprocess
 import urllib.error
 import urllib.request
 import uuid
@@ -31,9 +31,31 @@ def digest(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
 
+def search_keys(texts):
+    """Normalize bounded batches through the same Rust code as the serving API."""
+    binary = ROOT / "shared/rust/target/release/search_keys"
+    if not binary.is_file():
+        raise RuntimeError("Build the search helper with just core-search before ingesting data")
+    with subprocess.Popen([binary], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                          encoding="utf-8") as worker:
+        try:
+            for offset in range(0, len(texts), 512):
+                batch = texts[offset:offset + 512]
+                worker.stdin.write(json.dumps(batch, ensure_ascii=False) + "\n")
+                worker.stdin.flush()
+                result = json.loads(worker.stdout.readline())
+                if len(result) != len(batch):
+                    raise ValueError("Incomplete search key batch")
+                yield from result
+        finally:
+            worker.stdin.close()
+        if worker.wait():
+            raise RuntimeError("Rust search helper failed")
+
+
 def normalize(text):
-    text = "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.category(c).startswith("M"))
-    return re.sub("[\u0640\u06d6-\u06ed]", "", text).translate(str.maketrans("أإآٱى", "ااااي")).lower()
+    key, = search_keys([text])
+    return key
 
 
 def clean(text):
@@ -214,8 +236,10 @@ def prepare(args):
                 if len(embedding_input.encode()) > 8000:
                     raise ValueError(f"Passage {item['id']} exceeds the conservative token budget; split it before embedding")
                 passages.append({"id": identity(text_id, ordinal), "text_id": text_id, "ordinal": ordinal,
-                                 "start_offset": start, "end_offset": end, "text": value, "search_text": normalize(clean(value)),
+                                 "start_offset": start, "end_offset": end, "text": value, "search_text": clean(value),
                                  "input": embedding_input, "input_hash": digest(PROFILE + ":" + embedding_input)})
+    for passage, key in zip(passages, search_keys([p["search_text"] for p in passages]), strict=True):
+        passage["search_text"] = key
     # UTF-8 byte length is a conservative token estimate, not a tokenizer assertion.
     token_upper_bound = sum(len(p["input"].encode()) for p in passages)
     manifest = {"revision": revision, "profile": PROFILE, "sources": list(sources.values()), "items": items,

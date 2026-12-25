@@ -1,4 +1,3 @@
-import Adhan
 import Foundation
 
 struct SavedLocation: Codable, Hashable, Sendable {
@@ -101,47 +100,20 @@ enum PrayerCalculator {
     static func times(on date: Date, location: SavedLocation, method: PrayerMethod, imsakMinutes: Int = 10) -> [PrayerMoment] {
         // Display metadata must not suppress astronomical calculations for a valid coordinate.
         guard location.hasValidCoordinates else { return [] }
-        let engine = try! CalendarEngine(timeZone: location.timeZone)
-        let components = engine.gregorian.dateComponents([.year, .month, .day], from: date)
-        let coordinates = Coordinates(latitude: location.latitude, longitude: location.longitude)
-        var parameters = CalculationMethod(rawValue: method.rawValue)?.params ?? CalculationMethod.other.params
-        if method == .jafari {
-            // PrayTimes Jafari/Qum convention: https://praytimes.org/docs/methods
-            parameters.fajrAngle = 16
-            parameters.maghribAngle = 4
-            parameters.ishaAngle = 14
-        }
-        parameters.madhab = .shafi
-        parameters.highLatitudeRule = HighLatitudeRule.recommended(for: coordinates)
-        // Use the independent calculated calendar for the preset's Ramadan interval.
-        if method == .ummAlQura, engine.baseline.component(.month, from: date) == 9 {
-            parameters.ishaInterval += 30
-        }
-        guard let times = PrayerTimes(coordinates: coordinates, date: components, calculationParameters: parameters) else { return [] }
-        // A neutral preset avoids method-specific Maghrib offsets when obtaining sunset.
-        var solarParameters = CalculationMethod.other.params
-        solarParameters.fajrAngle = parameters.fajrAngle
-        solarParameters.ishaAngle = 18
-        solarParameters.highLatitudeRule = parameters.highLatitudeRule
-        guard let solar = PrayerTimes(coordinates: coordinates, date: components, calculationParameters: solarParameters) else { return [] }
-        if method == .tehran || method == .jafari {
-            var sunsetParameters = parameters; sunsetParameters.maghribAngle = nil
-            guard let sunset = PrayerTimes(coordinates: coordinates, date: components, calculationParameters: sunsetParameters),
-                  times.maghrib > sunset.maghrib else { return [] }
-        }
-        var result: [PrayerMoment] = [.init(name: .imsak, date: times.fajr.addingTimeInterval(-Double(min(120, max(0, imsakMinutes))) * 60)), .init(name: .fajr, date: times.fajr), .init(name: .sunrise, date: times.sunrise),
-                                      .init(name: .dhuhr, date: times.dhuhr), .init(name: .asr, date: times.asr),
-                                      .init(name: .sunset, date: solar.maghrib), .init(name: .maghrib, date: times.maghrib), .init(name: .isha, date: times.isha)]
-        let tomorrow = engine.addingDays(1, to: date)
-        let nextComponents = engine.gregorian.dateComponents([.year, .month, .day], from: tomorrow)
-        if let next = PrayerTimes(coordinates: coordinates, date: nextComponents, calculationParameters: parameters) {
-            let midpoint = solar.maghrib.addingTimeInterval(next.fajr.timeIntervalSince(solar.maghrib) / 2)
-            result.append(.init(name: .midnight, date: Date(timeIntervalSince1970: (midpoint.timeIntervalSince1970 / 60).rounded() * 60)))
-        }
-        return result
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = location.timeZone
+        let components = calendar.dateComponents([.year, .month, .day], from: date)
+        calendar.timeZone = .gmt
+        guard let civil = calendar.date(from: components) else { return [] }
+        let times = prayerTimes(day: Int32(civil.timeIntervalSince1970 / 86400), latitude: location.latitude, longitude: location.longitude, method: method.rawValue, imsakMinutes: Int32(clamping: imsakMinutes))
+        return zip(PrayerName.allCases, times).map { PrayerMoment(name: $0, date: Date(timeIntervalSince1970: $1)) }
     }
 
     static func qibla(_ location: SavedLocation) -> Double {
-        Qibla(coordinates: Coordinates(latitude: location.latitude, longitude: location.longitude)).direction
+        coreBearing(location.latitude, location.longitude) ?? .nan
     }
+}
+
+private func coreBearing(_ latitude: Double, _ longitude: Double) -> Double? {
+    qibla(latitude: latitude, longitude: longitude)
 }

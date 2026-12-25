@@ -45,10 +45,6 @@ data class QiblaAlignment private constructor(
         fun of(
             bearing: Double,
             heading: Double,
-        ): QiblaAlignment? {
-            fun valid(value: Double) = value.isFinite() && value >= 0 && value < 360
-            if (!valid(bearing) || !valid(heading)) return null
-            return QiblaAlignment((bearing - heading + 540) % 360 - 180)
-        }
+        ): QiblaAlignment? = uniffi.muntathir_core.headingError(bearing, heading)?.let { QiblaAlignment(it) }
     }
 }
