@@ -225,3 +225,12 @@ changelog:
 # Open the local poem and footnote editor
 literature-editor:
     cd tools/literature-editor && bun install --frozen-lockfile && bun start
+
+# Test the Rust domain library and generated Swift, Kotlin and WASM bindings on macOS.
+core-check:
+    JAVA_HOME="${JAVA_HOME:-/Applications/Android Studio.app/Contents/jbr/Contents/Home}" bash shared/rust/check.sh
+
+# Build mobile artifacts after checking the host bindings.
+core-package: core-check
+    bash shared/rust/apple.sh
+    bash shared/rust/android.sh

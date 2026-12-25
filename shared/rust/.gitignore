@@ -1,0 +1,4 @@
+/target
+/checks/jvm/.gradle/
+/checks/jvm/.kotlin/
+/checks/jvm/build/
