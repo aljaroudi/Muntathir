@@ -1,3 +1,4 @@
+import { toolPaths } from '@/lib/routes'
 import { site, paths } from '@/site'
 import { calendarYears, calendarPath } from '@/calendar-view'
 
@@ -15,6 +16,7 @@ export function GET() {
   }
   const pages =
     localized(paths.ar, paths.en) +
+    [...toolPaths, 'app'].map(path => localized('/' + path + '/', '/en/' + path + '/')).join('') +
     calendarYears
       .map(year => localized(calendarPath('ar', year), calendarPath('en', year)))
       .join('') +

@@ -1,0 +1,172 @@
+---
+import type { Locale } from '@/site'
+import { calendarCopy, calendarYears, monthName } from '@/calendar-view'
+import { firstMonth, endMonth, start, iso } from '@/lib/dates'
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+const ar = locale === 'ar'
+const number = new Intl.NumberFormat(locale, { useGrouping: false })
+---
+
+<p>
+  {ar
+    ? 'غيّر أحد التاريخين لعرض ما يقابله في التقويم الآخر.'
+    : 'Change either date to see its equivalent in the other calendar.'}
+</p>
+<div data-converter lang={locale}>
+  <fieldset disabled>
+    <label for="gregorian">{ar ? 'التاريخ الميلادي' : 'Gregorian date'}</label>
+    <input type="date" id="gregorian" min={iso(start(firstMonth))} max={iso(start(endMonth) - 1)} />
+  </fieldset>
+  <span aria-hidden="true">⇅</span>
+  <fieldset disabled>
+    <legend>{ar ? 'التاريخ الهجري' : 'Hijri date'}</legend>
+    <div class="parts">
+      <select aria-label={ar ? 'اليوم' : 'Day'} id="h-day">
+        {Array.from({ length: 30 }, (_, i) => (
+          <option value={i + 1}>{number.format(i + 1)}</option>
+        ))}
+      </select>
+      <select aria-label={ar ? 'الشهر' : 'Month'} id="h-month">
+        {Array.from({ length: 12 }, (_, i) => (
+          <option value={i}>{monthName(start(firstMonth + i), locale)}</option>
+        ))}
+      </select>
+      <select aria-label={calendarCopy[locale].year} id="h-year">
+        {calendarYears.map((year) => (
+          <option value={year}>
+            {number.format(year)} {calendarCopy[locale].ah}
+          </option>
+        ))}
+      </select>
+    </div>
+  </fieldset>
+  <output aria-live="polite"></output>
+  <button type="button" disabled>
+    {calendarCopy[locale].today}
+  </button>
+</div>
+<p class="source">
+  {ar
+    ? 'نعتمد تقويم أم القرى مع تصحيحات الرؤية بالعين المجرّدة في الشرق الأوسط. قد يختلف التاريخ حسب الرؤية المحلية.'
+    : 'Dates follow Umm al-Qura with naked-eye sighting corrections for the Middle East. Local moon sightings may differ.'}
+</p>
+<noscript>
+  {ar ? 'فعّل JavaScript لتحويل التاريخ.' : 'Enable JavaScript to convert dates.'}
+</noscript>
+<style>
+  [data-converter] {
+    max-width: 40rem;
+    margin-block: 1.5rem;
+    padding: clamp(0.75rem, 3vw, 2rem);
+    border: 1px solid #18374825;
+    border-radius: 1.5rem;
+    background: #ffffff9c;
+  }
+  fieldset {
+    min-width: 0;
+  }
+  legend,
+  label {
+    display: block;
+    color: #14675e;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .parts {
+    display: grid;
+    grid-template-columns: minmax(3.1rem, 0.7fr) minmax(0, 2fr) minmax(5rem, 1fr);
+    gap: 0.4rem;
+  }
+  select,
+  input {
+    font: inherit;
+    color: inherit;
+    width: 100%;
+    min-width: 0;
+    min-height: 3.2rem;
+    padding-inline: clamp(0.25rem, 1vw, 0.75rem);
+    border-radius: 0.65rem;
+    background: white;
+    border: 1px solid #18374842;
+  }
+  span {
+    display: block;
+    font-size: 1.5rem;
+    color: #14675e;
+    text-align: center;
+    margin-block: 0.25rem;
+  }
+  output {
+    display: block;
+    margin-block: 1.5rem 0.75rem;
+    font-weight: 600;
+    line-height: 1.9;
+  }
+  button {
+    color: #fff;
+    background: #11625a;
+    border-radius: 2rem;
+    padding: 0.7rem 1.5rem;
+    cursor: pointer;
+  }
+  .source {
+    max-width: 62ch;
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+</style>
+<script>
+  import { dayMs, iso, isEstimate, start, toGregorian, toHijri } from '@/lib/dates'
+  import { calendarCopy } from '@/calendar-view'
+  import { preferredDay } from '@/lib/preferredDay'
+  for (const root of document.querySelectorAll<HTMLElement>('[data-converter]')) {
+    const ar = root.lang === 'ar'
+    const t = calendarCopy[ar ? 'ar' : 'en']
+    const gregorian = root.querySelector<HTMLInputElement>('#gregorian')!
+    const year = root.querySelector<HTMLSelectElement>('#h-year')!
+    const month = root.querySelector<HTMLSelectElement>('#h-month')!
+    const day = root.querySelector<HTMLSelectElement>('#h-day')!
+    const output = root.querySelector('output')!
+    const dates = new Intl.DateTimeFormat(root.lang, {
+      dateStyle: 'full',
+      calendar: 'gregory',
+      timeZone: 'UTC',
+    })
+    function show(epoch: number) {
+      const date = toHijri(epoch)
+      if (!date) {
+        output.value = ar
+          ? 'اختر تاريخًا بين عامي ١٣٥٠ و١٥٠٠ هـ.'
+          : 'Choose a date within 1350–1500 AH.'
+        return
+      }
+      gregorian.value = iso(epoch)
+      year.value = String(Math.floor(date.month / 12))
+      month.value = String(date.month % 12)
+      day.options[29]!.disabled = start(date.month + 1) - start(date.month) === 29
+      day.value = String(date.day)
+      const hijri = [day, month, year].map((el) => el.selectedOptions[0]!.text).join(' ')
+      output.value =
+        dates.format(epoch * dayMs) +
+        ' · ' +
+        hijri +
+        (isEstimate(date.month, preferredDay()) ? ' · ' + t.expected : '')
+    }
+    gregorian.addEventListener('change', () => show(gregorian.valueAsNumber / dayMs))
+    for (const select of [day, month, year])
+      select.addEventListener('change', () => {
+        const index = Number(year.value) * 12 + Number(month.value)
+        // A 30th selected before switching to a shorter month becomes its last day.
+        show(toGregorian(index, Math.min(Number(day.value), start(index + 1) - start(index)))!)
+      })
+    const today = () => show(preferredDay())
+    root.querySelector('button')!.addEventListener('click', today)
+    today()
+    root
+      .querySelectorAll<HTMLFieldSetElement | HTMLButtonElement>('fieldset, button')
+      .forEach((el) => (el.disabled = false))
+  }
+</script>

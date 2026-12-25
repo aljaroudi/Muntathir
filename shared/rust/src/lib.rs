@@ -44,8 +44,8 @@ pub fn baseline_month(epoch_day: i32) -> Option<i32> {
 }
 
 /// Initial great-circle bearing clockwise from true north, matching the Adhan Kaaba coordinates.
-#[cfg(not(target_arch = "wasm32"))]
-#[uniffi::export]
+#[cfg_attr(target_arch = "wasm32", wasm_bindgen::prelude::wasm_bindgen)]
+#[cfg_attr(not(target_arch = "wasm32"), uniffi::export)]
 pub fn qibla(latitude: f64, longitude: f64) -> Option<f64> {
     if !(-90.0..=90.0).contains(&latitude) || !(-180.0..=180.0).contains(&longitude) {
         return None;

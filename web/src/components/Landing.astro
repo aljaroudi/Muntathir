@@ -11,7 +11,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = translations[locale];
-const canonical = new URL(paths[locale], site).href;
+const canonical = new URL(paths[locale]+"app/", site).href;
 const social = new URL(`/social/${locale}.png`, site).href;
 const schema = {
   "@context": "https://schema.org",
@@ -40,9 +40,9 @@ const schema = {
     {isPreview && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="ar" href={site.href} />
-    <link rel="alternate" hreflang="en" href={new URL("/en/", site).href} />
-    <link rel="alternate" hreflang="x-default" href={site.href} />
+    <link rel="alternate" hreflang="ar" href={new URL("/app/",site).href} />
+    <link rel="alternate" hreflang="en" href={new URL("/en/app/", site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL("/app/",site).href} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Muntathir · منتظِر" />
     <meta property="og:title" content={t.title} />
@@ -75,9 +75,9 @@ const schema = {
       </a>
       <nav aria-label={t.nav.language} class="flex items-center gap-3 text-sm">
         <a href={locale === "ar" ? "/calendar/" : "/en/calendar/"} class="rounded px-1 py-2">{locale === "ar" ? "التقويم" : "Calendar"}</a>
-        <a href="/" lang="ar" hreflang="ar" class="rounded px-1 py-2 aria-[current=page]:underline underline-offset-8" aria-current={locale === "ar" ? "page" : undefined}>العربية</a>
+        <a href="/app/" lang="ar" hreflang="ar" class="rounded px-1 py-2 aria-[current=page]:underline underline-offset-8" aria-current={locale === "ar" ? "page" : undefined}>العربية</a>
         <span aria-hidden="true" class="text-emerald/35">/</span>
-        <a href="/en/" lang="en" hreflang="en" class="rounded px-1 py-2 aria-[current=page]:underline underline-offset-8" aria-current={locale === "en" ? "page" : undefined}>English</a>
+        <a href="/en/app/" lang="en" hreflang="en" class="rounded px-1 py-2 aria-[current=page]:underline underline-offset-8" aria-current={locale === "en" ? "page" : undefined}>English</a>
       </nav>
     </header>
     <main id="main" class="mx-auto max-w-5xl px-5 sm:px-8">
@@ -86,6 +86,7 @@ const schema = {
           <Star class="mb-6 size-8 text-gold" />
           <h1 id="hero-title" class="text-4xl leading-relaxed font-medium tracking-tight sm:text-5xl">{t.hero.first}<br /><span class="text-moss">{t.hero.second}</span></h1>
           <p class="my-5 max-w-md text-base leading-loose text-muted">{t.hero.text}</p>
+          <p class="mb-6 text-sm leading-loose">{locale === "ar" ? "استخدم المواقيت والتقويم على الويب، وحمّل التطبيق للتنبيهات والودجات وقراءة القرآن." : "Use the web for times and dates. Get the app for prayer alerts, widgets and Quran reading."}</p>
           <Download label={t.hero.cta} />
         </div>
         <PhonePreview locale={locale} />

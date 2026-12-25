@@ -1,0 +1,663 @@
+---
+import { paths, type Locale } from '@/site'
+import { cities } from '@/lib/cities'
+
+interface Props {
+  locale: Locale
+  mode: 'today' | 'prayer' | 'qibla'
+  city?: string
+}
+const { locale, mode, city } = Astro.props
+const ar = locale === 'ar'
+const today = mode === 'today'
+const compass = mode === 'qibla'
+const choose = ar ? 'اختر مدينة' : 'Choose a city'
+const gps = ar ? 'استخدم موقعي' : 'Use my location'
+const names = {
+  imsak: ar ? 'الإمساك' : 'Imsak',
+  fajr: ar ? 'الفجر' : 'Fajr',
+  sunrise: ar ? 'الشروق' : 'Sunrise',
+  dhuhr: ar ? 'الظهر' : 'Dhuhr',
+  asr: ar ? 'العصر' : 'Asr',
+  sunset: ar ? 'الغروب' : 'Sunset',
+  maghrib: ar ? 'المغرب' : 'Maghrib',
+  isha: ar ? 'العشاء' : 'Isha',
+  midnight: ar ? 'منتصف الليل' : 'Midnight',
+}
+const slots = Object.entries(names).filter(
+  ([key]) => !today || !['imsak', 'sunset', 'midnight'].includes(key),
+)
+---
+
+<section
+  class="prayers"
+  data-mode={mode}
+  data-city={city}
+  data-locale={locale}
+  data-path={paths[locale] + 'prayer-times/'}
+>
+  <noscript>
+    {ar
+      ? 'فعّل جافاسكربت لإجراء الحسابات على جهازك.'
+      : 'Enable JavaScript to calculate results on your device.'}
+  </noscript>
+  <div data-welcome hidden>
+    {today && <h2>{ar ? 'مواقيت الصلاة اليوم' : 'Today’s prayer times'}</h2>}
+    <p>
+      {compass
+        ? ar
+          ? 'حدّد موقعك لمعرفة اتجاه القبلة.'
+          : 'Choose your location to find the direction of the Kaaba.'
+        : ar
+          ? 'حدّد موقعك لمعرفة الوقت المتبقي للصلاة القادمة.'
+          : 'Choose your location to see the countdown to your next prayer.'}
+    </p>
+  </div>
+  <div class="controls" data-controls hidden>
+    <button type="button" data-open aria-haspopup="dialog">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        aria-hidden="true"
+      >
+        <path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z" />
+        <circle cx="12" cy="9" r="2.7" />
+      </svg>
+      <span data-place>{choose}</span>
+      <svg
+        width="12"
+        height="8"
+        viewBox="0 0 12 8"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        aria-hidden="true"
+      >
+        <path d="m1 1 5 5 5-5" />
+      </svg>
+    </button>
+    <button type="button" data-gps>
+      <svg
+        width="17"
+        height="17"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        aria-hidden="true"
+      >
+        <path d="m2 9 15-6-6 15-2-7Z" />
+      </svg>
+      {gps}
+    </button>
+    {!compass && (
+      <select hidden data-method aria-label={ar ? 'طريقة الحساب' : 'Calculation method'}>
+        <option value="tehran">{ar ? 'الجعفري، طهران' : 'Jafari, Tehran'}</option>
+        <option value="jafari">{ar ? 'الجعفري، قم' : 'Jafari, Qum'}</option>
+        <option value="ummAlQura">{ar ? 'أم القرى' : 'Umm al-Qura'}</option>
+      </select>
+    )}
+  </div>
+  <p data-error role="status"></p>
+  <dialog aria-labelledby="city-title">
+    <form method="dialog">
+      <h3 id="city-title">{choose}</h3>
+      <button type="submit" aria-label={ar ? 'إغلاق' : 'Close'}>
+        ×
+      </button>
+    </form>
+    <button type="button" data-gps>
+      {gps}
+    </button>
+    <input
+      type="search"
+      autocomplete="off"
+      aria-label={ar ? 'ابحث عن مدينة' : 'Search cities'}
+      placeholder={ar ? 'ابحث بالعربية أو الإنجليزية' : 'Search in English or Arabic'}
+    />
+    <ul>
+      {cities
+        .slice()
+        .sort((a, b) => a[locale].localeCompare(b[locale], locale))
+        .map((c) => (
+          <li>
+            <button type="button" data-slug={c.slug}>
+              {c[locale]}
+              <small>{ar ? c.en : c.ar}</small>
+            </button>
+          </li>
+        ))}
+    </ul>
+    <p data-empty hidden>
+      {ar ? 'لم نجد المدينة. جرّب استخدام موقعك.' : 'No city found. Try using your location.'}
+    </p>
+  </dialog>
+  <div data-result hidden>
+    {compass ? (
+      <>
+        <div class="dial" aria-hidden="true" dir="ltr">
+          <svg viewBox="0 0 300 300">
+            <circle
+              cx="150"
+              cy="150"
+              r="123"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="9"
+              stroke-dasharray="1.1 9.63"
+              opacity=".45"
+            />
+            <circle cx="150" cy="150" r="105" fill="none" stroke="currentColor" opacity=".25" />
+            <g text-anchor="middle" fill="currentColor" font-size="13" font-weight="600">
+              <text x="150" y="15">
+                {ar ? 'ش' : 'N'}
+              </text>
+              <text x="150" y="295">
+                {ar ? 'ج' : 'S'}
+              </text>
+              <text x="290" y="155">
+                {ar ? 'ق' : 'E'}
+              </text>
+              <text x="10" y="155">
+                {ar ? 'غ' : 'W'}
+              </text>
+            </g>
+            <g data-pointer>
+              <path d="M150 26 135 94 150 83 165 94Z" fill="#af7432" />
+              <path d="M150 26 150 83 165 94Z" fill="#774724" />
+              <path d="M150 245 140 208 160 208Z" fill="currentColor" opacity=".5" />
+            </g>
+          </svg>
+          <span data-angle></span>
+        </div>
+        <p data-bearing></p>
+        <p data-approx>
+          {ar
+            ? 'الاتجاه تقريبي من مركز المدينة. استخدم موقعك الفعلي عند الاقتراب من الكعبة.'
+            : 'The bearing uses the city centre. Near the Kaaba, use your exact location instead.'}
+        </p>
+        <p>
+          {ar
+            ? 'ضع أعلى الرسم باتجاه الشمال الحقيقي. يشير السهم إلى القبلة ولا يدور مع الهاتف.'
+            : 'Align the top of the dial with true north. The arrow points toward the Kaaba and does not track device rotation.'}
+        </p>
+      </>
+    ) : (
+      <>
+        <div data-next hidden>
+          <p data-label></p>
+          <div data-countdown dir="ltr" role="timer"></div>
+        </div>
+        {!today && (
+          <div class="controls">
+            <input
+              data-date
+              type="date"
+              aria-label={ar ? 'تاريخ الصلاة' : 'Prayer date'}
+              min="1900-01-01"
+              max="2100-12-31"
+            />
+            <button type="button" data-reset>
+              {ar ? 'اليوم' : 'Today'}
+            </button>
+          </div>
+        )}
+        <p data-unavailable hidden>
+          {ar
+            ? 'لا تتوفر المواقيت لهذا الموقع والتاريخ بهذه الطريقة.'
+            : 'Times are unavailable for this location, date and calculation method.'}
+        </p>
+        <dl>
+          {slots.map(([key, name]) => (
+            <div data-slot={key}>
+              <dt>{name}</dt>
+              <dd dir="ltr"></dd>
+            </div>
+          ))}
+        </dl>
+        {!today && <p data-zone dir="ltr"></p>}
+      </>
+    )}
+  </div>
+</section>
+<script>
+  import { cities } from '@/lib/cities'
+  import {
+    loadPreferences,
+    savePreferences,
+    localDate,
+    schedule,
+    nextPrayer,
+    qibla,
+    type Method,
+    type Moment,
+    type Preferences,
+  } from '@/lib/prayer'
+  import { search_key } from '@shared/generated/core/index.js'
+  import type { Locale } from '@/site'
+
+  const root = document.querySelector<HTMLElement>('.prayers')!
+  const { mode, city, path } = root.dataset
+  const locale = root.dataset.locale as Locale
+  const ar = locale === 'ar'
+  const get = <T extends Element = HTMLElement>(selector: string) =>
+    root.querySelector<T>(selector)!
+  const dialog = get<HTMLDialogElement>('dialog')
+  const search = get<HTMLInputElement>('input[type=search]')
+  const method = get<HTMLSelectElement>('[data-method]')
+  const date = root.querySelector<HTMLInputElement>('[data-date]')
+  let prefs = loadPreferences()
+  if (city) {
+    prefs.city = city
+    delete prefs.gps
+    savePreferences(prefs)
+  }
+  let selectedDate = ''
+  let next: Moment | null = null
+  let lastMinute = -1
+  const two = new Intl.NumberFormat(locale, { minimumIntegerDigits: 2, useGrouping: false })
+  const degrees = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 })
+
+  function update() {
+    const selected = cities.find((c) => c.slug === prefs.city)
+    const place = prefs.gps ?? selected
+    const now = Date.now()
+    lastMinute = Math.floor(now / 60000)
+    const timeZone = place?.zone ?? Intl.DateTimeFormat().resolvedOptions().timeZone
+    if (mode === 'today') {
+      const formatter = new Intl.DateTimeFormat('en-GB', {
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone,
+        hourCycle: 'h23',
+      })
+      function hour(at: number) {
+        const [h, m] = formatter.format(at).split(':').map(Number)
+        return h! + m! / 60
+      }
+      const times = place ? schedule(place, localDate(timeZone, now), prefs.method) : []
+      const rise = times.find((t) => t.name === 'sunrise')
+      const set = times.find((t) => t.name === 'sunset')
+      window.dispatchEvent(
+        new CustomEvent('skytime', {
+          detail: {
+            hour: hour(now),
+            timezone: timeZone,
+            sunrise: rise && hour(rise.at),
+            sunset: set && hour(set.at),
+          },
+        }),
+      )
+    }
+    get('[data-controls]').hidden = false
+    get('[data-welcome]').hidden = !!place
+    get('[data-result]').hidden = !place
+    get('[data-controls] [data-gps]').hidden = !!place
+    if (!place) return
+    get('[data-place]').textContent = prefs.gps ? (ar ? 'موقعي' : 'My location') : selected![locale]
+    if (mode === 'qibla') {
+      get('[data-approx]').hidden = !!prefs.gps
+      const value = qibla(place)
+      get('.dial').hidden = value == null
+      if (value == null) {
+        get('[data-bearing]').textContent = ar
+          ? 'لا يتوفر اتجاه لهذا الموقع.'
+          : 'No bearing available here.'
+        return
+      }
+      get('[data-pointer]').setAttribute('transform', 'rotate(' + value + ' 150 150)')
+      const angle = degrees.format(value) + '°'
+      get('[data-angle]').textContent = angle
+      get('[data-bearing]').textContent = ar
+        ? angle + ' مع عقارب الساعة من الشمال الحقيقي'
+        : angle + ' clockwise from true north'
+      return
+    }
+    method.hidden = false
+    method.value = prefs.method
+    const today = localDate(timeZone, now)
+    const day = selectedDate || today
+    if (date && date.value !== day) date.value = day
+    if (date) get('[data-zone]').textContent = timeZone
+    const times = schedule(place, day, prefs.method)
+    const clock = new Intl.DateTimeFormat(locale, {
+      timeZone,
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    })
+    get('[data-unavailable]').hidden = times.length > 0
+    get('dl').hidden = !times.length
+    next = today === day && times.length ? nextPrayer(place, prefs.method, now) : null
+    get('[data-next]').hidden = !next
+    for (const row of root.querySelectorAll<HTMLElement>('[data-slot]')) {
+      const moment = times.find((t) => t.name === row.dataset.slot)
+      row.hidden = !moment
+      row.toggleAttribute(
+        'data-active',
+        !!moment && moment.at === next?.at && moment.name === next?.name,
+      )
+      if (moment) row.querySelector('dd')!.textContent = clock.format(moment.at)
+      if (next && next.name === row.dataset.slot) {
+        const name = row.querySelector('dt')!.textContent!
+        const tomorrow = localDate(timeZone, next.at) !== today
+        get('[data-label]').textContent = ar
+          ? 'باقٍ على ' + name + (tomorrow ? ' غدًا' : '')
+          : (tomorrow ? 'Tomorrow’s ' : '') + name + ' in'
+      }
+    }
+    countdown(now)
+  }
+  function countdown(now: number) {
+    if (!next) return
+    const s = Math.max(0, Math.ceil((next.at - now) / 1000))
+    get('[data-countdown]').textContent = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60]
+      .map((n) => two.format(n))
+      .join(':')
+  }
+  let pending = 0
+  function select(location: Pick<Preferences, 'city' | 'gps'>) {
+    get('[data-error]').textContent = ''
+    pending++
+    prefs.city = location.city
+    prefs.gps = location.gps
+    savePreferences(prefs)
+    selectedDate = ''
+    if (city && city !== location.city) {
+      window.location.assign(path! + (location.city ? location.city + '/' : ''))
+    } else update()
+  }
+  const rows = Array.from(dialog.querySelectorAll('li')).map((row) => {
+    const button = row.querySelector('button')!
+    button.onclick = () => {
+      dialog.close()
+      select({ city: button.dataset.slug! })
+    }
+    return { row, key: search_key(button.textContent!).toLowerCase() }
+  })
+  function filter() {
+    const value = search_key(search.value.trim()).toLowerCase()
+    for (const { row, key } of rows) row.hidden = !key.includes(value)
+    get('[data-empty]').hidden = rows.some(({ row }) => !row.hidden)
+  }
+  search.oninput = filter
+  get('[data-open]').onclick = () => {
+    search.value = ''
+    filter()
+    dialog.showModal()
+    search.focus()
+  }
+  for (const button of root.querySelectorAll<HTMLButtonElement>('[data-gps]')) {
+    button.onclick = () => {
+      dialog.close()
+      const id = ++pending
+      const error = get('[data-error]')
+      const fail = () => {
+        if (id !== pending) return
+        error.textContent = ar
+          ? 'تعذر تحديد موقعك. اختر مدينة.'
+          : 'Location unavailable. Choose a city instead.'
+      }
+      if (!navigator.geolocation) return fail()
+      error.textContent = ar ? 'جارٍ تحديد موقعك…' : 'Finding your location…'
+      navigator.geolocation.getCurrentPosition(
+        ({ coords: { latitude, longitude } }) => {
+          if (id !== pending) return
+          const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
+          select({ city: '', gps: { latitude, longitude, zone } })
+        },
+        fail,
+        { timeout: 12000 },
+      )
+    }
+  }
+  if (method)
+    method.onchange = () => {
+      prefs.method = method.value as Method
+      savePreferences(prefs)
+      update()
+    }
+  if (date) {
+    date.onchange = () => {
+      selectedDate = date.validity.valid ? date.value : ''
+      update()
+    }
+    get('[data-reset]').onclick = () => {
+      selectedDate = ''
+      update()
+    }
+  }
+  // A city may have changed while this page was in the back-forward cache.
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return
+    prefs = loadPreferences()
+    if (city) select({ city })
+    else update()
+  })
+  setTimeout(update)
+  if (mode !== 'qibla')
+    setInterval(() => {
+      if (document.hidden) return
+      const now = Date.now()
+      if (Math.floor(now / 60000) !== lastMinute || (next && now >= next.at)) update()
+      else countdown(now)
+    }, 1000)
+</script>
+<style>
+  .prayers {
+    --line: color-mix(in srgb, currentColor 23%, transparent);
+    text-align: center;
+    margin: 2rem auto;
+    max-width: 58rem;
+  }
+  .prayers [hidden] {
+    display: none;
+  }
+  .prayers[data-mode='today'] {
+    color: white;
+    --line: #fff5;
+    margin: 1.3rem auto 0;
+  }
+  [data-welcome] h2 {
+    font-weight: 500;
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+  }
+  p {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    margin: 0.6rem auto;
+    max-width: 32rem;
+  }
+  p:empty {
+    display: none;
+  }
+  .controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1rem 0;
+  }
+  button,
+  select,
+  input {
+    cursor: pointer;
+    font: inherit;
+    border: 1px solid var(--line);
+    font-size: 0.91rem;
+    padding: 0.55rem 1rem;
+    border-radius: 2rem;
+    min-height: 44px;
+  }
+  button {
+    display: inline-flex;
+    gap: 0.55rem;
+    align-items: center;
+    justify-content: center;
+  }
+  [data-mode='today'] .controls > * {
+    background: #07192c45;
+  }
+  button:hover,
+  select:hover {
+    border-color: currentColor;
+  }
+  .prayers [data-welcome]:not([hidden]) + .controls [data-open] {
+    background: var(--color-emerald);
+    color: white;
+    border: none;
+  }
+  .prayers[data-mode='today'] [data-welcome]:not([hidden]) + .controls [data-open] {
+    color: var(--color-emerald);
+    background: var(--color-ivory);
+    text-shadow: none;
+  }
+  [data-countdown] {
+    font:
+      300 clamp(3rem, 9vw, 5.6rem)/1.15 system-ui,
+      sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+    margin: 0 auto 1rem;
+  }
+  [data-label] {
+    font-weight: 500;
+    font-size: 1.15rem;
+    margin: 0.25rem auto 0;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    border-block: 1px solid var(--line);
+    margin: 1.5rem auto 0.65rem;
+  }
+  [data-mode='today'] dl {
+    grid-template-columns: repeat(6, 1fr);
+    max-width: 44rem;
+  }
+  [data-slot] {
+    padding: 0.8rem 0.1rem;
+  }
+  dt {
+    font-size: 0.83rem;
+    margin-bottom: 0.25rem;
+  }
+  dd {
+    font-size: 1.15rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  [data-active] {
+    background: #24443110;
+    box-shadow: inset 0 -3px currentColor;
+  }
+  [data-mode='today'] [data-active] {
+    background: #fff2;
+  }
+  option {
+    color: var(--color-emerald);
+    background: white;
+  }
+  dialog {
+    margin: auto;
+    text-align: start;
+    border-radius: 1.5rem;
+    width: min(26rem, 92vw);
+    padding: 1.3rem;
+    background: var(--color-ivory);
+    color: var(--color-emerald);
+    text-shadow: none;
+    --line: #203f3533;
+  }
+  dialog::backdrop {
+    background: #031d26a8;
+  }
+  form,
+  li button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  h3 {
+    font-size: 1.4rem;
+    font-weight: 500;
+  }
+  form button {
+    border: 0;
+    font-size: 1.65rem;
+    padding: 0;
+    width: 44px;
+  }
+  dialog input,
+  dialog [data-gps] {
+    width: 100%;
+    margin-top: 0.8rem;
+  }
+  dialog input {
+    cursor: text;
+    background: white;
+  }
+  dialog ul {
+    max-height: 43dvh;
+    overflow: auto;
+    margin-top: 0.6rem;
+    overscroll-behavior: contain;
+  }
+  li button {
+    border: none;
+    border-radius: 0.6rem;
+    width: 100%;
+    padding-inline: 0.65rem;
+    outline-offset: -3px;
+  }
+  li button:hover {
+    background: #203f350b;
+  }
+  small {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+  }
+  .dial {
+    position: relative;
+    max-width: min(74vw, 20rem);
+    margin: 1.8rem auto;
+  }
+  .dial span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font:
+      400 2.2rem Georgia,
+      serif;
+  }
+  [data-bearing] {
+    font-weight: 600;
+  }
+  @media (max-width: 50rem) {
+    [data-mode='prayer'] dl {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (max-width: 32rem) {
+    [data-mode='today'] dl {
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 1rem;
+    }
+    [data-slot] {
+      padding-block: 0.4rem;
+    }
+    button,
+    select {
+      font-size: 0.84rem;
+      padding-inline: 0.72rem;
+    }
+    .controls {
+      gap: 0.45rem;
+    }
+  }
+</style>
