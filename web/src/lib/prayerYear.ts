@@ -122,15 +122,22 @@ export function setupPrayerYear(locale: Locale) {
   const labels = dialog.querySelectorAll('dt')
   const values = dialog.querySelectorAll('dd')
   labels.forEach((el, i) => el.style.setProperty('--curve', colors[i]!))
-  function show(place: Place, base: Year, day: number, lunar: boolean) {
+  // Keep one year per calendar for the current location, including while scrubbing across January.
+  const years = new Map<boolean, Year>()
+  function yearFor(place: Place, day: number, lunar: boolean) {
+    const cached = years.get(lunar)
+    if (cached && day >= cached.first && day < cached.first + cached.days.length) return cached
+    const year = prayerYear(place, day, lunar)
+    years.set(lunar, year)
+    return year
+  }
+
+  function show(place: Place, day: number, lunar: boolean) {
     const clock = new Intl.DateTimeFormat(lang, { timeZone: place.zone, timeStyle: 'short' })
-    const year =
-      !lunar && new Date(day * dayMs).getUTCFullYear() === base.year
-        ? base
-        : prayerYear(place, day, lunar)
+    const year = yearFor(place, day, lunar)
     buttons.forEach((button, i) => {
       button.setAttribute('aria-pressed', String(Boolean(i) === lunar))
-      button.onclick = () => show(place, base, slider.valueAsNumber, Boolean(i))
+      button.onclick = () => show(place, slider.valueAsNumber, Boolean(i))
     })
     draw(plot, year, false)
     dialog.querySelectorAll('.months span').forEach((el, i) => {
@@ -166,7 +173,8 @@ export function setupPrayerYear(locale: Locale) {
     select()
   }
 
-  let previous = ''
+  let placeKey = ''
+  let previousDate = ''
   let render: (() => void) | undefined
   let visible = false
   const observer = new IntersectionObserver(entries => {
@@ -175,9 +183,14 @@ export function setupPrayerYear(locale: Locale) {
   })
   observer.observe(root)
   return (place: Place, date: string) => {
-    const key = [place.latitude, place.longitude, place.zone, date].join('/')
-    if (previous === key) return
-    previous = key
+    const key = [place.latitude, place.longitude, place.zone].join('/')
+    if (placeKey === key && previousDate === date) return
+    if (placeKey !== key) {
+      dialog.close()
+      years.clear()
+    }
+    placeKey = key
+    previousDate = date
     const initial = Date.parse(date) / dayMs
     root.hidden = false
     preview.querySelector('[data-year]')!.textContent = number.format(
@@ -186,12 +199,12 @@ export function setupPrayerYear(locale: Locale) {
     preview.disabled = true
     render = () => {
       if (!preview.disabled) return
-      const base = prayerYear(place, initial, false)
+      const base = yearFor(place, initial, false)
       draw(mini, base, true)
       mark(mini, base, initial)
       preview.disabled = false
       preview.onclick = () => {
-        show(place, base, initial, false)
+        show(place, initial, false)
         dialog.showModal()
       }
     }

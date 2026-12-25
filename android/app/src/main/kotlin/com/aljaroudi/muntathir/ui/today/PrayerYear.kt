@@ -16,7 +16,7 @@ import kotlinx.coroutines.withContext
 import java.time.Instant
 import java.time.LocalDate
 
-internal data class PrayerYear(
+internal class PrayerYear(
     val months: List<LocalDate>,
     val times: List<Map<PrayerName, Instant>>,
     val sky: IntArray,
@@ -40,18 +40,15 @@ internal data class PrayerYear(
                 }
             val count = engine.distance(months.first(), months.last())
             val sky = IntArray(count * ROWS)
+            val zone = place.zone
             val times =
                 List(count) { index ->
                     currentCoroutineContext().ensureActive()
                     val day = months.first().plusDays(index.toLong())
                     // Sample local clock times even on daylight-saving transition days.
+                    val midnight = day.atStartOfDay()
                     repeat(ROWS) { row ->
-                        val instant =
-                            day
-                                .atStartOfDay()
-                                .plusSeconds(row * 600L + 300)
-                                .atZone(place.zone)
-                                .toInstant()
+                        val instant = midnight.plusSeconds(row * 600L + 300).atZone(zone).toInstant()
                         val sun = SolarPosition.calculate(instant, place.latitude, place.longitude)
                         sky[row * count + index] = sun?.skyColor() ?: NIGHT
                     }

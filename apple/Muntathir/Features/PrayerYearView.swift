@@ -87,7 +87,10 @@ private struct PrayerPlot: View {
             ForEach(PrayerName.allCases.filter(\.isRequired)) { prayer in
                 let points = year.curves[prayer] ?? []
                 ForEach([true, false], id: \.self) { outline in
-                    LinePlot(points, x: .value("Day", \.day), y: .value("Hour", \.plotHeight), series: .value("Segment", outline ? \.outlineSeries : \.series))
+                    LinePlot(points,
+                             x: .value(Text(verbatim: "Day"), \.day),
+                             y: .value(Text(verbatim: "Hour"), \.plotHeight),
+                             series: .value(Text(verbatim: "Segment"), outline ? \.outlineSeries : \.series))
                         .foregroundStyle(outline ? Color.black.opacity(0.7) : prayer.curveColor)
                         .lineStyle(StrokeStyle(lineWidth: (compact ? 1.4 : 2.5) + (outline ? 1.6 : 0)))
                 }
