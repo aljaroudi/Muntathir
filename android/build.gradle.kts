@@ -47,7 +47,7 @@ val rustBindings by tasks.registering(Exec::class) {
     commandLine("bash", "generate.sh")
     inputs.files(
         fileTree(rustRoot) {
-            include("src/**/*.rs", "Cargo.*", "build.rs", "generate.sh")
+            include("src/**/*.rs", "Cargo.*", "build.rs", "generate.sh", "env.sh")
         },
         file("../shared/ummalqura.json"),
     )

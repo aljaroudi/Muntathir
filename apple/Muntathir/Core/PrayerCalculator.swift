@@ -105,8 +105,23 @@ enum PrayerCalculator {
         let components = calendar.dateComponents([.year, .month, .day], from: date)
         calendar.timeZone = .gmt
         guard let civil = calendar.date(from: components) else { return [] }
-        let times = prayerTimes(day: Int32(civil.timeIntervalSince1970 / 86400), latitude: location.latitude, longitude: location.longitude, method: method.rawValue, imsakMinutes: Int32(clamping: imsakMinutes))
-        return zip(PrayerName.allCases, times).map { PrayerMoment(name: $0, date: Date(timeIntervalSince1970: $1)) }
+        let calculation: CalculationMethod = switch method {
+        case .jafari: .jafari
+        case .tehran: .tehran
+        case .ummAlQura: .ummAlQura
+        }
+        guard let s = prayerTimes(day: Int32(civil.timeIntervalSince1970 / 86400), latitude: location.latitude,
+                                  longitude: location.longitude, method: calculation, imsakMinutes: Int32(clamping: imsakMinutes)) else { return [] }
+        func moment(_ name: PrayerName, _ seconds: Double) -> PrayerMoment {
+            PrayerMoment(name: name, date: Date(timeIntervalSince1970: seconds))
+        }
+        var moments = [
+            moment(.imsak, s.imsak), moment(.fajr, s.fajr), moment(.sunrise, s.sunrise),
+            moment(.dhuhr, s.dhuhr), moment(.asr, s.asr), moment(.sunset, s.sunset),
+            moment(.maghrib, s.maghrib), moment(.isha, s.isha),
+        ]
+        if let midnight = s.midnight { moments.append(moment(.midnight, midnight)) }
+        return moments
     }
 
     static func qibla(_ location: SavedLocation) -> Double {

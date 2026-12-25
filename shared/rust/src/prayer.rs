@@ -155,19 +155,55 @@ fn minute(t: f64) -> f64 {
     ((t + 30.) / 60.).floor() * 60.
 }
 
-/// UTC seconds in schedule order. Midnight is optional when the next day is unavailable.
-#[cfg_attr(target_arch = "wasm32", wasm_bindgen::prelude::wasm_bindgen)]
+#[cfg_attr(not(target_arch = "wasm32"), derive(uniffi::Enum))]
+pub enum CalculationMethod {
+    Tehran,
+    Jafari,
+    UmmAlQura,
+}
+
+/// UTC seconds. Midnight can be unavailable even when today's prayers are known.
+#[cfg_attr(not(target_arch = "wasm32"), derive(uniffi::Record))]
+pub struct Schedule {
+    pub imsak: f64,
+    pub fajr: f64,
+    pub sunrise: f64,
+    pub dhuhr: f64,
+    pub asr: f64,
+    pub sunset: f64,
+    pub maghrib: f64,
+    pub isha: f64,
+    pub midnight: Option<f64>,
+}
+
+#[cfg(target_arch = "wasm32")]
+#[wasm_bindgen::prelude::wasm_bindgen(js_name = prayer_times)]
+pub fn web_times(day: i32, lat: f64, lon: f64, method: &str, imsak: i32) -> Vec<f64> {
+    let method = match method {
+        "tehran" => CalculationMethod::Tehran,
+        "jafari" => CalculationMethod::Jafari,
+        "ummAlQura" => CalculationMethod::UmmAlQura,
+        _ => return vec![],
+    };
+    let Some(s) = prayer_times(day, lat, lon, method, imsak) else {
+        return vec![];
+    };
+    let mut times = vec![
+        s.imsak, s.fajr, s.sunrise, s.dhuhr, s.asr, s.sunset, s.maghrib, s.isha,
+    ];
+    times.extend(s.midnight);
+    times
+}
+
 #[cfg_attr(not(target_arch = "wasm32"), uniffi::export)]
 pub fn prayer_times(
     day: i32,
     latitude: f64,
     longitude: f64,
-    method: String,
+    method: CalculationMethod,
     imsak_minutes: i32,
-) -> Vec<f64> {
-    schedule(day, latitude, longitude, &method, imsak_minutes).unwrap_or_default()
-}
-fn schedule(day: i32, lat: f64, lon: f64, method: &str, imsak: i32) -> Option<Vec<f64>> {
+) -> Option<Schedule> {
+    let (lat, lon, imsak) = (latitude, longitude, imsak_minutes);
     if !(-90.0..=90.0).contains(&lat)
         || !(-180.0..=180.0).contains(&lon)
         || !(-1000000..=1000000).contains(&day)
@@ -175,10 +211,9 @@ fn schedule(day: i32, lat: f64, lon: f64, method: &str, imsak: i32) -> Option<Ve
         return None;
     }
     let (angle, maghrib_angle) = match method {
-        "tehran" => (17.7, Some(4.5)),
-        "jafari" => (16., Some(4.)),
-        "ummAlQura" => (18.5, None),
-        _ => return None,
+        CalculationMethod::Tehran => (17.7, Some(4.5)),
+        CalculationMethod::Jafari => (16., Some(4.)),
+        CalculationMethod::UmmAlQura => (18.5, None),
     };
     let today = SolarDay::new(day, lat, lon);
     let tomorrow = SolarDay::new(day + 1, lat, lon);
@@ -206,21 +241,23 @@ fn schedule(day: i32, lat: f64, lon: f64, method: &str, imsak: i32) -> Option<Ve
     } else {
         set
     };
-    let mut times = vec![
-        fajr - f64::from(imsak.clamp(0, 120)) * 60.,
-        fajr,
-        minute(rise),
-        minute(today.noon()?),
-        minute(today.asr()?),
-        minute(set),
-        minute(maghrib),
-        minute(isha),
-    ];
-    if let Some((rise2, _)) = SolarDay::new(day + 2, lat, lon).daylight()
+    let midnight = if let Some((rise2, _)) = SolarDay::new(day + 2, lat, lon).daylight()
         && tomorrow.asr().is_some()
     {
         let next = minute(tomorrow.dawn(angle, next_rise, (rise2 - next_set) / divisor));
-        times.push(((minute(set) + next) / 120.).round() * 60.);
-    }
-    Some(times)
+        Some(((minute(set) + next) / 120.).round() * 60.)
+    } else {
+        None
+    };
+    Some(Schedule {
+        imsak: fajr - f64::from(imsak.clamp(0, 120)) * 60.,
+        fajr,
+        sunrise: minute(rise),
+        dhuhr: minute(today.noon()?),
+        asr: minute(today.asr()?),
+        sunset: minute(set),
+        maghrib: minute(maghrib),
+        isha: minute(isha),
+        midnight,
+    })
 }

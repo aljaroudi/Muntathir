@@ -1,8 +1,9 @@
 import Foundation
 
-struct RakaatDetector: Sendable {
+struct RakaatDetector: ~Copyable, Sendable {
     let target: Int
-    private var state = DetectorState(count: 0, baseline: nil, covered: false, transition: nil, last: nil, samples: [])
+    private let detector = LightDetector(fastCalibration: true)
+    private var state = LightReading(count: 0, baseline: nil)
     var sujoodCount: Int { Int(state.count) }
     var baseline: Double? { state.baseline }
 
@@ -21,6 +22,6 @@ struct RakaatDetector: Sendable {
 
     mutating func sample(_ light: Double, at time: Double) {
         guard !complete else { return }
-        state = sampleLight(state: state, light: light, time: time, fastCalibration: true)
+        state = detector.sample(light: light, time: time)
     }
 }

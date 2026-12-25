@@ -1,7 +1,5 @@
 #!/bin/bash
-set -euo pipefail
-cd "$(dirname "$0")"
-export PATH="$PATH:$HOME/.cargo/bin:/opt/homebrew/opt/rustup/bin"
+source "$(dirname "$0")/env.sh"
 cargo build --locked --release --lib --target aarch64-apple-watchos --target aarch64-apple-watchos-sim \
     --target aarch64-apple-ios --target aarch64-apple-ios-sim --target x86_64-apple-ios \
     --target aarch64-apple-darwin --target x86_64-apple-darwin

@@ -116,18 +116,14 @@ struct CalendarEngine: Sendable {
                 corrections[row.month] = row
             }
         }
-        let anchors = corrections.keys.sorted()
-        for (left, right) in zip(anchors, anchors.dropFirst()) {
-            let days = distance(corrections[left]!.start.date(using: gregorian)!, corrections[right]!.start.date(using: gregorian)!)
-            let months = right.index - left.index
-            guard (29 * months ... 30 * months).contains(days) else { throw CalendarError.conflictingMonths }
-        }
-        // Limit corrections to nearby baseline starts, preventing mislabeled years or unbounded searches.
-        for month in anchors {
-            let row = corrections[month]!
+        for month in corrections.keys.sorted() {
             anchorMonths.append(Int32(month.index))
-            anchorDays.append(Int32(row.start.date(in: .gmt)!.timeIntervalSince1970 / 86400))
-            guard abs(distance(baselineStart(row.month), row.start.date(using: gregorian)!)) <= 7 else { throw CalendarError.invalidDate }
+            anchorDays.append(Int32(corrections[month]!.start.date(in: .gmt)!.timeIntervalSince1970 / 86400))
+        }
+        switch validateCorrections(indices: anchorMonths, days: anchorDays) {
+        case .valid: break
+        case .invalidDate: throw CalendarError.invalidDate
+        case .conflictingMonths: throw CalendarError.conflictingMonths
         }
     }
 

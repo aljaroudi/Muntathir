@@ -27,7 +27,7 @@ class DailyAyah(
 
         /** Each month has 30 slots, including a separate day 30. */
         fun index(day: ResolvedDay): Int =
-            uniffi.muntathir_core.verseIndex(day.month.month.toUInt(), day.day.toUInt())?.toInt() ?: -1
+            if (day.month.month in 1..12 && day.day in 1..30) (day.month.month - 1) * 30 + day.day - 1 else -1
 
         /** The Hijri day whose verse shows at [instant]: tomorrow's once today's (Jafari) sunset has passed. */
         fun verseDay(

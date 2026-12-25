@@ -11,7 +11,8 @@ class RakaatDetector(
         require(target in 2..4) { "target must be 2…4" }
     }
 
-    private var state = uniffi.muntathir_core.DetectorState(0, null, false, null, null, emptyList())
+    private val detector = uniffi.muntathir_core.LightDetector(false)
+    private var state = uniffi.muntathir_core.LightReading(0, null)
     val sujoodCount: Int get() = state.count
     val baseline: Double? get() = state.baseline
     val rakaat: Int get() = sujoodCount / 2
@@ -21,15 +22,12 @@ class RakaatDetector(
         light: Double,
         time: Double,
     ) {
-        if (!complete) state = uniffi.muntathir_core.sampleLight(state, light, time, false)
+        if (!complete) state = detector.sample(light, time)
     }
 
     companion object {
         const val MIN_LIGHT = 0.08
         const val MAX_GAP = 0.3
-        const val HOLD = 0.5
-        const val COVERED = 0.4
-        const val UNCOVERED = 0.7
     }
 }
 

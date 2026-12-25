@@ -21,7 +21,7 @@ struct RakaatDetectorTests {
             #expect(detector.rakaat == sujood / 2)
             feed(0.8, seconds: 1, detector: &detector, time: &time)
         }
-        #expect(detector.complete)
+        #expect(detector.complete == true)
         feed(0.1, seconds: 3, detector: &detector, time: &time)
         #expect(detector.sujoodCount == target * 2)
     }
@@ -34,7 +34,7 @@ struct RakaatDetectorTests {
         #expect(detector.sujoodCount == 0)
         feed(0.1, seconds: 1, detector: &detector, time: &time)
         #expect(detector.sujoodCount == 1)
-        #expect(!detector.complete)
+        #expect(detector.complete == false)
     }
 
     @Test func rejectsBriefShadowsAndRequiresSustainedRecovery() {

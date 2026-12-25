@@ -1,7 +1,5 @@
 #!/bin/bash
-set -euo pipefail
-cd "$(dirname "$0")"
-export PATH="$PATH:$HOME/.cargo/bin:/opt/homebrew/opt/rustup/bin"
+source "$(dirname "$0")/env.sh"
 export RUSTFLAGS="--remap-path-prefix=$PWD=/rust-core --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo"
 cargo build --locked --release --lib --target wasm32-unknown-unknown
 wasm-bindgen target/wasm32-unknown-unknown/release/muntathir_core.wasm --target web --omit-default-module-path --out-dir target/web --out-name index

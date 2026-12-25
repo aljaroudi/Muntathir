@@ -2,6 +2,8 @@ import {
   baseline_start,
   baseline_month,
   corrected_start,
+  CorrectionStatus,
+  validate_corrections,
 } from '../../shared/generated/core/index.js'
 // This resolver also runs in the browser; keep validation independent of Node.
 function assert(condition: unknown, message: string): asserts condition {
@@ -147,19 +149,17 @@ export function calendarStarts(input: unknown): (month: number) => number {
     }
     const month = monthIndex(row.month),
       start = civilDay(row.start)
-    assert(Math.abs(start - baselineStart(month)) <= 7, 'Correction exceeds seven days')
+    assert(
+      validate_corrections([month], [start]) === CorrectionStatus.Valid,
+      'Correction exceeds seven days'
+    )
     if (source !== 'naked-eye-middle-east' || row.method !== 'nakedEye') continue
     assert(!anchors.has(month) || anchors.get(month) === start, 'Conflicting month confirmations')
     anchors.set(month, start)
   }
   const months = [...anchors.keys()].sort((a, b) => a - b)
-  for (let i = 1; i < months.length; i++) {
-    const left = months[i - 1]!,
-      right = months[i]!,
-      days = anchors.get(right)! - anchors.get(left)!
-    assert(days >= 29 * (right - left) && days <= 30 * (right - left), 'Conflicting month lengths')
-  }
   const days = months.map(month => anchors.get(month)!)
+  assert(validate_corrections(months, days) === CorrectionStatus.Valid, 'Conflicting month lengths')
   return (month: number) => corrected_start(month, months, days) ?? baselineStart(month)
 }
 

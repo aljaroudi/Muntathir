@@ -44,8 +44,8 @@ pub fn baseline_month(epoch_day: i32) -> Option<i32> {
 }
 
 /// Initial great-circle bearing clockwise from true north, matching the Adhan Kaaba coordinates.
-#[cfg_attr(target_arch = "wasm32", wasm_bindgen::prelude::wasm_bindgen)]
-#[cfg_attr(not(target_arch = "wasm32"), uniffi::export)]
+#[cfg(not(target_arch = "wasm32"))]
+#[uniffi::export]
 pub fn qibla(latitude: f64, longitude: f64) -> Option<f64> {
     if !(-90.0..=90.0).contains(&latitude) || !(-180.0..=180.0).contains(&longitude) {
         return None;
@@ -56,22 +56,13 @@ pub fn qibla(latitude: f64, longitude: f64) -> Option<f64> {
     Some((delta.sin().atan2(x).to_degrees() + 360.0) % 360.0)
 }
 
-#[cfg_attr(target_arch = "wasm32", wasm_bindgen::prelude::wasm_bindgen)]
-#[cfg_attr(not(target_arch = "wasm32"), uniffi::export)]
+#[cfg(not(target_arch = "wasm32"))]
+#[uniffi::export]
 pub fn heading_error(bearing: f64, heading: f64) -> Option<f64> {
     if !(0.0..360.0).contains(&bearing) || !(0.0..360.0).contains(&heading) {
         return None;
     }
     Some((bearing - heading + 540.0) % 360.0 - 180.0)
-}
-
-#[cfg_attr(target_arch = "wasm32", wasm_bindgen::prelude::wasm_bindgen)]
-#[cfg_attr(not(target_arch = "wasm32"), uniffi::export)]
-pub fn verse_index(month: u32, day: u32) -> Option<u32> {
-    if !(1..=12).contains(&month) || !(1..=30).contains(&day) {
-        return None;
-    }
-    Some((month - 1) * 30 + day - 1)
 }
 
 #[cfg(test)]
@@ -97,10 +88,5 @@ mod tests {
         assert_eq!(heading_error(1., 359.), Some(2.));
         assert_eq!(heading_error(0., 180.), Some(-180.));
         assert_eq!(heading_error(360., 1.), None);
-    }
-    #[test]
-    fn boundaries() {
-        assert_eq!(verse_index(12, 30), Some(359));
-        assert_eq!(verse_index(0, 1), None);
     }
 }

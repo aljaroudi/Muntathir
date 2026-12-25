@@ -1,27 +1,48 @@
 use super::{FIRST, STARTS, baseline_start};
 
-/// Parallel, sorted arrays of month indices and confirmed civil days.
-/// Reject incompatible anchors before walking the gap between them.
+#[cfg_attr(target_arch = "wasm32", wasm_bindgen::prelude::wasm_bindgen)]
+#[cfg_attr(not(target_arch = "wasm32"), derive(uniffi::Enum))]
+#[derive(PartialEq, Debug, Copy, Clone)]
+pub enum CorrectionStatus {
+    Valid,
+    InvalidDate,
+    ConflictingMonths,
+}
+
 #[cfg_attr(target_arch = "wasm32", wasm_bindgen::prelude::wasm_bindgen)]
 #[cfg_attr(not(target_arch = "wasm32"), uniffi::export)]
-pub fn corrected_start(month: i32, indices: Vec<i32>, days: Vec<i32>) -> Option<i32> {
-    let baseline = baseline_start(month)?;
-    if indices.is_empty() && days.is_empty() {
-        return Some(baseline);
-    }
+pub fn validate_corrections(indices: Vec<i32>, days: Vec<i32>) -> CorrectionStatus {
+    validate(&indices, &days)
+}
+
+fn validate(indices: &[i32], days: &[i32]) -> CorrectionStatus {
+    use CorrectionStatus::*;
     if indices.len() != days.len() {
-        return None;
+        return InvalidDate;
     }
     for (i, &index) in indices.iter().enumerate() {
-        if days[i].abs_diff(baseline_start(index)?) > 7 {
-            return None;
+        if baseline_start(index).is_none_or(|start| days[i].abs_diff(start) > 7) {
+            return InvalidDate;
         }
         if i > 0 {
             let span = index - indices[i - 1];
             if span <= 0 || !(29 * span..=30 * span).contains(&(days[i] - days[i - 1])) {
-                return None;
+                return ConflictingMonths;
             }
         }
+    }
+    Valid
+}
+
+#[cfg_attr(target_arch = "wasm32", wasm_bindgen::prelude::wasm_bindgen)]
+#[cfg_attr(not(target_arch = "wasm32"), uniffi::export)]
+pub fn corrected_start(month: i32, indices: Vec<i32>, days: Vec<i32>) -> Option<i32> {
+    let baseline = baseline_start(month)?;
+    if validate(&indices, &days) != CorrectionStatus::Valid {
+        return None;
+    }
+    if indices.is_empty() {
+        return Some(baseline);
     }
     let right = indices.partition_point(|&index| index <= month);
     if right == 0 {
@@ -57,6 +78,15 @@ pub fn corrected_start(month: i32, indices: Vec<i32>, days: Vec<i32>) -> Option<
 
 #[test]
 fn respects_anchors_and_rejects_conflicts() {
+    assert_eq!(validate(&[FIRST], &[]), CorrectionStatus::InvalidDate);
+    assert_eq!(
+        validate(&[FIRST], &[STARTS[0] + 8]),
+        CorrectionStatus::InvalidDate
+    );
+    assert_eq!(
+        validate(&[FIRST, FIRST + 1], &[STARTS[0], STARTS[0] + 31]),
+        CorrectionStatus::ConflictingMonths
+    );
     let start = STARTS[5];
     let corrected = |i| {
         corrected_start(

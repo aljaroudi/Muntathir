@@ -1,11 +1,7 @@
 import assert from "node:assert/strict"
-import { prayer_times, baseline_month, baseline_start, qibla, verse_index, heading_error } from "../../generated/core/index.js"
+import { prayer_times, baseline_month, baseline_start } from "../../generated/core/index.js"
 import table from "../../ummalqura.json"
 
-assert.ok(Math.abs(qibla(40.7128, -74.0059)! - 58.48) < 0.01)
-assert.equal(qibla(NaN, 0), undefined)
-assert.equal(heading_error(1, 359), 2)
-assert.equal(verse_index(12, 30), 359)
 let day = Date.parse(table.start) / 86400000
 let month = table.first.year * 12 + table.first.month - 1
 for (const length of table.lengths) {

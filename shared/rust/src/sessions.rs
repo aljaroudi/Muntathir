@@ -44,35 +44,54 @@ pub fn prayer_window(prayer: String) -> PrayerWindow {
     }
 }
 
-#[derive(uniffi::Record, Default)]
-pub struct DetectorState {
+#[derive(uniffi::Record, Default, Clone, Copy)]
+pub struct LightReading {
     pub count: i32,
     pub baseline: Option<f64>,
-    pub covered: bool,
-    pub transition: Option<f64>,
-    pub last: Option<f64>,
-    pub samples: Vec<LightSample>,
-}
-#[derive(uniffi::Record)]
-pub struct LightSample {
-    pub time: f64,
-    pub light: f64,
 }
 
-/// Preserve the two existing camera calibration profiles. Detection uses the same hysteresis.
-#[uniffi::export]
-pub fn sample_light(
-    mut state: DetectorState,
-    light: f64,
+#[derive(Default)]
+struct DetectorState {
+    reading: LightReading,
+    covered: bool,
+    transition: Option<f64>,
+    last: Option<f64>,
+    samples: Vec<LightSample>,
+}
+struct LightSample {
     time: f64,
+    light: f64,
+}
+
+#[derive(uniffi::Object)]
+pub struct LightDetector {
+    state: std::sync::Mutex<DetectorState>,
     fast_calibration: bool,
-) -> DetectorState {
+}
+
+#[uniffi::export]
+impl LightDetector {
+    #[uniffi::constructor]
+    pub fn new(fast_calibration: bool) -> Self {
+        Self {
+            state: Default::default(),
+            fast_calibration,
+        }
+    }
+    pub fn sample(&self, light: f64, time: f64) -> LightReading {
+        let mut state = self.state.lock().unwrap();
+        sample_light(&mut state, light, time, self.fast_calibration);
+        state.reading
+    }
+}
+
+fn sample_light(state: &mut DetectorState, light: f64, time: f64, fast_calibration: bool) {
     if !(0.0..=1.0).contains(&light) || !time.is_finite() {
-        return state;
+        return;
     }
     if let Some(last) = state.last {
         if time <= last {
-            return state;
+            return;
         }
         if time - last > 0.3 {
             state.transition = None;
@@ -80,7 +99,7 @@ pub fn sample_light(
         }
     }
     state.last = Some(time);
-    let Some(baseline) = state.baseline else {
+    let Some(baseline) = state.reading.baseline else {
         let (window, min_span, min_samples, max_spread) = if fast_calibration {
             (0.7, 0.5, 5, 0.25)
         } else {
@@ -95,11 +114,11 @@ pub fn sample_light(
                 (lo.min(s.light), hi.max(s.light))
             });
             if mean >= 0.08 && high - low <= mean * max_spread {
-                state.baseline = Some(mean);
+                state.reading.baseline = Some(mean);
                 state.samples.clear()
             }
         }
-        return state;
+        return;
     };
     let changing = if state.covered {
         light >= baseline * 0.7
@@ -111,7 +130,7 @@ pub fn sample_light(
         if time - *since >= 0.5 {
             state.covered = !state.covered;
             if state.covered {
-                state.count += 1
+                state.reading.count += 1
             }
             state.transition = None;
         }
@@ -123,19 +142,18 @@ pub fn sample_light(
             } else {
                 0.005
             };
-            state.baseline = Some(baseline + (light - baseline) * rate);
+            state.reading.baseline = Some(baseline + (light - baseline) * rate);
         }
     }
-    state
 }
 
 #[test]
 fn sample_trace() {
     for fast in [true, false] {
-        let mut state = DetectorState::default();
+        let detector = LightDetector::new(fast);
         for i in 0..=30 {
-            state = sample_light(state, if i < 15 { 0.8 } else { 0.1 }, i as f64 / 10., fast)
+            detector.sample(if i < 15 { 0.8 } else { 0.1 }, i as f64 / 10.);
         }
-        assert_eq!(state.count, 1);
+        assert_eq!(detector.sample(0.1, 3.1).count, 1);
     }
 }

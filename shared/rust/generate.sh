@@ -1,7 +1,5 @@
 #!/bin/bash
-set -euo pipefail
-cd "$(dirname "$0")"
-export PATH="$PATH:$HOME/.cargo/bin:/opt/homebrew/opt/rustup/bin"
+source "$(dirname "$0")/env.sh"
 ext=so
 if [[ $(uname -s) == Darwin ]]; then ext=dylib; fi
 cargo build --locked --lib

@@ -6,7 +6,7 @@ Run `just core-package` to also build the XCFramework and four Android ABIs. Use
 
 Use `just core-apple` for Xcode alone. For Android, Gradle builds the host and NDK libraries from the same source before compiling. Install only the four Android targets and the host toolchain for an Android-only setup. Linux builds need ANDROID_HOME or ANDROID_NDK_HOME.
 
-The three binding tests read telegram/test/prayer-vectors.csv and compare every time, including missing polar schedules. SQLite, semantic search and dictionary keys have different normalization rules. Keep the three profiles separate. Persisted display offsets stay in the host text system.
+The Swift and Android checks exercise the app calculators. The Bun check imports the packaged WebAssembly. All three read telegram/test/prayer-vectors.csv and compare every time, including missing polar schedules. SQLite, semantic search and dictionary keys have different normalization rules. Keep the three profiles separate. Persisted display offsets stay in the host text system.
 
 To roll back, restore the previous app sources and generated package as one revision, then rebuild. Already released mobile builds need a replacement build. No database schema or search index version changes are required for this migration.
 
@@ -20,5 +20,7 @@ rustup target add wasm32-unknown-unknown aarch64-apple-watchos aarch64-apple-wat
   aarch64-linux-android armv7-linux-androideabi x86_64-linux-android i686-linux-android
 cargo install wasm-bindgen-cli --version 0.2.131 --locked
 ```
+
+Native prayer schedules expose named UTC seconds and optional midnight. Telegram receives seconds in its existing TIMES order. Keep one light detector per camera session. It owns the calibration samples and returns only the count and baseline.
 
 Calendar functions accept whole days since 1970-01-01 and month indices of year × 12 + month − 1. The final boundary is a valid start sentinel. Days beyond coverage yield no month. Feed corrections and local day selection happen separately.

@@ -3,6 +3,7 @@ package com.aljaroudi.muntathir.core.prayer
 import com.aljaroudi.muntathir.core.location.SavedLocation
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import uniffi.muntathir_core.CalculationMethod
 import uniffi.muntathir_core.prayerTimes
 import java.time.Instant
 import java.time.LocalDate
@@ -87,16 +88,36 @@ object PrayerCalculator {
     ): List<PrayerMoment> {
         // Display metadata must not suppress astronomical calculations for a valid coordinate.
         if (!location.hasValidCoordinates) return emptyList()
-        val seconds =
+        val calculation =
+            when (method) {
+                PrayerMethod.Jafari -> CalculationMethod.JAFARI
+                PrayerMethod.Tehran -> CalculationMethod.TEHRAN
+                PrayerMethod.UmmAlQura -> CalculationMethod.UMM_AL_QURA
+            }
+        val s =
             prayerTimes(
                 Math.toIntExact(date.toEpochDay()),
                 location.latitude,
                 location.longitude,
-                method.name.replaceFirstChar { it.lowercase() },
+                calculation,
                 imsakMinutes,
             )
-        return seconds.mapIndexed { index, value ->
-            PrayerMoment(PrayerName.entries[index], Instant.ofEpochSecond(value.toLong()))
+                ?: return emptyList()
+
+        fun moment(
+            name: PrayerName,
+            seconds: Double,
+        ) = PrayerMoment(name, Instant.ofEpochSecond(seconds.toLong()))
+        return buildList {
+            add(moment(PrayerName.Imsak, s.imsak))
+            add(moment(PrayerName.Fajr, s.fajr))
+            add(moment(PrayerName.Sunrise, s.sunrise))
+            add(moment(PrayerName.Dhuhr, s.dhuhr))
+            add(moment(PrayerName.Asr, s.asr))
+            add(moment(PrayerName.Sunset, s.sunset))
+            add(moment(PrayerName.Maghrib, s.maghrib))
+            add(moment(PrayerName.Isha, s.isha))
+            s.midnight?.let { add(moment(PrayerName.Midnight, it)) }
         }
     }
 
