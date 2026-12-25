@@ -50,7 +50,7 @@ struct MonthAdjustmentsView: View {
             Button("Reset adjustment", role: .destructive) { save(0) }
         }
         .navigationTitle("Adjust month")
-        .inlineNavigationTitle()
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Save", systemImage: "checkmark") { save(offset) }.labelStyle(.iconOnly)

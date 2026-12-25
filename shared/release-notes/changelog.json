@@ -234,8 +234,7 @@
   {
     "version": "1.2.0",
     "platforms": [
-      "ios",
-      "macos"
+      "ios"
     ],
     "notes": {
       "en-US": [

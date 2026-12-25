@@ -177,30 +177,26 @@ struct HadithDetailView: View {
         }
         .navigationTitle(detail?.narration.displayNumber.map { isSupplication ? String(localized: "Supplication \($0)") : String(localized: "Narration \($0)") }
             ?? String(localized: isSupplication ? "Supplications" : "Hadith"))
-        .inlineNavigationTitle()
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if let detail {
-                #if os(iOS)
-                    if !isSupplication, verticalBar {
-                        ToolbarItemGroup(placement: .bottomBar) {
-                            previousButton(detail)
-                            nextButton(detail)
-                        }
+                if !isSupplication, verticalBar {
+                    ToolbarItemGroup(placement: .bottomBar) {
+                        previousButton(detail)
+                        nextButton(detail)
                     }
-                    if #available(iOS 27, *) {
-                        ToolbarItemGroup(placement: .trailingBar) {
-                            bookmarkButton(detail)
-                        }
-                        .visibilityPriority(.high)
-                        ToolbarOverflowMenu {
-                            actions(detail)
-                        }
-                    } else {
-                        actionsMenuToolbar(detail)
+                }
+                if #available(iOS 27, *) {
+                    ToolbarItemGroup(placement: .topBarTrailing) {
+                        bookmarkButton(detail)
                     }
-                #else
+                    .visibilityPriority(.high)
+                    ToolbarOverflowMenu {
+                        actions(detail)
+                    }
+                } else {
                     actionsMenuToolbar(detail)
-                #endif
+                }
             }
         }
         .hadithActionPresentations(shared: $shared, copied: $copied)
@@ -283,7 +279,7 @@ struct HadithDetailView: View {
 
     /// Where there's no system overflow menu, the actions need a menu of their own.
     private func actionsMenuToolbar(_ detail: HadithDetail) -> some ToolbarContent {
-        ToolbarItemGroup(placement: .trailingBar) {
+        ToolbarItemGroup(placement: .topBarTrailing) {
             bookmarkButton(detail)
             Menu {
                 actions(detail)

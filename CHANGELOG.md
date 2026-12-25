@@ -41,7 +41,7 @@ Android · Unreleased
 
 ## 1.2.0
 
-iOS · Unreleased · macOS · Unreleased
+iOS · Unreleased
 
 - Translate Hadiths and rulings on demand.
 - Explore newly added rulings.

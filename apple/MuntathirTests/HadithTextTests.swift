@@ -96,7 +96,7 @@ extension HadithTextTests {
                     let range = NSRange(location: start, length: all.length - start)
                     let visible = display.displayRange(range)
                     #expect(display.sourceRange(visible) == range)
-                    let color = display.attributed.attribute(.foregroundColor, at: 0, effectiveRange: nil) as? PlatformColor
+                    let color = display.attributed.attribute(.foregroundColor, at: 0, effectiveRange: nil) as? UIColor
                     #expect(abs((color?.cgColor.alpha ?? 0) - 0.65) < 0.01)
                     #expect(display.attributed.attribute(.foregroundColor, at: visible.location, effectiveRange: nil) == nil)
                 }

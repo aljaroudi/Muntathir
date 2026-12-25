@@ -9,15 +9,6 @@ enum SettingsPage: String, CaseIterable, Identifiable {
         self
     }
 
-    /// Tabs only apply where the tab bar can be customized.
-    static var available: [SettingsPage] {
-        #if os(macOS)
-            allCases.filter { $0 != .tabs }
-        #else
-            allCases
-        #endif
-    }
-
     var title: LocalizedStringKey {
         switch self {
         case .general: "General"
@@ -56,14 +47,14 @@ enum SettingsPage: String, CaseIterable, Identifiable {
     }
 }
 
-/// Settings as a list of pages beside the open page, for the iPad sidebar layout and the Mac Settings window.
+/// Settings as a list of pages beside the open page, for the iPad sidebar layout.
 struct SettingsSplitView: View {
     @AppStorage("settings.page") private var page: SettingsPage = .general
 
     var body: some View {
         NavigationSplitView(columnVisibility: .constant(.all)) {
             List(selection: selection) {
-                ForEach(SettingsPage.available) { item in
+                ForEach(SettingsPage.allCases) { item in
                     SettingsPageLabel(page: item, isSelected: item == page)
                         .tag(item)
                 }

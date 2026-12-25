@@ -125,12 +125,12 @@ struct QuranPageReader: View {
     static func attributed(_ content: QuranPageText, width: CGFloat, lineHeight: CGFloat,
                            gapAfterLine: Int? = nil, gap: CGFloat = 0) -> NSMutableAttributedString
     {
-        let reference = PlatformFont(name: "KFGQPCHAFSUthmanicScript-Regula", size: 100) ?? .systemFont(ofSize: 100)
+        let reference = UIFont(name: "KFGQPCHAFSUthmanicScript-Regula", size: 100) ?? .systemFont(ofSize: 100)
         let text = content.text as NSString
         let widest = content.lines.map { text.substring(with: $0.range).size(withAttributes: [.font: reference]).width }.max() ?? 1
         let size = min(100 * max(1, width - 2) / max(1, widest), lineHeight * 0.6)
         let font = reference.withSize(size)
-        let result = NSMutableAttributedString(string: content.text, attributes: [.font: font, .foregroundColor: PlatformColor.label])
+        let result = NSMutableAttributedString(string: content.text, attributes: [.font: font, .foregroundColor: UIColor.label])
         for (index, line) in content.lines.enumerated() {
             let style = NSMutableParagraphStyle()
             if index + 1 == gapAfterLine {

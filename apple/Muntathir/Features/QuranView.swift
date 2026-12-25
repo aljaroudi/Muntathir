@@ -20,7 +20,7 @@ struct QuranView: View {
     }
 
     var body: some View {
-        AdaptiveSplit(restorationKey: "quran", defaultSelection: .quran(.surah(1)), detailFillsWidth: readsMushaf) { selection in
+        AdaptiveSplit(defaultSelection: .quran(.surah(1)), detailFillsWidth: readsMushaf) { selection in
             list(selection: selection)
         }
     }
@@ -48,7 +48,7 @@ struct QuranView: View {
             .toolbar {
                 // The reader beside the list has the same picker in its own menu.
                 if splitState?.detailHasReadingOptions != true {
-                    ToolbarItem(placement: .trailingBar) {
+                    ToolbarItem(placement: .topBarTrailing) {
                         Menu {
                             QuranTranslationPicker()
                         } label: {

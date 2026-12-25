@@ -56,11 +56,7 @@ struct IslamicDateWidgetView: View {
     @Environment(\.widgetFamily) private var family
     @Environment(\.locale) private var locale
     private var isInline: Bool {
-        #if os(iOS)
-            family == .accessoryInline
-        #else
-            false
-        #endif
+        family == .accessoryInline
     }
 
     var body: some View {
@@ -118,11 +114,7 @@ struct IslamicDateWidgetView: View {
 }
 
 struct IslamicCalendarWidget: Widget {
-    #if os(iOS)
-        static let families: [WidgetFamily] = [.systemSmall, .accessoryInline, .accessoryCircular, .accessoryRectangular]
-    #else
-        static let families: [WidgetFamily] = [.systemSmall]
-    #endif
+    static let families: [WidgetFamily] = [.systemSmall, .accessoryInline, .accessoryCircular, .accessoryRectangular]
 
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "IslamicCalendar", provider: IslamicDateProvider()) {
@@ -214,19 +206,17 @@ struct WeatherDateProvider: AppIntentTimelineProvider {
     IslamicCalendarWidget()
 } timeline: { IslamicDateProvider.preview() }
 
-#if os(iOS)
-    #Preview("Calendar · Inline", as: .accessoryInline) {
-        IslamicCalendarWidget()
-    } timeline: { IslamicDateEntry(date: .now) }
+#Preview("Calendar · Inline", as: .accessoryInline) {
+    IslamicCalendarWidget()
+} timeline: { IslamicDateEntry(date: .now) }
 
-    #Preview("Calendar · Circular", as: .accessoryCircular) {
-        IslamicCalendarWidget()
-    } timeline: { IslamicDateEntry(date: .now) }
+#Preview("Calendar · Circular", as: .accessoryCircular) {
+    IslamicCalendarWidget()
+} timeline: { IslamicDateEntry(date: .now) }
 
-    #Preview("Calendar · Rectangular", as: .accessoryRectangular) {
-        IslamicCalendarWidget()
-    } timeline: { IslamicDateEntry(date: .now) }
-#endif
+#Preview("Calendar · Rectangular", as: .accessoryRectangular) {
+    IslamicCalendarWidget()
+} timeline: { IslamicDateEntry(date: .now) }
 
 private struct IslamicCalendarWidgetTextSizePreviews: PreviewProvider {
     static var previews: some View {
@@ -271,11 +261,7 @@ struct CalendarWeatherWidget: Widget {
         StaticConfiguration(kind: "CalendarWeather", provider: CalendarWeatherProvider()) { entry in
             CalendarWeatherCard(date: entry.date, settings: entry.settings, weather: entry.currentWeather)
                 .containerBackground(for: .widget) {
-                    #if os(macOS)
-                        Color(nsColor: .windowBackgroundColor)
-                    #else
-                        Color(.systemBackground)
-                    #endif
+                    Color(.systemBackground)
                     LinearGradient(colors: [.cyan.opacity(0.08), .clear], startPoint: .topTrailing, endPoint: .bottomLeading)
                 }
         }

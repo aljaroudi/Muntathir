@@ -10,16 +10,10 @@ struct ContentView: View {
     @State private var hadithSession = HadithSession(defaults: ContentView.defaults)
     @AppStorage("tabViewCustomization") private var tabCustomization = TabViewCustomization()
     @State private var selectedTab: AppTab = .today
-    // Driven by `isTabViewSidebarAvailable` rather than size class, which can be regular without a sidebar.
-    #if os(macOS)
-        /// Mac windows always show the sidebar.
-        @State private var isSidebarAvailable = true
-        @State private var isRegularWidth = true
-    #else
-        @State private var isSidebarAvailable = false
-        /// Whether the selected tab is regular width, like iPad or an unfolded iPhone Duo, with or without a sidebar.
-        @State private var isRegularWidth = false
-    #endif
+    /// Driven by `isTabViewSidebarAvailable` rather than size class, which can be regular without a sidebar.
+    @State private var isSidebarAvailable = false
+    /// Whether the selected tab is regular width, like iPad or an unfolded iPhone Duo, with or without a sidebar.
+    @State private var isRegularWidth = false
     @State private var toolPaths: [AppTool: [FigureRoute]] = [:]
     @State private var toolsPath: [FigureRoute] = []
     /// Without a sidebar, Settings opens from the Tools toolbar as a sheet.
@@ -35,9 +29,7 @@ struct ContentView: View {
             Tab("Today", systemImage: "sun.max", value: AppTab.today) {
                 shell(.today) { TodayView(referenceDate: skyTestDate) }
             }
-            #if os(iOS)
             .customizationBehavior(.disabled, for: .sidebar, .tabBar)
-            #endif
             if isSidebarAvailable {
                 sidebarTabs
             } else {
@@ -46,77 +38,74 @@ struct ContentView: View {
         }
         .tabViewStyle(.sidebarAdaptable)
         .tabViewCustomization($tabCustomization)
-        #if os(iOS)
-            // On macOS, Settings is its own window (⌘,) instead of a sidebar item.
-            .tabViewSidebarBottomBar {
-                if isSidebarAvailable {
-                    Button {
-                        selectedTab = .settings
-                    } label: {
-                        Label("Settings", systemImage: "gearshape")
-                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                            .contentShape(.rect)
-                    }
-                    .buttonStyle(.borderless)
-                    .padding()
-                    .accessibilityIdentifier("settings-tab")
+        .tabViewSidebarBottomBar {
+            if isSidebarAvailable {
+                Button {
+                    selectedTab = .settings
+                } label: {
+                    Label("Settings", systemImage: "gearshape")
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        .contentShape(.rect)
                 }
+                .buttonStyle(.borderless)
+                .padding()
+                .accessibilityIdentifier("settings-tab")
             }
-        #endif
-            .environment(\.isShowingTabSidebar, isSidebarAvailable)
-            .environment(\.rulingsAssets, rulingsAssets)
-            .environment(\.hadithAssets, hadithAssets)
-            .environment(\.supplicationAssets, supplicationAssets)
-            .environment(\.hadithSession, hadithSession)
-            .onChange(of: model.preferences.tabShortcuts) { _, shortcuts in
-                if !isSidebarAvailable {
-                    selectedTab = selectedTab.available(in: shortcuts)
+        }
+        .environment(\.isShowingTabSidebar, isSidebarAvailable)
+        .environment(\.rulingsAssets, rulingsAssets)
+        .environment(\.hadithAssets, hadithAssets)
+        .environment(\.supplicationAssets, supplicationAssets)
+        .environment(\.hadithSession, hadithSession)
+        .onChange(of: model.preferences.tabShortcuts) { _, shortcuts in
+            if !isSidebarAvailable {
+                selectedTab = selectedTab.available(in: shortcuts)
+            }
+        }
+        .onChange(of: layout) { old, new in adapt(from: old, to: new) }
+        .onChange(of: router.pending, initial: true) { _, destination in
+            if let destination {
+                open(destination)
+            }
+        }
+        .tint(.accentColor)
+        .sheet(item: $translations.downloadRequest) { translation in
+            QuranDownloadView(requested: translation.id)
+        }
+        .task { model.reschedule() }
+        .task { await rulingsAssets.monitor() }
+        .task { await hadithAssets.monitor() }
+        .task { await supplicationAssets.monitor() }
+        .task { await QuranTranslationStore.shared.monitor() }
+        .task { await AssetPackUpdates.shared.run(.launch) }
+        .task { await MuntathirShortcuts.refresh() }
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            if phase == .background {
+                hadithSession.save()
+                hadithAssets.cancelIntegrityCheck()
+                supplicationAssets.cancelIntegrityCheck()
+            }
+            if phase == .active {
+                if model.onboardingCompleted, model.automaticallyUpdateLocation, !ProcessInfo.processInfo.arguments.contains("--ui-testing") {
+                    model.locationService.locate(automatically: true)
                 }
+                model.reschedule()
+                Task { await AssetPackUpdates.shared.run(.foreground) }
             }
-            .onChange(of: layout) { old, new in adapt(from: old, to: new) }
-            .onChange(of: router.pending, initial: true) { _, destination in
-                if let destination {
-                    open(destination)
-                }
+        }
+        // Foundation can post these on a background thread, including at midnight.
+        .task { @MainActor in
+            for await _ in NotificationCenter.default.notifications(named: .NSCalendarDayChanged).map({ _ in () }) {
+                model.reschedule()
             }
-            .tint(.accentColor)
-            .sheet(item: $translations.downloadRequest) { translation in
-                QuranDownloadView(requested: translation.id)
+        }
+        .task { @MainActor in
+            for await _ in NotificationCenter.default.notifications(named: .NSSystemTimeZoneDidChange).map({ _ in () }) {
+                model.reschedule()
             }
-            .task { model.reschedule() }
-            .task { await rulingsAssets.monitor() }
-            .task { await hadithAssets.monitor() }
-            .task { await supplicationAssets.monitor() }
-            .task { await QuranTranslationStore.shared.monitor() }
-            .task { await AssetPackUpdates.shared.run(.launch) }
-            .task { await MuntathirShortcuts.refresh() }
-            .onChange(of: scenePhase, initial: true) { _, phase in
-                if phase == .background {
-                    hadithSession.save()
-                    hadithAssets.cancelIntegrityCheck()
-                    supplicationAssets.cancelIntegrityCheck()
-                }
-                if phase == .active {
-                    if model.onboardingCompleted, model.automaticallyUpdateLocation, !ProcessInfo.processInfo.arguments.contains("--ui-testing") {
-                        model.locationService.locate(automatically: true)
-                    }
-                    model.reschedule()
-                    Task { await AssetPackUpdates.shared.run(.foreground) }
-                }
-            }
-            // Foundation can post these on a background thread, including at midnight.
-            .task { @MainActor in
-                for await _ in NotificationCenter.default.notifications(named: .NSCalendarDayChanged).map({ _ in () }) {
-                    model.reschedule()
-                }
-            }
-            .task { @MainActor in
-                for await _ in NotificationCenter.default.notifications(named: .NSSystemTimeZoneDidChange).map({ _ in () }) {
-                    model.reschedule()
-                }
-            }
-            // The Settings sheet shows errors from settings itself, since an alert can't present under it.
-            .modifier(AppErrorAlert(isEnabled: !isShowingSettings))
+        }
+        // The Settings sheet shows errors from settings itself, since an alert can't present under it.
+        .modifier(AppErrorAlert(isEnabled: !isShowingSettings))
     }
 
     private var skyTestDate: Date? {
@@ -147,24 +136,22 @@ struct ContentView: View {
             .customizationID("section.\(group.id)")
             .defaultVisibility(.hidden, for: .tabBar)
         }
-        #if os(iOS)
-            // Opened from the sidebar's bottom bar.
-            Tab(value: AppTab.settings) {
-                Group {
-                    if splitsActive {
-                        SettingsSplitView()
-                    } else {
-                        NavigationStack { SettingsView() }
-                    }
+        // Opened from the sidebar's bottom bar.
+        Tab(value: AppTab.settings) {
+            Group {
+                if splitsActive {
+                    SettingsSplitView()
+                } else {
+                    NavigationStack { SettingsView() }
                 }
-                .reportsTabLayout(sidebar: $isSidebarAvailable, regularWidth: $isRegularWidth, active: selectedTab == .settings)
-            } label: {
-                Label("Settings", systemImage: "gearshape")
             }
-            .tabPlacement(.sidebarOnly)
-            .defaultVisibility(.hidden, for: .sidebar)
-            .customizationBehavior(.disabled, for: .sidebar, .tabBar)
-        #endif
+            .reportsTabLayout(sidebar: $isSidebarAvailable, regularWidth: $isRegularWidth, active: selectedTab == .settings)
+        } label: {
+            Label("Settings", systemImage: "gearshape")
+        }
+        .tabPlacement(.sidebarOnly)
+        .defaultVisibility(.hidden, for: .sidebar)
+        .customizationBehavior(.disabled, for: .sidebar, .tabBar)
     }
 
     /// Tab-bar buttons keep the system's symbol identifier so they don't clash with the matching row in Tools.
@@ -289,14 +276,12 @@ struct ContentView: View {
                 toolPaths[tool] = Array(toolsPath.dropFirst())
             }
             toolsPath = []
-            #if os(iOS)
-                // The sidebar has its own Settings page. Left open, the Tools tab's sheet would come back
-                // when the sidebar goes away.
-                if isShowingSettings {
-                    isShowingSettings = false
-                    selectedTab = .settings
-                }
-            #endif
+            // The sidebar has its own Settings page. Left open, the Tools tab's sheet would come back
+            // when the sidebar goes away.
+            if isShowingSettings {
+                isShowingSettings = false
+                selectedTab = .settings
+            }
         } else {
             let shortcuts = model.preferences.tabShortcuts
             if case let .tool(tool) = selectedTab, !shortcuts.contains(tool) {
@@ -308,7 +293,7 @@ struct ContentView: View {
 
     /// A split tool hands what the person opened to its stack; automatic picks aren't pushed.
     private func handOffSplits() {
-        for tool in AppTool.available where tool.isSplitCapable {
+        for tool in AppTool.allCases where tool.isSplitCapable {
             let state = splitSelections.state(for: tool)
             if tool.restoresOwnSession {
                 state.clear()
@@ -323,7 +308,7 @@ struct ContentView: View {
 
     /// A split tool shows the first screen pushed in its stack as the selection.
     private func adoptSplits() {
-        for tool in AppTool.available where tool.isSplitCapable {
+        for tool in AppTool.allCases where tool.isSplitCapable {
             if toolsPath.first == .tool(tool) {
                 splitSelections.state(for: tool).adopt(Array(toolsPath.dropFirst()))
                 toolsPath = [.tool(tool)]
@@ -365,7 +350,6 @@ struct ContentView: View {
 
     /// Selects `tool` with `path` above its root, the way `adaptSelection(sidebar:)` places tools.
     private func open(_ tool: AppTool, path: [FigureRoute]) {
-        guard tool.isAvailable else { return }
         if splitsActive, tool.isSplitCapable {
             splitSelections.state(for: tool).adopt(path)
             if hasTab(tool) {
@@ -428,76 +412,70 @@ private struct TabLayoutReporter: ViewModifier {
     let isActive: Bool
 
     func body(content: Content) -> some View {
-        #if os(macOS)
-            content
-        #else
-            Group {
-                if #available(iOS 27, *) {
-                    content.modifier(SidebarAvailabilityReader(isAvailable: $isSidebarAvailable, isActive: isActive))
-                } else {
-                    content.modifier(PlacementSidebarReader(isAvailable: $isSidebarAvailable, isActive: isActive))
-                }
+        Group {
+            if #available(iOS 27, *) {
+                content.modifier(SidebarAvailabilityReader(isAvailable: $isSidebarAvailable, isActive: isActive))
+            } else {
+                content.modifier(PlacementSidebarReader(isAvailable: $isSidebarAvailable, isActive: isActive))
             }
-            .modifier(RegularWidthReader(isRegular: $isRegularWidth, isActive: isActive))
-        #endif
+        }
+        .modifier(RegularWidthReader(isRegular: $isRegularWidth, isActive: isActive))
     }
 }
 
-#if os(iOS)
-    @available(iOS 27, *)
-    private struct SidebarAvailabilityReader: ViewModifier {
-        @Binding var isAvailable: Bool
-        let isActive: Bool
-        @Environment(\.isTabViewSidebarAvailable) private var isTabViewSidebarAvailable
+@available(iOS 27, *)
+private struct SidebarAvailabilityReader: ViewModifier {
+    @Binding var isAvailable: Bool
+    let isActive: Bool
+    @Environment(\.isTabViewSidebarAvailable) private var isTabViewSidebarAvailable
 
-        func body(content: Content) -> some View {
-            content.modifier(ActiveTabReporter(value: isTabViewSidebarAvailable, isActive: isActive, target: $isAvailable))
-        }
+    func body(content: Content) -> some View {
+        content.modifier(ActiveTabReporter(value: isTabViewSidebarAvailable, isActive: isActive, target: $isAvailable))
     }
+}
 
-    /// Before iOS 27, regular width implies a sidebar unless the tab bar sits at the bottom, like iPhone in landscape.
-    private struct PlacementSidebarReader: ViewModifier {
-        @Binding var isAvailable: Bool
-        let isActive: Bool
-        @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-        @Environment(\.tabBarPlacement) private var tabBarPlacement
+/// Before iOS 27, regular width implies a sidebar unless the tab bar sits at the bottom, like iPhone in landscape.
+private struct PlacementSidebarReader: ViewModifier {
+    @Binding var isAvailable: Bool
+    let isActive: Bool
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.tabBarPlacement) private var tabBarPlacement
 
-        func body(content: Content) -> some View {
-            content.modifier(ActiveTabReporter(value: horizontalSizeClass == .regular && tabBarPlacement != .bottomBar,
-                                               isActive: isActive, target: $isAvailable))
-        }
+    func body(content: Content) -> some View {
+        content.modifier(ActiveTabReporter(value: horizontalSizeClass == .regular && tabBarPlacement != .bottomBar,
+                                           isActive: isActive, target: $isAvailable))
     }
+}
 
-    private struct RegularWidthReader: ViewModifier {
-        @Binding var isRegular: Bool
-        let isActive: Bool
-        @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+private struct RegularWidthReader: ViewModifier {
+    @Binding var isRegular: Bool
+    let isActive: Bool
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
-        func body(content: Content) -> some View {
-            content.modifier(ActiveTabReporter(value: horizontalSizeClass == .regular, isActive: isActive, target: $isRegular))
-        }
+    func body(content: Content) -> some View {
+        content.modifier(ActiveTabReporter(value: horizontalSizeClass == .regular, isActive: isActive, target: $isRegular))
     }
+}
 
-    /// Copies `value` into `target` while this tab is selected, including when it becomes selected.
-    private struct ActiveTabReporter: ViewModifier {
+/// Copies `value` into `target` while this tab is selected, including when it becomes selected.
+private struct ActiveTabReporter: ViewModifier {
+    let value: Bool
+    let isActive: Bool
+    @Binding var target: Bool
+
+    private struct Reading: Equatable {
         let value: Bool
         let isActive: Bool
-        @Binding var target: Bool
+    }
 
-        private struct Reading: Equatable {
-            let value: Bool
-            let isActive: Bool
-        }
-
-        func body(content: Content) -> some View {
-            content.onChange(of: Reading(value: value, isActive: isActive), initial: true) { _, reading in
-                if reading.isActive, target != reading.value {
-                    target = reading.value
-                }
+    func body(content: Content) -> some View {
+        content.onChange(of: Reading(value: value, isActive: isActive), initial: true) { _, reading in
+            if reading.isActive, target != reading.value {
+                target = reading.value
             }
         }
     }
-#endif
+}
 
 extension EnvironmentValues {
     @Entry var isShowingTabSidebar = false
@@ -581,8 +559,7 @@ struct EventRows: View {
     }
 }
 
-/// Shows `AppModel.error`. The main window, the Settings sheet and the Mac Settings window each attach it, so an
-/// error shows where it happened; `appearsActive`, true only for the focused window on macOS, keeps it to one.
+/// Shows errors in the active view, including the Settings sheet.
 struct AppErrorAlert: ViewModifier {
     @Environment(AppModel.self) private var model
     @Environment(\.appearsActive) private var appearsActive

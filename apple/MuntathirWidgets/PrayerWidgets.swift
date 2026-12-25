@@ -77,11 +77,7 @@ struct PrayerWidgetView: View {
             {
                 PrayerSkyBackground(sun: sun)
             } else {
-                #if os(macOS)
-                    Color(nsColor: .windowBackgroundColor)
-                #else
-                    Color(.systemBackground)
-                #endif
+                Color(.systemBackground)
             }
         }
     }
@@ -180,10 +176,8 @@ struct CombinedPrayerWidget: Widget {
         EventsWidget()
         WeatherDateWidget()
         CalendarWeatherWidget()
-        #if os(iOS)
-            NextPrayerWidget()
-            PrayerCountdownWidget()
-        #endif
+        NextPrayerWidget()
+        PrayerCountdownWidget()
         DailyAyahWidget()
     }
 }
@@ -225,11 +219,7 @@ private struct PrayerSkyBackground: View {
 
     private var colors: [Color] {
         let tint: Color = sun.elevation < -6 ? .indigo : sun.elevation < 10 ? .orange : .cyan
-        #if os(macOS)
-            let base = Color(nsColor: .windowBackgroundColor)
-        #else
-            let base = Color(.systemBackground)
-        #endif
+        let base = Color(.systemBackground)
         return [tint.opacity(colorScheme == .dark ? 0.25 : 0.14), base]
     }
 }

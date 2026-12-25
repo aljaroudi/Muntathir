@@ -73,24 +73,22 @@ struct DownloadsSettingsView: View {
             }
         }
         .navigationTitle("Downloads")
-        #if os(iOS)
-            .toolbar { EditButton() }
-        #endif
-            .task { await dictionary.refresh() }
-            .task { await dictionary.monitor() }
-            .task { await quran.refresh() }
-            .task(id: installed.map(\.bytes)) {
-                let bytes = await Self.freeSpace()
-                if !Task.isCancelled {
-                    freeBytes = bytes
-                }
+        .toolbar { EditButton() }
+        .task { await dictionary.refresh() }
+        .task { await dictionary.monitor() }
+        .task { await quran.refresh() }
+        .task(id: installed.map(\.bytes)) {
+            let bytes = await Self.freeSpace()
+            if !Task.isCancelled {
+                freeBytes = bytes
             }
-            .alert("Unable to finish storage cleanup", isPresented: $quran.storageError) {
-                Button("Try again") { Task { await quran.refresh() } }
-                Button("Cancel", role: .cancel) {}
-            } message: {
-                Text("Some files remain on this device. Please try again.")
-            }
+        }
+        .alert("Unable to finish storage cleanup", isPresented: $quran.storageError) {
+            Button("Try again") { Task { await quran.refresh() } }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Some files remain on this device. Please try again.")
+        }
     }
 
     /// Off the main thread: finding the space for important use can mean working out what's purgeable.
@@ -361,9 +359,7 @@ private struct QuranTranslationDownloads: View {
 /// one-tap minus button asks for confirmation. (A destructive swipe button that
 /// doesn't remove its row makes the List animate the row out and crash.)
 private struct RemoveDownloadControl: ViewModifier {
-    #if os(iOS)
-        @Environment(\.editMode) private var editMode
-    #endif
+    @Environment(\.editMode) private var editMode
     let title: LocalizedStringKey
     let id: String
     let isRemovable: Bool
@@ -393,26 +389,13 @@ private struct RemoveDownloadControl: ViewModifier {
                     .disabled(disabled)
             }
         }
-        #if os(macOS)
-        // Mac lists have no edit mode; a context menu is the expected way to remove a row.
-        .contextMenu {
-            if isRemovable {
-                Button(title, systemImage: "trash", role: .destructive) { confirming = true }
-                    .disabled(disabled)
-            }
-        }
-        #endif
         .confirmationDialog(title, isPresented: $confirming, titleVisibility: .visible) {
             Button(title, role: .destructive, action: action)
         }
     }
 
     private var isEditing: Bool {
-        #if os(iOS)
-            editMode?.wrappedValue.isEditing == true
-        #else
-            false
-        #endif
+        editMode?.wrappedValue.isEditing == true
     }
 }
 

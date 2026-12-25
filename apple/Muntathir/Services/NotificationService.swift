@@ -68,11 +68,7 @@ enum NotificationPlan {
     }
 
     private nonisolated static func playSystemSound() async {
-        #if os(macOS)
-            AudioServicesPlayAlertSound(kSystemSoundID_UserPreferredAlert)
-        #else
-            AudioServicesPlaySystemSound(1007)
-        #endif
+        AudioServicesPlaySystemSound(1007)
     }
 
     @concurrent private nonisolated static func prepareAudio(at url: URL) async throws -> AVAudioPlayer {

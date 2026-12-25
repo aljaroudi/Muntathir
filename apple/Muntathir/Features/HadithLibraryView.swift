@@ -41,7 +41,7 @@ struct HadithLibraryView: View {
             } else {
                 // Books in the sidebar, the selected book's chapters and narrations beside them, and the narration in the detail.
                 // The session restores what was open, so the split doesn't restore its own selection.
-                AdaptiveSplit(restorationKey: "hadith", listPushes: true, restoresSelection: false,
+                AdaptiveSplit(listPushes: true,
                               placeholder: ("Hadith", "books.vertical"), threeColumn: true, defaultContent: sessionContent)
                 { selection in
                     // Beside a split, the library only picks; the middle column keeps the session.

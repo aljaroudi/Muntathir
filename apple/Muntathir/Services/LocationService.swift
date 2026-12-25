@@ -84,9 +84,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     func stopHeading(owner: UUID) {
         headingOwners.remove(owner)
         guard headingOwners.isEmpty else { return }
-        #if os(iOS)
-            manager.stopUpdatingHeading()
-        #endif
+        manager.stopUpdatingHeading()
         heading = nil
         headingAccuracy = nil
     }

@@ -27,7 +27,7 @@ struct SupplicationsView: View {
     }
 
     var body: some View {
-        AdaptiveSplit(restorationKey: "supplications", defaultSelection: firstPrayer) { selection in
+        AdaptiveSplit(defaultSelection: firstPrayer) { selection in
             list(selection: selection)
         }
         .sheet(isPresented: $showingDownloads) {
@@ -133,7 +133,7 @@ struct SupplicationsView: View {
         .toolbar {
             // The supplication beside the list has the same picker in its own menu.
             if splitState?.detailHasReadingOptions != true {
-                ToolbarItem(placement: .trailingBar) {
+                ToolbarItem(placement: .topBarTrailing) {
                     Menu {
                         TranslationPicker(supplicationLanguages: languages)
                     } label: {

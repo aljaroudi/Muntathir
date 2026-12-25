@@ -16,7 +16,6 @@ struct ReleaseNote: Decodable {
             .sorted { $0.version.compare($1.version, options: .numeric) == .orderedDescending }
     }()
 
-    /// iOS and macOS ship the same versions together, so the `ios` date covers both.
     /// It's a calendar day (`yyyy-MM-dd`), parsed and shown in GMT so it never shifts by a day.
     var releaseDate: Date? {
         releaseDates?["ios"].flatMap { try? Date.ISO8601FormatStyle(timeZone: .gmt).year().month().day().parse($0) }

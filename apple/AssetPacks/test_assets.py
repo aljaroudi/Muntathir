@@ -13,6 +13,11 @@ spec.loader.exec_module(assets)
 
 
 class PackagingTests(unittest.TestCase):
+    def test_apple_packs_target_only_ios(self):
+        for manifest in (HERE / 'manifests').glob('*.json'):
+            with self.subTest(manifest=manifest.name):
+                self.assertEqual(json.loads(manifest.read_text())['platforms'], ['iOS'])
+
     def test_default_output_matches_xcode_run_scheme(self):
         scheme = ET.parse(HERE.parent / 'Muntathir.xcodeproj/xcshareddata/xcschemes/Muntathir.xcscheme')
         folder = scheme.find('.//BackgroundAssetPacksFolderResolver').get('identifier')

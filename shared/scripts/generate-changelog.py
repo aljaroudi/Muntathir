@@ -15,7 +15,7 @@ def main():
     previous_version = None
     for entry in entries:
         dates = entry.get("releaseDates", {})
-        platform_names = {"ios": "iOS", "macos": "macOS", "android": "Android"}
+        platform_names = {"ios": "iOS", "android": "Android"}
 
         releases = [
             f"{platform_names[platform]} · {dates.get(platform) or 'Unreleased'}"

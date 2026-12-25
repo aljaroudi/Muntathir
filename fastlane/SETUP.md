@@ -12,7 +12,7 @@ bundle install
 | --- | --- |
 | `just version X.Y.Z` | Set the shared marketing version |
 | `just lane ios beta` | Upload a build to the Public TestFlight group |
-| `just lane ios release` | Submit an existing TestFlight build for App Review |
+| `just lane ios release` | Upload a new build to TestFlight and submit it for App Review. Use `skip_build:true` to reuse a processed build. |
 | `just lane android beta` | Publish phone and Wear OS builds to Play open testing |
 | `just lane android release` | Publish both builds directly to Play production |
 

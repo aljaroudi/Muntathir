@@ -1,7 +1,5 @@
 import XCTest
 
-// Shared by the iOS (MarketingScreenshotTests) and Mac (MacMarketingScreenshotTests) store captures.
-
 private func captureLocale(_ identifier: String) -> Locale {
     Locale(identifier: identifier.isEmpty ? "en-US" : identifier)
 }

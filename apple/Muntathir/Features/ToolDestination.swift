@@ -28,14 +28,10 @@ struct ToolDestination: View {
         case .learnPrayer: PrayerGuideView()
         case .tasbih: TasbihView()
         case .rakaat:
-            #if os(iOS)
-                RakaatTrackerView()
-            #endif
+            RakaatTrackerView()
         case .prayerProgress: ActivityProgressView()
         case .qibla:
-            #if os(iOS)
-                QiblaView()
-            #endif
+            QiblaView()
         }
     }
 }

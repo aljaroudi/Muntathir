@@ -34,11 +34,8 @@ module MuntathirRelease
   SCREENSHOT_LOCALES = SCREENSHOTS.fetch("headlines").keys.freeze
 
   PLAY_SCREENS = %w[01-Today 02-Quran 03-Hadith 05-Supplications 06-Tasbih 07-Rakaat 09-Calendar 10-Qibla].freeze
-  # Qibla and Rakaat need a compass and camera, so the Mac app has no such tools.
-  MAC_SCREENS = (PLAY_SCREENS - %w[07-Rakaat 10-Qibla]).freeze
-  MAC_SCREENSHOT_SIZE = [2880, 1800].freeze
   # Asset pack and build-upload APIs name platforms differently from fastlane.
-  PLATFORM_NAMES = { "IOS" => "iOS", "MAC_OS" => "macOS" }.freeze
+  PLATFORM_NAMES = { "IOS" => "iOS" }.freeze
 
   def self.capture_runtime(device)
     device == "iPhone Duo" ? ENV.fetch("SCREENSHOT_DUO_IOS_VERSION", "27.2") : ENV.fetch("SCREENSHOT_IOS_VERSION", "27.2")
@@ -80,17 +77,6 @@ module MuntathirRelease
       passes << [["iPhone Duo"], compact, capture_runtime("iPhone Duo"), true] unless compact.empty?
     end
     passes
-  end
-
-  RELEASE_PLATFORMS = {
-    ios: { name: :ios, asc: "IOS", fastlane: "ios", notes: "ios", label: "iOS", destination: "generic/platform=iOS",
-           archive_suffix: "", derived_data: "ArchiveDerivedData", info_plist: "Info.plist", store: "build/marketing/store" },
-    mac: { name: :mac, asc: "MAC_OS", fastlane: "osx", notes: "macos", label: "macOS", destination: "generic/platform=macOS",
-           archive_suffix: "-mac", derived_data: "MacArchiveDerivedData", info_plist: "Contents/Info.plist", store: "build/marketing/mac/store" },
-  }.freeze
-
-  def self.release_platform(name)
-    RELEASE_PLATFORMS.fetch((name || :ios).to_sym)
   end
 
   LIMITS = { "name" => 30, "subtitle" => 30, "keywords" => 100, "description" => 4000,
@@ -148,14 +134,6 @@ module MuntathirRelease
     Dir.glob("Muntathir/Resources/Quran/*.db").reject { |path| %w[quran.db en.qarai.db].include?(File.basename(path)) }.each do |path|
       FileUtils.cp(path, File.join(resources, "MarketingQuran", File.basename(path)))
     end
-  end
-
-  # Staging into a signed Mac bundle breaks its seal, and macOS refuses to launch a sandboxed app with a broken one.
-  def self.resign_mac_app!(app)
-    details = run!("codesign", "-dvv", app)
-    identity = details[/^Authority=(.+)$/, 1] || "-"
-    run!("codesign", "--force", "--sign", identity, "--preserve-metadata=identifier,entitlements,requirements,flags,runtime", app)
-    run!("codesign", "--verify", "--strict", app)
   end
 
   def self.validate_capture!(path)
@@ -230,27 +208,6 @@ module MuntathirRelease
       end
       actual = run!("magick", "identify", "-format", "%wx%h %[channels]", creative).strip
       raise "Invalid creative asset for #{locale}: #{actual}" unless actual.start_with?(CREATIVE_SIZE.join("x")) && !actual.include?("rgba")
-    end
-  end
-
-  def self.validate_mac_media!(root = ROOT, since: nil)
-    expected = MAC_SCREENS.map { |screen| "Mac-#{screen}.png" }
-    directory = File.join(root, "build/marketing/mac/store")
-    raise "Missing Mac screenshots. Run just lane ios mac_screenshots and just lane ios mac_style." unless File.directory?(directory)
-
-    locales = Dir.children(directory).select { |entry| File.directory?(File.join(directory, entry)) }
-    raise "Unexpected Mac screenshot locale directories" unless (locales - SCREENSHOT_LOCALES).empty?
-
-    SCREENSHOT_LOCALES.each do |locale|
-      images = Dir.glob(File.join(directory, locale, "*.{png,jpg,jpeg}"), File::FNM_CASEFOLD)
-      unless images.map { |image| File.basename(image) }.sort == expected.sort &&
-             images.all? { |image| File.size?(image) && (!since || File.mtime(image) >= since) }
-        raise "Missing, unexpected or stale Mac screenshots for #{locale}"
-      end
-      images.each do |image|
-        actual = run!("magick", "identify", "-format", "%wx%h %[channels]", image).strip
-        raise "Invalid Mac screenshot #{image}: #{actual}" unless actual.start_with?(MAC_SCREENSHOT_SIZE.join("x")) && !actual.include?("rgba")
-      end
     end
   end
 

@@ -35,9 +35,7 @@ module MuntathirRelease
     Dir.mktmpdir("muntathir-asset") do |directory|
       run!("xcrun", "aa", "extract", "-i", archive, "-d", directory)
       archived = JSON.parse(File.read(File.join(directory, "Manifest.json")))
-      # ba-package stores platforms as a set, so their order varies between runs.
-      ordered = ->(pack) { pack.merge("platforms" => pack.fetch("platforms", []).sort) }
-      return false unless ordered.call(archived.reject { |key, _| key == "toolsVersion" }) == ordered.call(manifest)
+      return false unless archived.reject { |key, _| key == "toolsVersion" } == manifest
 
       root = File.expand_path(manifest.fetch("sourceRoot"), File.dirname(manifest_path))
       manifest.fetch("fileSelectors").all? do |file|

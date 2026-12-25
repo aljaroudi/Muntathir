@@ -84,20 +84,16 @@ private actor PrayerAudioSession {
 
     func activate(_ id: UUID) throws {
         try Task.checkCancellation()
-        #if os(iOS)
-            let session = AVAudioSession.sharedInstance()
-            try session.setCategory(.playback, mode: .spokenAudio)
-            try session.setActive(true)
-        #endif
+        let session = AVAudioSession.sharedInstance()
+        try session.setCategory(.playback, mode: .spokenAudio)
+        try session.setActive(true)
         owner = id
     }
 
     func deactivate(_ id: UUID) {
         guard owner == id else { return }
         owner = nil
-        #if os(iOS)
-            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
-        #endif
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 }
 
@@ -152,18 +148,16 @@ private struct PrayerLessonView: View {
             }
         }
         .navigationTitle(prayer.title)
-        #if os(iOS)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar(.hidden, for: .tabBar)
-        #endif
-            .task {
-                guard timeline == nil else { return }
-                do {
-                    timeline = try await PrayerTimeline(steps: steps, content: content)
-                } catch {
-                    if !Task.isCancelled { failed = true }
-                }
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
+        .task {
+            guard timeline == nil else { return }
+            do {
+                timeline = try await PrayerTimeline(steps: steps, content: content)
+            } catch {
+                if !Task.isCancelled { failed = true }
             }
+        }
     }
 }
 
@@ -191,7 +185,6 @@ private struct PrayerPlayer: View {
             .task(id: playing && !scrubbing ? seekID : nil) { [seekID] in
                 if playing, !scrubbing { await play(seekID: seekID) }
             }
-        #if os(iOS)
             // A call, an alarm or another app's audio stops the voice. Pause the lesson with it, to go on from there.
             .task {
                 let began = AVAudioSession.InterruptionType.began.rawValue
@@ -203,7 +196,6 @@ private struct PrayerPlayer: View {
                     }
                 }
             }
-        #endif
             .onChange(of: scenePhase) { _, phase in
                 if phase != .active {
                     playing = false
@@ -227,13 +219,11 @@ private struct PrayerPlayer: View {
 
     private var controls: some View {
         HStack(spacing: 12) {
-            #if os(iOS)
-                Button { skip(-10) } label: {
-                    controlLabel("Back 10 seconds", systemImage: "gobackward.10")
-                }
-                .accessibilityIdentifier("prayer-back")
-                .disabled(position <= 0)
-            #endif
+            Button { skip(-10) } label: {
+                controlLabel("Back 10 seconds", systemImage: "gobackward.10")
+            }
+            .accessibilityIdentifier("prayer-back")
+            .disabled(position <= 0)
             Button {
                 if finished { position = 0 }
                 playing.toggle()
@@ -244,51 +234,27 @@ private struct PrayerPlayer: View {
             .buttonStyle(.plain)
             .keyboardShortcut(.space, modifiers: [])
             .accessibilityIdentifier("prayer-playback")
+            .accessibilityValue(timeline.segments[index].step.labelText)
 
-            #if os(iOS)
-                .accessibilityValue(timeline.segments[index].step.labelText)
-            #endif
-            #if os(iOS)
-
-                Button { skip(10) } label: {
-                    controlLabel("Forward 10 seconds", systemImage: "goforward.10")
-                }
-                .accessibilityIdentifier("prayer-forward")
-                .disabled(finished)
-            #else
-                Slider(value: $position, in: 0 ... timeline.duration) {
-                    Text("Prayer posture")
-                } onEditingChanged: { editing in
-                    scrubbing = editing
-                    if finished, !editing { playing = false }
-                }
-                .labelsHidden()
-                .accessibilityIdentifier("prayer-position")
-                .accessibilityValue(timeline.segments[index].step.labelText)
-
-                Text(Duration.seconds((position - timeline.duration).rounded(.down)).formatted(.time(pattern: .minuteSecond)))
-                    .monospacedDigit()
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            #endif
+            Button { skip(10) } label: {
+                controlLabel("Forward 10 seconds", systemImage: "goforward.10")
+            }
+            .accessibilityIdentifier("prayer-forward")
+            .disabled(finished)
         }
-        #if os(iOS)
         .environment(\.layoutDirection, .leftToRight)
         .buttonStyle(.plain)
-        #endif
         .padding(.horizontal)
         .padding(.vertical, 8)
         .readingColumn()
         .background(.bar)
     }
 
-    #if os(iOS)
-        private func skip(_ seconds: Double) {
-            position = min(max(position + seconds, 0), timeline.duration)
-            if finished { playing = false }
-            seekID = UUID()
-        }
-    #endif
+    private func skip(_ seconds: Double) {
+        position = min(max(position + seconds, 0), timeline.duration)
+        if finished { playing = false }
+        seekID = UUID()
+    }
 
     private func play(seekID: UUID) async {
         let id = UUID()
@@ -332,7 +298,7 @@ private struct PrayerPlayer: View {
     /// The figure beside or above the step it demonstrates, whichever suits the window's shape and any fold.
     @ViewBuilder private var lesson: some View {
         let segment = timeline.segments[index]
-        if #available(iOS 27.1, macOS 27.1, *) {
+        if #available(iOS 27.1, *) {
             ArrangementView {
                 PrayerFigureView(time: segment.pose(at: position, reduceMotion: reduceMotion))
                     .splitArrangementLayoutRatio(minHorizontal: 0.35, idealHorizontal: 0.5, maxHorizontal: 0.6,

@@ -78,7 +78,7 @@ private struct RulingsBrowser: View {
 
     var body: some View {
         // Sections in the sidebar, the selected section's sub-sections and questions beside them, and the answer in the detail.
-        AdaptiveSplit(restorationKey: "rulings", scope: authority, placeholder: ("Rulings", "text.page"),
+        AdaptiveSplit(scope: authority, placeholder: ("Rulings", "text.page"),
                       threeColumn: true, defaultContent: firstSection)
         { selection in
             browser(selection: selection)
@@ -472,7 +472,7 @@ private struct RulingsDetailView: View {
             translationTarget = await MachineTranslation.supportedTarget(from: Locale.Language(identifier: language.id))
         }
         .toolbar {
-            ToolbarItemGroup(placement: .trailingBar) {
+            ToolbarItemGroup(placement: .topBarTrailing) {
                 Menu {
                     ReadingSizeMenu(isPresented: $textSizePresented)
                     ArabicDiacriticsToggle()

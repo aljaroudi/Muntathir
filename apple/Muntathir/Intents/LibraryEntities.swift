@@ -38,7 +38,7 @@ struct FigureQuery: EntityStringQuery {
     }
 }
 
-@available(iOS 27, macOS 27, *)
+@available(iOS 27, *)
 extension FigureQuery: IndexedEntityQuery {
     func reindexEntities(for identifiers: [String], indexDescription _: CSSearchableIndexDescription) async throws {
         try await CSSearchableIndex.default().indexAppEntities(entities(for: identifiers))
@@ -98,7 +98,7 @@ struct IslamicEventQuery: EntityStringQuery {
     }
 }
 
-@available(iOS 27, macOS 27, *)
+@available(iOS 27, *)
 extension IslamicEventQuery: IndexedEntityQuery {
     func reindexEntities(for identifiers: [String], indexDescription _: CSSearchableIndexDescription) async throws {
         try await CSSearchableIndex.default().indexAppEntities(entities(for: identifiers))

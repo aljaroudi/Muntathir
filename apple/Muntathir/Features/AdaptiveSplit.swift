@@ -184,16 +184,12 @@ private struct CloseSplitToolButton: ViewModifier {
 /// A list with a level between it and the detail, like books and their chapters, uses three columns:
 /// rows for that level open in the middle column, which selects the detail in turn.
 struct AdaptiveSplit<ListContent: View>: View {
-    /// Keys the selection restored on macOS.
-    let restorationKey: String
     /// The route opened when nothing is selected yet; nil while the list is still loading.
     var defaultSelection: FigureRoute?
     /// Clears the selection when it changes, for lists whose rows depend on a choice like a religious authority.
     var scope = ""
     /// Gives the list column its own stack, for lists that drill down before reaching the detail.
     var listPushes = false
-    /// Restores the last selection on macOS; off for tools that restore what's open from their own session.
-    var restoresSelection = true
     /// Shown in the detail when nothing is selected and the list offers no default, instead of a spinner.
     var placeholder: (title: LocalizedStringKey, systemImage: String)?
     /// Routes that read best across the whole width, like facing Mushaf pages; the list hides behind the sidebar button.
@@ -222,15 +218,12 @@ struct AdaptiveSplit<ListContent: View>: View {
         let selection = Binding<FigureRoute?> {
             threeColumn ? state.listSelection : state.selection
         } set: { route in
-            // A Mac list deselects on a click in empty space or a Command-click. The HIG has split views keep
-            // the current selection highlighted, so the detail stays rather than emptying to a spinner.
             guard let route else { return }
             if threeColumn {
                 state.listSelection = route
             } else {
                 state.select(route)
             }
-            save(route)
         }
         // A pushed route can also request the full width.
         let fillsWidth = [state.selection, state.detailPath.last].contains { $0.map(detailFillsWidth) ?? false }
@@ -281,7 +274,7 @@ struct AdaptiveSplit<ListContent: View>: View {
         .onChange(of: scope) {
             state.clear()
             // Refill at once: the defaults may not change with the scope, like a search cleared back to the same
-            // first bookmark. What's restored on macOS belonged to the previous scope, so it isn't used here.
+            // first bookmark.
             if let defaultContent {
                 state.selectContent(defaultContent)
             }
@@ -296,9 +289,7 @@ struct AdaptiveSplit<ListContent: View>: View {
         }
         .onChange(of: defaultSelection, initial: true) { _, route in
             guard state.selection == nil else { return }
-            if let restored = restored() {
-                state.select(restored)
-            } else if let route {
+            if let route {
                 state.selectAutomatically(route)
             }
         }
@@ -326,33 +317,13 @@ struct AdaptiveSplit<ListContent: View>: View {
                     ContentUnavailableView(placeholder.title, systemImage: placeholder.systemImage)
                         // A title keeps the detail's bar from standing empty.
                         .navigationTitle(placeholder.title)
-                        .inlineNavigationTitle()
+                        .navigationBarTitleDisplayMode(.inline)
                 } else {
                     ProgressView()
                 }
             }
             .figureDestinations(hadithAssets: hadithAssets, supplicationAssets: supplicationAssets)
         }
-    }
-
-    private var defaultsKey: String {
-        "split.selection." + restorationKey
-    }
-
-    private func save(_ route: FigureRoute?) {
-        #if os(macOS)
-            guard restoresSelection else { return }
-            UserDefaults.standard.set(route.flatMap { try? JSONEncoder().encode($0) }, forKey: defaultsKey)
-        #endif
-    }
-
-    private func restored() -> FigureRoute? {
-        #if os(macOS)
-            guard restoresSelection else { return nil }
-            return UserDefaults.standard.data(forKey: defaultsKey).flatMap { try? JSONDecoder().decode(FigureRoute.self, from: $0) }
-        #else
-            nil
-        #endif
     }
 }
 

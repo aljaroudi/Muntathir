@@ -42,7 +42,7 @@ struct ArabicDisplay {
         var matches = honorifics ? Self.substitutions(source.string) : []
         if let layout {
             if let end = layout.matn {
-                source.addAttribute(.foregroundColor, value: PlatformColor.label.withAlphaComponent(0.65), range: NSRange(location: 0, length: end))
+                source.addAttribute(.foregroundColor, value: UIColor.label.withAlphaComponent(0.65), range: NSRange(location: 0, length: end))
             }
             matches += layout.breaks.map { (range: $0, symbol: "\n") }
             // An insertion immediately before an honorific must precede its contraction.
@@ -81,7 +81,7 @@ struct ArabicDisplay {
             if symbol == "\n" {
                 if NSMaxRange(range) == layout?.matn,
                    let style = (attributes[.paragraphStyle] as? NSParagraphStyle)?.mutableCopy() as? NSMutableParagraphStyle,
-                   let font = attributes[.font] as? PlatformFont
+                   let font = attributes[.font] as? UIFont
                 {
                     style.paragraphSpacing = font.pointSize * 0.25
                     attributes[.paragraphStyle] = style
