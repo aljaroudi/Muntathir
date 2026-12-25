@@ -7,35 +7,50 @@ struct PrayerYearPreview: View {
     let engine: CalendarEngine
     let today: Date
     let grayscale: Double
+    let skyBackground: Bool
+    @State private var hasAppeared = false
     @State private var year: PrayerYear?
     @State private var expanded = false
 
     var body: some View {
         let key = PrayerYear.Key(location: location, method: method, engine: engine, date: today, hijri: false)
-        Group {
-            if let year, year.key == key {
-                Button { expanded = true } label: {
-                    PrayerPlot(year: year, compact: true)
-                        .overlay { DayMarker(index: engine.distance(year.dates[0], today), count: year.dates.count) }
-                        .overlay(alignment: .topTrailing) {
-                            Image(systemName: "arrow.up.left.and.arrow.down.right")
-                                .font(.caption2.bold()).foregroundStyle(.white).padding(6)
-                        }
-                        .clipShape(.rect(cornerRadius: 10))
+        Button { expanded = true } label: {
+            Card(skyBackground: skyBackground, spacing: 12) {
+                HStack {
+                    Label("Prayer times", systemImage: "chart.xyaxis.line").font(.headline).foregroundStyle(.primary)
+                    Spacer()
+                    Text(key.year, format: .number.grouping(.never)).foregroundStyle(.secondary)
+                    Image(systemName: "chevron.forward").font(.caption.bold())
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Prayer times")
-                .accessibilityIdentifier("prayerYear")
-                .sheet(isPresented: $expanded) {
-                    PrayerYearDetail(initial: year, engine: engine, selection: today)
-                        .grayscale(grayscale)
+                Group {
+                    if let year, year.key == key {
+                        PrayerPlot(year: year, compact: true)
+                            .overlay { DayMarker(index: engine.distance(year.dates[0], today), count: year.dates.count) }
+                    } else {
+                        Color.secondary.opacity(0.08)
+                    }
                 }
-            } else {
-                ProgressView().frame(maxWidth: .infinity)
+                .frame(height: 88)
+                .clipShape(.rect(cornerRadius: 12))
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(year?.key != key)
+        .accessibilityIdentifier("prayerYear")
+        .sheet(isPresented: $expanded) {
+            if let year {
+                PrayerYearDetail(initial: year, engine: engine, selection: today)
+                    .grayscale(grayscale)
             }
         }
-        .frame(height: 72)
-        .task(id: key) { year = try? await PrayerYear.load(key, engine: engine) }
+        .onScrollVisibilityChange(threshold: 0.01) { visible in
+            if visible { hasAppeared = true }
+        }
+        .task(id: hasAppeared ? key : nil) {
+            guard hasAppeared, year?.key != key else { return }
+            year = try? await PrayerYear.load(key, engine: engine)
+        }
     }
 }
 

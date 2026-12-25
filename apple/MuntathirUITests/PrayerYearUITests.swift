@@ -14,6 +14,10 @@ final class PrayerYearUITests: XCTestCase {
         defer { app.terminate() }
         let preview = app.buttons["prayerYear"]
         XCTAssertTrue(preview.waitForExistence(timeout: 10))
+        for _ in 0 ..< 12 where !preview.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertTrue(preview.wait(for: \.isEnabled, toEqual: true, timeout: 5))
         preview.tap()
         let chart = app.descendants(matching: .any)["prayerYearSelection"]
         XCTAssertTrue(chart.waitForExistence(timeout: 5))

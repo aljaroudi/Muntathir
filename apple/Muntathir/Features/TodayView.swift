@@ -95,8 +95,6 @@ struct TodayView: View {
                             HorizontalPrayerTimes(prayers: prayers, next: next?.name) { prayer in
                                 prayerCard(prayer, next: prayer.name == next?.name ? next : nil, now: now)
                             }
-                            PrayerYearPreview(location: location, method: model.preferences.prayerMethod, engine: engine,
-                                              today: engine.gregorian.startOfDay(for: now), grayscale: mourning.grayscale)
                         }
                     } else {
                         LocationPrompt(
@@ -115,6 +113,11 @@ struct TodayView: View {
                                event: model.content.upcomingEvent(on: now, engine: engine, prayers: versePrayerSettings))
                     .grayscale(mourning.grayscale)
                     .layoutValue(key: TodayColumnKey.self, value: 1)
+                if let location = model.location, !prayers.isEmpty {
+                    PrayerYearPreview(location: location, method: model.preferences.prayerMethod, engine: engine,
+                                      today: engine.gregorian.startOfDay(for: now), grayscale: mourning.grayscale, skyBackground: sun != nil)
+                        .mourningCard(mourning)
+                }
             }
             .safeAreaInset(edge: .top, spacing: 0) {
                 if sun != nil {
