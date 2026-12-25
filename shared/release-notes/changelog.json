@@ -570,6 +570,7 @@
     ],
     "notes": {
       "en-US": [
+        "Get support through Telegram from Settings.",
         "Learn to pray with animated lessons and follow an illustrated guide to wudhu.",
         "Explore family trees and more detailed profiles in the redesigned Figures section.",
         "See where the chain of narrators ends and the hadith itself begins.",
@@ -584,6 +585,7 @@
         "Bug fixes and performance improvements."
       ],
       "ar-SA": [
+        "احصل على الدعم عبر Telegram من الإعدادات.",
         "تعلّم الصلاة بخطوات متحركة، وتابع شرح الوضوء بالصور.",
         "استكشف النسب وتفاصيل أكثر عن الشخصيات في قسم الشخصيات بحلّته الجديدة.",
         "ميّز بسهولة بين سند الحديث ومتنه بفضل التنسيق الجديد.",
@@ -598,6 +600,7 @@
         "إصلاحات للأخطاء وتحسينات في الأداء."
       ],
       "de-DE": [
+        "Kontaktiere den Support über Telegram in den Einstellungen.",
         "Lerne das Gebet mit Animationen und folge der bebilderten Anleitung zur Gebetswaschung.",
         "Entdecke Stammbäume und ausführlichere Profile im neu gestalteten Personenbereich.",
         "Die neue Formatierung hebt den Hadith-Text von der Überliefererkette ab.",
@@ -612,6 +615,7 @@
         "Fehlerbehebungen und Leistungsverbesserungen."
       ],
       "es-ES": [
+        "Contacta con el equipo de soporte por Telegram desde Ajustes.",
         "Aprende a rezar con lecciones animadas y sigue la guía ilustrada de la ablución.",
         "Explora árboles genealógicos y perfiles más detallados en la renovada sección de personajes.",
         "El nuevo formato permite distinguir la cadena de transmisores del texto del hadiz.",
@@ -626,6 +630,7 @@
         "Correcciones de errores y mejoras de rendimiento."
       ],
       "fa": [
+        "از بخش تنظیمات در Telegram پشتیبانی بگیرید.",
         "با آموزش‌های متحرک نماز یاد بگیرید و مراحل وضو را با راهنمای تصویری دنبال کنید.",
         "در بخش بازطراحی‌شدهٔ شخصیت‌ها، شجره‌نامه‌ها و شرح‌حال‌های کامل‌تر را ببینید.",
         "با قالب‌بندی تازه، سند حدیث را به‌آسانی از متن آن تشخیص دهید.",
@@ -640,6 +645,7 @@
         "رفع برخی خطاها و بهبود عملکرد."
       ],
       "fr-FR": [
+        "Contactez l’assistance sur Telegram depuis les Réglages.",
         "Apprenez à prier avec des leçons animées et suivez le guide illustré des ablutions.",
         "Explorez les arbres généalogiques et les portraits enrichis de la rubrique Personnages remaniée.",
         "La nouvelle mise en page distingue la chaîne de transmission du texte du hadith.",
@@ -654,6 +660,7 @@
         "Corrections de bugs et améliorations des performances."
       ],
       "id": [
+        "Hubungi dukungan lewat Telegram dari Pengaturan.",
         "Pelajari salat lewat animasi dan ikuti panduan wudu bergambar.",
         "Jelajahi silsilah dan profil yang lebih lengkap di bagian Tokoh dengan tampilan baru.",
         "Format baru memudahkan Anda membedakan sanad dari matan hadis.",
@@ -668,6 +675,7 @@
         "Perbaikan bug dan peningkatan kinerja."
       ],
       "it": [
+        "Contatta l’assistenza su Telegram dalle Impostazioni.",
         "Impara a pregare con lezioni animate e segui la guida illustrata alle abluzioni.",
         "Esplora gli alberi genealogici e i profili più dettagliati nella rinnovata sezione Personaggi.",
         "La nuova impaginazione distingue la catena dei trasmettitori dal testo dell’hadith.",
@@ -682,6 +690,7 @@
         "Correzioni di bug e miglioramenti delle prestazioni."
       ],
       "ja": [
+        "設定からTelegramでサポートを受けられます。",
         "アニメーションで礼拝を学び、イラストでウドゥーの手順を確認できます。",
         "一新した人物紹介で、家系図やより詳しい人物情報を確認できます。",
         "伝承者の連鎖とハディース本文の区切りが見やすくなりました。",
@@ -696,6 +705,7 @@
         "不具合の修正とパフォーマンスの改善。"
       ],
       "ms": [
+        "Dapatkan sokongan melalui Telegram daripada Tetapan.",
         "Belajar solat dengan animasi dan ikuti panduan wuduk bergambar.",
         "Terokai salasilah dan profil yang lebih terperinci dalam bahagian Tokoh yang berwajah baharu.",
         "Format baharu memudahkan anda membezakan sanad daripada matan hadis.",
@@ -710,6 +720,7 @@
         "Pembetulan pepijat dan peningkatan prestasi."
       ],
       "ru": [
+        "Обращайтесь в поддержку через Telegram из настроек.",
         "Учитесь совершать намаз с помощью анимации и следуйте иллюстрированной инструкции по омовению.",
         "В обновлённом разделе персоналий появились родословные и более подробные биографии.",
         "Новое оформление помогает отличить цепочку передатчиков от текста хадиса.",
@@ -724,6 +735,7 @@
         "Исправлены ошибки и повышена производительность."
       ],
       "tr": [
+        "Ayarlar’dan Telegram üzerinden destek alın.",
         "Animasyonlu derslerle namaz kılmayı öğrenin ve görsellerle abdest adımlarını takip edin.",
         "Yenilenen Kişiler bölümünde soy ağaçlarını ve daha ayrıntılı profilleri inceleyin.",
         "Yeni düzen sayesinde hadisin senedini metninden kolayca ayırt edin.",
@@ -738,6 +750,7 @@
         "Hatalar giderildi ve performans iyileştirildi."
       ],
       "ur-PK": [
+        "ترتیبات سے Telegram پر معاونت حاصل کریں۔",
         "متحرک اسباق سے نماز سیکھیں اور تصویری رہنمائی سے وضو کے مراحل دیکھیں۔",
         "شخصیات کے نئے انداز میں شجرۂ نسب اور مزید تفصیلی تعارف دیکھیں۔",
         "نئی ترتیب سے حدیث کی سند اور متن میں فرق کرنا آسان ہو گیا ہے۔",
@@ -752,6 +765,7 @@
         "خامیاں دور کی گئی ہیں اور کارکردگی بہتر ہوئی ہے۔"
       ],
       "zh-Hans": [
+        "可在设置中通过 Telegram 获取支持。",
         "通过动画课程学习礼拜，跟着图解一步步学做小净。",
         "在改版后的“人物”版块查看家谱和更详细的人物介绍。",
         "新版排版让圣训的传述链和正文更容易区分。",
@@ -766,6 +780,7 @@
         "修复了部分问题并提升了性能。"
       ],
       "zh-Hant": [
+        "可在設定中透過 Telegram 取得支援。",
         "透過動畫課程學習禮拜，跟著圖解一步步學做小淨。",
         "在改版後的「人物」專區查看家譜和更詳細的人物介紹。",
         "新版排版讓聖訓的傳述鏈和正文更容易區分。",
