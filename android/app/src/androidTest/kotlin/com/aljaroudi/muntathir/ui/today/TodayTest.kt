@@ -1,17 +1,24 @@
 package com.aljaroudi.muntathir.ui.today
 
+import android.text.format.DateFormat
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeRight
 import com.aljaroudi.muntathir.FakeLocator
 import com.aljaroudi.muntathir.MainActivity
 import com.aljaroudi.muntathir.MemoryStorage
+import com.aljaroudi.muntathir.R
 import com.aljaroudi.muntathir.core.app.AppStorage
 import com.aljaroudi.muntathir.core.app.DeviceState
 import com.aljaroudi.muntathir.core.prayer.PrayerName
@@ -27,6 +34,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
+import java.util.Date
+import java.util.TimeZone
 
 @HiltAndroidTest
 @UninstallModules(StorageModule::class, LocationModule::class)
@@ -52,8 +61,45 @@ class TodayTest {
             node.children.flatMap(::allDescriptions)
 
     @Test
+    fun prayerYearKeepsSelectedDateAcrossCalendars() {
+        val card = compose.onNodeWithTag("yearCard")
+        card.performScrollTo()
+        compose.waitUntil(15_000) {
+            !card.fetchSemanticsNode().config.contains(SemanticsProperties.Disabled)
+        }
+        card.performClick()
+        val plot = compose.onNodeWithTag("yearPlot")
+
+        fun reading() = plot.fetchSemanticsNode().config[SemanticsProperties.StateDescription]
+
+        fun range() =
+            plot
+                .fetchSemanticsNode()
+                .config[SemanticsProperties.ProgressBarRangeInfo]
+                .range.endInclusive
+        plot.assertIsDisplayed().performTouchInput { click(centerLeft) }
+        val clock = DateFormat.getTimeFormat(compose.activity).apply { timeZone = TimeZone.getTimeZone("UTC") }
+        for (hour in listOf(6, 12, 18)) {
+            compose.onNodeWithText(clock.format(Date(hour * 3_600_000L))).assertIsDisplayed()
+        }
+        val first = reading()
+        plot.performTouchInput { swipeRight() }
+        compose.waitUntil(5000) { reading() != first }
+        val selected = reading()
+        compose.onNodeWithText(compose.activity.getString(R.string.hijri)).performClick()
+        compose.waitUntil(15000) { range() < 360f }
+        assertEquals(selected, reading())
+        compose.onNodeWithText(compose.activity.getString(R.string.gregorian)).performClick()
+        compose.waitUntil(15000) { range() >= 364f }
+        assertEquals(selected, reading())
+    }
+
+    @Test
     fun showsPrayersAndDailyAyahAndHidesOptionalTimes() {
+        val row = compose.onNodeWithTag("prayer-row")
+        row.performScrollToKey(PrayerName.Fajr.id)
         compose.onNodeWithTag("prayer-fajr").assertIsDisplayed()
+        row.performScrollToKey(PrayerName.Asr.id)
         compose.onNodeWithTag("prayer-asr").assertExists()
         // The schedule and verse come from the bundled database.
         compose.waitUntil(10_000) {

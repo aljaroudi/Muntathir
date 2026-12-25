@@ -188,6 +188,7 @@ const slots = Object.entries(names).filter(
     type Moment,
     type Preferences,
   } from '@/lib/prayer'
+  import { setupPrayerYear } from '@/lib/prayerYear'
   import { search_key } from '@shared/generated/core/index.js'
   import { formatLocale, type Locale } from '@/site'
 
@@ -197,6 +198,7 @@ const slots = Object.entries(names).filter(
   const ar = locale === 'ar'
   const get = <T extends Element = HTMLElement>(selector: string) =>
     root.querySelector<T>(selector)!
+  const updateYear = setupPrayerYear(locale)
   const dialog = get<HTMLDialogElement>('dialog')
   const search = get<HTMLInputElement>('input[type=search]')
   const date = root.querySelector<HTMLInputElement>('[data-date]')
@@ -224,6 +226,7 @@ const slots = Object.entries(names).filter(
     const today = localDate(timeZone, now)
     const day = selectedDate || today
     const times = schedule(place, day)
+    updateYear(place, day)
     if (mode === 'today') {
       const formatter = new Intl.DateTimeFormat('en-GB', {
         hour: '2-digit',

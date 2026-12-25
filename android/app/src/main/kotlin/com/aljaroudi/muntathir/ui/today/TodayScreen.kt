@@ -114,6 +114,7 @@ class TodayActions(
     val onAlert: (PrayerName, Boolean) -> Unit = { _, _ -> },
     val onHide: (PrayerName) -> Unit = {},
     val onToggleLayout: () -> Unit = {},
+    val yearCard: @Composable (Boolean) -> Unit = {},
     val onShare: (TodayUi) -> Unit = {},
 )
 
@@ -136,6 +137,7 @@ fun TodayScreen(
             locationPrompt = {
                 DeviceLocationSection(hiltViewModel(), horizontalAlignment = Alignment.CenterHorizontally)
             },
+            yearCard = { PrayerYearCard(viewModel, it) },
             onOpenCalendar = onOpenCalendar,
             onAlert = { prayer, enabled ->
                 if (enabled) {
@@ -235,7 +237,10 @@ fun TodayContent(
                     val onSky = sun != null
                     if (wide) {
                         Row(Modifier.widthIn(max = 1120.dp), horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-                            PrayerCard(state, onSky, locale, actions, Modifier.weight(1f))
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(18.dp)) {
+                                PrayerCard(state, onSky, locale, actions)
+                                if (state.location != null) actions.yearCard(onSky)
+                            }
                             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(18.dp)) {
                                 SecondaryCards(state, onSky, locale, actions)
                             }
@@ -244,6 +249,7 @@ fun TodayContent(
                         Column(Modifier.widthIn(max = 760.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
                             PrayerCard(state, onSky, locale, actions)
                             SecondaryCards(state, onSky, locale, actions)
+                            if (state.location != null) actions.yearCard(onSky)
                         }
                     }
                 }

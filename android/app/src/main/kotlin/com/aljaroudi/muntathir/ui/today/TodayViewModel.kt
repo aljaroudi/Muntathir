@@ -10,6 +10,7 @@ import com.aljaroudi.muntathir.core.calendar.ResolvedDay
 import com.aljaroudi.muntathir.core.calendar.UpcomingEvent
 import com.aljaroudi.muntathir.core.location.SavedLocation
 import com.aljaroudi.muntathir.core.prayer.PrayerCalculator
+import com.aljaroudi.muntathir.core.prayer.PrayerMethod
 import com.aljaroudi.muntathir.core.prayer.PrayerMoment
 import com.aljaroudi.muntathir.core.prayer.PrayerName
 import com.aljaroudi.muntathir.core.prayer.WidgetPrayerSettings
@@ -54,6 +55,7 @@ data class TodayUi(
     val surahNames: Map<Int, String> = emptyMap(),
     /** Prayer times as a sideways-scrolling row of cards (Swift `horizontalPrayerTimes`). */
     val horizontalPrayerTimes: Boolean = true,
+    val method: PrayerMethod = PrayerMethod.Jafari,
     val mourning: MourningTheme = MourningTheme.None,
 ) {
     companion object {
@@ -87,6 +89,7 @@ data class TodayUi(
             val verseDay = DailyAyah.verseDay(now, engine, schedule)
             return TodayUi(
                 now = now,
+                method = preferences.prayerMethod,
                 engine = engine,
                 day = engine.resolve(now),
                 mourning = MourningTheme.resolve(verseDay.month.month, verseDay.day),
@@ -140,6 +143,25 @@ class TodayViewModel
                 SharingStarted.WhileSubscribed(5_000),
                 TodayUi.make(model.state.value, clock.instant(), library, daily.value, names.value),
             )
+
+        private val visible = MutableStateFlow(false)
+        private val selection = MutableStateFlow<YearSelection?>(null)
+
+        internal fun showPreview() {
+            visible.value = true
+        }
+
+        internal fun selectYear(value: YearSelection?) {
+            selection.value = value
+        }
+
+        internal val graph =
+            combine(state, visible, selection) { today, ready, selected ->
+                val place = today.location
+                if (!ready || place == null) return@combine null
+                val date = today.engine.localDate(today.now)
+                YearRequest(place, today.method, today.engine, date, selected)
+            }.yearGraphs().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
         /** Swift `setPrayer`: the screen asks for notification permission before enabling. */
         fun setAlert(
