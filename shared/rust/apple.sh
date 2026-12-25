@@ -1,8 +1,7 @@
 #!/bin/bash
 source "$(dirname "$0")/env.sh"
 cargo build --locked --release --lib --target aarch64-apple-watchos --target aarch64-apple-watchos-sim \
-    --target aarch64-apple-ios --target aarch64-apple-ios-sim --target x86_64-apple-ios \
-    --target aarch64-apple-darwin --target x86_64-apple-darwin
+    --target aarch64-apple-ios --target aarch64-apple-ios-sim --target x86_64-apple-ios
 cargo "+${WATCH_TOOLCHAIN:-nightly}" build --locked -Z build-std=std,panic_abort --target arm64_32-apple-watchos --target x86_64-apple-watchos-sim --release --lib
 out=target/apple
 mkdir -p "$out/include"
@@ -23,6 +22,5 @@ slice watch aarch64-apple-watchos arm64_32-apple-watchos
 slice watchsim aarch64-apple-watchos-sim x86_64-apple-watchos-sim
 slice ios aarch64-apple-ios
 slice iossim aarch64-apple-ios-sim x86_64-apple-ios
-slice mac aarch64-apple-darwin x86_64-apple-darwin
 rm -rf "$out/MuntathirCore.xcframework"
 xcodebuild -create-xcframework "${args[@]}" -output "$out/MuntathirCore.xcframework"

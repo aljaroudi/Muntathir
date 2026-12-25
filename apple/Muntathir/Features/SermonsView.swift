@@ -154,7 +154,7 @@ struct SermonsView: View {
     }
 
     var body: some View {
-        AdaptiveSplit(restorationKey: "sermons", defaultSelection: sermons?.first.map(\.route)) { selection in
+        AdaptiveSplit(defaultSelection: sermons?.first.map(\.route)) { selection in
             list(selection: selection)
         }
     }

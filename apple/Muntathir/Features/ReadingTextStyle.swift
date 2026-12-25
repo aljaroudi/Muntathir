@@ -16,8 +16,8 @@ struct ReadingTextStyle: ViewModifier {
         let fontScale = arabic && hadith ? Self.scheherazadeScale : 1
         let size = (arabic ? arabicSize : bodySize) * scale * fontScale * (heading.map { $0 <= 2 ? 1.3 : 1.1 } ?? 1)
         let font = arabic
-            ? PlatformFont(name: hadith ? "ScheherazadeNew-Regular" : "KFGQPCHAFSUthmanicScript-Regula", size: size) ?? PlatformFont.systemFont(ofSize: size)
-            : PlatformFont.systemFont(ofSize: size, weight: heading == nil ? .regular : .semibold)
+            ? UIFont(name: hadith ? "ScheherazadeNew-Regular" : "KFGQPCHAFSUthmanicScript-Regula", size: size) ?? UIFont.systemFont(ofSize: size)
+            : UIFont.systemFont(ofSize: size, weight: heading == nil ? .regular : .semibold)
         content
             .font(Font(font))
             // Subtract native leading; never compress the font’s diacritics below its natural line height.

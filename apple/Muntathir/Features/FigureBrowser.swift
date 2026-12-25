@@ -53,7 +53,7 @@ struct FigureBrowser: View {
     }
 
     var body: some View {
-        AdaptiveSplit(restorationKey: "figures", defaultSelection: firstFigure) { selection in
+        AdaptiveSplit(defaultSelection: firstFigure) { selection in
             browser(selection: selection)
         }
     }
@@ -71,20 +71,14 @@ struct FigureBrowser: View {
                     ForEach(sections) { section in
                         Section {
                             ForEach(section.figures) { person in
-                                #if os(iOS)
-                                    let card = section.id == "infallibles" && submitted.isEmpty && remote == nil
-                                #else
-                                    let card = false
-                                #endif
+                                let card = section.id == "infallibles" && submitted.isEmpty && remote == nil
                                 AdaptiveLink(route: .profile(person.id), search: (submitted, .figures)) {
                                     FigureBrowserLabel(figure: person, card: card, child: section.childByMother[person.id])
                                 }
-                                #if os(iOS)
                                 .navigationLinkIndicatorVisibility(card ? .hidden : .automatic)
                                 .listRowInsets(card ? EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0) : nil)
                                 .listRowSeparator(card ? .hidden : .automatic)
                                 .listRowBackground(card ? Color.clear : nil)
-                                #endif
                                 .accessibilityIdentifier("figure-\(person.id)")
                             }
                         }

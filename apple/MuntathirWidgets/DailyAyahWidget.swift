@@ -37,11 +37,7 @@ struct DailyAyahWidgetView: View {
     @Environment(\.locale) private var locale
     @Environment(\.widgetFamily) private var family
     private var isAccessory: Bool {
-        #if os(iOS)
-            family == .accessoryRectangular
-        #else
-            false
-        #endif
+        family == .accessoryRectangular
     }
 
     var body: some View {
@@ -98,11 +94,7 @@ struct DailyAyahWidgetView: View {
 }
 
 struct DailyAyahWidget: Widget {
-    #if os(iOS)
-        static let families: [WidgetFamily] = [.accessoryRectangular, .systemMedium]
-    #else
-        static let families: [WidgetFamily] = [.systemMedium]
-    #endif
+    static let families: [WidgetFamily] = [.accessoryRectangular, .systemMedium]
 
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "DailyAyah", provider: DailyAyahProvider()) {
@@ -119,11 +111,9 @@ private enum AyahWidgetPreview {
     static let long = DailyAyahEntry(date: .now, ayah: ContentLibrary().verses.max { $0.text.count < $1.text.count })
 }
 
-#if os(iOS)
-    #Preview("Ayah · Lock Screen", as: .accessoryRectangular) {
-        DailyAyahWidget()
-    } timeline: { AyahWidgetPreview.short; AyahWidgetPreview.long }
-#endif
+#Preview("Ayah · Lock Screen", as: .accessoryRectangular) {
+    DailyAyahWidget()
+} timeline: { AyahWidgetPreview.short; AyahWidgetPreview.long }
 
 #Preview("Ayah · Medium", as: .systemMedium) {
     DailyAyahWidget()

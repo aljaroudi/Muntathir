@@ -32,37 +32,25 @@ extension HighlightColor {
     }
 
     /// Opaque pastel/deep fills keep label text readable independently of the reading surface.
-    var textBackground: PlatformColor {
+    var textBackground: UIColor {
         Self.textBackgrounds[self]!
     }
 
     /// Reuse dynamic color objects so unchanged attributed text compares equal across view updates.
     private static let textBackgrounds = Dictionary(uniqueKeysWithValues: allCases.map { color in
-        let swatch = PlatformColor(color.color)
-        #if os(macOS)
-            return (color, NSColor(name: nil) { appearance in
-                var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
-                appearance.performAsCurrentDrawingAppearance {
-                    swatch.usingColorSpace(.sRGB)?.getRed(&red, green: &green, blue: &blue, alpha: &alpha)
-                }
-                let dark = appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
-                let fraction: CGFloat = NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast ? 0.22 : 0.28
-                return blended(red: red, green: green, blue: blue, fraction: fraction, dark: dark)
-            })
-        #else
-            return (color, UIColor { traits in
-                var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
-                swatch.resolvedColor(with: traits).getRed(&red, green: &green, blue: &blue, alpha: &alpha)
-                let fraction: CGFloat = traits.accessibilityContrast == .high ? 0.22 : 0.28
-                return blended(red: red, green: green, blue: blue, fraction: fraction, dark: traits.userInterfaceStyle == .dark)
-            })
-        #endif
+        let swatch = UIColor(color.color)
+        return (color, UIColor { traits in
+            var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
+            swatch.resolvedColor(with: traits).getRed(&red, green: &green, blue: &blue, alpha: &alpha)
+            let fraction: CGFloat = traits.accessibilityContrast == .high ? 0.22 : 0.28
+            return blended(red: red, green: green, blue: blue, fraction: fraction, dark: traits.userInterfaceStyle == .dark)
+        })
     })
 
-    private static func blended(red: CGFloat, green: CGFloat, blue: CGFloat, fraction: CGFloat, dark: Bool) -> PlatformColor {
+    private static func blended(red: CGFloat, green: CGFloat, blue: CGFloat, fraction: CGFloat, dark: Bool) -> UIColor {
         let base: CGFloat = dark ? 0 : 1 - fraction
-        return PlatformColor(red: base + red * fraction, green: base + green * fraction,
-                             blue: base + blue * fraction, alpha: 1)
+        return UIColor(red: base + red * fraction, green: base + green * fraction,
+                       blue: base + blue * fraction, alpha: 1)
     }
 
     var title: String {

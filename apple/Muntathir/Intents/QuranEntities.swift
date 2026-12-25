@@ -44,7 +44,7 @@ struct SurahQuery: EntityStringQuery {
     }
 }
 
-@available(iOS 27, macOS 27, *)
+@available(iOS 27, *)
 extension SurahQuery: IndexedEntityQuery {
     func reindexEntities(for identifiers: [Int], indexDescription _: CSSearchableIndexDescription) async throws {
         try await CSSearchableIndex.default().indexAppEntities(entities(for: identifiers))

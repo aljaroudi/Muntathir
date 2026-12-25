@@ -27,7 +27,7 @@ struct SupplicationsView: View {
     }
 
     var body: some View {
-        AdaptiveSplit(restorationKey: "supplications", defaultSelection: firstPrayer) { selection in
+        AdaptiveSplit(defaultSelection: firstPrayer) { selection in
             list(selection: selection)
         }
         .sheet(isPresented: $showingDownloads) {

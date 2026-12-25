@@ -183,9 +183,7 @@ struct WudhuGuideView: View {
             instructions(page)
         }
         .navigationTitle("Wudhu")
-        #if os(iOS)
-            .navigationBarTitleDisplayMode(.inline)
-        #endif
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     private func instructions(_ index: Int) -> some View {

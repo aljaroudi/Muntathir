@@ -50,7 +50,7 @@ nonisolated struct TodayPageGeometry: Equatable, Sendable {
 
     static func read(_ proxy: GeometryProxy) -> Self {
         var result = Self()
-        if #available(iOS 27.1, macOS 27.1, *),
+        if #available(iOS 27.1, *),
            let region = proxy.reservedRegions(kind: .division, options: .includeInactive)
                .first(where: { $0.frame.height > $0.frame.width && $0.frame.width > 0 })
         {
@@ -89,7 +89,7 @@ nonisolated struct HorizontalFold: Equatable, Sendable {
 
     static func read(_ proxy: GeometryProxy) -> Self {
         var result = Self()
-        if #available(iOS 27.1, macOS 27.1, *),
+        if #available(iOS 27.1, *),
            let region = proxy.reservedRegions(kind: .division, options: .includeInactive)
                .first(where: { $0.frame.width > $0.frame.height && $0.frame.height > 0 })
         {

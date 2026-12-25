@@ -186,24 +186,16 @@ private struct ShareFooter: View {
     }
 
     static func canShare(_ artwork: some View, locale: Locale) -> Bool {
-        #if os(macOS)
-            let host = NSHostingController(rootView: prepared(artwork, locale: locale))
-        #else
-            let host = UIHostingController(rootView: prepared(artwork, locale: locale))
-        #endif
+        let host = UIHostingController(rootView: prepared(artwork, locale: locale))
         return fits(height: host.sizeThatFits(in: CGSize(width: width, height: .greatestFiniteMagnitude)).height)
     }
 
-    static func image(_ artwork: some View, locale: Locale) -> PlatformImage? {
+    static func image(_ artwork: some View, locale: Locale) -> UIImage? {
         guard canShare(artwork, locale: locale) else { return nil }
         let renderer = ImageRenderer(content: prepared(artwork, locale: locale))
         renderer.scale = 2
         renderer.isOpaque = true
-        #if os(macOS)
-            guard let image = renderer.nsImage, image.size.height * renderer.scale <= 1920 else { return nil }
-        #else
-            guard let image = renderer.uiImage, image.size.height * image.scale <= 1920 else { return nil }
-        #endif
+        guard let image = renderer.uiImage, image.size.height * image.scale <= 1920 else { return nil }
         return image
     }
 }
@@ -213,73 +205,37 @@ private struct ShareFooter: View {
         ShareImageRenderer.canShare(AyahShareArtwork(ayah: ayah, translation: translation, highlights: highlights), locale: locale)
     }
 
-    static func image(for ayah: Ayah, locale: Locale, translation: QuranTranslation? = nil, highlights: [ReadingHighlight] = []) -> PlatformImage? {
+    static func image(for ayah: Ayah, locale: Locale, translation: QuranTranslation? = nil, highlights: [ReadingHighlight] = []) -> UIImage? {
         ShareImageRenderer.image(AyahShareArtwork(ayah: ayah, translation: translation, highlights: highlights), locale: locale)
     }
 }
 
 struct SharedAyah: Identifiable {
     let id = UUID()
-    let image: PlatformImage
+    let image: UIImage
 }
 
-#if os(macOS)
-    /// macOS has no activity sheet; show what's being shared with a standard share button.
-    struct AyahShareSheet: View {
-        let items: [Any]
-        @Environment(\.dismiss) private var dismiss
-
-        init(items: [Any]) {
-            self.items = items
-        }
-
-        init(image: NSImage) {
-            self.init(items: [image])
-        }
-
-        var body: some View {
-            VStack(spacing: 16) {
-                if let image = items.first(where: { $0 is NSImage }) as? NSImage {
-                    let preview = Image(nsImage: image)
-                    preview.resizable().scaledToFit().frame(maxWidth: 360, maxHeight: 480)
-                    ShareLink(item: preview, preview: SharePreview(Text("Muntathir"), image: preview))
-                } else if let text = items.first(where: { $0 is String }) as? String {
-                    ScrollView { DictionarySelectableText(text: text).frame(maxWidth: .infinity, alignment: .leading) }
-                        .frame(width: 360, height: 240)
-                    ShareLink(item: text)
-                }
-            }
-            .padding(24)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Done") { dismiss() }
-                }
-            }
-        }
+struct AyahShareSheet: UIViewControllerRepresentable {
+    let items: [Any]
+    init(items: [Any]) {
+        self.items = items
     }
-#else
-    struct AyahShareSheet: UIViewControllerRepresentable {
-        let items: [Any]
-        init(items: [Any]) {
-            self.items = items
-        }
 
-        init(image: UIImage) {
-            self.init(items: [image])
-        }
-
-        func makeUIViewController(context _: Context) -> UIActivityViewController {
-            UIActivityViewController(activityItems: items, applicationActivities: nil)
-        }
-
-        func updateUIViewController(_: UIActivityViewController, context _: Context) {}
-
-        /// Fills a sheet; a popover proposes no size, so it gets the activity sheet's usual one.
-        func sizeThatFits(_ proposal: ProposedViewSize, uiViewController _: UIActivityViewController, context _: Context) -> CGSize? {
-            CGSize(width: proposal.width ?? 375, height: proposal.height ?? 540)
-        }
+    init(image: UIImage) {
+        self.init(items: [image])
     }
-#endif
+
+    func makeUIViewController(context _: Context) -> UIActivityViewController {
+        UIActivityViewController(activityItems: items, applicationActivities: nil)
+    }
+
+    func updateUIViewController(_: UIActivityViewController, context _: Context) {}
+
+    /// Fills a sheet; a popover proposes no size, so it gets the activity sheet's usual one.
+    func sizeThatFits(_ proposal: ProposedViewSize, uiViewController _: UIActivityViewController, context _: Context) -> CGSize? {
+        CGSize(width: proposal.width ?? 375, height: proposal.height ?? 540)
+    }
+}
 
 #if DEBUG
     let exampleAyah = Ayah(

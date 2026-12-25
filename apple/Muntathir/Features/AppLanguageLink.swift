@@ -11,11 +11,6 @@ struct AppLanguageLink: View {
     }
 
     private static var settingsURL: URL {
-        #if os(macOS)
-            // Per-app languages live in System Settings › General › Language & Region.
-            URL(string: "x-apple.systempreferences:com.apple.Localization-Settings.extension")!
-        #else
-            URL(string: UIApplication.openSettingsURLString)!
-        #endif
+        URL(string: UIApplication.openSettingsURLString)!
     }
 }

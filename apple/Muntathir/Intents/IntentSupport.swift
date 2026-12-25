@@ -8,7 +8,6 @@ enum MuntathirIntentError: Error, CustomLocalizedStringResourceConvertible {
     case supplicationsMissing
     case rulingsMissing
     case notFound
-    case unavailableOnThisDevice
 
     var localizedStringResource: LocalizedStringResource {
         switch self {
@@ -17,7 +16,6 @@ enum MuntathirIntentError: Error, CustomLocalizedStringResourceConvertible {
         case .supplicationsMissing: "Supplications aren't downloaded yet. Open Muntathir to download them."
         case .rulingsMissing: "Rulings aren't downloaded yet. Open Muntathir to download them."
         case .notFound: "Muntathir couldn't find that."
-        case .unavailableOnThisDevice: "This tool isn't available on this device."
         }
     }
 }

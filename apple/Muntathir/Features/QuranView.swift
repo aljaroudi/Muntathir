@@ -20,7 +20,7 @@ struct QuranView: View {
     }
 
     var body: some View {
-        AdaptiveSplit(restorationKey: "quran", defaultSelection: .quran(.surah(1)), detailFillsWidth: readsMushaf) { selection in
+        AdaptiveSplit(defaultSelection: .quran(.surah(1)), detailFillsWidth: readsMushaf) { selection in
             list(selection: selection)
         }
     }

@@ -135,7 +135,7 @@ struct QuranMushafView: View {
     @ViewBuilder private func spread(_ number: Int, shown: Int?) -> some View {
         let left = page(number + 1, active: false, shown: shown, inSpread: true)
         let right = page(number, active: number == shown, shown: shown, inSpread: true)
-        if #available(iOS 27.1, macOS 27.1, *) {
+        if #available(iOS 27.1, *) {
             // A split arrangement keeps both pages clear of the fold and evens them out as the device folds.
             ArrangementView {
                 left.splitArrangementLayoutRatio(0.5)

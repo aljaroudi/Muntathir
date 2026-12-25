@@ -25,8 +25,8 @@ struct DictionaryView: View {
                     .modifier(DictionaryFallbackStack(enabled: showsSearch))
             } else if showsSearch {
                 // Only the tool splits; lookups pushed into its detail or shown in a sheet inherit the split state.
-                AdaptiveSplit(restorationKey: "dictionary", defaultSelection: firstRoot, scope: submitted,
-                              restoresSelection: false, placeholder: ("Arabic Dictionary", "character.book.closed"))
+                AdaptiveSplit(defaultSelection: firstRoot, scope: submitted,
+                              placeholder: ("Arabic Dictionary", "character.book.closed"))
                 { selection in
                     results(selection: selection)
                         .navigationTitle(title)
@@ -434,10 +434,6 @@ struct DictionaryLookupHost: ViewModifier {
                         }
                 }
                 .presentationDetents([.medium, .large])
-                #if os(macOS)
-                    // A Mac sheet sizes to its content, which starts empty; iOS sizes it with the detents.
-                    .frame(minWidth: 300, minHeight: 360)
-                #endif
             }
     }
 }

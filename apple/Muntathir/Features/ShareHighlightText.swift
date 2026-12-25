@@ -25,7 +25,7 @@ struct ShareHighlightText: View {
         }
     }
 
-    var segments: [(text: AttributedString, color: PlatformColor?)] {
+    var segments: [(text: AttributedString, color: UIColor?)] {
         let raw = String(text.characters)
         let colored = HighlightTextContent.applying(highlights, to: NSAttributedString(string: sourceText ?? raw), block: block)
         var slice = colored.attributedSubstring(from: NSRange(location: offset, length: raw.utf16.count))
@@ -44,12 +44,12 @@ struct ShareHighlightText: View {
             text = AttributedString(copy)
         }
         let visible = slice.string
-        var result: [(text: AttributedString, color: PlatformColor?)] = []
+        var result: [(text: AttributedString, color: UIColor?)] = []
         slice.enumerateAttribute(.backgroundColor, in: NSRange(location: 0, length: slice.length)) { color, range, _ in
             guard let indices = Range(range, in: visible),
                   let start = AttributedString.Index(indices.lowerBound, within: text),
                   let end = AttributedString.Index(indices.upperBound, within: text) else { return }
-            result.append((AttributedString(text[start ..< end]), color as? PlatformColor))
+            result.append((AttributedString(text[start ..< end]), color as? UIColor))
         }
         return result
     }

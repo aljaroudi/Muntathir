@@ -118,9 +118,7 @@ struct CalendarScreen: View {
             }) { [pickerMonth] in
                 datePicker(pickerMonth ?? currentMonth, engine: engine, event: event)
             }
-            #if os(iOS)
             .listSectionSpacing(12)
-            #endif
         }
         .task(id: nextChange) {
             let delay = nextChange.timeIntervalSince(currentDate)

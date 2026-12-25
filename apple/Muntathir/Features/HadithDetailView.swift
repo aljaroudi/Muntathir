@@ -180,27 +180,23 @@ struct HadithDetailView: View {
         .inlineNavigationTitle()
         .toolbar {
             if let detail {
-                #if os(iOS)
-                    if !isSupplication, verticalBar {
-                        ToolbarItemGroup(placement: .bottomBar) {
-                            previousButton(detail)
-                            nextButton(detail)
-                        }
+                if !isSupplication, verticalBar {
+                    ToolbarItemGroup(placement: .bottomBar) {
+                        previousButton(detail)
+                        nextButton(detail)
                     }
-                    if #available(iOS 27, *) {
-                        ToolbarItemGroup(placement: .trailingBar) {
-                            bookmarkButton(detail)
-                        }
-                        .visibilityPriority(.high)
-                        ToolbarOverflowMenu {
-                            actions(detail)
-                        }
-                    } else {
-                        actionsMenuToolbar(detail)
+                }
+                if #available(iOS 27, *) {
+                    ToolbarItemGroup(placement: .trailingBar) {
+                        bookmarkButton(detail)
                     }
-                #else
+                    .visibilityPriority(.high)
+                    ToolbarOverflowMenu {
+                        actions(detail)
+                    }
+                } else {
                     actionsMenuToolbar(detail)
-                #endif
+                }
             }
         }
         .hadithActionPresentations(shared: $shared, copied: $copied)

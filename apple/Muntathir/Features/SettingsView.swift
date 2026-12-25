@@ -13,7 +13,7 @@ struct SettingsView: View {
         List {
             ForEach(Self.sections, id: \.self) { pages in
                 Section {
-                    ForEach(pages.filter(SettingsPage.available.contains)) { page in
+                    ForEach(pages) { page in
                         NavigationLink {
                             SettingsPageView(page: page)
                         } label: {
@@ -251,11 +251,9 @@ struct LocationFeedback: View {
     var body: some View {
         if let message = service.message {
             Text(message).font(.footnote).foregroundStyle(.secondary)
-            #if os(iOS)
-                if service.accessDenied, let url = URL(string: UIApplication.openSettingsURLString) {
-                    Link("Open Settings", destination: url)
-                }
-            #endif
+            if service.accessDenied, let url = URL(string: UIApplication.openSettingsURLString) {
+                Link("Open Settings", destination: url)
+            }
         }
     }
 }
@@ -314,11 +312,7 @@ struct PrayerNotificationSettings: View {
                     .disabled(requesting)
                 }
                 Button("System notification settings", systemImage: "gear") {
-                    #if os(macOS)
-                        let url = URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension")
-                    #else
-                        let url = URL(string: UIApplication.openNotificationSettingsURLString)
-                    #endif
+                    let url = URL(string: UIApplication.openNotificationSettingsURLString)
                     if let url {
                         openURL(url)
                     }

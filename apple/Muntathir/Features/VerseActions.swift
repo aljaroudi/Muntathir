@@ -74,7 +74,7 @@ struct HadithShareContent {
         ShareImageRenderer.canShare(HadithShareArtwork(content: content, highlights: highlights), locale: content.locale)
     }
 
-    static func image(for content: HadithShareContent, highlights: [ReadingHighlight] = []) -> PlatformImage? {
+    static func image(for content: HadithShareContent, highlights: [ReadingHighlight] = []) -> UIImage? {
         ShareImageRenderer.image(HadithShareArtwork(content: content, highlights: highlights), locale: content.locale)
     }
 }

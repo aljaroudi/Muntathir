@@ -34,7 +34,7 @@ For release setup, see [fastlane/SETUP.md](fastlane/SETUP.md).
 
 ## Annotating poems
 
-Run `just literature-editor` on your Mac. It edits the poems in `shared/literature/` directly: those files ship in the iOS, macOS and Android apps. **⌘P** opens one, and **⌘S** saves it back to its file after checking it. Commit the change to ship it. A new poem asks for a file name, such as `madaris-ayat`, the first time you save it.
+Run `just literature-editor` on your Mac. It edits the poems in `shared/literature/` directly: those files ship in the iOS and Android apps. **⌘P** opens one, and **⌘S** saves it back to its file after checking it. Commit the change to ship it. A new poem asks for a file name, such as `madaris-ayat`, the first time you save it.
 
 The editor is a Bun app in `tools/literature-editor/`: the server is `src/server.ts`, the page is under `src/client/`, and `src/poem.ts` holds the file format both share. Run `bun run check` there to typecheck, check formatting and test.
 

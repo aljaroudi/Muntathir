@@ -143,7 +143,6 @@ struct OpenToolIntent: OpenIntent {
     }
 
     @MainActor func perform() async throws -> some IntentResult {
-        guard target.isAvailable else { throw MuntathirIntentError.unavailableOnThisDevice }
         IntentRouter.shared.pending = .tool(target)
         return .result()
     }
@@ -166,7 +165,7 @@ struct SearchInAppIntent: ShowInAppSearchResultsIntent {
 
 // Hidden from Shortcuts so people don't see each action twice; the iOS 26 intents keep serving Shortcuts and App Shortcuts.
 
-@available(iOS 27, macOS 27, *)
+@available(iOS 27, *)
 @AppIntent(schema: .system.open)
 struct OpenSurahSchemaIntent: OpenIntent {
     static let isAssistantOnly = true
@@ -178,7 +177,7 @@ struct OpenSurahSchemaIntent: OpenIntent {
     }
 }
 
-@available(iOS 27, macOS 27, *)
+@available(iOS 27, *)
 @AppIntent(schema: .system.open)
 struct OpenAyahSchemaIntent: OpenIntent {
     static let isAssistantOnly = true
@@ -190,7 +189,7 @@ struct OpenAyahSchemaIntent: OpenIntent {
     }
 }
 
-@available(iOS 27, macOS 27, *)
+@available(iOS 27, *)
 @AppIntent(schema: .system.open)
 struct OpenFigureSchemaIntent: OpenIntent {
     static let isAssistantOnly = true
@@ -202,7 +201,7 @@ struct OpenFigureSchemaIntent: OpenIntent {
     }
 }
 
-@available(iOS 27, macOS 27, *)
+@available(iOS 27, *)
 @AppIntent(schema: .system.open)
 struct OpenIslamicEventSchemaIntent: OpenIntent {
     static let isAssistantOnly = true
@@ -214,7 +213,7 @@ struct OpenIslamicEventSchemaIntent: OpenIntent {
     }
 }
 
-@available(iOS 27, macOS 27, *)
+@available(iOS 27, *)
 @AppIntent(schema: .system.open)
 struct OpenHadithSchemaIntent: OpenIntent {
     static let isAssistantOnly = true
@@ -226,7 +225,7 @@ struct OpenHadithSchemaIntent: OpenIntent {
     }
 }
 
-@available(iOS 27, macOS 27, *)
+@available(iOS 27, *)
 @AppIntent(schema: .system.open)
 struct OpenSupplicationSchemaIntent: OpenIntent {
     static let isAssistantOnly = true
@@ -238,7 +237,7 @@ struct OpenSupplicationSchemaIntent: OpenIntent {
     }
 }
 
-@available(iOS 27, macOS 27, *)
+@available(iOS 27, *)
 @AppIntent(schema: .system.open)
 struct OpenRulingSchemaIntent: OpenIntent {
     static let isAssistantOnly = true
@@ -250,7 +249,7 @@ struct OpenRulingSchemaIntent: OpenIntent {
     }
 }
 
-@available(iOS 27, macOS 27, *)
+@available(iOS 27, *)
 @AppIntent(schema: .system.searchInApp)
 struct SearchInAppSchemaIntent: ShowInAppSearchResultsIntent {
     static let isAssistantOnly = true

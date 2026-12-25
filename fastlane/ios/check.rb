@@ -54,29 +54,6 @@ if check_media
   assert(!screenshot_config.fetch("brand").strip.empty?, "Screenshot brand is empty")
   store = screenshot_config.fetch("storeScreens")
   assert(store == %w[01-Today 02-Quran 03-Hadith 05-Supplications 06-PrayerGuide 07-Rakaat 09-Calendar 10-Qibla], "Store scene order changed")
-  assert(MuntathirRelease::MAC_SCREENS == %w[01-Today 02-Quran 03-Hadith 05-Supplications 06-Tasbih 09-Calendar], "Mac store scene order changed")
-  mac_tests = File.read("MuntathirMacUITests/MacMarketingScreenshotTests.swift")
-  assert(mac_tests.scan(/capture\(app, "([^"]+)"/).flatten.sort == MuntathirRelease::MAC_SCREENS, "Mac capture and store gallery disagree")
-  assert(MuntathirRelease::MAC_SCREENSHOT_SIZE == [2880, 1800], "Mac screenshots must use Apple's 2880×1800 size")
-  Dir.mktmpdir do |root|
-    started = Time.now - 1
-    sample = File.join(root, "sample.png")
-    MuntathirRelease.run!("magick", "-size", MuntathirRelease::MAC_SCREENSHOT_SIZE.join("x"), "xc:#10263f", "-alpha", "off", sample)
-    rejects("Missing Mac gallery accepted") { MuntathirRelease.validate_mac_media!(root) }
-    MuntathirRelease::SCREENSHOT_LOCALES.each do |locale|
-      directory = File.join(root, "build/marketing/mac/store", locale)
-      FileUtils.mkdir_p(directory)
-      MuntathirRelease::MAC_SCREENS.each { |screen| FileUtils.cp(sample, File.join(directory, "Mac-#{screen}.png")) }
-    end
-    MuntathirRelease.validate_mac_media!(root, since: started)
-    today = File.join(root, "build/marketing/mac/store/en-US/Mac-01-Today.png")
-    File.utime(started - 10, started - 10, today)
-    rejects("Stale Mac screenshot accepted") { MuntathirRelease.validate_mac_media!(root, since: started) }
-    MuntathirRelease.run!("magick", "-size", "1280x800", "xc:#10263f", "-alpha", "off", today)
-    rejects("Wrong-size Mac screenshot accepted") { MuntathirRelease.validate_mac_media!(root) }
-    FileUtils.rm_f(today)
-    rejects("Missing Mac screenshot accepted") { MuntathirRelease.validate_mac_media!(root) }
-  end
   play = screenshot_config.fetch("playLocales")
   listings = Dir.glob(File.join(__dir__, "../android/metadata/*/title.txt")).map { |path| File.basename(File.dirname(path)) }
   assert(play.keys.sort == listings.sort && play.values.sort == headlines.keys.sort, "Play locales must map every listing to its headlines")
@@ -411,7 +388,7 @@ upload = lambda do |id, number, state = "COMPLETE", platform = "IOS", version_st
 end
 existing = upload.call("old", "16")
 new_upload = upload.call("new", "17")
-rows = [existing, new_upload, upload.call("other-platform", "17", "COMPLETE", "MAC_OS"),
+rows = [existing, new_upload, upload.call("other-platform", "17", "COMPLETE", "TV_OS"),
         upload.call("other-version", "1", "COMPLETE", "IOS", "1.2")]
 page_type = Struct.new(:body)
 response_type = Struct.new(:all_pages)
@@ -466,8 +443,6 @@ unit = check.calls.find { |name, _| name == :run_tests }.last
 assert(unit[:testplan] == "Muntathir" && unit[:only_testing] == ["MuntathirTests"], "unit_only must run only MuntathirTests")
 
 MuntathirRelease.define_singleton_method(:validate_media!) { |**_| }
-validated_mac_media = 0
-MuntathirRelease.define_singleton_method(:validate_mac_media!) { |**_| validated_mac_media += 1 }
 config = { "submission_information" => { "export_compliance_uses_encryption" => false } }
 assert(MuntathirRelease.compliance!(config) == false, "Confirmed exemption lost")
 rejects("Unconfirmed compliance accepted") { MuntathirRelease.compliance!({}) }
@@ -493,7 +468,7 @@ draft_version.define_singleton_method(:get_app_store_version_localizations) { dr
 check.define_singleton_method(:check) { |**_| }
 check.define_singleton_method(:release_context) do |**options|
   calls << [:release_context, options]
-  options[:platform] ? context.merge(platform: options[:platform], release_notes: context.fetch(:release_notes).transform_values { |text| "Mac: #{text}" }) : context
+  context
 end
 
 Dir.mktmpdir do |root|
@@ -517,7 +492,8 @@ Dir.mktmpdir do |root|
   begin
     check.calls.clear
     assert(check.archive_and_upload(context) == build, "Archive lane did not return the processed build")
-    archive, bundle_check, export = check.calls.map(&:last)
+    core, archive, bundle_check, export = check.calls.map(&:last)
+    assert(core.last == "core-apple" && archive.include?("generic/platform=iOS"), "Build the mobile core before archiving for iOS")
     assert(archive.last == "archive" && bundle_check.include?("check-bundle") && export.include?("-exportArchive"), "Archive and bundle validation must precede the upload")
     assert(archive.none? { |argument| argument.start_with?("MARKETING_VERSION=", "CURRENT_PROJECT_VERSION=") }, "Archive must use manually set project versions")
     options = Plist.parse_xml(File.join(root, "build", "ReleaseExportOptions.plist"))
@@ -528,46 +504,6 @@ Dir.mktmpdir do |root|
     MuntathirRelease.const_set(:ROOT, declared_root)
     MuntathirRelease.define_singleton_method(:run!, &local_run)
     MuntathirRelease.define_singleton_method(:wait_for_uploaded_build, &select_build)
-  end
-end
-
-# The Mac build archives for macOS and polls only Mac uploads.
-Dir.mktmpdir do |root|
-  declared_root = MuntathirRelease::ROOT
-  local_run = MuntathirRelease.method(:run!)
-  select_build = MuntathirRelease.method(:wait_for_uploaded_build)
-  uploads = MuntathirRelease.method(:build_uploads)
-  MuntathirRelease.send(:remove_const, :ROOT)
-  MuntathirRelease.const_set(:ROOT, root)
-  FileUtils.mkdir_p(File.join(root, "build"))
-  MuntathirRelease.define_singleton_method(:run!) do |*args|
-    assert(args.first == "plutil" && args.last.end_with?("/Muntathir.app/Contents/Info.plist"), "Mac archive version must come from Contents/Info.plist")
-    { "CFBundleShortVersionString" => version, "CFBundleVersion" => "1" }.to_plist
-  end
-  MuntathirRelease.define_singleton_method(:build_uploads) do |_, _, platform: "IOS"|
-    assert(platform == "MAC_OS", "Mac archive snapshotted iOS uploads")
-    [existing]
-  end
-  MuntathirRelease.define_singleton_method(:wait_for_uploaded_build) do |_, _, previous_ids, platform: "IOS"|
-    assert(platform == "MAC_OS" && previous_ids == ["old"], "Mac archive polled the wrong uploads")
-    build
-  end
-  key_env = %w[ASC_KEY_PATH ASC_KEY_ID ASC_ISSUER_ID].to_h { |key| [key, ENV[key]] }
-  key_env.each_key { |key| ENV[key] = "offline-check" }
-  begin
-    check.calls.clear
-    assert(check.archive_and_upload(context.merge(platform: :mac)) == build, "Mac archive lane did not return the processed build")
-    archive, bundle_check, export = check.calls.map(&:last)
-    assert(archive.include?("generic/platform=macOS") && archive.last == "archive", "Mac archive must target macOS")
-    assert(archive.any? { |argument| argument.include?("-mac-") && argument.end_with?(".xcarchive") }, "Mac archive must not share the iOS archive name")
-    assert(bundle_check.include?("check-bundle") && export.include?("-exportArchive"), "Mac bundle validation must precede the upload")
-  ensure
-    key_env.each { |key, value| ENV[key] = value }
-    MuntathirRelease.send(:remove_const, :ROOT)
-    MuntathirRelease.const_set(:ROOT, declared_root)
-    MuntathirRelease.define_singleton_method(:run!, &local_run)
-    MuntathirRelease.define_singleton_method(:wait_for_uploaded_build, &select_build)
-    MuntathirRelease.define_singleton_method(:build_uploads, &uploads)
   end
 end
 
@@ -604,11 +540,10 @@ check.define_singleton_method(:upload_to_app_store) do |**options|
   draft_version.release_type = "AFTER_APPROVAL" if options[:automatic_release]
 end
 rows.replace([new_upload])
-check.release(mac: "false", skip_build: "true")
+check.release(skip_build: "true")
 assert(synced_packs == 1 && synced_pack_platforms == ["IOS"], "App Store must sync Asset Packs")
 assert(synced_creatives == 1, "App Store must sync header and search creatives")
 assert(check.calls.none? { |name, _| name == :archive_and_upload }, "App Store must reuse the TestFlight build instead of uploading a new binary")
-assert(check.calls.none? { |name, options| name == :release_context && options[:platform] }, "mac:false must skip the Mac release")
 assert(MuntathirRelease.review_pack_versions == ["pack-v2"], "App Store review must attach only pack versions that differ from the live packs")
 assert(check.calls.assoc(:run_tests).last[:destination] == [iphone, ipad], "App Store must test on both devices")
 listing, review = check.calls.filter_map { |name, options| options if name == :upload_to_app_store }
@@ -626,7 +561,7 @@ check.calls.clear
 synced_packs = 0
 synced_creatives = 0
 draft_version.release_type = "MANUAL"
-check.release(mac: "false", force: "true", skip_tests: "true")
+check.release(force: "true", skip_tests: "true")
 assert(check.calls.select { |name, _| name == :archive_and_upload } == [[:archive_and_upload, context[:platform]]], "Release must upload one new iOS build by default")
 assert(check.calls.include?([:release_context, { app_store: false, force: "true" }]), "Release must run the TestFlight freshness checks")
 testflight = check.calls.select { |name, _| name == :upload_to_testflight }
@@ -642,7 +577,7 @@ check.calls.clear
 synced_packs = 0
 synced_creatives = 0
 draft_version.release_type = "MANUAL"
-check.release(mac: "false", skip_tests: "true", skip_build: "true")
+check.release(skip_tests: "true", skip_build: "true")
 assert(check.calls.none? { |name, _| %i[archive_and_upload upload_to_testflight].include?(name) }, "skip_build must neither upload nor redistribute a build")
 
 %i[tests refresh_screenshots].each do |step|
@@ -667,9 +602,8 @@ validated_media = 0
 MuntathirRelease.define_singleton_method(:validate_media!) { |**_| validated_media += 1 }
 refresh = check.method(:refresh_screenshots)
 check.define_singleton_method(:refresh_screenshots) { |**_| raise "refresh_screenshots must be skipped" }
-validated_mac_media = 0
 check.release(force: "true", skip_tests: "true", skip_screenshots: "true")
-assert(validated_media == 1 && validated_mac_media == 1, "skip_screenshots must still validate existing iOS, Mac and creative assets")
+assert(validated_media == 1, "skip_screenshots must still validate existing iOS and creative assets")
 assert(synced_creatives == 1, "skip_screenshots must still sync creatives after listing upload")
 assert(check.calls.none? { |name, _| name == :run_tests }, "skip_tests must skip regressions")
 check.define_singleton_method(:refresh_screenshots, &refresh)
@@ -679,7 +613,7 @@ MuntathirRelease.define_singleton_method(:sync_creative_assets!) { |_| raise "cr
 check.calls.clear
 draft_version.release_type = "MANUAL"
 rejects("App Store ignored failing creative sync") { check.release }
-assert(check.calls.count { |name, _| name == :upload_to_app_store } == 2, "Creative failure must stop after the iOS and Mac listings")
+assert(check.calls.count { |name, _| name == :upload_to_app_store } == 1, "Creative failure must stop after the iOS listing")
 assert(check.calls.none? { |name, options| name == :upload_to_app_store && options[:submit_for_review] }, "Creative failure must stop before review submit")
 assert(check.calls.assoc(:upload_to_app_store).last[:submit_for_review] != true, "Review submitted after creative failure")
 MuntathirRelease.define_singleton_method(:sync_creative_assets!) do |localizations|
@@ -711,14 +645,6 @@ if check_media
   end
 end
 
-# Each App Store release ships iOS and Mac together; the Mac build skips TestFlight.
-check.calls.clear
-check.mac_screenshots(languages: "ar,en")
-check.mac_style(languages: "ar,en")
-mac_scripts = check.calls.select { |name, _| name == :sh }.map { |_, args| args.last(2) }
-assert(mac_scripts == [[File.join(__dir__, "mac_screenshots.rb"), "ar,en"], [File.join(__dir__, "mac_style.rb"), "ar,en"]], "Mac screenshot lane options changed")
-assert(MuntathirRelease.release_notes("1.2.0", platform: "macos").keys.sort == MuntathirRelease.release_notes("1.2.0").keys.sort, "Mac release notes missing locales")
-
 check.calls.clear
 synced_packs = 0
 draft_version.release_type = "MANUAL"
@@ -734,22 +660,14 @@ check.define_singleton_method(:upload_to_app_store) do |**options|
   draft_version.release_type = "AFTER_APPROVAL" if options[:automatic_release]
 end
 check.release(skip_tests: "true", skip_build: "true")
-assert(check.calls.include?([:release_context, { platform: :mac, app_store: true, force: false }]), "Release must load the Mac App Store draft")
-assert(check.calls.select { |name, _| name == :archive_and_upload } == [[:archive_and_upload, :mac]], "Release must upload only the Mac build")
-assert(check.calls.none? { |name, _| name == :upload_to_testflight }, "The Mac build must skip TestFlight")
-assert(synced_pack_platforms == %w[IOS MAC_OS], "Release must require asset packs for iOS and macOS")
-refreshed = check.calls.select { |name, _| name == :sh }.map { |_, args| File.basename(args[-2].to_s) }
-assert((%w[mac_screenshots.rb mac_style.rb] - refreshed).empty?, "Release must refresh the Mac screenshots")
 deliveries = check.calls.filter_map { |name, options| options if name == :upload_to_app_store }
-assert(deliveries.map { |options| [options[:platform], options[:submit_for_review]] } == [["ios", false], ["osx", false], ["ios", true], ["osx", true]],
-       "Both listings must upload before either review submission")
-assert(screenshot_galleries.map { |path| path.delete_prefix(MuntathirRelease::ROOT + "/") } == %w[build/marketing/store/en-US build/marketing/mac/store/en-US],
-       "Each platform must upload its own screenshots")
-mac_listing = deliveries[1]
-assert(mac_listing[:metadata_path] == File.join(__dir__, "metadata") && mac_listing[:release_notes] == context.fetch(:release_notes).transform_values { |text| "Mac: #{text}" },
-       "Mac listing must reuse the shared metadata and Mac release notes")
-assert(deliveries.last[:build_number] == build.version && deliveries.all? { |options| options[:skip_binary_upload] }, "Mac review must submit the uploaded build without re-uploading")
-assert(check.calls.select { |name, _| name == :precheck }.map { |_, options| options[:platform] } == %w[ios osx], "Precheck must cover both platforms")
-assert(submitted_packs == [["ios", ["pack-v2"]], ["osx", []]], "Pack versions must join only the iOS review submission")
+
+assert(check.calls.none? { |name, _| [:archive_and_upload, :upload_to_testflight].include?(name) }, "skip_build must reuse the processed build")
+assert(synced_pack_platforms == ["IOS"], "Only iOS packs are required")
+assert(deliveries.map { |options| [options[:platform], options[:submit_for_review]] } == [["ios", false], ["ios", true]],
+       "The iOS listing must upload once before review")
+assert(screenshot_galleries == [File.join(MuntathirRelease::ROOT, "build/marketing/store/en-US")], "Wrong iOS gallery")
+assert(check.calls.select { |name, _| name == :precheck }.map { |_, options| options[:platform] } == ["ios"], "Precheck must cover iOS once")
+assert(submitted_packs == [["ios", ["pack-v2"]]], "Pack versions must join the iOS review submission")
 
 puts "Offline checks passed for metadata, build selection, and Apple and Google Play release lanes."

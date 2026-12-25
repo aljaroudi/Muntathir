@@ -16,7 +16,7 @@ Toolchain setup tested with stable Rust 1.101.0 and nightly 2026-12-25. CI pins 
 rustup toolchain install stable --component rustfmt,clippy
 rustup toolchain install nightly --component rust-src
 rustup target add wasm32-unknown-unknown aarch64-apple-watchos aarch64-apple-watchos-sim \
-  aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios x86_64-apple-darwin \
+  aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios \
   aarch64-linux-android armv7-linux-androideabi x86_64-linux-android i686-linux-android
 cargo install wasm-bindgen-cli --version 0.2.131 --locked
 ```

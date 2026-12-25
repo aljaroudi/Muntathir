@@ -6,7 +6,6 @@ struct TodayView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.locale) private var locale
     @Environment(\.verticalSizeClass) private var verticalSizeClass
-    @Environment(\.dynamicTypeSize) private var typeSize
 
     @State private var weather: CurrentWeatherStore = {
         #if DEBUG
@@ -32,11 +31,6 @@ struct TodayView: View {
     @State private var translationStore = QuranTranslationStore.shared
     @State private var dailyAyah: Ayah?
     @Environment(\.scenePhase) private var scenePhase
-    #if os(macOS)
-        @State private var skyTitleHeight: CGFloat = 52
-        @State private var skyTitleWidth: CGFloat = 0
-        @ScaledMetric(relativeTo: .body) private var minimumColumnWidth: CGFloat = 320
-    #endif
     @State private var refreshedAt = Date.now
     @ScaledMetric(relativeTo: .body) private var prayerSymbolWidth: CGFloat = 28
     @ScaledMetric(relativeTo: .body) private var prayerCardWidth: CGFloat = 84
@@ -81,14 +75,6 @@ struct TodayView: View {
             #endif
             TodayPage(transparentBackground: sun != nil) {
                 Card(skyBackground: sun != nil, spacing: 8) {
-                    #if os(macOS)
-                        Text(gregorianDate)
-                            .font(.headline)
-                            .multilineTextAlignment(.center)
-                            .frame(maxWidth: .infinity)
-                            .accessibilityAddTraits(.isHeader)
-                            .accessibilityIdentifier("gregorian-date")
-                    #endif
                     if let location = model.location {
                         let tomorrow = engine.addingDays(1, to: now)
                         let next =
@@ -106,9 +92,6 @@ struct TodayView: View {
                         if prayers.isEmpty {
                             LocationPrompt(message: "This location needs to be updated to calculate prayer times.")
                         } else {
-                            #if os(macOS)
-                                Divider()
-                            #endif
                             HorizontalPrayerTimes(prayers: prayers, next: next?.name) { prayer in
                                 prayerCard(prayer, next: prayer.name == next?.name ? next : nil, now: now)
                             }
@@ -134,87 +117,55 @@ struct TodayView: View {
             .safeAreaInset(edge: .top, spacing: 0) {
                 if sun != nil {
                     // Reserve sky, not a card: the sun stays visible while the prayer list scrolls.
-                    #if os(macOS)
-                        VStack(spacing: 0) {
-                            // Aligned with the page's content, which widens once it has two columns.
-                            let twoColumns = TodayPage<EmptyView>.usesColumns(width: skyTitleWidth, minimumColumnWidth: minimumColumnWidth,
-                                                                              folded: false, typeSize: typeSize)
-                            Text(title(now, engine: engine))
-                                .font(verticalSizeClass == .compact ? .title.bold() : .largeTitle.bold())
-                                .foregroundStyle(.white)
-                                .shadow(color: .black.opacity(0.45), radius: 4, y: 1)
-                                .frame(maxWidth: TodayPage<EmptyView>.maximumWidth(twoColumns: twoColumns), alignment: .leading)
-                                .padding(.horizontal, 16)
-                                .padding(.vertical, verticalSizeClass == .compact ? 2 : 6)
-                                .frame(maxWidth: .infinity, alignment: .center)
-                                .accessibilityAddTraits(.isHeader)
-                                .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
-                                    skyTitleHeight = size.height
-                                    skyTitleWidth = size.width
-                                }
-                            Color.clear.frame(height: skyHeight)
-                                .accessibilityHidden(true)
-                        }
-                        .allowsHitTesting(false)
-                    #else
-                        Color.clear.frame(height: skyHeight).accessibilityHidden(true).allowsHitTesting(false)
-                    #endif
+                    Color.clear.frame(height: skyHeight).accessibilityHidden(true).allowsHitTesting(false)
                 }
             }
             .background {
                 if let sun {
-                    #if os(macOS)
-                        let headerHeight = skyTitleHeight
-                    #else
-                        let headerHeight: CGFloat = 0
-                    #endif
+                    let headerHeight: CGFloat = 0
                     TodaySkyBackground(sun: sun, bandHeight: skyHeight, headerHeight: headerHeight, moon: moon,
                                        markers: model.location.map { SolarArcMarker.make(prayers: prayers, now: now, location: $0) } ?? [],
                                        mirrored: (model.location?.latitude ?? 0) < 0, mourning: mourning,
                                        rainStrength: rainStrength)
                 }
             }
-            #if os(iOS)
             .toolbarBackground(sun == nil ? .automatic : .hidden, for: .navigationBar)
             .toolbarColorScheme(sun == nil ? nil : .dark, for: .navigationBar)
             .navigationTitle(title(now, engine: engine))
             .navigationSubtitle(gregorianDate)
             .navigationBarTitleDisplayMode(sun == nil ? .large : .inline)
-            #else
-            .navigationTitle(sun == nil ? title(now, engine: engine) : "")
-            #endif
             #if DEBUG
-            .toolbar {
-                if referenceDate == nil, !ProcessInfo.processInfo.arguments.contains("--marketing-capture") {
-                    ToolbarItem(placement: .primaryAction) {
-                        TodayDebugMenu(preview: $preview, engine: engine, prayers: versePrayerSettings)
+                .toolbar {
+                    if referenceDate == nil, !ProcessInfo.processInfo.arguments.contains("--marketing-capture") {
+                        ToolbarItem(placement: .primaryAction) {
+                            TodayDebugMenu(preview: $preview, engine: engine, prayers: versePrayerSettings)
+                        }
                     }
                 }
-            }
             #endif
-            .task(id: "\(simulated)-\(engine.timeZone.identifier)-\(verseDay.month.index)-\(verseDay.day)-\(translationStore.revision)-\(String(describing: model.location))") {
-                #if DEBUG
-                    if ProcessInfo.processInfo.arguments.contains("--marketing-capture") {
-                        dailyAyah = ProcessInfo.processInfo.arguments.contains("--screenshot-verse")
-                            ? (try? QuranDatabase().verse(surah: 94, number: 6)) : exampleAyah
-                    } else {
+                .task(id: "\(simulated)-\(engine.timeZone.identifier)-\(verseDay.month.index)-\(verseDay.day)-\(translationStore.revision)-\(String(describing: model.location))") {
+                    #if DEBUG
+                        if ProcessInfo.processInfo.arguments.contains("--marketing-capture") {
+                            dailyAyah = ProcessInfo.processInfo.arguments.contains("--screenshot-verse")
+                                ? (try? QuranDatabase().verse(surah: 94, number: 6)) : exampleAyah
+                        } else {
+                            await loadDailyAyah(on: verseDay)
+                        }
+                    #else
                         await loadDailyAyah(on: verseDay)
-                    }
-                #else
-                    await loadDailyAyah(on: verseDay)
-                #endif
-                guard !simulated, referenceDate == nil,
-                      let boundary = versePrayerSettings.dailyVerseTimelineDates(from: now, engine: engine).dropFirst().first else { return }
-                let midnight = engine.addingDays(1, to: engine.gregorian.startOfDay(for: now))
-                do {
-                    if midnight < boundary {
-                        try await Task.sleep(for: .seconds(max(0, midnight.timeIntervalSinceNow)))
+                    #endif
+                    guard !simulated, referenceDate == nil,
+                          let boundary = versePrayerSettings.dailyVerseTimelineDates(from: now, engine: engine).dropFirst().first else { return }
+                    let midnight = engine.addingDays(1, to: engine.gregorian.startOfDay(for: now))
+                    do {
+                        if midnight < boundary {
+                            try await Task.sleep(for: .seconds(max(0, midnight.timeIntervalSinceNow)))
+                            refreshedAt = .now
+                        }
+                        try await Task.sleep(for: .seconds(max(0, boundary.timeIntervalSinceNow)))
                         refreshedAt = .now
-                    }
-                    try await Task.sleep(for: .seconds(max(0, boundary.timeIntervalSinceNow)))
-                    refreshedAt = .now
-                } catch {}
-            }
+                    } catch {}
+                }
         }
         .task(id: "\(scenePhase)-\(String(describing: model.location))") {
             guard scenePhase == .active else { return }
@@ -317,11 +268,9 @@ struct TodayView: View {
         .padding(.vertical, 6)
         .foregroundStyle(isNext ? Color.accentColor : Color.primary)
         .accessibilityElement(children: .combine)
-        #if os(iOS)
-            .contentShape(.contextMenuPreview, .rect(cornerRadius: 14))
-        #endif
-            .accessibilityIdentifier("prayer-\(prayer.name.rawValue)")
-            .contextMenu { prayerMenu(prayer.name) }
+        .contentShape(.contextMenuPreview, .rect(cornerRadius: 14))
+        .accessibilityIdentifier("prayer-\(prayer.name.rawValue)")
+        .contextMenu { prayerMenu(prayer.name) }
     }
 
     private func displayDate(_ date: Date) -> Date {

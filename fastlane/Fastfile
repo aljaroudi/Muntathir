@@ -20,16 +20,15 @@ platform :ios do
 
   private_lane :release_context do |options|
     credentials
-    target = MuntathirRelease.release_platform(options[:platform])
-    asc = target.fetch(:asc)
+    asc = "IOS"
     app = Spaceship::ConnectAPI::App.find("com.aljaroudi.Muntathir")
     UI.user_error!("Muntathir not found in App Store Connect") unless app&.id == "6824304362"
-    version = MuntathirRelease.project_version(destination: target.fetch(:destination))
+    version = MuntathirRelease.project_version(destination: "generic/platform=iOS")
     draft = app.get_edit_app_store_version(platform: asc) if options.fetch(:app_store)
     MuntathirRelease.validate_draft!(draft, version, platform: asc) if options.fetch(:app_store)
     config = MuntathirRelease.review_config
     encryption = MuntathirRelease.compliance!(config)
-    context = { app: app, version: version, draft: draft, config: config, encryption: encryption, platform: target.fetch(:name) }
+    context = { app: app, version: version, draft: draft, config: config, encryption: encryption, platform: :ios }
     if options.fetch(:app_store)
       if app.get_in_progress_review_submission(platform: asc) || app.get_ready_review_submission(platform: asc, includes: "items")&.items&.any?
         UI.user_error!("Resolve the existing App Review submission in App Store Connect before uploading a new build.")
@@ -37,7 +36,7 @@ platform :ios do
       live = app.get_live_app_store_version(platform: asc)
       draft_localizations = draft.get_app_store_version_localizations
       live_localizations = live&.get_app_store_version_localizations || []
-      notes = MuntathirRelease.release_notes(version, platform: target.fetch(:notes)).slice(*MuntathirRelease::LOCALES)
+      notes = MuntathirRelease.release_notes(version, platform: "ios").slice(*MuntathirRelease::LOCALES)
       context[:release_notes] = notes
       MuntathirRelease.validate_notes_changed!(notes, live_localizations, "What's New", force: options[:force])
 
@@ -80,30 +79,29 @@ platform :ios do
   end
 
   private_lane :assert_current_draft do |context|
-    asc = MuntathirRelease.release_platform(context[:platform]).fetch(:asc)
+    asc = "IOS"
     draft = context.fetch(:app).get_edit_app_store_version(platform: asc)
     MuntathirRelease.validate_draft!(draft, context.fetch(:version), expected_id: context.fetch(:draft).id, platform: asc)
     draft
   end
 
   private_lane :archive_and_upload do |context|
-    target = MuntathirRelease.release_platform(context[:platform])
     version = context.fetch(:version)
     app_id = context.fetch(:app).id
     provisioning = ["-allowProvisioningUpdates", "-authenticationKeyPath", File.expand_path(ENV.fetch("ASC_KEY_PATH")),
                     "-authenticationKeyID", ENV.fetch("ASC_KEY_ID"), "-authenticationKeyIssuerID", ENV.fetch("ASC_ISSUER_ID")]
     output = File.join(MuntathirRelease::ROOT, "build")
-    archive = File.join(output, "Muntathir#{target.fetch(:archive_suffix)}-#{version}-#{Time.now.utc.strftime('%Y%m%dT%H%M%S')}.xcarchive")
+    archive = File.join(output, "Muntathir-#{version}-#{Time.now.utc.strftime('%Y%m%dT%H%M%S')}.xcarchive")
     export = File.join(output, "ReleaseExportOptions.plist")
     sh("just", "--justfile", File.expand_path("../justfile", MuntathirRelease::ROOT), "core-apple")
     # Xcode's native archiver supports the Xcode 27 JSON project format.
     sh("xcodebuild", "-quiet", "-project", File.join(MuntathirRelease::ROOT, "Muntathir.xcodeproj"), "-scheme", "Muntathir",
-       "-configuration", "Release", "-destination", target.fetch(:destination), "-archivePath", archive,
-       "-derivedDataPath", File.join(output, target.fetch(:derived_data)),
+       "-configuration", "Release", "-destination", "generic/platform=iOS", "-archivePath", archive,
+       "-derivedDataPath", File.join(output, "ArchiveDerivedData"),
        "SEMANTIC_SEARCH_URL=https://search.xn--pgbou4cf.com/v1/search", *provisioning, "archive")
     archived_app = File.join(archive, "Products", "Applications", "Muntathir.app")
     sh("python3", File.join(MuntathirRelease::ROOT, "AssetPacks/assets.py"), "check-bundle", archived_app)
-    bundle = Plist.parse_xml(MuntathirRelease.run!("plutil", "-convert", "xml1", "-o", "-", File.join(archived_app, target.fetch(:info_plist))))
+    bundle = Plist.parse_xml(MuntathirRelease.run!("plutil", "-convert", "xml1", "-o", "-", File.join(archived_app, "Info.plist")))
     unless bundle.fetch("CFBundleShortVersionString") == version && bundle.fetch("CFBundleVersion").to_s == "1"
       UI.user_error!("Archive must contain Muntathir version #{version} with the project build number 1")
     end
@@ -112,18 +110,18 @@ platform :ios do
                          "signingStyle" => "automatic", "manageAppVersionAndBuildNumber" => true,
                          "testFlightInternalTestingOnly" => false, "uploadSymbols" => true }.to_plist)
     assert_current_draft(context) if context[:draft]
-    existing_ids = MuntathirRelease.build_uploads(app_id, version, platform: target.fetch(:asc)).map { |upload| upload.fetch("id") }
-    UI.header("Uploading #{target.fetch(:label)} #{version} with Xcode-managed build numbering")
+    existing_ids = MuntathirRelease.build_uploads(app_id, version, platform: "IOS").map { |upload| upload.fetch("id") }
+    UI.header("Uploading iOS #{version} with Xcode-managed build numbering")
     begin
       sh("xcodebuild", "-quiet", "-exportArchive", "-archivePath", archive, "-exportPath", output,
          "-exportOptionsPlist", export, *provisioning)
-      build = MuntathirRelease.wait_for_uploaded_build(app_id, version, existing_ids, platform: target.fetch(:asc))
+      build = MuntathirRelease.wait_for_uploaded_build(app_id, version, existing_ids, platform: "IOS")
     rescue StandardError
       UI.error("Check Build Uploads in App Store Connect before retrying. Archive retained at #{archive}")
       raise
     end
-    MuntathirRelease.retire_archive!(archive, symbols: File.join(output, "symbols", "#{target.fetch(:archive_suffix).delete_prefix('-')}#{build.app_version}-#{build.version}"))
-    MuntathirRelease.cleanup_build_artifacts!(paths: ["build/#{target.fetch(:derived_data)}"])
+    MuntathirRelease.retire_archive!(archive, symbols: File.join(output, "symbols", "#{build.app_version}-#{build.version}"))
+    MuntathirRelease.cleanup_build_artifacts!(paths: ["build/ArchiveDerivedData"])
     UI.success("Processed #{build.app_version} (#{build.version})")
     build
   end
@@ -180,16 +178,6 @@ platform :ios do
     sh("bundle", "exec", "ruby", File.join(__dir__, "ios/watch_screenshots.rb"), options[:languages].to_s)
   end
 
-  desc "Capture localized Mac window screenshots"
-  lane :mac_screenshots do |options|
-    sh("bundle", "exec", "ruby", File.join(__dir__, "ios/mac_screenshots.rb"), options[:languages].to_s)
-  end
-
-  desc "Style raw Mac screenshots with backgrounds and localized headlines"
-  lane :mac_style do |options|
-    sh("bundle", "exec", "ruby", File.join(__dir__, "ios/mac_style.rb"), options[:languages].to_s)
-  end
-
   desc "Export Arabic/English website screenshots as WebP and previews as WebM"
   lane :web_media do
     sh("bundle", "exec", "ruby", File.join(__dir__, "ios/web_media.rb"))
@@ -202,24 +190,17 @@ platform :ios do
     web_media
   end
 
-  private_lane :refresh_screenshots do |options|
+  private_lane :refresh_screenshots do
     started = Time.now
     sh("bundle", "exec", "ruby", File.join(__dir__, "ios/refresh_screenshots.rb"))
     style
     MuntathirRelease.validate_media!(since: started)
-    next if options[:mac] == false
-
-    mac_screenshots
-    mac_style
-    MuntathirRelease.validate_mac_media!(since: started)
   end
 
   private_lane :prepare_release do |options|
     check(skip_media: !options.fetch(:app_store))
     force = options[:force].to_s == "true"
     context = release_context(app_store: options.fetch(:app_store), force: force)
-    # The Mac app ships with each App Store release and skips TestFlight.
-    context[:mac] = release_context(platform: :mac, app_store: true, force: force) if options[:mac]
     sh("python3", File.join(__dir__, "../build/build.py"), "--assets-only") unless options[:skip_assets].to_s == "true"
     unless options[:skip_tests].to_s == "true"
       tests(include_ipad: options.fetch(:app_store), unit_only: !options.fetch(:app_store))
@@ -227,12 +208,11 @@ platform :ios do
     if options.fetch(:app_store)
       if options[:skip_screenshots].to_s == "true"
         MuntathirRelease.validate_media!
-        MuntathirRelease.validate_mac_media! if options[:mac]
       else
-        refresh_screenshots(mac: options[:mac] == true)
+        refresh_screenshots
       end
     end
-    context[:asset_packs] = MuntathirRelease.sync_asset_packs!(platforms: options[:mac] ? %w[IOS MAC_OS] : %w[IOS])
+    context[:asset_packs] = MuntathirRelease.sync_asset_packs!(platforms: ["IOS"])
     context
   end
 
@@ -275,13 +255,11 @@ platform :ios do
     end
   end
 
-  desc "Build and push to TestFlight (beta), then refresh the iOS and Mac listings, upload the Mac build, and submit both for automatic App Store release (mac:false for iOS only, skip_build:true to reuse the latest TestFlight build)"
+  desc "Submit iOS for automatic App Store release after TestFlight (skip_build:true reuses a processed build)"
   lane :release do |options|
-    mac = options[:mac].to_s != "false"
     MuntathirRelease.with_release_lock do
-      context = prepare_release(app_store: true, mac: mac, force: options[:force], skip_tests: options[:skip_tests],
+      context = prepare_release(app_store: true, force: options[:force], skip_tests: options[:skip_tests],
                                 skip_screenshots: options[:skip_screenshots], skip_assets: options[:skip_assets])
-      # iOS ships through TestFlight first (without waiting for beta review) unless skip_build:true; the Mac build is uploaded now and goes straight to App Review.
       ios_build = if options[:skip_build].to_s == "true"
                     MuntathirRelease.existing_valid_build(context.fetch(:app).id, context.fetch(:version), build_number: options[:build_number])
                   else
@@ -289,52 +267,36 @@ platform :ios do
                     beta_context[:asset_packs] = context.fetch(:asset_packs)
                     distribute_beta(context: beta_context, build_number: options[:build_number])
                   end
-      releases = [[context, ios_build]]
-      releases << [context.fetch(:mac), archive_and_upload(context.fetch(:mac))] if mac
       app_identifier = context.fetch(:app).bundle_id
-      store_options = lambda do |release, build|
-        { app_identifier: app_identifier, platform: MuntathirRelease.release_platform(release[:platform]).fetch(:fastlane),
-          app_version: build.app_version, skip_app_version_update: true, skip_binary_upload: true, force: true,
-          reject_if_possible: false, run_precheck_before_submit: false }
-      end
+      store_options = { app_identifier: app_identifier, platform: "ios", app_version: ios_build.app_version,
+                        skip_app_version_update: true, skip_binary_upload: true, force: true,
+                        reject_if_possible: false, run_precheck_before_submit: false }
       config = context.fetch(:config)
       metadata = config.slice("app_review_information", "support_url", "privacy_url", "copyright").reject { |_, value| value.nil? || value.empty? }.transform_keys(&:to_sym)
-      releases.each do |release, build|
-        draft = assert_current_draft(release)
-        gallery = MuntathirRelease.release_platform(release[:platform]).fetch(:store)
-        Dir.mktmpdir("app-store-screenshots-") do |upload_gallery|
-          MuntathirRelease::LOCALES.each do |locale|
-            File.symlink(File.join(MuntathirRelease::ROOT, gallery, locale), File.join(upload_gallery, locale))
-          end
-          # Both versions use the same listing copy; name, subtitle and privacy URL are app-wide.
-          upload_to_app_store(**store_options.call(release, build), **metadata, metadata_path: File.expand_path("ios/metadata", __dir__),
-                              release_notes: release.fetch(:release_notes), screenshots_path: upload_gallery, overwrite_screenshots: true,
-                              automatic_release: draft.release_type == "AFTER_APPROVAL" ? nil : true, submit_for_review: false)
+      draft = assert_current_draft(context)
+      Dir.mktmpdir("app-store-screenshots-") do |upload_gallery|
+        MuntathirRelease::LOCALES.each do |locale|
+          File.symlink(File.join(MuntathirRelease::ROOT, "build/marketing/store", locale), File.join(upload_gallery, locale))
         end
+        upload_to_app_store(**store_options, **metadata, metadata_path: File.expand_path("ios/metadata", __dir__),
+                            release_notes: context.fetch(:release_notes), screenshots_path: upload_gallery, overwrite_screenshots: true,
+                            automatic_release: draft.release_type == "AFTER_APPROVAL" ? nil : true, submit_for_review: false)
       end
 
       draft = assert_current_draft(context)
       MuntathirRelease.sync_creative_assets!(draft.get_app_store_version_localizations)
-
-      releases.each do |release, _|
-        target = MuntathirRelease.release_platform(release[:platform])
-        unless assert_current_draft(release).release_type == "AFTER_APPROVAL"
-          UI.user_error!("Set automatic release after approval for the #{target.fetch(:label)} draft in App Store Connect.")
-        end
-        unless precheck(app_identifier: app_identifier, include_in_app_purchases: false, platform: target.fetch(:fastlane))
-          UI.user_error!("#{target.fetch(:label)} App Store metadata precheck failed. Check the draft before retrying.")
-        end
+      unless assert_current_draft(context).release_type == "AFTER_APPROVAL"
+        UI.user_error!("Set automatic release after approval for the iOS draft in App Store Connect.")
       end
-      releases.each { |release, _| assert_current_draft(release) }
+      unless precheck(app_identifier: app_identifier, include_in_app_purchases: false, platform: "ios")
+        UI.user_error!("iOS App Store metadata precheck failed. Check the draft before retrying.")
+      end
+      assert_current_draft(context)
       MuntathirRelease.review_pack_versions = context.fetch(:asset_packs).reject { |pack| pack[:version_id] == pack[:store_version_id] }.map { |pack| pack.fetch(:version_id) }
       Spaceship::ConnectAPI::ReviewSubmission.prepend(MuntathirRelease::ReviewAssetPacks)
-      releases.each do |release, build|
-        # Shared pack versions join the iOS submission only.
-        MuntathirRelease.review_pack_versions = [] if release[:platform] == :mac
-        upload_to_app_store(**store_options.call(release, build), build_number: build.version, skip_metadata: true, skip_screenshots: true,
-                            submission_information: config.fetch("submission_information"), submit_for_review: true)
-        UI.success("App Review submitted for #{MuntathirRelease.release_platform(release[:platform]).fetch(:label)} #{build.app_version} (#{build.version}).")
-      end
+      upload_to_app_store(**store_options, build_number: ios_build.version, skip_metadata: true, skip_screenshots: true,
+                          submission_information: config.fetch("submission_information"), submit_for_review: true)
+      UI.success("App Review submitted for iOS #{ios_build.app_version} (#{ios_build.version}).")
     end
   end
 end

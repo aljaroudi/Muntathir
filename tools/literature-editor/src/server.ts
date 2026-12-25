@@ -7,7 +7,7 @@ import { fileName, validate } from "./poem.ts";
 import { figureID, formatFigures, upsertFigure, type FigureEdit } from "./figures.ts";
 
 const root = `${import.meta.dir}/../../..`;
-// Every *.poem.json here ships in the iOS, macOS and Android apps.
+// Every *.poem.json here ships in the iOS and Android apps.
 const library = `${root}/shared/literature`;
 const suffix = ".poem.json";
 const figuresFile = Bun.file(`${root}/shared/figures/figures.json`);

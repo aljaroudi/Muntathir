@@ -10,8 +10,7 @@
     }
   ],
   "platforms": [
-    "iOS",
-    "macOS"
+    "iOS"
   ],
   "sourceRoot": "../../.."
 }
