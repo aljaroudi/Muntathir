@@ -2,7 +2,7 @@
 import Mast from "./Mast.astro";
 import "@/styles/global.css";
 import { translations } from "@/i18n";
-import { appStore, site, paths, isPreview, type Locale } from "@/site";
+import { appStore, playStore, site, paths, isPreview, type Locale } from "@/site";
 import Star from "./Star.astro";
 import PhonePreview from "./PhonePreview.astro";
 import Download from "./Download.astro";
@@ -20,10 +20,10 @@ const schema = {
   alternateName: "منتظِر",
   description: t.description,
   url: canonical,
-  operatingSystem: "iOS, iPadOS, watchOS",
+  operatingSystem: "Android, iOS, iPadOS, watchOS",
   applicationCategory: "LifestyleApplication",
   inLanguage: ["ar", "en"],
-  installUrl: appStore,
+  installUrl: [appStore, playStore],
 };
 ---
 
@@ -75,7 +75,7 @@ const schema = {
           <h1 id="hero-title" class="text-4xl leading-relaxed font-medium tracking-tight sm:text-5xl">{t.hero.first}<br /><span class="text-moss">{t.hero.second}</span></h1>
           <p class="my-5 max-w-md text-base leading-loose text-muted">{t.hero.text}</p>
           <p class="mb-6 text-sm leading-loose">{locale === "ar" ? "استخدم المواقيت والتقويم على الويب، وحمّل التطبيق للتنبيهات والودجات وقراءة القرآن." : "Use the web for times and dates. Get the app for prayer alerts, widgets and Quran reading."}</p>
-          <Download label={t.hero.cta} />
+          <Download locale={locale} />
         </div>
         <PhonePreview locale={locale} />
       </section>

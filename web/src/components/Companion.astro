@@ -1,7 +1,8 @@
 ---
 import '@/styles/global.css'
 import '@/styles/companion.css'
-import { paths, site, isPreview, appStore, type Locale } from '@/site'
+import Download from './Download.astro'
+import { paths, site, isPreview, type Locale } from '@/site'
 import { translations } from '@/i18n'
 import Atlas from './Atlas.astro'
 import Mast from './Mast.astro'
@@ -44,8 +45,8 @@ const title =
   t.name
 const description = city
   ? ar
-    ? `مواقيت الصلاة في ${city.ar} حسب التوقيت المحلي. اختر طريقة الحساب وتصفّح مواقيت الأيام القادمة.`
-    : `Check Fajr through Isha in ${city.en} using local time. Choose a calculation method and explore upcoming dates.`
+    ? `مواقيت الصلاة في ${city.ar} حسب التوقيت المحلي. تصفّح مواقيت الأيام القادمة.`
+    : `Check Fajr through Isha in ${city.en} using local time. Explore upcoming dates.`
   : occasion
     ? occasionDescription(occasion, locale)
     : tool
@@ -173,13 +174,11 @@ const schema = {
               </a>
               <p>
                 {ar
-                  ? 'تنبيهات الصلاة والقرآن والأدعية على iPhone وiPad وApple Watch.'
-                  : 'Prayer alerts, Quran and supplications on iPhone, iPad and Apple Watch.'}
+                  ? 'تنبيهات الصلاة والقرآن والأدعية على Android وiPhone وiPad وApple Watch.'
+                  : 'Prayer alerts, Quran and supplications on Android, iPhone, iPad and Apple Watch.'}
               </p>
             </div>
-            <a class="app-link" href={appStore}>
-              {ar ? 'حمّل التطبيق' : 'Download for iOS'}
-            </a>
+            <Download locale={locale} />
           </aside>
         )}
       </div>

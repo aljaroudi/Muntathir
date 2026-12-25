@@ -1,4 +1,5 @@
 export const site = new URL('https://منتظر.com')
+export const playStore = 'https://play.google.com/store/apps/details?id=com.aljaroudi.muntathir'
 export const appStore = 'https://apps.apple.com/app/muntathir/id6824304362'
 export const paths = { ar: '/', en: '/en/' } as const
 export type Locale = keyof typeof paths

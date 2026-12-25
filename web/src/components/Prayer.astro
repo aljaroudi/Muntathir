@@ -79,11 +79,6 @@ const slots = Object.entries(names).filter(
         <path d="m1 1 5 5 5-5" />
       </svg>
     </button>
-    <select data-method aria-label={ar ? 'طريقة الحساب' : 'Calculation method'}>
-      <option value="tehran">{ar ? 'الجعفري، طهران' : 'Jafari, Tehran'}</option>
-      <option value="jafari">{ar ? 'الجعفري، قم' : 'Jafari, Qum'}</option>
-      <option value="ummAlQura">{ar ? 'أم القرى' : 'Umm al-Qura'}</option>
-    </select>
   </div>
   <p data-error role="status"></p>
   <dialog aria-labelledby="city-title">
@@ -140,8 +135,8 @@ const slots = Object.entries(names).filter(
     )}
     <p data-unavailable hidden>
       {ar
-        ? 'لا تتوفر المواقيت لهذا الموقع والتاريخ بهذه الطريقة.'
-        : 'Times are unavailable for this location, date and calculation method.'}
+        ? 'لا تتوفر المواقيت لهذا الموقع والتاريخ.'
+        : 'Times are unavailable for this location and date.'}
     </p>
     <dl>
       {slots.map(([key, name]) => (
@@ -180,7 +175,6 @@ const slots = Object.entries(names).filter(
     localDate,
     schedule,
     nextPrayer,
-    type Method,
     type Moment,
     type Preferences,
   } from '@/lib/prayer'
@@ -195,7 +189,6 @@ const slots = Object.entries(names).filter(
     root.querySelector<T>(selector)!
   const dialog = get<HTMLDialogElement>('dialog')
   const search = get<HTMLInputElement>('input[type=search]')
-  const method = get<HTMLSelectElement>('[data-method]')
   const date = root.querySelector<HTMLInputElement>('[data-date]')
   let prefs = loadPreferences()
   if (city) {
@@ -217,7 +210,7 @@ const slots = Object.entries(names).filter(
     const timeZone = place.zone
     const today = localDate(timeZone, now)
     const day = selectedDate || today
-    const times = schedule(place, day, prefs.method)
+    const times = schedule(place, day)
     if (mode === 'today') {
       const formatter = new Intl.DateTimeFormat('en-GB', {
         hour: '2-digit',
@@ -246,7 +239,6 @@ const slots = Object.entries(names).filter(
     get('[data-controls]').hidden = false
     get('[data-result]').hidden = false
     get('[data-place]').textContent = prefs.gps ? (ar ? 'موقعي' : 'My location') : selected![locale]
-    method.value = prefs.method
     if (date && date.value !== day) date.value = day
     if (date) {
       get('[data-zone]').textContent = new Intl.DateTimeFormat(timeLocale, {
@@ -260,7 +252,7 @@ const slots = Object.entries(names).filter(
     })
     get('[data-unavailable]').hidden = times.length > 0
     get('dl').hidden = !times.length
-    next = today === day && times.length ? nextPrayer(place, prefs.method, now) : null
+    next = today === day && times.length ? nextPrayer(place, now) : null
     get('[data-next]').hidden = !next
     for (const row of root.querySelectorAll<HTMLElement>('[data-slot]')) {
       const moment = times.find((t) => t.name === row.dataset.slot)
@@ -355,11 +347,6 @@ const slots = Object.entries(names).filter(
       { timeout: 12000 },
     )
   }
-  method.onchange = () => {
-    prefs.method = method.value as Method
-    savePreferences(prefs)
-    update()
-  }
   if (date) {
     date.onchange = () => {
       selectedDate = date.validity.valid ? date.value : ''
@@ -430,7 +417,6 @@ const slots = Object.entries(names).filter(
     margin: 0;
   }
   button,
-  select,
   input {
     cursor: pointer;
     font: inherit;
@@ -451,12 +437,7 @@ const slots = Object.entries(names).filter(
     font-size: 0.94rem;
     font-weight: 500;
   }
-  .controls > select {
-    padding-inline-end: 0.35rem;
-    cursor: pointer;
-  }
-  button:hover,
-  select:hover {
+  button:hover {
     border-color: var(--accent);
   }
   button:active {
@@ -553,8 +534,7 @@ const slots = Object.entries(names).filter(
   }
   @media (prefers-reduced-motion: no-preference) {
     [data-slot],
-    button,
-    select {
+    button {
       transition:
         background-color 200ms,
         color 200ms,
@@ -672,8 +652,7 @@ const slots = Object.entries(names).filter(
     [data-slot] {
       padding-block: 0.4rem;
     }
-    button,
-    select {
+    button {
       font-size: 0.84rem;
       padding-inline: 0.72rem;
     }

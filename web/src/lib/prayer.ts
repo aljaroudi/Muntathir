@@ -1,8 +1,7 @@
 import { prayer_times } from '@shared/generated/core/index.js'
 import { cities } from './cities'
 
-export const methods = ['tehran', 'jafari', 'ummAlQura'] as const
-export type Method = (typeof methods)[number]
+export const prayerMethod = 'tehran'
 export type Place = { latitude: number; longitude: number; zone: string }
 
 // Rust returns UTC seconds in this order. Midnight can be absent.
@@ -26,36 +25,33 @@ export function localDate(zone: string, now = Date.now()): string {
   return new Intl.DateTimeFormat('sv-SE', { timeZone: zone }).format(now)
 }
 
-export function schedule(place: Place, date: string, method: Method): Moment[] {
+export function schedule(place: Place, date: string): Moment[] {
   const instant = Date.parse(date)
   if (!Number.isFinite(instant) || new Date(instant).toISOString().slice(0, 10) !== date) return []
-  const seconds = prayer_times(instant / dayMs, place.latitude, place.longitude, method, 10)
+  const seconds = prayer_times(instant / dayMs, place.latitude, place.longitude, prayerMethod, 10)
   return Array.from(seconds, (value, index) => ({ name: times[index]!, at: value * 1000 }))
 }
 
-export function nextPrayer(place: Place, method: Method, now = Date.now()): Moment | null {
+export function nextPrayer(place: Place, now = Date.now()): Moment | null {
   const today = localDate(place.zone, now)
   const tomorrow = new Date(Date.parse(today) + dayMs).toISOString().slice(0, 10)
   for (const date of [today, tomorrow]) {
-    const next = schedule(place, date, method).find(t => t.at > now && prayers.includes(t.name))
+    const next = schedule(place, date).find(t => t.at > now && prayers.includes(t.name))
     if (next) return next
   }
   return null
 }
 
-export type Preferences = { city: string; method: Method; gps?: Place }
+export type Preferences = { city: string; gps?: Place }
 
 const cityKey = 'muntathir.city'
-const methodKey = 'muntathir.method'
 const gpsKey = 'muntathir.gps'
 
 export function loadPreferences(): Preferences {
-  const prefs: Preferences = { city: 'makkah', method: 'tehran' }
+  const prefs: Preferences = { city: 'makkah' }
   try {
     const city = localStorage.getItem(cityKey)
-    const method = localStorage.getItem(methodKey)
     prefs.city = cities.find(c => c.slug === city)?.slug ?? prefs.city
-    prefs.method = methods.find(m => m === method) ?? 'tehran'
   } catch {
     // Private browsing may disable persistent storage.
   }
@@ -80,7 +76,7 @@ export function loadPreferences(): Preferences {
   return prefs
 }
 
-export function savePreferences({ city, method, gps }: Preferences) {
+export function savePreferences({ city, gps }: Preferences) {
   try {
     if (gps)
       sessionStorage.setItem(
@@ -93,7 +89,6 @@ export function savePreferences({ city, method, gps }: Preferences) {
   }
   try {
     if (!gps) localStorage.setItem(cityKey, city)
-    localStorage.setItem(methodKey, method)
   } catch {
     // The current page works even when storage is blocked.
   }

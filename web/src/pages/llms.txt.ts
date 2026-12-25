@@ -13,7 +13,7 @@ export function GET() {
 - [English calendar](${site.href}calendar/en.ics) and [Arabic calendar](${site.href}calendar/ar.ics) contain all-day events.
 - [Month announcements](${site.href}calendar/corrections-v1.json) list confirmed starts by source and method. Dates outside confirmed months are estimates.
 
-Prayer times are calculated in the browser. Exact times depend on location, local date and method. No static schedule is published.
+Prayer times are calculated in the browser. Exact times depend on location and local date. No static schedule is published.
 `,
     { headers: { 'Content-Type': 'text/plain; charset=utf-8' } }
   )

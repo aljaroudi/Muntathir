@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { calendarYears, calendarPath } from '@/calendar-view'
 import { translations } from '@/i18n'
-import { appStore, site, paths, isPreview, type Locale } from '@/site'
+import { appStore, playStore, site, paths, isPreview, type Locale } from '@/site'
 
 function shape(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(shape)
@@ -43,7 +43,8 @@ for (const locale of ['ar', 'en'] satisfies Locale[]) {
       expect(json).toBeDefined()
       const schema = JSON.parse(json!)
       expect(schema['@type']).toBe('SoftwareApplication')
-      expect(schema.installUrl).toBe(appStore)
+      expect(schema.installUrl).toEqual([appStore, playStore])
+      expect(html).toContain(`href="${playStore}"`)
       expect(schema.offers).toBeUndefined()
       expect(schema.aggregateRating).toBeUndefined()
       expect(html).toContain(`href="${appStore}"`)
@@ -239,6 +240,7 @@ test('city and tool pages are linked and machine-readable without a prayer API',
   expect(guide).toContain(site.href + 'cities.json')
   const data = await Bun.file('dist/cities.json').json()
   expect(data.defaultMethod).toBe('tehran')
+  expect(data.methods).toEqual(['tehran'])
   for (const city of data.cities) expect(toolPaths).toContain('prayer-times/' + city.slug)
   for (const locale of ['ar', 'en'] as const) {
     const atlas = await Bun.file('dist' + paths[locale] + 'prayer-times/index.html').text()
